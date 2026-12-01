@@ -269,8 +269,9 @@
     const d = new Date(`${event.date}T00:00:00`);
     $('#sideDate').innerHTML = `${d.getMonth() + 1}<small>/${String(d.getDate()).padStart(2, '0')}</small>`;
     const featured = eventCatalog.filter((e) => ['sig', 'operator-camp', 'mindspore', 'devday'].includes(e.id));
-    $('#eventList').innerHTML = featured.map((e) => `<button class="event-item" type="button" data-event="${e.id}" aria-current="${e.id === selectedEvent}"><strong>${esc(e.title)}</strong><span>${esc(e.desc)}</span></button>`).join('');
-    $('#eventDetail').innerHTML = `<div><b>${esc(event.title)}</b></div><div class="tags">${esc(event.date)} ${esc(event.time)} ｜ ${esc(event.kind)}</div><div style="margin-top:6px">${esc(event.note)}</div><a href="course-preview.html?course=${event.kind === '峰会' ? 'training' : 'operator'}">[ 探索相关学习资源 &gt;</a>`;
+    if(!featured.some(e=>e.id===event.id))featured.push(event);
+    const detail=`<div class="event-detail" id="eventDetail"><div><b>${esc(event.title)}</b></div><div class="tags">${esc(event.date)} ${esc(event.time)} ｜ ${esc(event.kind)}</div><div style="margin-top:6px">${esc(event.note)}</div><a href="course-preview.html?course=${event.kind === '峰会' ? 'training' : 'operator'}">[ 探索相关学习资源 &gt;</a></div>`;
+    $('#eventList').innerHTML = featured.map(e=>`<div class="event-entry"><button class="event-item" type="button" data-event="${e.id}" aria-current="${e.id===selectedEvent}" aria-expanded="${e.id===selectedEvent}"${e.id===selectedEvent?' aria-controls="eventDetail"':''}><strong>${esc(e.title)}</strong><span>${esc(e.desc)}</span></button>${e.id===selectedEvent?detail:''}</div>`).join('');
   }
 
   function renderEvents() {

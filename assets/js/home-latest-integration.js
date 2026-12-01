@@ -2,9 +2,9 @@
   const input=document.getElementById('heroInput');
   const menu=document.getElementById('quickMenu');
   const toggle=document.getElementById('quickToggle');
-  const openMenu=()=>{input.focus();menu.hidden=false;toggle.setAttribute('aria-expanded','true');input.setAttribute('aria-expanded','true');};
-  toggle.addEventListener('click',event=>{event.stopPropagation();const open=menu.hidden;menu.hidden=!open;toggle.setAttribute('aria-expanded',String(open));input.setAttribute('aria-expanded',String(open));if(open)input.focus();});
-  document.getElementById('navSearch').addEventListener('click',()=>{document.querySelector('.hero').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});openMenu();});
+  const openMenu=()=>{input.focus();input.value='/';input.dispatchEvent(new Event('input',{bubbles:true}));toggle.setAttribute('aria-expanded','true');};
+  toggle.addEventListener('click',event=>{event.stopPropagation();if(menu.hidden)openMenu();else{menu.hidden=true;toggle.setAttribute('aria-expanded','false');}});
+  document.getElementById('navSearch').addEventListener('click',()=>{document.querySelector('.hero').scrollIntoView({behavior:'smooth'});openMenu();});
   const selectCard=card=>{
     document.querySelectorAll('.cert-card').forEach(item=>item.classList.toggle('is-selected',item===card));
     const image=card.querySelector('.cert-art img');

@@ -18,7 +18,7 @@
 .cert-card:nth-child(3) .cert-art{background-color:#f1eefe}
 .cert-art .cert-backdrop-word{position:absolute;left:0;top:29%;width:100%;text-align:center;white-space:nowrap;font:700 14.5cqw/1 Arial,sans-serif;letter-spacing:-.035em;color:#e6e6e9;transition:color .25s;z-index:0;pointer-events:none}
 .cert-art .cert-backdrop-caption{position:absolute;left:0;top:60%;width:100%;text-align:center;font:400 8.5cqw/1 Arial,sans-serif;letter-spacing:.005em;color:#e6e6e9;z-index:0;pointer-events:none}
-.cert-card.is-selected .cert-backdrop-word{color:#9696a0}
+.cert-card.is-selected .cert-backdrop-word{color:#191919}
 .cert-art .cert-art-number{position:absolute;left:4%;top:9%;font-size:11px;color:#777;z-index:0}
 .cert-art img{position:absolute;inset:0;z-index:1;clip-path:url(#cert-emblem-mask);object-fit:contain}
 .events-profile .badges{display:flex;gap:6px;align-items:center;height:28px}.events-profile .badges img{width:28px;height:28px;object-fit:contain;flex:none}
@@ -31,3 +31,64 @@ body.homepage-latest .uac-fab{display:none}
 body.homepage-latest .uac-logo{background:url('../images/assistant-five-color-stone.svg') center/contain no-repeat;box-shadow:none;border:0}
 body.homepage-latest .uac-logo>svg{visibility:hidden}
 @media(max-width:600px){.nav-learning-assistant span{display:none}}
+
+/* Certification descriptions follow the selected level and direction. */
+.cert-item{position:relative}
+.cert-explanation{display:none;position:absolute;z-index:12;top:calc(100% + 8px);left:0;right:0;padding:16px 18px;background:#fff;border:1px solid #e6e6e6;border-radius:10px;box-shadow:0 6px 18px #11182714;font-size:14px;line-height:24px;color:#191919;font-weight:400;pointer-events:none}
+.cert-explanation:before{content:'';position:absolute;top:-6px;left:50%;width:10px;height:10px;background:#fff;border-top:1px solid #e6e6e6;border-left:1px solid #e6e6e6;transform:rotate(45deg)}
+.cert-item:hover .cert-explanation,.cert-item:focus-visible .cert-explanation{display:block}
+.cert-card:has(.cert-item:hover),.cert-card:has(.cert-item:focus-visible){z-index:5}
+.event-entry .event-detail{margin:20px 20px 20px;padding:12px 14px}
+/* Plan 80: dimensions, chip, colors and art placement are taken from the source. */
+.redeem-bar{gap:12px;min-height:88px;height:88px;margin:24px 32px 0;padding:24px;background:linear-gradient(100deg,#e6e8f2,#f1edea);color:#191919;border:0;border-radius:12px;overflow:hidden}
+.redeem-bar:before{display:none}
+.redeem-icon{width:40px;height:40px;background:linear-gradient(96deg,#3171ff,#8877f2);border-radius:8px}
+.redeem-icon svg{width:24px;height:24px}
+.redeem-copy{gap:24px;position:relative;z-index:1;flex:1;margin-right:360px}
+.redeem-copy strong{font-size:18px;font-weight:600;line-height:26px}
+.redeem-copy p{font-size:14px;line-height:22px;color:#595959;white-space:normal;overflow:visible;text-overflow:clip}
+.redeem-devices{position:absolute;right:144px;top:0;width:280px;height:88px;pointer-events:none}
+.redeem-devices img{width:280px;height:88px;max-width:none;object-fit:fill}
+.redeem-btn{position:relative;z-index:1;margin-left:auto;height:40px;padding:0 16px;background:#191919;color:#fff;line-height:22px}
+@media(max-width:1200px){.redeem-copy{margin-right:270px;gap:16px}.redeem-devices{right:120px;width:230px}.redeem-devices img{width:230px;object-fit:cover;object-position:right}.redeem-copy p{font-size:13px}}
+@media(max-width:760px){.redeem-bar{height:auto;min-height:88px;margin:24px 0 0;padding:20px;flex-wrap:wrap}.redeem-copy{display:block;flex:1;min-width:180px;margin-right:0}.redeem-copy p{margin-top:8px}.redeem-devices{display:none}.redeem-btn{margin-top:8px}.cert-explanation{font-size:13px;line-height:22px}}
+
+/* Plan 80's complete backing plate, including heading, contribution cards and redemption. */
+.community-section{padding:48px 0 64px;background:linear-gradient(#e9f0fb66 1px,transparent 1px),linear-gradient(90deg,#e9f0fb66 1px,transparent 1px),#fcfdff;background-size:24px 24px;overflow:visible}
+.community-section:before{display:none}
+.community-section>.container{position:relative;isolation:isolate;padding:64px 32px 32px;background:linear-gradient(110deg,#e3efff 0%,#edf7fc 55%,#fbf7f3 100%);overflow:hidden}
+.community-section>.container:before{content:'';position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(circle,#fff9 1px,transparent 1.7px) 0 0/6px 6px;mask-image:radial-gradient(ellipse 27% 25% at 0 0,#000,transparent),radial-gradient(ellipse 20% 20% at 100% 0,#000,transparent)}
+.community-section .section-head{margin-bottom:32px}
+.community-section .section-head h2{font-size:36px;line-height:48px}
+.community-section .section-head p{margin:14px 0 0;font-size:16px;line-height:26px}
+.community-grid{gap:24px}
+.community-card{min-height:254px;box-shadow:none;border-radius:12px}
+.community-section .redeem-bar{margin:24px 0 0}
+/* Original scenario-1 search controls in the latest hero shell. */
+.hero .dlc-search-shell{position:relative;width:min(960px,calc(100% - 48px));height:auto;margin:48px auto 0;padding:0;background:transparent;border-radius:0}
+.hero .dlc-search{position:relative;display:flex;align-items:center;gap:12px;height:64px;width:100%;margin:0;padding:0 24px 0 20px;border:2px solid #fff;border-radius:999px;background:#ffffffed;box-shadow:none;overflow:visible}
+.hero .dlc-search input{min-width:0;flex:1;width:100%;height:100%;padding:0;border:0;outline:0;background:transparent;font:16px/24px 'HarmonyOS Sans SC',sans-serif;color:#191919}
+.hero .dlc-selected-prompt{position:static!important;display:flex;align-items:center;gap:6px;flex:none;max-width:210px;padding:0;background:none;transform:none;font-size:14px;color:#777;white-space:nowrap}
+.hero .dlc-search.has-selection input{padding-left:0!important}
+.hero .dlc-search .dlc-input-actions{display:none;position:static;flex:none;white-space:nowrap;font-size:13px;gap:5px;color:#999}
+.hero .dlc-search.has-selection .dlc-input-actions{display:flex}
+.hero .dlc-input-actions kbd{border:1px solid #aaa;border-radius:3px;padding:1px 5px;background:#fff;font:inherit}
+.hero .dlc-search.has-selection input{flex:1;min-width:120px}
+.hero .dlc-shortcut-key{display:grid;place-items:center;position:static;width:28px;height:28px;padding:0;border:0;border-radius:6px;background:#eee;color:#999;font-size:18px;flex:none}
+.hero .dlc-submit{display:grid;place-items:center;position:static;flex:none;width:36px;height:36px;padding:8px;border:0;border-radius:50%;background:#000;color:#fff;transform:none}
+.hero .dlc-submit svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero .dlc-quick-menu{position:absolute;top:calc(100% + 12px);left:0;width:100%;z-index:100;padding:8px;background:#fff;border-radius:18px;box-shadow:0 15px 35px #19243b22;border:1px solid #edf0f4}
+.hero .dlc-quick-menu button{display:flex;align-items:flex-start;gap:12px;width:100%;padding:14px 16px;border:0;border-radius:10px;background:#fff;text-align:left;color:#191919}
+.hero .dlc-quick-menu button[aria-selected=true]{background:#f0f3ff}
+.hero .dlc-quick-menu b{font-size:16px;font-weight:500}
+.hero .dlc-quick-menu small{display:block;font-size:14px;line-height:22px;color:#777;margin-top:3px}
+.hero .dlc-quick-menu .quick-menu-mark{flex:none;width:8px;height:8px;border-radius:50%;background:#7076ff;margin-top:8px}
+.hero .dlc-search-results{z-index:90;text-align:left}
+.hero #quizHelper{display:flex;justify-content:center}
+.hero #searchFeedback{position:static;margin:6px 0 0}
+@media(max-width:900px){.hero .dlc-search .dlc-input-actions{font-size:11px}.hero .dlc-selected-prompt{max-width:145px;font-size:12px}.hero .dlc-search input{font-size:14px}}
+@media(max-width:600px){.hero .dlc-search{padding:0 12px;gap:8px;height:58px}.hero .dlc-search .dlc-input-actions{display:none!important}.hero .dlc-selected-prompt{max-width:85px;overflow:hidden}.community-section>.container{padding:36px 20px 24px}.community-section .section-head h2{font-size:26px;line-height:36px}.community-section .section-head p{font-size:14px;line-height:22px}.community-grid{gap:16px}}
+
+.community-card .art{position:absolute;top:110px;right:0;bottom:0;width:100%;max-width:none;height:144px;opacity:1;overflow:hidden}
+.community-card .art img{width:100%;height:144px;object-fit:fill}
+.community-card .more{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
