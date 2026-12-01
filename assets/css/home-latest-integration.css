@@ -1,0 +1,33 @@
+/* Latest homepage layout with the established learning flows. */
+.hero{overflow:visible}.hero-search-wrap{z-index:5}.hero-search{position:relative}.hero-search .selected-prompt{flex:none;display:flex;align-items:center;gap:6px;max-width:210px;padding:4px 9px;border-radius:8px;background:#eef2ff;color:#4558ae;font-size:13px;white-space:nowrap}.hero-search .selected-prompt[hidden]{display:none}.selected-prompt button{border:0;background:transparent;font-size:18px;color:#6a7283;line-height:1}.hero-search input{width:0}.quick-menu [aria-selected=true]{background:#f0f4ff}.quick-menu .quick-menu-mark{width:8px;height:8px;background:#6f7aff;border-radius:50%;margin-top:8px;flex:none}#searchFeedback{margin:6px 0 0;text-align:left;font-size:13px;color:#69738a}.hero-helper{cursor:pointer}.scene-row{text-decoration:none;color:inherit}.scene-row:hover{background:#eef3ff}.scene-visual[data-immersive]{cursor:pointer}.scene-visual[data-immersive]:focus-visible{outline:2px solid #426aff;outline-offset:3px}
+.cert-card{position:relative;transition:box-shadow .25s,transform .25s,border-color .25s,background .25s}.cert-card:focus-visible{outline:2px solid #6d86f4;outline-offset:4px}.cert-card.is-selected{background:#fbfcff;border-color:#b4c5ff;box-shadow:0 14px 38px #496acc26,0 3px 12px #496acc15;transform:translateY(-3px)}.cert-card.is-selected .cert-art{box-shadow:inset 0 0 0 1px #a8bbff55}.cert-art img{transform-origin:50% 55%;will-change:transform}.events-profile .avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+@media(max-width:600px){.hero-search .selected-prompt{max-width:100px;font-size:11px;overflow:hidden}.hero-search{gap:8px}.hero-search input{font-size:13px}.hero-search .selected-prompt span{overflow:hidden;text-overflow:ellipsis}}
+@media(prefers-reduced-motion:reduce){.cert-card{transition:none}}
+
+/* Both topic fields type one character at a time. */
+.hero-question .focus{display:inline-block;min-width:5em;text-align:left;position:relative;vertical-align:bottom;min-height:29px}
+.hero-question .focus.is-typing:after{content:'';display:inline-block;width:1.5px;height:.9em;margin-left:2px;background:#68778d;vertical-align:-.08em;animation:caret 1s steps(2) infinite}
+.hero-inner{overflow:visible;z-index:3}.hero-search-wrap{z-index:50}.quick-menu{z-index:100}.quick-strip{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.hero-question .focus.is-typing:after{animation:none}}
+/* Certification selection uses shadow only; all interactive copy stays black. */
+.cert-card.is-selected{background:#fff;border-color:#eef0f4;transform:none;box-shadow:0 14px 38px #28365324,0 3px 12px #28365312}
+.cert-card.is-selected .cert-art{box-shadow:none}
+.cert-card .cert-level,.cert-card:nth-child(n) .cert-item strong,.cert-card .cert-item p{color:#191919}
+.cert-card:hover .cert-level,.cert-item:hover strong,.cert-item:hover p{color:#191919;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.cert-art{position:relative;container-type:inline-size;aspect-ratio:2;height:auto;background:linear-gradient(#e7e8eb55 1px,transparent 1px),linear-gradient(90deg,#e7e8eb55 1px,transparent 1px),#fafafa;background-size:24px 24px;isolation:isolate}
+.cert-card:nth-child(3) .cert-art{background-color:#f1eefe}
+.cert-art .cert-backdrop-word{position:absolute;left:0;top:29%;width:100%;text-align:center;white-space:nowrap;font:700 14.5cqw/1 Arial,sans-serif;letter-spacing:-.035em;color:#e6e6e9;transition:color .25s;z-index:0;pointer-events:none}
+.cert-art .cert-backdrop-caption{position:absolute;left:0;top:60%;width:100%;text-align:center;font:400 8.5cqw/1 Arial,sans-serif;letter-spacing:.005em;color:#e6e6e9;z-index:0;pointer-events:none}
+.cert-card.is-selected .cert-backdrop-word{color:#9696a0}
+.cert-art .cert-art-number{position:absolute;left:4%;top:9%;font-size:11px;color:#777;z-index:0}
+.cert-art img{position:absolute;inset:0;z-index:1;clip-path:url(#cert-emblem-mask);object-fit:contain}
+.events-profile .badges{display:flex;gap:6px;align-items:center;height:28px}.events-profile .badges img{width:28px;height:28px;object-fit:contain;flex:none}
+
+/* Reuse the exact course-detail learning-assistant identity. */
+.nav-learning-assistant{display:inline-flex;align-items:center;gap:7px;padding:0;border:0;background:transparent;color:#4e535c;font:500 13px/20px 'HarmonyOS Sans SC',sans-serif;white-space:nowrap}
+.nav-learning-assistant img{width:24px;height:24px;display:block;flex:none}
+.nav-learning-assistant:hover span{text-decoration:underline;text-underline-offset:3px}
+body.homepage-latest .uac-fab{display:none}
+body.homepage-latest .uac-logo{background:url('../images/assistant-five-color-stone.svg') center/contain no-repeat;box-shadow:none;border:0}
+body.homepage-latest .uac-logo>svg{visibility:hidden}
+@media(max-width:600px){.nav-learning-assistant span{display:none}}

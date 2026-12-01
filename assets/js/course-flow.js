@@ -112,7 +112,7 @@
   const stage = document.getElementById('flowStage');
   const goalElement = document.getElementById('flowGoal');
   const closeButton = document.getElementById('flowClose');
-  const background = [document.querySelector('.site-nav'), document.querySelector('main'), document.querySelector('footer'), document.getElementById('panelBackdrop'), document.getElementById('aiPanel')];
+  const background = [document.querySelector('.site-nav'), document.querySelector('main'), document.querySelector('footer'), document.getElementById('panelBackdrop'), document.getElementById('aiPanel')].filter(Boolean);
   let answers = questions.map(() => ({ selected: [], custom: '' }));
   let revealed = 1;
   let goal = '';
