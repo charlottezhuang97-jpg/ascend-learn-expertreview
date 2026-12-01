@@ -104,7 +104,7 @@ if(meta)meta.replaceChildren(...[`${course.stages.length} 课程模块`,...cours
 const nav=document.querySelector('#stageNav');
 const route=document.querySelector('#courseRoute');
 const normalizeUnit=(raw,fallbackNumber)=>Array.isArray(raw)
-  ? {number:fallbackNumber,title:raw[1].replace(/^单元\s*\d+[：:]\s*/,''),description:'完成本单元内容并进入对应课节学习。',lessons:[raw]}
+  ? {number:fallbackNumber,title:raw[1].replace(/^单元\s*\d+[：:]\s*/,''),description:'',lessons:[raw]}
   : raw;
 const kindIcon={课程:'⊙',实践:'▧',测验:'♙'};
 const kindResource={课程:'视频课节',实践:'动手实践',测验:'单元测验'};
@@ -128,8 +128,8 @@ nav.innerHTML=course.stages.map((stage,index)=>{
       resourceItems.push({kind,title,duration,unit:unit.number});
       return `<li class="stage-unit lesson-row" data-kind="${escapeHtml(kind)}"><a class="lesson-link" href="learn.html?course=${encodeURIComponent(courseKey==='inference'?'mindie':courseKey)}&unit=${unit.number}-${lessonIndex+1}"><span class="lesson-play" aria-hidden="true">${courseKey==='inference'?learningContentIcon:'⊙'}</span><span class="lesson-number">${courseKey==='inference'?`${displayNumber}.${lessonIndex+1}`:`${lessonIndex+1}.`}</span><span class="unit-title">${escapeHtml(title)}</span><span class="unit-duration">${escapeHtml(duration)}</span><span class="lesson-status" aria-hidden="true"></span></a></li>`;
     }).join('');
-    const heading=units.length>1||courseKey==='inference'?`<div class="unit-card-head"><span class="unit-card-number">${displayNumber}</span><div><h4>${escapeHtml(unit.title)}</h4><p>${escapeHtml(unit.description)}</p></div></div>`:'';
-    return `<li class="unit-card">${heading}<ol class="lesson-list" aria-label="单元 ${unit.number} 的课节">${lessons}</ol></li>`;
+    const heading=units.length>1||courseKey==='inference'||document.documentElement.dataset.courseLayout==='reference'?`<div class="unit-card-head"><span class="unit-card-number">${displayNumber}</span><div><h4>${escapeHtml(unit.title)}</h4>${unit.description?`<p>${escapeHtml(unit.description)}</p>`:''}</div></div>`:'';
+    return `<li class="unit-card" data-unit-number="${displayNumber}">${heading}<ol class="lesson-list" aria-label="单元 ${unit.number} 的课节">${lessons}</ol></li>`;
   }).join('');
   const phase=index===0?'理论篇':courseKey==='inference'?'实践篇':index===course.stages.length-1?'微认证':'实践篇';
   const start=index===0?`<a class="module-start" href="learn.html?course=${encodeURIComponent(courseKey==='inference'?'mindie':courseKey)}&unit=${units[0]?.number||1}-1">从这开始学</a>`:'';
@@ -144,7 +144,7 @@ const outcomeList=document.querySelector('#outcomeList');
 outcomeList.innerHTML=(courseKey==='inference'?[{title:'了解什么是预训练、微调、模型。'},{title:'完成实践，了解数据处理、权重转换、训练和评估等操作。'}]:course.stages.slice(0,3)).map((stage,index)=>`<li><span aria-hidden="true">✓</span><span>${escapeHtml(courseKey==='inference'?stage.title:index===0?`理解${stage.title}的核心概念`:index===1?`完成${stage.title}相关实践`:`掌握${stage.title}并验证学习成果`)}</span></li>`).join('');
 if(courseKey==='inference'){
   document.querySelector('.outcome-result').hidden=true;
-  document.querySelector('#peerTitle').textContent='推荐下一步学习';
+  document.querySelector('#peerTitle').textContent='推荐您下一步学';
   document.querySelector('.peer-summary').textContent='和你学习方向相似的同学也在学这个';
   document.querySelectorAll('.stat-item').forEach(item=>{if(item.querySelector('small')?.textContent==='学习时长')item.querySelector('strong').innerHTML='230 <small>min</small>';});
 }
@@ -192,6 +192,7 @@ function setReviewTab(resource,moveFocus=true){
   reviewsTab.setAttribute('aria-selected',String(!resource));
   resourcesTab.setAttribute('aria-selected',String(resource));
   reviewsContent.hidden=false;
+  document.querySelector('#reviewsListing').hidden=resource;
   reviewResources.hidden=!resource;
   reviewsContent.setAttribute('aria-labelledby',resource?'resourcesTab':'reviewsTab');
   if(moveFocus)(resource?resourcesTab:reviewsTab).focus({preventScroll:true});
