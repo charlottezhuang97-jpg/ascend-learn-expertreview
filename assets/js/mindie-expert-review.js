@@ -58,7 +58,7 @@
     const pagination=document.createElement('nav');
     pagination.className='expert-board-pagination';
     pagination.setAttribute('aria-label','白板页面');
-    pagination.innerHTML='<button type="button" data-expert-board-prev aria-label="上一页白板">‹</button><span data-expert-board-page aria-live="polite">1 / 8</span><button type="button" data-expert-board-next aria-label="下一页白板">›</button>';
+    pagination.innerHTML='<button type="button" data-expert-board-prev aria-label="上一页讲解白板"><img src="assets/images/player-line/chevron-left.svg" alt=""></button><span data-expert-board-page aria-live="polite">1 / 8</span><button type="button" data-expert-board-next aria-label="下一页讲解白板"><img src="assets/images/player-line/chevron-right.svg" alt=""></button>';
     const tools=document.querySelector('.iv-canvas-tools');
     const headerTools=document.createElement('div');headerTools.className='expert-canvas-controls';tools.before(headerTools);headerTools.append(pagination,tools);
     pagination.querySelector('[data-expert-board-prev]').addEventListener('click',()=>window.AscendLearning?.renderBoardPage(currentBoardPage-1));
@@ -69,7 +69,7 @@
     currentBoardPage=page;
     sections.forEach((section,i)=>{section.hidden=i!==0;section.classList.toggle('media-ready',i===0);});
     const el=sections[0];
-    const markup=window.MindIEThreeBoard?.markup(page)||`<div class="expert-board-copy iv-board-selectable"><h2 data-type-text="${esc(data.title)}" aria-label="${esc(data.title)}"></h2><ul>${data.lines.map(line=>`<li data-type-text="${esc(line)}" aria-label="${esc(line)}"></li>`).join('')}</ul><figure class="expert-board-figure${data.fullSlide?' expert-board-full-slide':''}"><img src="${root+data.diagram}" alt="${esc(data.alt)}"></figure></div>`;
+    const markup=window.MindIEThreeBoard?.markup(page)||`<div class="expert-board-copy iv-board-selectable"><h2 data-type-text="${esc(data.title)}" aria-label="${esc(data.title)}"></h2><ul>${data.lines.map(line=>`<li data-type-text="${esc(line)}" aria-label="${esc(line)}"></li>`).join('')}</ul><figure class="expert-board-figure${data.fullSlide?' expert-board-full-slide':''}">${window.LearningBoardMedia.markup('mindie',page,root+data.diagram,data.alt)}</figure></div>`;
     el.innerHTML=markup;
     const visibleBoard=document.querySelector('.iv-board-art');if(visibleBoard)visibleBoard.innerHTML=markup;
     document.getElementById('boardPageValue').textContent=`${page+1} / ${boards.length}`;
@@ -175,12 +175,14 @@
     ivTimeline.addEventListener('pointercancel',()=>{dragStart=null});
   }
   document.querySelector('.iv-surface')?.addEventListener('click',event=>{const button=event.target.closest('[data-expert-play],[data-iv-play]');if(!button)return;event.preventDefault();event.stopImmediatePropagation();if(playbackSeconds>=playbackDuration)playbackSeconds=0;playbackRunning=!playbackRunning;updatePlayback();},true);
+  window.AscendPlaybackSeek=true;
+  document.addEventListener('learning:seek-seconds',event=>{const seconds=Math.max(0,Math.min(playbackDuration,Number(event.detail?.seconds)||0));const index=Number.isFinite(event.detail?.node)?event.detail.node:knowledgeTimes.reduce((found,t,i)=>seconds>=t?i:found,0);playbackRunning=false;showKnowledge(index);playbackSeconds=seconds;updatePlayback();});
   const videoPlay=document.querySelector('[data-iv-play]');if(videoPlay){videoPlay.removeAttribute('data-iv-play');videoPlay.setAttribute('data-expert-play','');}
   const videoTime=document.querySelector('.iv-player-controls time');if(videoTime)videoTime.setAttribute('data-expert-time','');
   const legacyControls=document.querySelector('.iv-player-controls');
   if(legacyControls&&ivTimeline){
     const auxiliary=document.createElement('div');auxiliary.className='expert-timeline-actions';auxiliary.setAttribute('aria-label','播放辅助控制');
-    legacyControls.querySelectorAll('[data-iv-sound],[data-iv-transcript],[data-iv-fullscreen]').forEach(button=>{const key=button.hasAttribute('data-iv-sound')?'sound':button.hasAttribute('data-iv-transcript')?'caption':'fullscreen';button.innerHTML=`<img src="assets/images/player-line/${key}.svg" alt="" width="20" height="20">`;auxiliary.append(button);});
+    legacyControls.querySelectorAll('[data-iv-sound],[data-iv-transcript],[data-iv-fullscreen]').forEach(button=>{const key=button.hasAttribute('data-iv-sound')?'sound':button.hasAttribute('data-iv-transcript')?'caption':'fullscreen';button.innerHTML=`<img src="assets/images/player-line/${key}.svg?v=line2" alt="" width="20" height="20">`;auxiliary.append(button);});
     ivTimeline.append(auxiliary);
     legacyControls.querySelectorAll('[data-expert-play],time').forEach(el=>el.remove());
     legacyControls.hidden=true;

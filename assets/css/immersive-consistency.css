@@ -1,0 +1,21 @@
+/* Compact shared course / lesson breadcrumb. */
+body.reference-immersive:is([data-fixed-view=video],[data-fixed-view=board]) .iv-course-header{height:32px;top:20px;right:300px;gap:10px;font-size:14px;min-width:0}
+body.reference-immersive .iv-course-header .iv-course-name{font-size:14px!important;font-weight:600;line-height:24px;max-width:190px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0;flex:none}
+body.reference-immersive:is([data-fixed-view=video],[data-fixed-view=board]) .iv-course-header .iv-part-title{position:static;display:flex!important;align-items:center;gap:6px;min-width:0;margin:0;font-size:14px;line-height:24px;white-space:nowrap;font-weight:600;color:#24272d}
+body.reference-immersive .iv-part-title::before{content:'/';color:#9298a2;font-weight:400;margin-right:4px}
+body.reference-immersive .iv-part-title .iv-chapter-number{display:inline;width:auto;height:auto;flex:none;padding:0;border:0;border-radius:0;background:none;font:inherit;color:inherit}
+body.reference-immersive .iv-part-title>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.reference-immersive .expert-timeline-actions button>img{width:18px;height:18px}
+/* Extracted media is paired with a real table, never a duplicate full lecture slide. */
+body.reference-immersive .iv-board-art :is(.expert-board-figure,.operator-frame-figure){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start;max-width:none;margin:28px 0 0;text-align:left}
+body.reference-immersive .iv-board-art figure[hidden]{display:none!important}
+body.reference-immersive .iv-board-art figure .board-media-diagram img{display:block;position:static;max-height:none;width:100%;height:auto;object-fit:contain;background:transparent;border-radius:0}
+.board-media-diagram{min-width:0}.board-media-diagram figcaption{margin-top:12px;color:#7d8796;font-size:12px;line-height:1.5;text-align:center}
+.board-media-table{min-width:0;overflow-x:auto}.board-media-table table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;line-height:1.65;text-align:left;border:1px solid #e2e9f4;border-radius:10px;overflow:hidden;background:#ffffffbf}
+.board-media-table caption{font-size:13px;font-weight:600;text-align:left;color:#516c96;padding:0 0 12px}.board-media-table th{background:#eaf0ff;font-weight:500;color:#43628b}.board-media-table :is(th,td){padding:11px 10px;vertical-align:top;overflow-wrap:anywhere}.board-media-table td{border-top:1px solid #e6edf6;color:#3c4656}.board-media-table tr:nth-child(even) td{background:#f8faff}
+@media(max-width:800px){body.reference-immersive:is([data-fixed-view=video],[data-fixed-view=board]) .iv-course-header{right:16px;top:14px;gap:6px}body.reference-immersive .iv-course-header .iv-course-name{max-width:135px}body.reference-immersive .iv-board-art :is(.expert-board-figure,.operator-frame-figure){grid-template-columns:1fr;gap:24px}}
+body.reference-immersive .iv-player-controls button>img{display:block;width:18px;height:18px}
+.board-media-table th{white-space:nowrap}
+body.reference-immersive .ex-course{display:flex;align-items:center;gap:10px;min-width:0}
+body.reference-immersive .ex-course>button{font-size:14px!important;line-height:24px}
+.immersive-lesson-breadcrumb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:600;line-height:24px;color:#24272d}

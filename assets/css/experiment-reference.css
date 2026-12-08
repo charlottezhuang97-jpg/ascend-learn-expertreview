@@ -159,10 +159,10 @@ body.reference-immersive[data-fixed-view=ide] .uac-body.ex-assistant-repair{padd
 .ex-editor{position:relative}
 .ex-start-page{position:absolute;z-index:3;inset:40px 0 0;overflow:auto;padding:clamp(24px,5vw,64px);background:#fff;color:#545860}
 .ex-start-page[hidden]{display:none}
-.ex-welcome-title h1{font-size:clamp(28px,3vw,40px);font-weight:600;color:#333;margin:0 0 4px}
-.ex-welcome-title>p{font-size:18px;color:#8b8e94;margin:0 0 34px}
+.ex-welcome-title h1{font-size:clamp(26px,2.4vw,32px);font-weight:600;color:#333;margin:0 0 4px}
+.ex-welcome-title>p{font-size:14px;color:#8b8e94;margin:0 0 34px}
 .ex-welcome-columns{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.ex-start-page h2{font-size:20px;font-weight:500;margin:0 0 16px;color:#555}
+.ex-start-page h2{font-size:16px;font-weight:500;margin:0 0 16px;color:#555}
 .ex-start-page button{display:flex;align-items:center;gap:12px;border:0;background:none;color:#425c77;font:inherit;font-size:14px;padding:6px 0;margin-bottom:8px;text-align:left;cursor:pointer}
 .ex-start-page button:hover{color:#222;text-decoration:underline}
 .ex-start-page img,.ex-welcome-tab img{width:22px;height:22px;flex:none}
@@ -200,18 +200,18 @@ body.reference-immersive[data-fixed-view=ide] .uac-body.ex-assistant-repair{padd
 .ex-recommended-lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;padding:28px;border-radius:20px;background:linear-gradient(120deg,#edf4ff,#e0e7ff);color:#191919}
 .ex-lab-intro{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:14px}
 .ex-start-page .ex-lab-intro img.ex-lab-3d-icon{width:100px;height:110px;object-fit:contain;filter:drop-shadow(0 8px 12px #385fe122)}
-.ex-lab-intro strong{font-size:20px;line-height:1.45;font-weight:600;color:#191919}
-.ex-lab-intro p{font-size:14px;line-height:1.7;margin:10px 0 0}
-.ex-start-page .ex-lab-intro button{grid-column:1/-1;justify-self:start;padding:12px 20px;margin:8px 0 0;border-radius:10px;background:#191919;color:#fff;font-size:16px;font-weight:600}
+.ex-lab-intro strong{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:16px;line-height:1.5;font-weight:600;color:#191919}
+.ex-lab-intro p{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;line-height:1.6;margin:10px 0 0}
+.ex-start-page .ex-lab-intro button{grid-column:1/-1;justify-self:start;padding:12px 20px;margin:8px 0 0;border-radius:10px;background:#191919;color:#fff;font-size:13px;font-weight:600}
 .ex-start-page .ex-lab-intro button:hover{background:#333;color:#fff}
 .ex-inference-preview{border-radius:14px;background:rgba(255,255,255,.78);box-shadow:none;border:0;overflow:hidden}
-.ex-inference-preview h3{font-size:14px;margin:0;padding:12px 16px;border-bottom:0;color:#465371}
-.ex-inference-preview dl{display:grid;grid-template-columns:32px minmax(0,1fr);gap:18px 12px;margin:0;padding:18px 16px;font-size:14px;line-height:1.7}
-.ex-inference-preview dt{color:#7b8499}.ex-inference-preview dd{margin:0}.ex-inference-preview dd:last-child{color:#191919}
+.ex-inference-preview h3{font-size:12px;margin:0;padding:12px 16px;border-bottom:0;color:#465371}
+.ex-inference-preview dl{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px 10px;margin:0;padding:14px 16px;font-size:12px;line-height:1.6}
+.ex-inference-preview dt{color:#7b8499}.ex-inference-preview dd{margin:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ex-inference-preview dd:last-child{color:#191919}
 @media(max-width:1500px){.ex-recommended-lab{grid-template-columns:1fr;padding:22px}.ex-lab-intro{grid-template-columns:100px minmax(0,1fr)}.ex-start-page .ex-lab-intro button{grid-column:2}}
 @media(max-width:1100px){.ex-welcome-columns{grid-template-columns:1fr}.ex-recommended-lab{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.ex-recommended-lab{grid-template-columns:1fr}}
-@media(min-width:1101px) and (max-width:1500px){.ex-start-page{padding:28px 24px}.ex-welcome-columns{grid-template-columns:minmax(130px,.55fr) minmax(0,1.45fr);gap:20px}.ex-lab-intro{grid-template-columns:64px minmax(0,1fr);gap:10px}.ex-start-page .ex-lab-intro img.ex-lab-3d-icon{width:70px;height:90px}.ex-lab-intro strong{font-size:18px}.ex-start-page .ex-lab-intro button{grid-column:1/-1;white-space:nowrap}}
+@media(min-width:1101px) and (max-width:1500px){.ex-start-page{padding:28px 24px}.ex-welcome-columns{grid-template-columns:minmax(130px,.55fr) minmax(0,1.45fr);gap:20px}.ex-lab-intro{grid-template-columns:64px minmax(0,1fr);gap:10px}.ex-start-page .ex-lab-intro img.ex-lab-3d-icon{width:70px;height:90px}.ex-lab-intro strong{font-size:16px}.ex-start-page .ex-lab-intro button{grid-column:1/-1;white-space:nowrap}}
 /* Subtle homepage-style square dots beneath the experiment content. */
 .ex-recommended-lab{position:relative;isolation:isolate;overflow:hidden}
 .ex-recommended-lab:after{content:"";position:absolute;z-index:-1;pointer-events:none;left:0;right:0;bottom:0;height:110px;background-image:radial-gradient(circle,rgba(94,122,217,.22) 1.5px,transparent 1.7px);background-size:16px 16px;mask-image:linear-gradient(transparent,#000);-webkit-mask-image:linear-gradient(transparent,#000)}
@@ -228,3 +228,5 @@ body.reference-immersive[data-fixed-view=ide] .uac-body.ex-assistant-repair{padd
 @keyframes ex-lab-float{0%,100%{transform:translateY(3px) scale(var(--ornament-scale))}50%{transform:translateY(-4px) scale(var(--ornament-scale))}}
 @media(min-width:1101px) and (max-width:1500px){.ex-lab-motion{width:70px;height:64px}}
 @media(prefers-reduced-motion:reduce){.ex-lab-decoration{animation:none;transform:scale(var(--ornament-scale));will-change:auto}}
+
+.ex-lab-intro>div,.ex-lab-intro,.ex-inference-preview{min-width:0}

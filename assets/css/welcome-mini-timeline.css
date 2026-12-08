@@ -1,0 +1,5 @@
+/* The timeline floats over the illustration's continuous refracted-glass floor. */
+.learning-welcome .lw-shared{position:absolute;left:24px;right:24px;bottom:22px;display:block;width:auto;height:auto;line-height:0;pointer-events:none;isolation:isolate}
+.learning-welcome .lw-shared:before{content:'';position:absolute;z-index:0;left:0;right:0;top:0;height:100%;box-sizing:border-box;border:1px solid #ffffffa6;border-radius:999px;background:linear-gradient(155deg,#ffffff57,#ffffff26 55%,#dce9ff36);-webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);box-shadow:0 7px 18px #36458230,inset 0 1px 2px #ffffffe0,inset 0 -1px 4px #ffffff4d}
+.learning-welcome .lw-mini-timeline{position:relative;z-index:1;display:block;width:100%;height:auto;overflow:visible;filter:none}
+@media(max-width:560px){.learning-welcome .lw-shared{left:14px;right:14px;bottom:16px}}

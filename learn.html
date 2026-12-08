@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>沉浸式学习 · Ascend Developer</title>
+  <script>if(!new URLSearchParams(location.search).has("course")){const u=new URL(location.href);u.searchParams.set("course","operator");history.replaceState(null,"",u);}</script>
   <link rel="stylesheet" href="assets/css/learning-room.css?v=canvas-keypoints-7">
   <link rel="stylesheet" href="assets/css/learning-high-fidelity.css?v=canvas-keypoints-7">
   <link rel="stylesheet" href="assets/css/video-learning.css?v=workspace-dock-2">
@@ -17,21 +18,32 @@
   <link rel="stylesheet" href="assets/css/learning-results-1030.css?v=dark-code-2">
   <link rel="stylesheet" href="assets/css/learning-dialogue-1030.css?v=1">
   <link rel="stylesheet" href="assets/css/learning-timeline-1030.css?v=1">
-  <link rel="stylesheet" href="assets/css/learning-reviews-1030.css?v=1">
+  <link rel="stylesheet" href="assets/css/learning-reviews-1030.css?v=orange-rating2">
   <link rel="stylesheet" href="assets/css/learning-version-switch.css?v=stepwise-version-1">
   <link rel="stylesheet" href="assets/css/ide-experiment-latest.css?v=2">
-  <link rel="stylesheet" href="assets/css/video-reference-shell.css?v=11">
+  <link rel="stylesheet" href="assets/css/video-reference-shell.css?v=assistant-chevron-4">
   <link rel="stylesheet" href="assets/css/board-selection-ui.css?v=1">
   <link rel="stylesheet" href="assets/css/board-typewriter.css?v=3">
-  <link rel="stylesheet" href="assets/css/mindie-expert-review.css?v=18">
-  <link rel="stylesheet" href="assets/css/assistant-docked-input.css?v=1">
-  <link rel="stylesheet" href="assets/css/assistant-left-dock.css?v=1">
-  <link rel="stylesheet" href="assets/css/experiment-reference.css?v=17">
+  <link rel="stylesheet" href="assets/css/mindie-expert-review.css?v=pagination25">
+  <link rel="stylesheet" href="assets/css/assistant-docked-input.css?v=float-above1207">
+  <link rel="stylesheet" href="assets/css/assistant-left-dock.css?v=continuous-canvas1207">
+  <link rel="stylesheet" href="assets/css/experiment-reference.css?v=single-line1208">
   <link rel="stylesheet" href="assets/css/learning-assistant-floor.css?v=1">
-  <link rel="stylesheet" href="assets/css/emotional-learning-demo.css?v=1">
+  <link rel="stylesheet" href="assets/css/emotional-learning-demo.css?v=2">
   <style>html.immersive-booting body{background:#fafafa}html.immersive-booting :is(#learningRoom,#videoWorkspace,#unifiedCompanion,.fixed1030-header,.fixed1030-footer,.mindie-glass-progress){visibility:hidden!important}</style>
   <script>addEventListener('load',()=>{if(document.documentElement.classList.contains('immersive-booting')){document.body.classList.remove('reference-immersive');document.documentElement.classList.remove('immersive-booting')}})</script>
   <link rel="stylesheet" href="assets/css/board-three.css?v=3">
+<link rel="icon" href="assets/images/ascend-favicon.png?v=ascend1" type="image/png" sizes="256x256">
+<link rel="shortcut icon" href="favicon.ico?v=ascend1">
+  <link rel="stylesheet" href="assets/css/operator-immersive.css?v=full-5">
+  <link rel="stylesheet" href="assets/css/explanation-board-notes.css?v=note-filter6">
+  <link rel="stylesheet" href="assets/css/operator-board-node2.css?v=1">
+  <link rel="stylesheet" href="assets/css/learning-welcome.css?v=clear-progress1207">
+  <link rel="stylesheet" href="assets/css/learning-welcome-art.css?v=clear-progress1207">
+  <link rel="stylesheet" href="assets/css/welcome-mini-timeline.css?v=large-nodes1207">
+  <link rel="stylesheet" href="assets/css/learning-mode-tabs.css?v=1">
+  <link rel="stylesheet" href="assets/css/immersive-consistency.css?v=2">
+<link rel="stylesheet" href="assets/css/training-intro.css?v=content1204-final">
 </head>
 <body class="reference-immersive">
   <main class="learning-room" id="learningRoom" aria-label="沉浸式课程学习">
@@ -265,14 +277,19 @@
     <div class="ai-fix-nudge" id="aiFixNudge" role="status" hidden><div><span>AI 学伴</span><strong>检测到 E-DEMO-102</strong><p>我可以解释原因并生成修复建议，应用前由你确认。</p></div><button type="button" id="dismissFixNudge" aria-label="稍后处理">×</button><button type="button" id="showFixPanel">查看修复建议</button></div>
     <div class="learning-toast" id="learningToast" role="status" aria-live="polite" hidden></div>
   </main>
-  <script src="assets/js/course-preview.js?v=shared-catalog-1"></script>
+  <script src="assets/js/generated-course-training.js?v=content1204-final"></script>
+  <script src="assets/js/generated-course-deployment.js?v=content1204-final"></script>
+  <script src="assets/js/generated-course-tuning.js?v=content1204-final"></script>
+  <script src="assets/js/generated-course-agent.js?v=content1204-final"></script>
+  <script src="assets/js/course-library-adapter.js?v=shared-ide1208"></script>
+  <script src="assets/js/course-preview.js?v=content1204-final"></script>
   <script src="assets/js/mindie-lab-content.js?v=1"></script>
-  <script src="assets/js/learning-room.js?v=mindie-board-9"></script>
+  <script src="assets/js/learning-room.js?v=operator1-mindie-board-9"></script>
   <script src="assets/js/learning-directory.js?v=direct-entry-1"></script>
   <script src="assets/js/mindie-learning-integration.js?v=direct-entry-2"></script>
   <script src="assets/js/mindie-ide-tools.js?v=terminal-sync-6"></script>
   <script src="assets/js/learning-study-tools.js?v=unified-companion-1"></script>
-  <script src="assets/js/unified-companion.js?v=expert-guide-5"></script>
+  <script src="assets/js/unified-companion.js?v=tool-icons1207"></script>
   <script src="assets/js/mindie-environment-preview.js?v=code-advice-6"></script>
   <script src="assets/js/mindie-inference-preview.js?v=guided-goal-6"></script>
   <script src="assets/js/mindie-development-assist.js?v=selection-actions-6"></script>
@@ -281,22 +298,32 @@
   <script src="assets/js/mindie-guided-learning.js?v=expert-guide-1"></script>
   <script src="assets/js/mindie-auto-preparation.js?v=auto-route-6"></script>
   <script src="assets/js/learning-timeline-1030.js?v=reviews-floor-2"></script>
-  <script src="assets/js/learning-reviews-1030.js?v=1"></script>
+  <script src="assets/js/learning-reviews-1030.js?v=content1204-final-operator-copy-1"></script>
   <script src="assets/js/immersive-learning-v2.js?v=1"></script>
-  <script src="assets/js/floating-assistant-window.js?v=2"></script>
+  <script src="assets/js/floating-assistant-window.js?v=fixed-topbar1207"></script>
   <script src="assets/js/video-reference-content.js?v=4"></script>
-  <script src="assets/js/video-reference-shell.js?v=11"></script>
+  <script src="assets/js/video-reference-shell.js?v=fixed-topbar1207"></script>
   <script src="assets/js/board-typewriter.js?v=2"></script>
-  <script src="assets/js/experiment-reference.js?v=17"></script>
+  <script src="assets/js/experiment-reference.js?v=shared-ide1208-final"></script>
   <script src="assets/js/mindie-prompt-lab.js?v=expert-result-13"></script>
   <script src="assets/js/learning-assistant-floor.js?v=2"></script>
-  <script src="assets/js/emotional-learning-demo.js?v=2"></script>
-  <script src="assets/js/assistant-docked-input.js?v=1"></script>
-  <script src="assets/js/assistant-left-dock.js?v=1"></script>
+  <script src="assets/js/emotional-learning-demo.js?v=operator1-6"></script>
+  <script src="assets/js/assistant-docked-input.js?v=drag1207"></script>
+  <script src="assets/js/assistant-left-dock.js?v=drag1207"></script>
   <script src="assets/js/board-content-three.js?v=1"></script>
   <script src="assets/js/board-emphasis-three.js?v=1"></script>
   <script src="assets/js/board-tables-three.js?v=1"></script>
-  <script src="assets/js/board-three-renderer.js?v=3"></script>
-  <script src="assets/js/mindie-expert-review.js?v=22"></script>
+  <script src="assets/js/board-three-renderer.js?v=media-4"></script>
+  <script src="assets/js/learning-board-media.js?v=1"></script>
+  <script src="assets/js/mindie-expert-review.js?v=pagination25"></script>
+  <script src="assets/js/operator-experiment.js?v=1"></script>
+  <script src="assets/js/operator-board-node2.js?v=3"></script>
+  <script src="assets/js/training-intro-content.js?v=1"></script>
+  <script src="assets/js/training-intro-board.js?v=content1204-final"></script>
+  <script src="assets/js/operator-immersive.js?v=content1204-final-training-shared12"></script>
+  <script src="assets/js/explanation-board-notes.js?v=content1204-final-note-filter6"></script>
+  <script src="assets/js/course-practice-session.js?v=compact-text1208"></script>
+  <script src="assets/js/learning-welcome.js?v=shared-ide1208"></script>
+  <script src="assets/js/immersive-consistency.js?v=1"></script>
 </body>
 </html>

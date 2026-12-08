@@ -6,14 +6,20 @@
 <meta name="theme-color" content="#fcfdfe">
 <title>开发者学习中心 DLC · 昇腾</title>
 <meta name="description" content="开发者学习中心 DLC：按开发场景、认证路径与真实实践，系统学习昇腾开发。">
-<link rel="stylesheet" href="assets/css/dlc-v2.css?v=cert-badges5">
+<link rel="stylesheet" href="assets/css/dlc-v2.css?v=transparent-base37">
 <link rel="stylesheet" href="assets/css/course-outline.css?v=outline-toolbar-1">
 <link rel="stylesheet" href="assets/css/course-conversation.css?v=ai-dialog-rhythm-2">
-<link rel="stylesheet" href="assets/css/home-legacy-quiz.css?v=1">
-<link rel="stylesheet" href="assets/css/home-source-search.css?v=source26">
-<link rel="stylesheet" href="assets/css/home-latest-integration.css?v=source26">
+<link rel="stylesheet" href="assets/css/home-legacy-quiz.css?v=borderless-results1207">
+<link rel="stylesheet" href="assets/css/home-source-search.css?v=result30">
+<link rel="stylesheet" href="assets/css/home-latest-integration.css?v=event-meta39">
 <link rel="icon" href="assets/images/ascend-favicon.png?v=ascend1" type="image/png" sizes="256x256">
 <link rel="shortcut icon" href="favicon.ico?v=ascend1">
+<link rel="stylesheet" href="assets/css/learning-assistant-identity.css?v=orb29">
+<link rel="stylesheet" href="assets/css/home-learning-assistant.css?v=specific-evidence-1203">
+<link rel="stylesheet" href="assets/css/home-scenes-reference81.css?v=4">
+<link rel="stylesheet" href="assets/css/home-scene-stack.css?v=1">
+<link rel="stylesheet" href="assets/css/home-annotation-polish.css?v=1">
+<link rel="stylesheet" href="assets/css/home-navigation-transparent.css?v=3">
 </head>
 <body class="homepage-latest">
 <a class="skip-link" href="#scenes">跳至学习内容</a>
@@ -32,7 +38,7 @@
       <a href="https://www.hiascend.com/developer">开发者计划</a>
     </nav>
     <div class="nav-actions">
-      <button type="button" class="nav-learning-assistant" data-uac-entry aria-label="打开学习助手"><img src="assets/images/assistant-five-color-stone.svg" width="24" height="24" alt=""><span>学习助手</span></button>
+      <button type="button" class="nav-learning-assistant" id="homeAssistantTrigger" aria-controls="homeAssistantWindow" aria-expanded="false" aria-label="打开学习助手"><img src="assets/images/assistant-reference-orb.svg" width="24" height="24" alt=""><span>学习助手</span></button>
       <button class="nav-search" type="button" id="navSearch" aria-label="搜索学习内容">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
         <span>搜索</span>
@@ -125,8 +131,8 @@
       </div>
       <div class="cert-grid">
         <article class="cert-card">
-          <div class="cert-art"><span class="cert-art-number" aria-hidden="true">01</span><span class="cert-backdrop-word" aria-hidden="true">DEVELOPER</span><span class="cert-backdrop-caption" aria-hidden="true">CERTIFICATION</span><img src="assets/design/cert-1.png" alt="入门级 ACDA 认证视觉"></div>
-          <h3 class="cert-level">入门级 ACDA</h3>
+          <div class="cert-art"><span class="cert-art-number" aria-hidden="true">01</span><span class="cert-backdrop-word" aria-hidden="true">DEVELOPER</span><span class="cert-backdrop-caption" aria-hidden="true">CERTIFICATION</span><img src="assets/design/cert-1.png" alt="入门级 认证视觉"></div>
+          <h3 class="cert-level">入门级</h3>
           <div class="cert-list">
             <a class="cert-item" href="course-preview.html?course=operator"><strong>算子开发认证</strong><p>了解昇腾算子开发基础与 Ascend C 编程模型，完成简单算子的编写、运行与验证。</p><span class="cert-explanation" role="tooltip">本认证面向初次接触算子开发的学习者，考察昇腾软硬件基础、算子输入输出与数据类型、Ascend C 编程模型及基础开发流程，帮助建立编写和验证简单算子的能力。</span></a>
             <a class="cert-item" href="course-preview.html?course=training"><strong>训练开发认证</strong><p>了解昇腾训练软硬件与 MindSpore 基础，完成数据准备、单卡训练和结果评估。</p><span class="cert-explanation" role="tooltip">本认证考察训练任务的基本流程、数据集处理、模型构建、训练参数与指标含义，能够在昇腾环境运行基础训练样例并检查训练结果。</span></a>
@@ -135,8 +141,8 @@
           </div>
         </article>
         <article class="cert-card">
-          <div class="cert-art"><span class="cert-art-number" aria-hidden="true">02</span><span class="cert-backdrop-word" aria-hidden="true">DEVELOPER</span><span class="cert-backdrop-caption" aria-hidden="true">CERTIFICATION</span><img src="assets/design/cert-2.png" alt="工作级 ACDA 认证视觉"></div>
-          <h3 class="cert-level">工作级 ACDA</h3>
+          <div class="cert-art"><span class="cert-art-number" aria-hidden="true">02</span><span class="cert-backdrop-word" aria-hidden="true">DEVELOPER</span><span class="cert-backdrop-caption" aria-hidden="true">CERTIFICATION</span><img src="assets/design/cert-2.png" alt="工作级 认证视觉"></div>
+          <h3 class="cert-level">工作级</h3>
           <div class="cert-list">
             <a class="cert-item" href="course-preview.html?course=operator"><strong>算子开发认证</strong><p>掌握昇腾硬件架构、算子设计与实现，使用 Ascend C 和工具链完成算子开发及调试调优。</p><span class="cert-explanation" role="tooltip">本认证涵盖：客观题综合考察考生对昇腾硬件架构、算子设计与实现方法、算子开发和调试调优工具链的掌握。机试题考察考生使用Ascend C及其他工具开发算子的实操能力。</span></a>
             <a class="cert-item" href="course-preview.html?course=training"><strong>训练开发认证</strong><p>掌握大模型训练架构与关键特性，完成端到端训练开发和性能调优。</p><span class="cert-explanation" role="tooltip">本认证涵盖：客观题综合考察考生对昇腾大模型训练架构、关键特性、训练端对端开发和调试调优方法与实现的掌握。机试题考察考生对大模型训练开发以及性能调优的实操能力。</span></a>
@@ -145,8 +151,8 @@
           </div>
         </article>
         <article class="cert-card">
-          <div class="cert-art"><span class="cert-art-number" aria-hidden="true">03</span><span class="cert-backdrop-word" aria-hidden="true">DEVELOPER</span><span class="cert-backdrop-caption" aria-hidden="true">CERTIFICATION</span><img src="assets/design/cert-3.png" alt="专家级 ACDA 认证视觉"></div>
-          <h3 class="cert-level">专家级 ACDA</h3>
+          <div class="cert-art"><span class="cert-art-number" aria-hidden="true">03</span><span class="cert-backdrop-word" aria-hidden="true">DEVELOPER</span><span class="cert-backdrop-caption" aria-hidden="true">CERTIFICATION</span><img src="assets/design/cert-3.png" alt="专家级 认证视觉"></div>
+          <h3 class="cert-level">专家级</h3>
           <div class="cert-list">
             <a class="cert-item" href="course-preview.html?course=operator"><strong>算子开发认证</strong><p>面向复杂算子与融合算子，开展架构设计、瓶颈定位和系统级性能优化。</p><span class="cert-explanation" role="tooltip">本认证侧重复杂计算场景的算子方案设计与优化能力，综合考察访存与计算协同、复杂流水与并行策略、融合算子实现及调优方法；通过实践完成高性能算子方案，并对精度、稳定性和性能收益进行验证。</span></a>
             <a class="cert-item" href="course-preview.html?course=training"><strong>训练开发认证</strong><p>面向大规模训练，设计分布式并行方案并解决性能、稳定性与资源效率问题。</p><span class="cert-explanation" role="tooltip">本认证侧重大规模训练系统的整体设计与深度调优能力，综合考察多维并行、通信与计算协同、显存管理及故障诊断；通过实践完成复杂模型训练方案，并验证吞吐、收敛效果和运行稳定性。</span></a>
@@ -309,7 +315,7 @@
   <section class="learning-quiz" id="learningQuiz" role="dialog" aria-modal="true" aria-labelledby="quizTitle" hidden>
     <div class="quiz-scrim" aria-hidden="true"></div>
     <div class="quiz-dialog" tabindex="-1">
-      <header class="quiz-header"><button class="quiz-back-button" id="quizBack" type="button" aria-label="返回上一步">←</button><strong id="quizTitle">AI 测验</strong></header>
+      <header class="quiz-header"><button class="quiz-back-button" id="quizBack" type="button" aria-label="退出测验"><span class="quiz-exit-circle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></svg></span><span id="quizTitle">退出测验</span></button></header>
       <div id="quizStage"></div>
     </div>
   </section>
@@ -320,15 +326,27 @@
   </section>
 
 
+<aside class="home-assistant-window" id="homeAssistantWindow" role="dialog" aria-modal="false" aria-labelledby="homeAssistantTitle" hidden>
+  <header class="ha-header">
+    <div class="ha-drag-handle" tabindex="0" role="group" aria-label="移动学习助手窗口" aria-describedby="homeAssistantMoveHint"><span class="ha-source ha-logo" aria-hidden="true"></span><h2 id="homeAssistantTitle">学习助手</h2><img class="ha-chevron" src="assets/images/assistant-chevron-down.svg" alt=""></div>
+    <div class="ha-agent-rail" id="homeAgentRail" aria-label="已选学习分身"></div>
+    <div class="ha-actions"><button type="button" data-ha-section="homeAssistantAbility" aria-label="查看我的能力"><span class="ha-source ha-person-icon" aria-hidden="true"></span></button><button type="button" data-ha-section="homeAssistantPlan" aria-label="查看学习计划"><span class="ha-source ha-list-icon" aria-hidden="true"></span></button><button type="button" data-ha-close aria-label="关闭学习助手"><span class="ha-source ha-close-icon" aria-hidden="true"></span></button></div>
+  </header>
+  <p class="ha-sr" id="homeAssistantMoveHint">拖动标题栏移动窗口，也可使用方向键移动，按 Home 恢复默认位置。</p>
+  <div class="ha-content ha-agent-content"><iframe id="homeAgentFrame" title="学习助手：分身、学习计划与任务" src="prototypes/highfi/learning-agent-studio.html?embedded=1&amp;v=assistant-evidence-4" class="ha-agent-frame"></iframe></div>
+</aside>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/home-v2.js?v=source26"></script>
-<script src="assets/js/home-source-search-quiz.js?v=source26"></script>
-<script src="assets/js/home-source-search-results.js?v=source26"></script>
+<script src="assets/js/home-v2.js?v=library1204final2-annotated-43"></script>
+<script src="assets/js/home-source-search-quiz.js?v=round-ring1207"></script>
+<script src="assets/js/home-source-search-results.js?v=search-linked32"></script>
 <script src="assets/js/course-outline.js?v=outline-toolbar-1"></script>
 <script src="assets/js/course-compose.js?v=lesson-types-2"></script>
-<script src="assets/js/course-flow.js?v=homepage-1128-3"></script>
-<script src="assets/js/home-latest-integration.js?v=source26"></script>
-<script src="assets/js/unified-companion.js?v=course-home-4"></script>
+<script src="assets/js/course-flow.js?v=search-linked32"></script>
+<script src="assets/js/home-latest-integration.js?v=transparent-nav34"></script>
+<script src="assets/js/floating-assistant-window.js?v=1"></script>
+<script src="assets/js/home-agent-integration.js?v=assistant-evidence-4"></script>
+<script src="assets/js/unified-companion.js?v=homepage-evidence-4"></script>
 </body>
 </html>

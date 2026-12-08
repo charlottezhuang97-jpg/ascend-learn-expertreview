@@ -139,8 +139,8 @@ button:focus-visible {
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 48px;
+  grid-template-columns: minmax(0, 1fr) 480px;
+  gap: 32px;
   align-items: end;
 }
 
@@ -172,19 +172,20 @@ button:focus-visible {
 
 .hero-meta {
   display: grid;
-  gap: 10px;
-  padding: 18px;
-  border: 1px solid var(--border-default);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding: 22px 24px;
+  border: 0;
   border-radius: var(--radius-xl);
   background: var(--surface-card);
 }
 
 .hero-meta div {
   display: flex;
-  justify-content: space-between;
-  gap: 18px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-subtle);
+  flex-direction: column;
+  gap: 6px;
+  padding: 0;
+  border: 0;
 }
 
 .hero-meta div:last-child {
@@ -193,14 +194,16 @@ button:focus-visible {
 }
 
 .hero-meta dt {
+  white-space: nowrap;
   color: var(--text-muted);
 }
 
 .hero-meta dd {
+  white-space: nowrap;
   margin: 0;
   color: var(--text-heading);
   font-weight: 600;
-  text-align: right;
+  text-align: left;
 }
 
 .scene-nav {
@@ -212,8 +215,8 @@ button:focus-visible {
   overflow-x: auto;
   margin: 36px 0 0;
   padding: 12px 0;
-  background: rgba(245, 246, 250, 0.94);
-  backdrop-filter: blur(12px);
+  background: transparent;
+  backdrop-filter: none;
   scrollbar-width: none;
 }
 
@@ -611,6 +614,7 @@ button:focus-visible {
 }
 
 @media (max-width: 720px) {
+  .hero-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 18px 16px; }
   .page-shell,
   .site-header__inner {
     width: min(100% - 24px, 1240px);
@@ -624,7 +628,6 @@ button:focus-visible {
     display: none;
   }
 
-  .hero-meta,
   .competitor-grid,
   .decision-grid {
     grid-template-columns: 1fr;

@@ -1,0 +1,32 @@
+.operator-experiment .operator-preview-label{margin-left:auto;color:#777;font-size:12px}
+.operator-experiment [data-operator-run]{margin-left:16px;padding:6px 14px;border-radius:7px;background:#2b70ec;color:white}
+.operator-experiment .operator-editor-area{min-height:0;overflow:hidden}
+.operator-experiment textarea{display:block;box-sizing:border-box;width:100%;height:100%;padding:20px;border:0;outline:0;resize:none;background:#fff;color:#263348;font:13px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:2}
+.operator-terminal{padding:12px 18px;border-top:1px solid #eee;overflow:auto;font:12px/1.6 ui-monospace,monospace}.operator-terminal header{color:#667289;margin-bottom:8px}.operator-terminal pre{margin:0;white-space:pre-wrap}
+.operator-lab-status{grid-column:1/-1;align-self:end;padding:12px 18px;border-top:1px solid #eee;color:#7e8693;font-size:12px}
+.operator-course .iv-video-art .iv-default-cover,.operator-course .iv-video-art .iv-subtitle-cover{object-fit:contain}
+@media(max-width:800px){.operator-experiment .ex-workbench{grid-template-columns:28px 100px minmax(0,1fr)}.operator-experiment .ex-menu{padding:0 8px}.operator-preview-label{display:none}.operator-experiment .ex-tree-file{font-size:10px!important}.operator-experiment textarea{padding:10px;font-size:11px}}
+body.operator-course:is([data-fixed-view=video],[data-fixed-view=board]) .iv-course-header{height:44px;gap:14px;right:180px;top:14px}
+body.operator-course:is([data-fixed-view=video],[data-fixed-view=board]) .iv-part-title{position:static;display:flex!important;align-items:center;gap:12px;min-width:0;margin:0 0 0 12px;font-size:18px;line-height:26px;color:#24272d}
+body.operator-course .iv-part-title>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.operator-course .iv-part-title .iv-chapter-number{flex:none}
+@media(max-width:1100px){body.operator-course:is([data-fixed-view=video],[data-fixed-view=board]) .iv-course-header{gap:8px;right:16px}body.operator-course:is([data-fixed-view=video],[data-fixed-view=board]) .iv-part-title{font-size:14px;gap:8px;margin-left:4px}body.operator-course .iv-course-name{max-width:180px}}
+body.operator-course[data-fixed-view=video] .iv-video-frame{top:80px}
+@media(max-width:800px){body.operator-course[data-fixed-view=video] .iv-video-frame{top:94px}}
+
+/* Floating progress and matching course-frame previews. */
+body.operator-course .iv-timeline-background{border-radius:24px;background:#f8f8fa;box-shadow:0 6px 22px #25375212,inset 0 0 0 1px #e9eaed;overflow:hidden}
+body.operator-course .operator-timeline-fill{position:absolute;left:0;top:0;bottom:0;display:block;background:#e7e8ec;border-radius:24px 0 0 24px;pointer-events:none}
+body.operator-course .iv-timeline-cursor{background:#2764ff}
+body.operator-course .iv-timeline-cursor>i{background:#2764ff}
+body.operator-course .iv-footer>nav{box-shadow:0 5px 18px #25375215;border:1px solid #fff;background:#f2f3f6;border-radius:28px}
+.expert-iv-preview:has(.operator-preview-image){width:min(305px,calc(100vw - 24px));border:0;border-radius:14px;overflow:visible;background:#fff;box-shadow:0 9px 26px #17243c30}
+.expert-iv-preview:has(.operator-preview-image)::after{content:'';position:absolute;left:var(--preview-arrow,50%);bottom:-7px;width:14px;height:14px;transform:translateX(-50%) rotate(45deg);background:#fff}
+.expert-iv-preview>.operator-preview-image{position:relative;padding:0;border-radius:14px 14px 0 0;overflow:hidden}
+.operator-preview-image img{width:100%;aspect-ratio:16/9;object-fit:contain}
+.operator-preview-image time{position:absolute;bottom:0;left:0;right:0;background:#25324f66;color:white;text-align:center;padding:4px;font-size:12px;font-variant-numeric:tabular-nums}
+.expert-iv-preview>.operator-preview-caption{padding:11px 12px 13px}.operator-preview-caption strong{font-size:13px;font-weight:400;line-height:1.5}
+
+/* Background fills the video card; transparent lecture content keeps its proportions. */
+body.operator-course .iv-video-frame,body.operator-course .iv-video-art,body.operator-course #videoWorkspace .video-stage{background:#eef5ff url('../images/operator-theory/video-full-background.svg?v=1') center/100% 100% no-repeat}
+body.operator-course .iv-video-art :is(.iv-default-cover,.iv-subtitle-cover),body.operator-course #videoWorkspace .video-stage>img{background:transparent!important;object-fit:contain;left:0;top:0;width:100%;height:100%;border-radius:0}

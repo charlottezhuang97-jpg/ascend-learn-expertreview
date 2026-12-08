@@ -1,0 +1,123 @@
+{
+  "checkedOn": "2026-12-04",
+  "method": "公开页面抓取与官方文档交叉核对",
+  "resources": [
+    {
+      "url": "https://www.hiascend.com/edu/growth/details/d75ff158fb3046e087440a47745b40f1",
+      "title": "RAG应用开发",
+      "types": {
+        "课程": 2,
+        "案例": 1,
+        "认证": 1
+      },
+      "publicItems": [
+        "RAG SDK技术原理和功能介绍",
+        "RAG SDK部署和应用开发",
+        "chat_with_ascend",
+        "昇腾RAG SDK能力认证"
+      ]
+    },
+    {
+      "url": "https://www.hiascend.com/edu/growth/details/f81218a9cc1641fa8ca1467651da1418",
+      "title": "大语言模型训练",
+      "publicItems": [
+        "大模型预训练初中高级课程",
+        "Qwen2.5模型预训练实践实验手册",
+        "Qwen3模型微调实践实验手册",
+        "MindSpeed LLM 模型迁移调优指南",
+        "MindSpeed LLM基于Qwen2.5-7B的开发实践微认证"
+      ]
+    },
+    {
+      "url": "https://www.hiascend.com/edu/growth/details/89478efb20ed4592817deaf5f97f815d",
+      "title": "企业级推理部署",
+      "types": {
+        "课程": 3,
+        "案例": 2,
+        "认证": 1
+      },
+      "publicItems": [
+        "企业级推理部署-中级",
+        "vLLM-ascend推理部署与调优",
+        "模型量化压缩",
+        "ModelSlim量化工具使用",
+        "小模型迁移性能调优案例"
+      ]
+    },
+    {
+      "url": "https://www.hiascend.com/edu/certification/detail/5607b62292fa4b278213e71ba529ce6c",
+      "title": "昇腾RAG SDK能力认证",
+      "scope": [
+        "RAG原理与SDK架构",
+        "SDK部署与应用接口",
+        "检索与知识注入"
+      ],
+      "examQuestionsPublic": false
+    },
+    {
+      "url": "https://www.hiascend.com/edu/certification/detail/09ecec823f404b17bc502841bf9f3cc8",
+      "title": "MindSpeed LLM基于Qwen2.5-7B的开发实践",
+      "scope": [
+        "数据处理",
+        "模型适配",
+        "权重转换",
+        "评估",
+        "在线推理"
+      ],
+      "examQuestionsPublic": false
+    },
+    {
+      "url": "https://www.hiascend.com/edu/certification/detail/2b256a874e72485a821f9aba36b32fd5",
+      "title": "vLLM-ascend推理部署与调优",
+      "scope": [
+        "部署架构",
+        "参数配置",
+        "精度性能测试",
+        "数据分析"
+      ],
+      "examQuestionsPublic": false
+    },
+    {
+      "url": "https://github.com/Ascend/RAGSDK/blob/master/README.md",
+      "title": "RAG SDK 官方项目介绍",
+      "publicItems": [
+        "解析与切分",
+        "向量化",
+        "检索",
+        "重排",
+        "快速入门与安装指南索引"
+      ]
+    },
+    {
+      "url": "https://github.com/Ascend/RAGSDK/blob/master/docs/zh/03-quickstart.md",
+      "title": "RAG SDK 官方快速入门",
+      "publicItems": [
+        "硬件及容器前置条件",
+        "配套镜像准备",
+        "parse_document 样例执行与输出检查"
+      ]
+    }
+  ],
+  "limitations": [
+    "正式考题与考试时长未从公开页取得，不在本地捏造；认证统一跳官方入口。",
+    "未找到与昇腾性能调优实战完全对应的独立微认证，已取消该课的自动认证标记。",
+    "GitCode页面无法抓取，已从Ascend官方GitHub镜像读取快速入门；本地JS准备练习与配套容器内的官方样例分开呈现。"
+  ],
+  "lectureRevision": {
+    "checkedOn": "2026-12-04",
+    "lectureLessons": 33,
+    "knowledgeNodes": 103,
+    "paragraphs": 309,
+    "basis": "逐课参考官方文档重新组织教学讲义；非原录播逐字转录",
+    "coverageDocument": "docs/course-content-coverage.md",
+    "addedTopics": [
+      "MindSpore Cell与自动微分",
+      "MindFormers配置与权重布局",
+      "MindSpeed LLM后端与任务入口",
+      "HCCL通信初始化与故障定位",
+      "MindIE服务配置与模型加载",
+      "MindStudio性能时间线",
+      "RAG文档处理、重排与引用评价"
+    ]
+  }
+}

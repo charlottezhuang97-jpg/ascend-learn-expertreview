@@ -1,0 +1,15 @@
+(() => {
+  if(!location.pathname.endsWith('/learn.html')||window.ActiveCoursePractice)return;
+  const flag='ascend-learning-welcome-v1';
+  const dialog=document.createElement('dialog');dialog.className='learning-welcome';dialog.setAttribute('aria-labelledby','learningWelcomeTitle');
+  dialog.innerHTML=`<button type="button" class="lw-close" aria-label="关闭欢迎引导"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="lw-visual" role="img" aria-label="视频与讲解白板随时切换，共享同一学习进度"><figure class="lw-glass-art"><img src="assets/images/learning-welcome-glass-v5.png" alt="青蓝、珊瑚橙与粉紫玻璃质感的视频播放与讲解白板图标，以双向箭头相连"></figure><div class="lw-shared" aria-hidden="true"><svg class="lw-mini-timeline" viewBox="0 0 1240 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="lwKnowledge" viewBox="0 0 16 16"><path fill="#148f77" d="M2 2.5c2.2-.8 4.2-.5 6 1 1.8-1.5 3.8-1.8 6-1V13c-2.2-.8-4.2-.5-6 1-1.8-1.5-3.8-1.8-6-1z"/><path d="M8 4v8" stroke="#ccefe5" stroke-width="1"/></symbol></defs><rect x="2" y="2" width="1236" height="76" rx="38" fill="none" stroke="#fff" stroke-opacity=".45"/><path d="m28 27 18 13-18 13z" fill="#353942"/><text x="62" y="47" fill="#353942" font-size="20" font-family="Arial,sans-serif">00:00 / 18:40</text><use href="#lwKnowledge" x="226" y="22" width="36" height="36"/><use href="#lwKnowledge" x="322" y="22" width="36" height="36"/><use href="#lwKnowledge" x="418" y="22" width="36" height="36"/><use href="#lwKnowledge" x="514" y="22" width="36" height="36"/><use href="#lwKnowledge" x="610" y="22" width="36" height="36"/><use href="#lwKnowledge" x="706" y="22" width="36" height="36"/><use href="#lwKnowledge" x="802" y="22" width="36" height="36"/><g transform="translate(934 22) scale(2.25)"><path fill="#4e8bff" d="M2 1h8l3 3v3l-5 5-1 3H2z"/><path d="M5 5h4M5 8h2" stroke="#e3edff" stroke-width="1.2" stroke-linecap="round"/><path fill="#4e8bff" d="m9 12 4-4 2 2-4 4-3 1z"/></g><g transform="translate(1076 22) scale(2.25)"><path fill="#b75aeb" fill-rule="evenodd" d="M2 1h12v14H2zM6 4 3 8l3 4 1-1-2-3 2-3zm4 0-1 1 2 3-2 3 1 1 3-4zM8 4l-2 8h1l2-8z"/></g></svg></div></div><div class="lw-content"><h2 id="learningWelcomeTitle">视频与讲解白板，共享进度</h2><p>任选一种学习方式，随时切换，按你喜欢的方式随时学。</p><button type="button" class="lw-start">开始学习</button></div>`;
+  document.body.append(dialog);
+  const mark=()=>{try{localStorage.setItem(flag,'1')}catch{}};
+  const close=()=>{mark();dialog.close()};
+  dialog.querySelector('.lw-close').addEventListener('click',close);dialog.querySelector('.lw-start').addEventListener('click',close);dialog.addEventListener('cancel',mark);
+  const open=()=>{if(!dialog.open){dialog.showModal();dialog.querySelector('.lw-start').focus()}};
+  window.AscendLearningWelcome={open};
+  document.addEventListener('click',event=>{if(event.target.closest('[data-iv-help]')){event.preventDefault();event.stopImmediatePropagation();open()}},true);
+  let seen=false;try{seen=localStorage.getItem(flag)==='1'}catch{}
+  if(!seen||new URLSearchParams(location.search).get('welcome')==='1')open();
+})();

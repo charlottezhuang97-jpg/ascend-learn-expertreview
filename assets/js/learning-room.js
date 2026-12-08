@@ -448,6 +448,7 @@ if __name__ == '__main__':
     page.classList.add('media-ready');
   }
   function renderBoardPage(index, announce = true) {
+    if(window.OperatorRenderBoard){window.OperatorRenderBoard(index);return;}
     const pageCount = isMindIECourse && Number.isInteger(window.MindIERenderBoard?.pageCount) ? window.MindIERenderBoard.pageCount : boardPages.length;
     currentBoardPage = Math.max(0, Math.min(pageCount - 1, index));
     if(isMindIECourse && window.MindIERenderBoard){window.MindIERenderBoard(currentBoardPage);return;}

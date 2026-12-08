@@ -449,6 +449,14 @@
     stage.querySelector('#courseTurn')?.remove();
   }
 
+  function learningDestination(outline) {
+    const query = outline.goal || goal;
+    const course = /算子|Ascend\s*C/i.test(query) ? 'operator'
+      : /智能体|RAG|Agent/i.test(query) ? 'agent'
+      : /推理|部署|MindIE|生成式|Qwen/i.test(query) ? 'mindie' : 'training';
+    return `learn.html?${new URLSearchParams({course, mode: 'video', title: query})}`;
+  }
+
   function appendCourseTurn(outline) {
     removeComposition();
     stage.querySelector('#courseBuildStep')?.setAttribute('data-state', 'done');
@@ -461,12 +469,12 @@
     exitPreview.type = 'button';
     exitPreview.addEventListener('click', () => { flow.classList.remove('course-preview-expanded'); scrollToTurn(previewStep); });
     fullscreenHeader.append(exitPreview);
-    composition = window.createCourseCompose(outline, () => previewStep.setAttribute('data-state', 'done'), () => { window.location.href = `learn.html?title=${encodeURIComponent(outline.goal)}`; });
+    composition = window.createCourseCompose(outline, () => previewStep.setAttribute('data-state', 'done'), () => { window.location.href = learningDestination(outline); });
     turn.body.append(composition.element);
     const actions = element('div', 'preview-action-panel');
     const start = element('button', 'preview-start', '开始学习');
     start.type = 'button';
-    start.addEventListener('click', () => { window.location.href = `learn.html?title=${encodeURIComponent(outline.goal)}`; });
+    start.addEventListener('click', () => { window.location.href = learningDestination(outline); });
     const plan = element('button', 'preview-plan', '＋ 加入学习计划');
     plan.type = 'button';
     plan.setAttribute('aria-pressed', 'false');

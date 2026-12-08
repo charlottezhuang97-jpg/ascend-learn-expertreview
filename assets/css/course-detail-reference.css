@@ -110,7 +110,7 @@ html[data-course-layout=reference] .detail-header.is-glass{top:12px;left:24px;ri
 @media(prefers-reduced-motion:reduce){html[data-course-layout=reference] .detail-header{transition:none}}
 /* Header assistant matches the exit link's quiet typography. */
 html[data-course-layout=reference] .detail-header .detail-ai-button{font-size:13px;font-weight:500;line-height:20px;color:#4e535c;gap:7px}
-html[data-course-layout=reference] .detail-header .detail-ai-button .iv-logo{width:24px;height:24px;background:url('../images/assistant-five-color-stone.svg') center/contain no-repeat}
+html[data-course-layout=reference] .detail-header .detail-ai-button .iv-logo{width:24px;height:24px;background:url('../images/assistant-reference-orb.svg') center/contain no-repeat}
 @media(max-width:520px){html[data-course-layout=reference] .detail-header .detail-ai-button{font-size:12px}}
 
 html[data-course-layout=reference] .detail-hero-copy{width:min(1120px,calc(100% - 48px));max-width:1120px}html[data-course-layout=reference] #detailTitle{overflow-wrap:break-word;text-wrap:balance}
@@ -224,3 +224,56 @@ html[data-course-layout=reference] .unit-lesson-without-prefix .unit-title{grid-
 html[data-course-layout=reference] .unit-lesson-without-prefix .unit-duration{grid-column:2}
 html[data-course-layout=reference] .unit-lesson-without-prefix .lesson-status{grid-column:3}
 @media(max-width:600px){html[data-course-layout=reference] .unit-card h4{align-items:flex-start}html[data-course-layout=reference] .unit-heading-prefix{gap:8px}html[data-course-layout=reference] .unit-heading-prefix svg{margin-top:3px}html[data-course-layout=reference] .lesson-link.unit-lesson-without-prefix{grid-template-columns:minmax(0,1fr) 20px}html[data-course-layout=reference] .unit-lesson-without-prefix .lesson-status{grid-column:2}}
+
+/* Natural review rows: reactions follow the text by 12px; the card scrolls. */
+html[data-course-layout=reference] .review-example-badge{display:inline-block;margin-left:8px;padding:2px 6px;border-radius:4px;background:#f5f6f8;color:#6b7280;font-size:11px;line-height:16px;font-weight:400;vertical-align:middle}
+html[data-course-layout=reference] #reviewList{height:480px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d4d9e2 transparent;scroll-padding-top:0}
+html[data-course-layout=reference] #reviewList .review-item{box-sizing:border-box;padding:18px 8px 18px 0}
+html[data-course-layout=reference] #reviewList .review-body{margin:10px 0 0;font-size:14px;line-height:24px;color:#525963}
+html[data-course-layout=reference] #reviewList .review-reactions{display:flex;align-items:center;gap:18px;margin:12px 0 0;font-size:12px;color:#747b86}
+html[data-course-layout=reference] .review-reaction{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0;border:0;border-radius:4px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+html[data-course-layout=reference] .review-reaction img{display:block;width:18px;height:18px;flex:none}
+html[data-course-layout=reference] .review-reaction:hover{color:#333;background:#f7f8fa}
+html[data-course-layout=reference] .review-reaction[aria-pressed=true]{color:#4f5ed7}
+html[data-course-layout=reference] .review-reaction:focus-visible,html[data-course-layout=reference] .review-reply-form button:focus-visible,html[data-course-layout=reference] #reviewList:focus-visible{outline:2px solid #6977e8;outline-offset:3px}
+html[data-course-layout=reference] .review-reply-panel{margin-top:12px;padding:12px 14px;border-radius:8px;background:#f7f8fa}
+html[data-course-layout=reference] .review-reply-panel[hidden]{display:none}
+html[data-course-layout=reference] .review-reply-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+html[data-course-layout=reference] .review-reply-form label{width:100%;color:#626977;font-size:12px}
+html[data-course-layout=reference] .review-reply-form textarea{box-sizing:border-box;width:100%;min-height:64px;padding:9px 11px;border:1px solid #dfe2e8;border-radius:6px;background:#fff;color:#333;font:inherit;font-size:13px;line-height:20px;resize:vertical}
+html[data-course-layout=reference] .review-reply-form textarea:focus{outline:2px solid #6977e8;outline-offset:1px}
+html[data-course-layout=reference] .review-reply-form button{min-height:32px;padding:0 12px;border:0;border-radius:6px;background:#191919;color:#fff;font:inherit;font-size:12px;cursor:pointer}
+html[data-course-layout=reference] #reviewList .review-reply-status{margin:0;color:#588d71;font-size:12px;line-height:20px}
+html[data-course-layout=reference] #reviewList .review-local-reply{display:flex;gap:8px;margin:0 0 12px;font-size:13px;line-height:22px;color:#525963;overflow-wrap:anywhere}
+html[data-course-layout=reference] .review-local-reply strong{flex:none;font-weight:500;color:#333}
+@media(max-width:600px){html[data-course-layout=reference] #reviewList{height:570px}html[data-course-layout=reference] #reviewList .review-body{font-size:13px;line-height:23px}html[data-course-layout=reference] .review-example-badge{margin-left:5px;font-size:10px}}
+@media(pointer:coarse){html[data-course-layout=reference] .review-reaction{min-height:44px}html[data-course-layout=reference] .review-reply-form button{min-height:44px}}
+html[data-course-layout=reference] .lesson-play img,html[data-course-layout=reference] .unit-heading-prefix img{width:20px;height:20px;display:inline-block;vertical-align:middle}html[data-course-layout=reference] .timeline-node img{width:24px;height:24px}
+
+/* Reference statistics: four metrics, progress with certification, and plan action. */
+html[data-course-layout=reference] .detail-stats{display:grid;grid-template-columns:repeat(4,minmax(112px,.85fr)) minmax(240px,2.4fr) max-content;gap:0;height:122px;min-height:122px;padding:20px 30px;border:1px solid #ffffffb3;background:rgba(250,251,253,.82);box-shadow:none;border-radius:22px}
+html[data-course-layout=reference] .stat-item{grid-row:1;width:auto;min-width:0;grid-template-columns:40px minmax(0,1fr);gap:2px 12px;padding:0 16px;border-right:1px solid #e6e7eb;min-height:52px}
+html[data-course-layout=reference] .stat-item:nth-child(2){grid-column:1;padding-left:0}
+html[data-course-layout=reference] .stat-item:nth-child(3){grid-column:2}
+html[data-course-layout=reference] .stat-item:nth-child(4){grid-column:3}
+html[data-course-layout=reference] .stat-item:nth-child(5){grid-column:4;border-right:0}
+html[data-course-layout=reference] .stat-item>span>img{display:block;width:40px;height:40px;max-width:none}
+html[data-course-layout=reference] .stat-item>small{color:#999;font-size:14px;line-height:22px;white-space:nowrap}
+html[data-course-layout=reference] .stat-item>strong{font-size:20px;line-height:28px;color:#353535}
+html[data-course-layout=reference] .learning-progress-block{grid-column:5;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 10px;align-items:center;gap:14px 10px;min-width:0;max-width:none;width:auto;margin:0 22px 0 16px;padding:0}
+html[data-course-layout=reference] .progress-head{grid-column:1/-1;grid-row:1;margin:0;display:block}
+html[data-course-layout=reference] .progress-head strong{font-size:20px;line-height:28px;color:#353535}
+html[data-course-layout=reference] .progress-head>span{display:none}
+html[data-course-layout=reference] .progress-track{grid-column:1;grid-row:2;width:100%;height:10px;margin:0;background:#e8e9ec;border-radius:10px}
+html[data-course-layout=reference] .progress-track>span{background:#165dff}
+html[data-course-layout=reference] .progress-cert{grid-column:2;grid-row:2;display:flex;gap:4px;align-items:center;position:relative;margin:0;font-size:13px;color:#999;white-space:nowrap;line-height:20px}
+html[data-course-layout=reference] .progress-cert img{display:block;flex:none}
+html[data-course-layout=reference] .progress-cert:after{content:attr(data-cert-tooltip);position:absolute;left:50%;bottom:calc(100% + 16px);transform:translateX(-50%);width:205px;white-space:normal;text-align:left;background:#fff;color:#777;border-radius:12px;padding:12px 16px;box-shadow:0 2px 8px #1a2a4514;font-size:14px;line-height:24px;pointer-events:none;opacity:0;transition:opacity .15s}
+html[data-course-layout=reference] .progress-cert:before{content:'';position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);border:8px solid transparent;border-bottom:0;border-top-color:#fff;opacity:0}
+html[data-course-layout=reference] .progress-cert:is(:hover,:focus):after,html[data-course-layout=reference] .progress-cert:is(:hover,:focus):before{opacity:1}
+html[data-course-layout=reference] .detail-stats .plan-button{grid-column:6;grid-row:1;justify-self:end;min-width:0;height:44px;margin:0;background:#191919;color:#fff;border:0;padding:0 22px;font-size:15px}
+html[data-course-layout=reference] .detail-stats .plan-button:hover,html[data-course-layout=reference] .detail-stats .plan-button[aria-pressed=true]{background:#303030;color:#fff}
+html[data-course-layout=reference] .detail-stats .course-plan-icon{filter:brightness(0) invert(1)}
+@media(min-width:1001px) and (max-width:1300px){html[data-course-layout=reference] .detail-stats{padding-inline:20px;grid-template-columns:repeat(4,minmax(106px,.9fr)) minmax(225px,2fr) max-content}html[data-course-layout=reference] .stat-item{grid-template-columns:32px minmax(0,1fr);gap:2px 8px;padding-inline:10px}html[data-course-layout=reference] .stat-item>span>img{width:32px;height:32px}html[data-course-layout=reference] .stat-item>small{font-size:12px}html[data-course-layout=reference] .stat-item>strong{font-size:17px}html[data-course-layout=reference] .progress-head strong{font-size:18px}html[data-course-layout=reference] .learning-progress-block{margin-inline:12px}html[data-course-layout=reference] .detail-stats .plan-button{padding-inline:16px;font-size:13px}}
+@media(max-width:1000px){html[data-course-layout=reference] .detail-stats{grid-template-columns:repeat(4,minmax(0,1fr));height:auto;gap:22px 0;padding:22px}html[data-course-layout=reference] .stat-item{padding-inline:10px;grid-template-columns:32px minmax(0,1fr);gap:2px 8px}html[data-course-layout=reference] .stat-item>span>img{width:32px;height:32px}html[data-course-layout=reference] .learning-progress-block{grid-column:1/4;grid-row:2;margin:0 20px 0 0}html[data-course-layout=reference] .detail-stats .plan-button{grid-column:4;grid-row:2;padding-inline:14px;font-size:13px}}
+@media(max-width:600px){html[data-course-layout=reference] .detail-stats{grid-template-columns:repeat(2,minmax(0,1fr));padding:18px 16px;gap:18px 8px}html[data-course-layout=reference] .stat-item{padding:0;border:0}html[data-course-layout=reference] .stat-item:nth-child(2){grid-row:1;grid-column:1}html[data-course-layout=reference] .stat-item:nth-child(3){grid-row:1;grid-column:2}html[data-course-layout=reference] .stat-item:nth-child(4){grid-row:2;grid-column:1}html[data-course-layout=reference] .stat-item:nth-child(5){grid-row:2;grid-column:2}html[data-course-layout=reference] .learning-progress-block{grid-row:3;grid-column:1/-1;margin:0}html[data-course-layout=reference] .detail-stats .plan-button{grid-row:4;grid-column:1/-1;justify-self:start}html[data-course-layout=reference] .progress-head strong{font-size:17px}}

@@ -28,7 +28,7 @@ button{cursor:pointer}
 .container{width:min(1488px,calc(100% - 64px));margin:0 auto}
 
 /* 顶部导航 */
-.site-nav{height:64px;background:#fff;position:relative;z-index:30}
+.site-nav{height:64px;background:transparent;position:absolute;top:0;left:0;right:0;z-index:30}
 .nav-inner{height:100%;display:flex;align-items:center;gap:0;padding:0 64px 0 62px}
 .nav-logo{width:84px;height:32px;flex:none;display:flex;align-items:center}
 .nav-logo img{width:84px;height:32px;object-fit:contain}
@@ -39,7 +39,7 @@ button{cursor:pointer}
 .nav-links a.active{color:var(--red);font-weight:600}
 .nav-links a.active:after{content:"";position:absolute;left:0;right:0;bottom:10px;height:2px;background:var(--red);border-radius:2px}
 .nav-actions{display:flex;align-items:center;gap:20px;margin-left:24px;flex:none}
-.nav-search{display:flex;align-items:center;gap:8px;width:160px;height:32px;border:1px solid #000;border-radius:16px;padding:0 12px;background:#fff;color:#000;font-size:14px;transition:border-color .2s,box-shadow .2s}
+.nav-search{display:flex;align-items:center;gap:8px;width:160px;height:32px;border:1px solid #000;border-radius:16px;padding:0 12px;background:transparent;color:#000;font-size:14px;transition:border-color .2s,box-shadow .2s}
 .nav-search:hover{border-color:var(--blue);color:var(--blue)}
 .nav-search svg{width:16px;height:16px;flex:none}
 .nav-support{font-size:14px;white-space:nowrap}

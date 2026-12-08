@@ -1,0 +1,1657 @@
+{
+  "courseKey": "deployment",
+  "title": "大模型推理服务部署",
+  "summary": "从昇腾环境与模型制品核对出发，完成服务配置、请求验证、并发压测设计与发布验收，建立可复现的推理服务交付路径。 本课程为学习讲义与流程示意，未代表已执行的部署或性能实验；环境、模型支持范围与参数须以匹配版本官方文档为准。",
+  "modules": [
+    {
+      "id": "1",
+      "title": "部署前置与模型准备",
+      "description": "确定软件栈兼容关系，建立包含权重、分词器和资源预算的部署清单。",
+      "lessons": [
+        {
+          "id": "1-1",
+          "title": "核对软硬件与模型支持",
+          "description": "理解部署环境按芯片与软件栈配套，掌握从设备可见逐步验证到服务响应。",
+          "durationSeconds": 1080,
+          "kind": "课程",
+          "knowledge": [
+            {
+              "title": "部署环境按芯片与软件栈配套",
+              "columns": [
+                {
+                  "heading": "硬件层",
+                  "text": "先确认实际芯片、设备数量及驱动固件状态，再选择支持该硬件的软件组合。"
+                },
+                {
+                  "heading": "软件层",
+                  "text": "运行时、推理引擎与容器依赖要按同一版本文档核对，不能仅凭服务目录存在判断可用。"
+                },
+                {
+                  "heading": "模型层",
+                  "text": "模型架构、精度和并行方式需被选定后端支持，安装成功不等于任意模型都能运行。"
+                }
+              ],
+              "table": [
+                [
+                  "对象",
+                  "机制 / 设置",
+                  "检查点"
+                ],
+                [
+                  "硬件",
+                  "芯片及设备",
+                  "驱动固件状态"
+                ],
+                [
+                  "软件",
+                  "运行时和后端",
+                  "版本配套"
+                ],
+                [
+                  "模型",
+                  "结构精度与并行",
+                  "后端支持"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "n0",
+                    "label": "芯片与驱动"
+                  },
+                  {
+                    "id": "n1",
+                    "label": "CANN与引擎"
+                  },
+                  {
+                    "id": "n2",
+                    "label": "模型与配置"
+                  }
+                ]
+              },
+              "caption": "部署环境按芯片与软件栈配套示意",
+              "id": "1-1-k1",
+              "timeSeconds": 0,
+              "sources": [
+                "https://github.com/Ascend/MindIE-LLM/blob/master/docs/zh/user_guide/quick_start/quick_start.md",
+                "https://www.hiascend.com/doc_center/source/zh/mindie/10RC3/mindieservice/servicedev/mindie_service0285.html"
+              ]
+            },
+            {
+              "title": "模型目录不仅包含权重文件",
+              "columns": [
+                {
+                  "heading": "配置文件",
+                  "text": "模型结构配置描述层数、维度和位置编码等信息，必须与实际权重对应。"
+                },
+                {
+                  "heading": "分词与模板",
+                  "text": "Tokenizer、词表和对话模板决定请求如何编码，缺失或不一致会影响生成结果。"
+                },
+                {
+                  "heading": "服务路径",
+                  "text": "服务进程需有权限访问模型目录，容器内路径应与挂载关系和配置中的路径一致。"
+                }
+              ],
+              "table": [
+                [
+                  "对象",
+                  "机制 / 设置",
+                  "检查点"
+                ],
+                [
+                  "结构",
+                  "模型配置",
+                  "参数形状"
+                ],
+                [
+                  "编码",
+                  "词表及模板",
+                  "输入语义"
+                ],
+                [
+                  "路径",
+                  "容器与进程可见",
+                  "读取权限"
+                ]
+              ],
+              "diagram": {
+                "type": "comparison",
+                "nodes": [
+                  {
+                    "id": "n0",
+                    "label": "结构配置"
+                  },
+                  {
+                    "id": "n1",
+                    "label": "权重文件"
+                  },
+                  {
+                    "id": "n2",
+                    "label": "Tokenizer"
+                  },
+                  {
+                    "id": "n3",
+                    "label": "服务路径"
+                  }
+                ],
+                "edges": []
+              },
+              "caption": "模型目录不仅包含权重文件示意",
+              "id": "1-1-k2",
+              "timeSeconds": 360,
+              "sources": [
+                "https://github.com/Ascend/MindIE-LLM/blob/master/docs/zh/user_guide/quick_start/quick_start.md",
+                "https://www.hiascend.com/doc_center/source/zh/mindie/10RC3/mindieservice/servicedev/mindie_service0285.html"
+              ]
+            },
+            {
+              "title": "从设备可见逐步验证到服务响应",
+              "columns": [
+                {
+                  "heading": "环境预检",
+                  "text": "先检查设备状态与依赖加载，解决版本和权限问题后再进入模型加载。"
+                },
+                {
+                  "heading": "加载检查",
+                  "text": "确认后端实际使用目标模型和权重，查看模型加载阶段的完整日志。"
+                },
+                {
+                  "heading": "请求检查",
+                  "text": "最后发送已知请求并检查响应结构与内容，使环境、模型和服务三层形成验证闭环。"
+                }
+              ],
+              "table": [
+                [
+                  "对象",
+                  "机制 / 设置",
+                  "检查点"
+                ],
+                [
+                  "设备",
+                  "可见及状态正常",
+                  "权限与配套"
+                ],
+                [
+                  "模型",
+                  "实际权重加载",
+                  "名称路径及日志"
+                ],
+                [
+                  "请求",
+                  "响应结构与内容",
+                  "目标模型一致"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "n0",
+                    "label": "设备检查"
+                  },
+                  {
+                    "id": "n1",
+                    "label": "模型加载"
+                  },
+                  {
+                    "id": "n2",
+                    "label": "启动服务"
+                  },
+                  {
+                    "id": "n3",
+                    "label": "请求验证"
+                  }
+                ]
+              },
+              "caption": "从设备可见逐步验证到服务响应示意",
+              "id": "1-1-k3",
+              "timeSeconds": 720,
+              "sources": [
+                "https://github.com/Ascend/MindIE-LLM/blob/master/docs/zh/user_guide/quick_start/quick_start.md",
+                "https://www.hiascend.com/doc_center/source/zh/mindie/10RC3/mindieservice/servicedev/mindie_service0285.html"
+              ]
+            }
+          ],
+          "contentBasis": "依据所列官方资料整理的教学课件，非原视频逐字转录。"
+        },
+        {
+          "id": "1-2",
+          "title": "准备权重、精度与容量预算",
+          "description": "检查模型制品一致性，理解权重精度和上下文长度对部署资源的影响。",
+          "durationSeconds": 1200,
+          "kind": "实践",
+          "knowledge": [
+            {
+              "title": "核验模型制品一致性",
+              "columns": [
+                {
+                  "heading": "制品组成",
+                  "text": "权重、模型配置与分词器应来自一致的模型制品，单独替换其中一项可能改变输入解释或加载行为。"
+                },
+                {
+                  "heading": "完整性检查",
+                  "text": "下载后核对文件清单与可用校验信息，确认分片齐全；记录模型来源和修订标识便于复现。"
+                },
+                {
+                  "heading": "练习产出",
+                  "text": "制作制品登记页，列出路径、来源、访问权限与校验状态，先排除文件缺失再修改服务配置。"
+                }
+              ],
+              "table": [
+                [
+                  "制品",
+                  "检查重点",
+                  "异常表现"
+                ],
+                [
+                  "模型权重",
+                  "分片完整与格式支持",
+                  "加载失败或缺少参数"
+                ],
+                [
+                  "模型配置",
+                  "架构与维度匹配",
+                  "结构解析或形状错误"
+                ],
+                [
+                  "分词器",
+                  "词表与模板配套",
+                  "输入编码与回答异常"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "来源登记"
+                  },
+                  {
+                    "id": "2",
+                    "label": "完整性检查"
+                  },
+                  {
+                    "id": "3",
+                    "label": "配套核验"
+                  },
+                  {
+                    "id": "4",
+                    "label": "制品就绪"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://www.hiascend.com/doc_center/source/zh/mindie/10RC2/mindiellm/llmdev/mindie_llm0000.html",
+                "https://www.mindspore.cn/mindformers/docs/zh-CN/r1.8.0/guide/deployment.html"
+              ],
+              "timeSeconds": 0,
+              "id": "1-2-k1"
+            },
+            {
+              "title": "理解精度选择的约束",
+              "columns": [
+                {
+                  "heading": "选择原则",
+                  "text": "浮点与量化方案需要同时核对模型、芯片和推理后端支持；不能仅凭权重文件变小就决定上线。"
+                },
+                {
+                  "heading": "质量比较",
+                  "text": "为相同任务准备固定问题集，对照原始精度与候选方案的回答质量，尤其观察数字与边界问题。"
+                },
+                {
+                  "heading": "练习设计",
+                  "text": "先写质量与资源验收条件，再比较候选精度；本讲义不预设某种量化能带来固定比例的收益。"
+                }
+              ],
+              "table": [
+                [
+                  "维度",
+                  "比较内容",
+                  "保留证据"
+                ],
+                [
+                  "支持性",
+                  "模型后端能否加载",
+                  "官方支持项与加载日志"
+                ],
+                [
+                  "资源",
+                  "权重与运行峰值占用",
+                  "同负载观测记录"
+                ],
+                [
+                  "质量",
+                  "任务正确性与稳定性",
+                  "固定问题集对照"
+                ]
+              ],
+              "diagram": {
+                "type": "comparison",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "支持核对"
+                  },
+                  {
+                    "id": "2",
+                    "label": "候选精度"
+                  },
+                  {
+                    "id": "3",
+                    "label": "质量对照"
+                  },
+                  {
+                    "id": "4",
+                    "label": "选择结论"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://www.hiascend.com/doc_center/source/zh/mindie/10RC2/mindiellm/llmdev/mindie_llm0000.html",
+                "https://www.hiascend.com/developer/software/mindie"
+              ],
+              "timeSeconds": 400,
+              "id": "1-2-k2"
+            },
+            {
+              "title": "为权重与KV缓存留出空间",
+              "columns": [
+                {
+                  "heading": "预算组成",
+                  "text": "运行内存除权重外还包含缓存、工作区与框架开销；只按模型文件大小估算容易低估容量需求。"
+                },
+                {
+                  "heading": "负载关联",
+                  "text": "并发请求与上下文长度会影响缓存占用，先记录输入输出长度分布，再制定服务容量验证计划。"
+                },
+                {
+                  "heading": "实践任务",
+                  "text": "列出短输入、长输入和混合输入三类场景，逐步观察峰值占用；记录现象而不填入虚构测量值。"
+                }
+              ],
+              "table": [
+                [
+                  "预算项",
+                  "主要关联",
+                  "验证方式"
+                ],
+                [
+                  "权重",
+                  "模型规模与精度",
+                  "加载后的基础占用"
+                ],
+                [
+                  "KV缓存",
+                  "序列长度与活动请求数",
+                  "分档调整负载"
+                ],
+                [
+                  "工作空间",
+                  "算子与运行时配置",
+                  "观察运行峰值"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "权重预算"
+                  },
+                  {
+                    "id": "2",
+                    "label": "上下文预算"
+                  },
+                  {
+                    "id": "3",
+                    "label": "并发预算"
+                  },
+                  {
+                    "id": "4",
+                    "label": "容量验证"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://github.com/Ascend/MindIE-LLM/blob/master/docs/zh/user_guide/user_manual/service_parameter_configuration.md",
+                "https://www.hiascend.com/doc_center/source/zh/mindie/10RC2/mindiellm/llmdev/mindie_llm0000.html"
+              ],
+              "timeSeconds": 800,
+              "id": "1-2-k3"
+            }
+          ],
+          "practice": {
+            "exerciseTitle": "核对上下文容量预算",
+            "sourceUrl": "https://www.hiascend.com/doc_center/source/zh/mindie/10RC2/mindiellm/llmdev/mindie_llm0000.html",
+            "pathSourceUrl": "https://www.hiascend.com/edu/growth/details/89478efb20ed4592817deaf5f97f815d",
+            "tasks": [
+              "在 IDE 中阅读并修改 task.js，完成「核对上下文容量预算」。",
+              "运行输入样例，比较实际输出与参考结果；再修改输入测试边界条件。",
+              "依据官方资料，在配套昇腾环境完成设备侧步骤，保留配置、日志与结果文件。"
+            ],
+            "input": {
+              "maxSequence": 4096,
+              "inputTokens": 3072,
+              "outputTokens": 1024
+            },
+            "solution": "return {totalTokens:input.inputTokens+input.outputTokens,withinLimit:input.inputTokens+input.outputTokens<=input.maxSequence};",
+            "starter": "// 核对上下文容量预算\n// 返回计算结果；点击运行会在浏览器隔离环境中执行此函数。\nfunction solve(input) {\n  // TODO: 完成这里的处理逻辑\n  return null;\n}\n",
+            "runtime": "javascript-worker",
+            "evidence": [
+              "执行环境与版本",
+              "实际配置与输入",
+              "执行日志与结果",
+              "正确性检查结论"
+            ],
+            "deviceFiles": [
+              {
+                "name": "verify-service.py",
+                "content": "# 在可访问已部署推理服务的环境中执行；服务地址和模型ID由你填写。\nimport os, json, urllib.request\nendpoint = os.environ[\"INFERENCE_CHAT_URL\"]\nmodel = os.environ[\"INFERENCE_MODEL_ID\"]\npayload = {\"model\": model, \"messages\": [{\"role\": \"user\", \"content\": \"请简要介绍昇腾\"}], \"max_tokens\": 32, \"stream\": False}\nheaders = {\"Content-Type\": \"application/json\"}\nif os.environ.get(\"INFERENCE_API_KEY\"):\n    headers[\"Authorization\"] = \"Bearer \" + os.environ[\"INFERENCE_API_KEY\"]\nrequest = urllib.request.Request(endpoint, data=json.dumps(payload).encode(), headers=headers)\nwith urllib.request.urlopen(request, timeout=60) as response:\n    result = json.load(response)\nassert isinstance(result[\"choices\"][0][\"message\"][\"content\"], str)\nprint(json.dumps(result, ensure_ascii=False, indent=2))\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "服务启动与接口验证",
+      "description": "把模型封装成可调用服务，使用最小请求与流式请求验证接口行为。",
+      "lessons": [
+        {
+          "id": "2-1",
+          "title": "理解服务配置与启动状态",
+          "description": "理解MindIE服务配置由多个部分组成，掌握启动成功与模型可用分阶段判断。",
+          "durationSeconds": 1080,
+          "kind": "课程",
+          "knowledge": [
+            {
+              "title": "MindIE服务配置由多个部分组成",
+              "columns": [
+                {
+                  "heading": "日志配置",
+                  "text": "LogConfig定义日志相关行为；先找到日志位置，便于解释启动和请求阶段的问题。"
+                },
+                {
+                  "heading": "服务配置",
+                  "text": "ServerConfig描述监听地址、端口与网络等服务侧设置，按部署环境核对可达性。"
+                },
+                {
+                  "heading": "后端配置",
+                  "text": "BackendConfig组织调度及模型等配置，ModelDeployConfig进一步描述模型部署。"
+                }
+              ],
+              "table": [
+                [
+                  "对象",
+                  "机制 / 设置",
+                  "检查点"
+                ],
+                [
+                  "LogConfig",
+                  "日志设置",
+                  "路径与级别"
+                ],
+                [
+                  "ServerConfig",
+                  "服务端网络",
+                  "监听与可达性"
+                ],
+                [
+                  "BackendConfig",
+                  "后端与模型",
+                  "部署及调度"
+                ]
+              ],
+              "diagram": {
+                "type": "comparison",
+                "nodes": [
+                  {
+                    "id": "n0",
+                    "label": "LogConfig"
+                  },
+                  {
+                    "id": "n1",
+                    "label": "ServerConfig"
+                  },
+                  {
+                    "id": "n2",
+                    "label": "BackendConfig"
+                  }
+                ],
+                "edges": []
+              },
+              "caption": "MindIE服务配置由多个部分组成示意",
+              "id": "2-1-k1",
+              "timeSeconds": 0,
+              "sources": [
+                "https://www.hiascend.com/doc_center/source/zh/mindie/10RC3/mindieservice/servicedev/mindie_service0285.html",
+                "https://github.com/Ascend/MindIE-LLM/blob/master/docs/zh/user_guide/quick_start/quick_start.md"
+              ]
+            },
+            {
+              "title": "模型部署配置要相互一致",
+              "columns": [
+                {
+                  "heading": "模型标识",
+                  "text": "服务中的模型名称用于关联请求目标，必须与请求选择的模型及实际部署一致。"
+                },
+                {
+                  "heading": "权重路径",
+                  "text": "modelWeightPath应指向进程可读的权重目录，容器挂载路径需要同时检查。"
+                },
+                {
+                  "heading": "并行设备",
+                  "text": "配置的设备分组与模型并行需求应一致，worldSize等字段的含义以对应版本为准。"
+                }
+              ],
+              "table": [
+                [
+                  "对象",
+                  "机制 / 设置",
+                  "检查点"
+                ],
+                [
+                  "名称",
+                  "请求关联标识",
+                  "实际部署模型"
+                ],
+                [
+                  "路径",
+                  "modelWeightPath",
+                  "存在及可读"
+                ],
+                [
+                  "设备",
+                  "并行配置",
+                  "数量及分组"
+                ]
+              ],
+              "diagram": {
+                "type": "comparison",
+                "nodes": [
+                  {
+                    "id": "n0",
+                    "label": "模型名称"
+                  },
+                  {
+                    "id": "n1",
+                    "label": "权重目录"
+                  },
+                  {
+                    "id": "n2",
+                    "label": "设备分组"
+                  }
+                ],
+                "edges": []
+              },
+              "caption": "模型部署配置要相互一致示意",
+              "id": "2-1-k2",
+              "timeSeconds": 360,
+              "sources": [
+                "https://www.hiascend.com/doc_center/source/zh/mindie/10RC3/mindieservice/servicedev/mindie_service0285.html",
+                "https://github.com/Ascend/MindIE-LLM/blob/master/docs/zh/user_guide/quick_start/quick_start.md"
+              ]
+            },
+            {
+              "title": "启动成功与模型可用分阶段判断",
+              "columns": [
+                {
+                  "heading": "进程阶段",
+                  "text": "进程存活只说明程序未退出，不能代替模型完成加载或接口可用的检查。"
+                },
+                {
+                  "heading": "模型阶段",
+                  "text": "观察模型加载与后端初始化日志，分布式部署还需核对各Rank是否正常加入。"
+                },
+                {
+                  "heading": "服务阶段",
+                  "text": "在约定地址发送测试请求，核对状态、响应字段及生成内容，再进入负载测试。"
+                }
+              ],
+              "table": [
+                [
+                  "对象",
+                  "机制 / 设置",
+                  "检查点"
+                ],
+                [
+                  "进程",
+                  "程序启动",
+                  "错误与退出"
+                ],
+                [
+                  "后端",
+                  "模型及设备初始化",
+                  "加载日志"
+                ],
+                [
+                  "服务",
+                  "真实请求返回",
+                  "状态与内容"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "n0",
+                    "label": "进程存活"
+                  },
+                  {
+                    "id": "n1",
+                    "label": "模型就绪"
+                  },
+                  {
+                    "id": "n2",
+                    "label": "接口验证"
+                  },
+                  {
+                    "id": "n3",
+                    "label": "负载测试"
+                  }
+                ]
+              },
+              "caption": "启动成功与模型可用分阶段判断示意",
+              "id": "2-1-k3",
+              "timeSeconds": 720,
+              "sources": [
+                "https://www.hiascend.com/doc_center/source/zh/mindie/10RC3/mindieservice/servicedev/mindie_service0285.html",
+                "https://github.com/Ascend/MindIE-LLM/blob/master/docs/zh/user_guide/quick_start/quick_start.md"
+              ]
+            }
+          ],
+          "contentBasis": "依据所列官方资料整理的教学课件，非原视频逐字转录。"
+        },
+        {
+          "id": "2-2",
+          "title": "构造请求并验证响应语义",
+          "description": "验证分词模板、生成参数、流式输出与异常请求处理，形成最小接口验收集。",
+          "durationSeconds": 1200,
+          "kind": "实践",
+          "knowledge": [
+            {
+              "title": "构造可复现的最小请求",
+              "columns": [
+                {
+                  "heading": "请求组成",
+                  "text": "记录模型标识、输入文本与生成限制等字段，并以当前服务支持的协议为准，不跨接口照搬请求结构。"
+                },
+                {
+                  "heading": "可重复性",
+                  "text": "固定输入和生成配置用于排错；若采样带有随机性，应记录随机设置并允许合理的输出差异。"
+                },
+                {
+                  "heading": "实践任务",
+                  "text": "先用一条短输入完成完整调用，再增加业务上下文，保存请求和响应样例作为后续回归基线。"
+                }
+              ],
+              "table": [
+                [
+                  "请求部分",
+                  "验证内容",
+                  "保留记录"
+                ],
+                [
+                  "模型标识",
+                  "与服务模型配置一致",
+                  "标识映射表"
+                ],
+                [
+                  "输入",
+                  "文本与对话模板匹配",
+                  "最小输入样例"
+                ],
+                [
+                  "生成设置",
+                  "长度与采样参数合法",
+                  "固定参数快照"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "接口约定"
+                  },
+                  {
+                    "id": "2",
+                    "label": "最小输入"
+                  },
+                  {
+                    "id": "3",
+                    "label": "生成限制"
+                  },
+                  {
+                    "id": "4",
+                    "label": "响应核对"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://www.hiascend.com/doc_center/source/zh/mindie/10RC2/mindieservice/servicedev/mindie_service0001.html",
+                "https://github.com/Ascend/MindIE-LLM/blob/master/docs/zh/user_guide/user_manual/service_parameter_configuration.md"
+              ],
+              "timeSeconds": 0,
+              "id": "2-2-k1"
+            },
+            {
+              "title": "处理流式输出与完成状态",
+              "columns": [
+                {
+                  "heading": "流式语义",
+                  "text": "流式调用把生成结果分段返回，客户端需要按协议拼接内容，并识别完成事件而非把断连接当作成功。"
+                },
+                {
+                  "heading": "时延观察",
+                  "text": "分别记录首段有效内容时间和完整结果时间，避免只用总耗时解释交互体验或模型生成速度。"
+                },
+                {
+                  "heading": "实践任务",
+                  "text": "设计正常结束、用户取消和连接中断三个样例，明确哪些内容可展示，哪些状态需要提示重试。"
+                }
+              ],
+              "table": [
+                [
+                  "情形",
+                  "客户端动作",
+                  "验收关注"
+                ],
+                [
+                  "持续输出",
+                  "按顺序拼接内容",
+                  "片段不丢失不重复"
+                ],
+                [
+                  "正常完成",
+                  "识别结束信号",
+                  "保存完整结果"
+                ],
+                [
+                  "连接中断",
+                  "标记未完整结束",
+                  "提示状态并控制重试"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "发起请求"
+                  },
+                  {
+                    "id": "2",
+                    "label": "接收片段"
+                  },
+                  {
+                    "id": "3",
+                    "label": "拼接内容"
+                  },
+                  {
+                    "id": "4",
+                    "label": "识别结束"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://www.hiascend.com/doc_center/source/zh/mindie/10RC2/mindieservice/servicedev/mindie_service0001.html"
+              ],
+              "timeSeconds": 400,
+              "id": "2-2-k2"
+            },
+            {
+              "title": "区分输入错误与推理错误",
+              "columns": [
+                {
+                  "heading": "错误分类",
+                  "text": "输入字段不合法、访问失败与后端推理失败需要分别记录，状态码之外还应保留请求标识和服务日志线索。"
+                },
+                {
+                  "heading": "长度约束",
+                  "text": "对超出上下文预算的请求做明确处理；截断或拒绝应可解释，避免调用方误把不完整输入当作完整问题。"
+                },
+                {
+                  "heading": "实践产出",
+                  "text": "建立正常输入、非法参数和超长输入的验收表，记录预期行为与实际观察，结果待真实环境执行填写。"
+                }
+              ],
+              "table": [
+                [
+                  "用例",
+                  "预期检查",
+                  "证据"
+                ],
+                [
+                  "非法字段",
+                  "按协议拒绝或解释错误",
+                  "错误响应与请求标识"
+                ],
+                [
+                  "超长输入",
+                  "长度校验符合接口约定",
+                  "输入长度与处理结果"
+                ],
+                [
+                  "后端异常",
+                  "可定位且不报假成功",
+                  "服务日志与失败响应"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "请求校验"
+                  },
+                  {
+                    "id": "2",
+                    "label": "长度检查"
+                  },
+                  {
+                    "id": "3",
+                    "label": "后端执行"
+                  },
+                  {
+                    "id": "4",
+                    "label": "错误归类"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://www.hiascend.com/doc_center/source/zh/mindie/10RC2/mindieservice/servicedev/mindie_service0001.html",
+                "https://github.com/Ascend/MindIE-LLM/blob/master/docs/zh/user_guide/user_manual/service_parameter_configuration.md"
+              ],
+              "timeSeconds": 800,
+              "id": "2-2-k3"
+            }
+          ],
+          "practice": {
+            "exerciseTitle": "校验 OpenAI 兼容响应结构",
+            "sourceUrl": "https://www.hiascend.com/doc_center/source/zh/mindie/10RC2/mindieservice/servicedev/mindie_service0001.html",
+            "pathSourceUrl": "https://www.hiascend.com/edu/growth/details/89478efb20ed4592817deaf5f97f815d",
+            "tasks": [
+              "在 IDE 中阅读并修改 task.js，完成「校验 OpenAI 兼容响应结构」。",
+              "运行输入样例，比较实际输出与参考结果；再修改输入测试边界条件。",
+              "依据官方资料，在配套昇腾环境完成设备侧步骤，保留配置、日志与结果文件。"
+            ],
+            "input": {
+              "response": {
+                "choices": [
+                  {
+                    "message": {
+                      "role": "assistant",
+                      "content": "你好"
+                    }
+                  }
+                ]
+              }
+            },
+            "solution": "const c=input.response.choices;return {valid:Array.isArray(c)&&c.length>0&&typeof c[0].message?.content===\"string\"};",
+            "starter": "// 校验 OpenAI 兼容响应结构\n// 返回计算结果；点击运行会在浏览器隔离环境中执行此函数。\nfunction solve(input) {\n  // TODO: 完成这里的处理逻辑\n  return null;\n}\n",
+            "runtime": "javascript-worker",
+            "evidence": [
+              "执行环境与版本",
+              "实际配置与输入",
+              "执行日志与结果",
+              "正确性检查结论"
+            ],
+            "deviceFiles": [
+              {
+                "name": "verify-service.py",
+                "content": "# 在可访问已部署推理服务的环境中执行；服务地址和模型ID由你填写。\nimport os, json, urllib.request\nendpoint = os.environ[\"INFERENCE_CHAT_URL\"]\nmodel = os.environ[\"INFERENCE_MODEL_ID\"]\npayload = {\"model\": model, \"messages\": [{\"role\": \"user\", \"content\": \"请简要介绍昇腾\"}], \"max_tokens\": 32, \"stream\": False}\nheaders = {\"Content-Type\": \"application/json\"}\nif os.environ.get(\"INFERENCE_API_KEY\"):\n    headers[\"Authorization\"] = \"Bearer \" + os.environ[\"INFERENCE_API_KEY\"]\nrequest = urllib.request.Request(endpoint, data=json.dumps(payload).encode(), headers=headers)\nwith urllib.request.urlopen(request, timeout=60) as response:\n    result = json.load(response)\nassert isinstance(result[\"choices\"][0][\"message\"][\"content\"], str)\nprint(json.dumps(result, ensure_ascii=False, indent=2))\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "负载验证与交付验收",
+      "description": "以业务长度分布设计压测，建立质量、时延、吞吐与回退的交付标准。",
+      "lessons": [
+        {
+          "id": "3-1",
+          "title": "设计并发压测与时延指标",
+          "description": "从单请求基线扩展到混合负载，理解首字时延、生成速度与尾部时延。",
+          "durationSeconds": 1260,
+          "kind": "实践",
+          "knowledge": [
+            {
+              "title": "先固定负载再比较性能",
+              "columns": [
+                {
+                  "heading": "负载定义",
+                  "text": "并发数之外还要描述请求到达方式、输入输出长度和测试持续时间，否则两次吞吐数字可能不可比较。"
+                },
+                {
+                  "heading": "冷热区分",
+                  "text": "把首次加载与预热阶段独立记录，稳定阶段再统计服务表现，避免将初始化开销混入稳态结论。"
+                },
+                {
+                  "heading": "练习产出",
+                  "text": "编写负载说明卡，包含数据集、请求分布、预热方式与停止条件；实际指标由后续实验填入。"
+                }
+              ],
+              "table": [
+                [
+                  "条件",
+                  "需要固定",
+                  "原因"
+                ],
+                [
+                  "输入分布",
+                  "长度与任务类型",
+                  "影响预填充工作量"
+                ],
+                [
+                  "输出约束",
+                  "最大长度与停止规则",
+                  "影响生成阶段负载"
+                ],
+                [
+                  "测量窗口",
+                  "预热与统计时长",
+                  "区分瞬态和稳态"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "固定数据"
+                  },
+                  {
+                    "id": "2",
+                    "label": "预热"
+                  },
+                  {
+                    "id": "3",
+                    "label": "稳态采集"
+                  },
+                  {
+                    "id": "4",
+                    "label": "可比结果"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://github.com/Ascend/MindIE-LLM/blob/master/docs/zh/user_guide/user_manual/service_parameter_configuration.md",
+                "https://www.hiascend.com/doc_center/source/zh/mindie/10RC2/mindieservice/servicedev/mindie_service0001.html"
+              ],
+              "timeSeconds": 0,
+              "id": "3-1-k1"
+            },
+            {
+              "title": "把时延拆成可解释的阶段",
+              "columns": [
+                {
+                  "heading": "阶段指标",
+                  "text": "首字时延反映用户等待第一段内容的体验，生成阶段延迟反映后续输出节奏，两者优化方向可能不同。"
+                },
+                {
+                  "heading": "统计方式",
+                  "text": "在平均值之外观察分位数与失败比例，并明确测量起止点，避免把排队等待与纯模型执行混为一谈。"
+                },
+                {
+                  "heading": "分析练习",
+                  "text": "面对首字变慢但生成速度相近的情况，先提出排队或预填充假设，再选择日志与性能数据验证。"
+                }
+              ],
+              "table": [
+                [
+                  "指标",
+                  "含义",
+                  "常见误读"
+                ],
+                [
+                  "首字时延",
+                  "请求到首个有效输出",
+                  "等同纯计算耗时"
+                ],
+                [
+                  "完整时延",
+                  "请求到输出结束",
+                  "忽略输出长度差异"
+                ],
+                [
+                  "尾部时延",
+                  "较慢请求的等待情况",
+                  "只看平均值判断体验"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "请求进入"
+                  },
+                  {
+                    "id": "2",
+                    "label": "排队与预填充"
+                  },
+                  {
+                    "id": "3",
+                    "label": "首字输出"
+                  },
+                  {
+                    "id": "4",
+                    "label": "持续生成"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://www.hiascend.com/doc_center/source/zh/mindie/10RC2/mindieservice/servicedev/mindie_service0001.html",
+                "https://github.com/Ascend/MindIE-LLM/blob/master/docs/zh/user_guide/user_manual/service_parameter_configuration.md"
+              ],
+              "timeSeconds": 420,
+              "id": "3-1-k2"
+            },
+            {
+              "title": "逐级增加并发寻找容量拐点",
+              "columns": [
+                {
+                  "heading": "递增策略",
+                  "text": "从低并发起逐级增加压力，每级保持足够观察窗口，同时记录成功率、尾部时延与资源占用。"
+                },
+                {
+                  "heading": "拐点判断",
+                  "text": "吞吐仍增加但尾部时延明显恶化时，服务可能已逼近体验容量，不能仅凭设备利用率决定继续加压。"
+                },
+                {
+                  "heading": "实践任务",
+                  "text": "用空白结果表设计三级负载实验，预先写明停止条件与回退方案，避免在异常持续时无上限加压。"
+                }
+              ],
+              "table": [
+                [
+                  "负载阶段",
+                  "观察重点",
+                  "决策"
+                ],
+                [
+                  "低并发",
+                  "单请求基线与正确率",
+                  "确认服务正常"
+                ],
+                [
+                  "中并发",
+                  "吞吐与排队增长",
+                  "寻找可接受区间"
+                ],
+                [
+                  "高并发",
+                  "尾部时延与失败比例",
+                  "触发停止或回退"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "低负载"
+                  },
+                  {
+                    "id": "2",
+                    "label": "逐级加压"
+                  },
+                  {
+                    "id": "3",
+                    "label": "观察拐点"
+                  },
+                  {
+                    "id": "4",
+                    "label": "容量结论"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://github.com/Ascend/MindIE-LLM/blob/master/docs/zh/user_guide/user_manual/service_parameter_configuration.md",
+                "https://www.hiascend.com/doc_center/source/zh/mindie/10RC2/mindieservice/servicedev/mindie_service0001.html"
+              ],
+              "timeSeconds": 840,
+              "id": "3-1-k3"
+            }
+          ],
+          "practice": {
+            "exerciseTitle": "统计请求时延 P50 与 P95",
+            "sourceUrl": "https://github.com/Ascend/MindIE-LLM/blob/master/docs/zh/user_guide/user_manual/service_parameter_configuration.md",
+            "pathSourceUrl": "https://www.hiascend.com/edu/growth/details/89478efb20ed4592817deaf5f97f815d",
+            "tasks": [
+              "在 IDE 中阅读并修改 task.js，完成「统计请求时延 P50 与 P95」。",
+              "运行输入样例，比较实际输出与参考结果；再修改输入测试边界条件。",
+              "依据官方资料，在配套昇腾环境完成设备侧步骤，保留配置、日志与结果文件。"
+            ],
+            "input": {
+              "latenciesMs": [
+                80,
+                90,
+                100,
+                110,
+                120,
+                130,
+                140,
+                150,
+                180,
+                250
+              ]
+            },
+            "solution": "const a=[...input.latenciesMs].sort((a,b)=>a-b);const q=p=>a[Math.ceil(a.length*p)-1];return {p50:q(.5),p95:q(.95)};",
+            "starter": "// 统计请求时延 P50 与 P95\n// 返回计算结果；点击运行会在浏览器隔离环境中执行此函数。\nfunction solve(input) {\n  // TODO: 完成这里的处理逻辑\n  return null;\n}\n",
+            "runtime": "javascript-worker",
+            "evidence": [
+              "执行环境与版本",
+              "实际配置与输入",
+              "执行日志与结果",
+              "正确性检查结论"
+            ],
+            "deviceFiles": [
+              {
+                "name": "verify-service.py",
+                "content": "# 在可访问已部署推理服务的环境中执行；服务地址和模型ID由你填写。\nimport os, json, urllib.request\nendpoint = os.environ[\"INFERENCE_CHAT_URL\"]\nmodel = os.environ[\"INFERENCE_MODEL_ID\"]\npayload = {\"model\": model, \"messages\": [{\"role\": \"user\", \"content\": \"请简要介绍昇腾\"}], \"max_tokens\": 32, \"stream\": False}\nheaders = {\"Content-Type\": \"application/json\"}\nif os.environ.get(\"INFERENCE_API_KEY\"):\n    headers[\"Authorization\"] = \"Bearer \" + os.environ[\"INFERENCE_API_KEY\"]\nrequest = urllib.request.Request(endpoint, data=json.dumps(payload).encode(), headers=headers)\nwith urllib.request.urlopen(request, timeout=60) as response:\n    result = json.load(response)\nassert isinstance(result[\"choices\"][0][\"message\"][\"content\"], str)\nprint(json.dumps(result, ensure_ascii=False, indent=2))\n"
+              }
+            ]
+          }
+        },
+        {
+          "id": "3-2",
+          "title": "形成服务验收与回归清单",
+          "description": "把质量与性能结果关联到配置和模型制品，明确服务交付后的监控与回退要求。",
+          "durationSeconds": 1140,
+          "kind": "实践",
+          "knowledge": [
+            {
+              "title": "让性能结果关联回答质量",
+              "columns": [
+                {
+                  "heading": "联合验收",
+                  "text": "缩短输出或降低生成预算可能提升表面吞吐，同时损害任务完成度，因此质量和性能需在同一用例集评价。"
+                },
+                {
+                  "heading": "任务覆盖",
+                  "text": "问题集覆盖短问答、长上下文与关键业务任务，分别记录正确性、完整性和响应时间，避免均值掩盖退化。"
+                },
+                {
+                  "heading": "练习产出",
+                  "text": "为每类问题写验收规则与人工复核点，候选配置只有同时满足质量和服务指标才能进入交付评审。"
+                }
+              ],
+              "table": [
+                [
+                  "用例类型",
+                  "质量检查",
+                  "性能检查"
+                ],
+                [
+                  "短问答",
+                  "结论是否正确",
+                  "首字与完整时延"
+                ],
+                [
+                  "长上下文",
+                  "是否遗漏关键条件",
+                  "峰值内存与时延"
+                ],
+                [
+                  "业务任务",
+                  "格式与内容满足约定",
+                  "成功率与尾部时延"
+                ]
+              ],
+              "diagram": {
+                "type": "comparison",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "固定用例"
+                  },
+                  {
+                    "id": "2",
+                    "label": "质量评分"
+                  },
+                  {
+                    "id": "3",
+                    "label": "性能记录"
+                  },
+                  {
+                    "id": "4",
+                    "label": "联合验收"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://www.hiascend.com/doc_center/source/zh/mindie/10RC2/mindieservice/servicedev/mindie_service0001.html",
+                "https://www.hiascend.com/doc_center/source/zh/mindie/10RC2/mindiellm/llmdev/mindie_llm0000.html"
+              ],
+              "timeSeconds": 0,
+              "id": "3-2-k1"
+            },
+            {
+              "title": "保存可复现的部署证据",
+              "columns": [
+                {
+                  "heading": "证据闭环",
+                  "text": "一次可复现交付应能对应模型制品、软件版本、服务配置、请求样例与测试结果，避免只留最终性能截图。"
+                },
+                {
+                  "heading": "结果解释",
+                  "text": "报告中注明测量环境与限制，清楚区分实测值、估算值与待验证项，不把讲义示意当作运行证据。"
+                },
+                {
+                  "heading": "练习任务",
+                  "text": "整理交付目录索引，让另一位同学能据此找到输入、配置和结果，并复述这次验证的适用边界。"
+                }
+              ],
+              "table": [
+                [
+                  "材料",
+                  "最少内容",
+                  "用途"
+                ],
+                [
+                  "部署说明",
+                  "版本与模型来源",
+                  "还原环境"
+                ],
+                [
+                  "配置快照",
+                  "关键配置与变更说明",
+                  "解释差异"
+                ],
+                [
+                  "验证记录",
+                  "用例与原始结果",
+                  "复核结论"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "环境记录"
+                  },
+                  {
+                    "id": "2",
+                    "label": "配置快照"
+                  },
+                  {
+                    "id": "3",
+                    "label": "原始结果"
+                  },
+                  {
+                    "id": "4",
+                    "label": "交付索引"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://www.mindspore.cn/mindformers/docs/zh-CN/r1.8.0/guide/deployment.html",
+                "https://github.com/Ascend/MindIE-LLM/blob/master/docs/zh/user_guide/user_manual/service_parameter_configuration.md"
+              ],
+              "timeSeconds": 380,
+              "id": "3-2-k2"
+            },
+            {
+              "title": "设计上线观察与回退条件",
+              "columns": [
+                {
+                  "heading": "监控选择",
+                  "text": "按服务目标观察请求成功率、时延、队列与设备资源，告警阈值由业务约定与基线推导，不能照搬示例数值。"
+                },
+                {
+                  "heading": "回退准备",
+                  "text": "保留上一个可用模型和配置，明确触发条件、执行负责人及恢复验证步骤，避免故障时临时寻找制品。"
+                },
+                {
+                  "heading": "课堂交付",
+                  "text": "输出一页上线观察清单，写清异常信号、排查入口与回退后的验证请求；本课程不实际执行发布动作。"
+                }
+              ],
+              "table": [
+                [
+                  "异常信号",
+                  "先查内容",
+                  "处置准备"
+                ],
+                [
+                  "失败率上升",
+                  "错误类别和请求日志",
+                  "恢复已验证配置"
+                ],
+                [
+                  "时延恶化",
+                  "负载变化与队列",
+                  "限流或回退方案"
+                ],
+                [
+                  "资源紧张",
+                  "上下文与并发变化",
+                  "容量与缓存复核"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "观察指标"
+                  },
+                  {
+                    "id": "2",
+                    "label": "异常确认"
+                  },
+                  {
+                    "id": "3",
+                    "label": "执行预案"
+                  },
+                  {
+                    "id": "4",
+                    "label": "恢复验证"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://www.hiascend.com/doc_center/source/zh/mindie/10RC2/mindieservice/servicedev/mindie_service0001.html",
+                "https://github.com/Ascend/MindIE-LLM/blob/master/docs/zh/user_guide/user_manual/service_parameter_configuration.md"
+              ],
+              "timeSeconds": 760,
+              "id": "3-2-k3"
+            }
+          ],
+          "practice": {
+            "exerciseTitle": "检查服务交付材料完整性",
+            "sourceUrl": "https://www.hiascend.com/doc_center/source/zh/mindie/10RC2/mindieservice/servicedev/mindie_service0001.html",
+            "pathSourceUrl": "https://www.hiascend.com/edu/growth/details/89478efb20ed4592817deaf5f97f815d",
+            "tasks": [
+              "在 IDE 中阅读并修改 task.js，完成「检查服务交付材料完整性」。",
+              "运行输入样例，比较实际输出与参考结果；再修改输入测试边界条件。",
+              "依据官方资料，在配套昇腾环境完成设备侧步骤，保留配置、日志与结果文件。"
+            ],
+            "input": {
+              "artifacts": [
+                "model",
+                "config",
+                "requests",
+                "results"
+              ],
+              "required": [
+                "model",
+                "config",
+                "requests",
+                "results"
+              ]
+            },
+            "solution": "return {missing:input.required.filter(k=>!input.artifacts.includes(k))};",
+            "starter": "// 检查服务交付材料完整性\n// 返回计算结果；点击运行会在浏览器隔离环境中执行此函数。\nfunction solve(input) {\n  // TODO: 完成这里的处理逻辑\n  return null;\n}\n",
+            "runtime": "javascript-worker",
+            "evidence": [
+              "执行环境与版本",
+              "实际配置与输入",
+              "执行日志与结果",
+              "正确性检查结论"
+            ],
+            "deviceFiles": [
+              {
+                "name": "verify-service.py",
+                "content": "# 在可访问已部署推理服务的环境中执行；服务地址和模型ID由你填写。\nimport os, json, urllib.request\nendpoint = os.environ[\"INFERENCE_CHAT_URL\"]\nmodel = os.environ[\"INFERENCE_MODEL_ID\"]\npayload = {\"model\": model, \"messages\": [{\"role\": \"user\", \"content\": \"请简要介绍昇腾\"}], \"max_tokens\": 32, \"stream\": False}\nheaders = {\"Content-Type\": \"application/json\"}\nif os.environ.get(\"INFERENCE_API_KEY\"):\n    headers[\"Authorization\"] = \"Bearer \" + os.environ[\"INFERENCE_API_KEY\"]\nrequest = urllib.request.Request(endpoint, data=json.dumps(payload).encode(), headers=headers)\nwith urllib.request.urlopen(request, timeout=60) as response:\n    result = json.load(response)\nassert isinstance(result[\"choices\"][0][\"message\"][\"content\"], str)\nprint(json.dumps(result, ensure_ascii=False, indent=2))\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "certification",
+      "title": "官方微认证考试",
+      "description": "查看认证考核范围与报考要求，前往昇腾社区参加正式考试。",
+      "lessons": [
+        {
+          "id": "certification-1",
+          "title": "vLLM-ascend推理部署与调优",
+          "description": "官方认证考试入口，考试、实名认证及证书由昇腾社区完成。",
+          "durationSeconds": 0,
+          "kind": "微认证",
+          "knowledge": [],
+          "assessment": {
+            "mode": "official",
+            "officialUrl": "https://www.hiascend.com/edu/certification/detail/2b256a874e72485a821f9aba36b32fd5",
+            "sourceUrl": "https://www.hiascend.com/edu/certification/detail/2b256a874e72485a821f9aba36b32fd5",
+            "scope": [
+              "vLLM 与 vLLM-ascend 架构",
+              "端到端部署流程与环境配置",
+              "推理参数与环境变量",
+              "精度、性能测试与数据分析"
+            ],
+            "audience": "对 vLLM 与 vLLM-ascend 感兴趣的 AI 开发者",
+            "requirements": [
+              "使用电脑访问官方考试入口",
+              "按官方要求完成考试资格与实名认证",
+              "证书与通过状态以昇腾社区记录为准"
+            ],
+            "learningMinutes": 40,
+            "verifiedOn": "2026-12-04"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mindie",
+      "url": "https://www.hiascend.com/developer/software/mindie",
+      "title": "MindIE 官方产品介绍"
+    },
+    {
+      "id": "service",
+      "url": "https://www.hiascend.com/doc_center/source/zh/mindie/10RC2/mindieservice/servicedev/mindie_service0001.html",
+      "title": "MindIE Service 开发指南"
+    },
+    {
+      "id": "llm",
+      "url": "https://www.hiascend.com/doc_center/source/zh/mindie/10RC2/mindiellm/llmdev/mindie_llm0000.html",
+      "title": "MindIE LLM 开发指南"
+    },
+    {
+      "id": "params",
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/master/docs/zh/user_guide/user_manual/service_parameter_configuration.md",
+      "title": "MindIE LLM 服务参数说明"
+    },
+    {
+      "id": "deploy",
+      "url": "https://www.mindspore.cn/mindformers/docs/zh-CN/r1.8.0/guide/deployment.html",
+      "title": "MindSpore Transformers 服务化部署指南"
+    },
+    {
+      "id": "official-certification",
+      "title": "vLLM-ascend推理部署与调优官方认证页",
+      "url": "https://www.hiascend.com/edu/certification/detail/2b256a874e72485a821f9aba36b32fd5"
+    },
+    {
+      "id": "lecture-source-1",
+      "url": "https://www.hiascend.com/doc_center/source/zh/mindie/10RC3/mindieservice/servicedev/mindie_service0285.html",
+      "title": "MindIE Service配置参数说明"
+    },
+    {
+      "id": "lecture-source-2",
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/master/docs/zh/user_guide/quick_start/quick_start.md",
+      "title": "MindIE LLM官方快速开始"
+    }
+  ]
+}

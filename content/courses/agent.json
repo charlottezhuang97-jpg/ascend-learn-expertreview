@@ -1,0 +1,1686 @@
+{
+  "courseKey": "agent",
+  "title": "从RAG到智能体应用",
+  "summary": "从文档入库与可追溯问答开始，逐步建立检索、工具调用、状态工作流和评估交付能力，并理解昇腾推理服务在应用中的边界。 本课程为学习讲义与流程示意，未代表已执行的部署或性能实验；环境、模型支持范围与参数须以匹配版本官方文档为准。",
+  "modules": [
+    {
+      "id": "1",
+      "title": "知识入库与检索基础",
+      "description": "围绕真实问题组织文档，建立可追溯的切分、向量化与召回流程。",
+      "lessons": [
+        {
+          "id": "1-1",
+          "title": "规划文档来源与切分策略",
+          "description": "理解RAG把外部知识连接到生成模型，掌握知识块需要来源与版本信息。",
+          "durationSeconds": 1140,
+          "kind": "课程",
+          "knowledge": [
+            {
+              "title": "RAG把外部知识连接到生成模型",
+              "columns": [
+                {
+                  "heading": "检索职责",
+                  "text": "根据问题从知识库找出相关内容，为模型提供当前任务需要的事实材料。"
+                },
+                {
+                  "heading": "生成职责",
+                  "text": "模型依据问题与检索上下文组织回答；检索到材料并不自动保证回答受材料支持。"
+                },
+                {
+                  "heading": "模块关系",
+                  "text": "昇腾RAG SDK提供文档处理、向量化、检索与重排等模块，需按应用目标选择组合。"
+                }
+              ],
+              "table": [
+                [
+                  "对象",
+                  "机制 / 设置",
+                  "检查点"
+                ],
+                [
+                  "检索",
+                  "寻找相关材料",
+                  "召回内容"
+                ],
+                [
+                  "生成",
+                  "基于上下文回答",
+                  "证据支持"
+                ],
+                [
+                  "模块",
+                  "解析向量检索重排",
+                  "组合边界"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "n0",
+                    "label": "用户问题"
+                  },
+                  {
+                    "id": "n1",
+                    "label": "知识检索"
+                  },
+                  {
+                    "id": "n2",
+                    "label": "上下文"
+                  },
+                  {
+                    "id": "n3",
+                    "label": "模型回答"
+                  }
+                ]
+              },
+              "caption": "RAG把外部知识连接到生成模型示意",
+              "id": "1-1-k1",
+              "timeSeconds": 0,
+              "sources": [
+                "https://github.com/Ascend/RAGSDK/blob/master/README.md",
+                "https://github.com/Ascend/RAGSDK/blob/master/docs/zh/03-quickstart.md"
+              ]
+            },
+            {
+              "title": "解析与切分保留文档的语义边界",
+              "columns": [
+                {
+                  "heading": "解析内容",
+                  "text": "把文档中的文本、标题或表格等转为可处理内容，同时保留有助于定位的信息。"
+                },
+                {
+                  "heading": "切分单元",
+                  "text": "切分应尽量保留完整步骤、条件与主题；固定字符长度只是起点，需要结合问答验证。"
+                },
+                {
+                  "heading": "上下文关系",
+                  "text": "相邻块的重叠可以帮助保留边界语义，但也增加索引量与重复召回，应通过用例调整。"
+                }
+              ],
+              "table": [
+                [
+                  "对象",
+                  "机制 / 设置",
+                  "检查点"
+                ],
+                [
+                  "解析",
+                  "还原内容结构",
+                  "标题与表格"
+                ],
+                [
+                  "切分",
+                  "形成检索单元",
+                  "语义完整性"
+                ],
+                [
+                  "重叠",
+                  "保留边界上下文",
+                  "重复及成本"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "n0",
+                    "label": "原始文档"
+                  },
+                  {
+                    "id": "n1",
+                    "label": "解析结果"
+                  },
+                  {
+                    "id": "n2",
+                    "label": "语义块"
+                  },
+                  {
+                    "id": "n3",
+                    "label": "索引"
+                  }
+                ]
+              },
+              "caption": "解析与切分保留文档的语义边界示意",
+              "id": "1-1-k2",
+              "timeSeconds": 380,
+              "sources": [
+                "https://github.com/Ascend/RAGSDK/blob/master/README.md",
+                "https://github.com/Ascend/RAGSDK/blob/master/docs/zh/03-quickstart.md"
+              ]
+            },
+            {
+              "title": "知识块需要来源与版本信息",
+              "columns": [
+                {
+                  "heading": "引用元数据",
+                  "text": "为知识块关联文档、章节及可定位位置，使回答能返回对应材料而非只有一段文本。"
+                },
+                {
+                  "heading": "版本更新",
+                  "text": "知识库变更时记录新旧版本，处理过期、重复或已删除内容，防止回答使用错误材料。"
+                },
+                {
+                  "heading": "输入核对",
+                  "text": "建立小规模样例，检查解析内容、切分边界和引用信息，再进入向量化与检索评估。"
+                }
+              ],
+              "table": [
+                [
+                  "对象",
+                  "机制 / 设置",
+                  "检查点"
+                ],
+                [
+                  "来源",
+                  "文档及章节",
+                  "能否定位"
+                ],
+                [
+                  "版本",
+                  "更新与删除",
+                  "过期内容"
+                ],
+                [
+                  "样例",
+                  "解析及切分检查",
+                  "引用完整性"
+                ]
+              ],
+              "diagram": {
+                "type": "mindmap",
+                "nodes": [
+                  {
+                    "id": "n0",
+                    "label": "文档来源"
+                  },
+                  {
+                    "id": "n1",
+                    "label": "知识块"
+                  },
+                  {
+                    "id": "n2",
+                    "label": "版本与位置"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "n0",
+                    "to": "n1"
+                  },
+                  {
+                    "from": "n0",
+                    "to": "n2"
+                  }
+                ]
+              },
+              "caption": "知识块需要来源与版本信息示意",
+              "id": "1-1-k3",
+              "timeSeconds": 760,
+              "sources": [
+                "https://github.com/Ascend/RAGSDK/blob/master/README.md",
+                "https://github.com/Ascend/RAGSDK/blob/master/docs/zh/03-quickstart.md"
+              ]
+            }
+          ],
+          "contentBasis": "依据所列官方资料整理的教学课件，非原视频逐字转录。"
+        },
+        {
+          "id": "1-2",
+          "title": "建立向量召回与检索基线",
+          "description": "理解嵌入、相似度与过滤条件，用问题集比较检索策略。",
+          "durationSeconds": 1200,
+          "kind": "实践",
+          "knowledge": [
+            {
+              "title": "理解嵌入与相似度的边界",
+              "columns": [
+                {
+                  "heading": "向量表示",
+                  "text": "嵌入把文本映射为可比较的向量，语义相近有利于召回，但相似度分数并不等于事实正确率。"
+                },
+                {
+                  "heading": "一致性要求",
+                  "text": "文档与查询应使用兼容的嵌入方案；更换模型后要评估是否需要重新构建索引，避免混用不一致向量。"
+                },
+                {
+                  "heading": "学习练习",
+                  "text": "准备同义表达、缩写与精确编号三类问题，观察哪些适合语义检索，哪些还需要关键词或结构化条件。"
+                }
+              ],
+              "table": [
+                [
+                  "问题类型",
+                  "向量检索关注",
+                  "补充手段"
+                ],
+                [
+                  "同义表达",
+                  "语义接近的内容",
+                  "检查是否真正回答问题"
+                ],
+                [
+                  "缩写术语",
+                  "领域表达覆盖",
+                  "维护术语或关键词"
+                ],
+                [
+                  "精确编号",
+                  "精确匹配能力",
+                  "结合关键词或字段过滤"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "文档嵌入"
+                  },
+                  {
+                    "id": "2",
+                    "label": "建立索引"
+                  },
+                  {
+                    "id": "3",
+                    "label": "查询嵌入"
+                  },
+                  {
+                    "id": "4",
+                    "label": "相似候选"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://docs.langchain.com/oss/python/deepagents/retrieval"
+              ],
+              "timeSeconds": 0,
+              "id": "1-2-k1"
+            },
+            {
+              "title": "用过滤条件限定可检索范围",
+              "columns": [
+                {
+                  "heading": "检索范围",
+                  "text": "在相关性排序之前明确用户可访问的资料范围，再结合产品、版本等元数据约束，减少混入错误条件的文档。"
+                },
+                {
+                  "heading": "组合策略",
+                  "text": "关键词检索适合精确术语，向量检索适合同义表达；混合策略需要统一候选管理，不能简单假定总是更好。"
+                },
+                {
+                  "heading": "实践任务",
+                  "text": "对跨版本问题建立检索样例，比较无过滤与有版本过滤的结果，说明过滤过严如何导致无可用证据。"
+                }
+              ],
+              "table": [
+                [
+                  "条件",
+                  "解决问题",
+                  "注意点"
+                ],
+                [
+                  "用户权限",
+                  "限制可访问知识",
+                  "服务端执行规则"
+                ],
+                [
+                  "产品版本",
+                  "避免不同版本混答",
+                  "缺失元数据需处理"
+                ],
+                [
+                  "关键词条件",
+                  "精确定位编号术语",
+                  "避免过严造成漏召回"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "访问范围"
+                  },
+                  {
+                    "id": "2",
+                    "label": "版本过滤"
+                  },
+                  {
+                    "id": "3",
+                    "label": "候选召回"
+                  },
+                  {
+                    "id": "4",
+                    "label": "相关性检查"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://docs.langchain.com/oss/python/deepagents/retrieval"
+              ],
+              "timeSeconds": 400,
+              "id": "1-2-k2"
+            },
+            {
+              "title": "用标注问题衡量召回质量",
+              "columns": [
+                {
+                  "heading": "基线数据",
+                  "text": "为每个问题标注应包含的证据块，既收录容易问题，也收录跨章节和无答案问题，避免只测理想样例。"
+                },
+                {
+                  "heading": "评价重点",
+                  "text": "关注正确证据是否进入候选集合及无关块比例，先验证能否找到资料，再讨论生成答案的措辞。"
+                },
+                {
+                  "heading": "实践产出",
+                  "text": "建立问题、目标证据与召回结果对照表，逐条分析漏召回来自切分、索引、过滤还是问题表达。"
+                }
+              ],
+              "table": [
+                [
+                  "用例",
+                  "预期证据",
+                  "分析目标"
+                ],
+                [
+                  "直接问法",
+                  "单个明确文档块",
+                  "检查基础召回"
+                ],
+                [
+                  "跨章节问法",
+                  "多个互补文档块",
+                  "检查证据覆盖"
+                ],
+                [
+                  "无答案问题",
+                  "库内不存在充分证据",
+                  "检查无依据误召回"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "问题标注"
+                  },
+                  {
+                    "id": "2",
+                    "label": "目标证据"
+                  },
+                  {
+                    "id": "3",
+                    "label": "候选对照"
+                  },
+                  {
+                    "id": "4",
+                    "label": "漏召回归因"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://docs.langchain.com/langsmith/evaluation",
+                "https://docs.langchain.com/oss/python/deepagents/retrieval"
+              ],
+              "timeSeconds": 800,
+              "id": "1-2-k3"
+            }
+          ],
+          "practice": {
+            "exerciseTitle": "计算向量相似度并排序",
+            "sourceUrl": "https://docs.langchain.com/oss/python/deepagents/retrieval",
+            "pathSourceUrl": "https://www.hiascend.com/edu/growth/details/d75ff158fb3046e087440a47745b40f1",
+            "tasks": [
+              "在 IDE 中阅读并修改 task.js，完成「计算向量相似度并排序」。",
+              "运行输入样例，比较实际输出与参考结果；再修改输入测试边界条件。",
+              "在配套 RAG SDK 容器内执行 ascend-ragsdk.sh 的官方文档解析样例，记录文档数量、输入和输出；工具工作流部分继续依照对应框架资料验证。"
+            ],
+            "input": {
+              "query": [
+                1,
+                0
+              ],
+              "documents": [
+                {
+                  "id": "a",
+                  "vector": [
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "id": "b",
+                  "vector": [
+                    0,
+                    1
+                  ]
+                }
+              ]
+            },
+            "solution": "return input.documents.map(d=>({id:d.id,score:d.vector.reduce((s,v,i)=>s+v*input.query[i],0)})).sort((a,b)=>b.score-a.score);",
+            "starter": "// 计算向量相似度并排序\n// 返回计算结果；点击运行会在浏览器隔离环境中执行此函数。\nfunction solve(input) {\n  // TODO: 完成这里的处理逻辑\n  return null;\n}\n",
+            "runtime": "javascript-worker",
+            "evidence": [
+              "执行环境与版本",
+              "实际配置与输入",
+              "执行日志与结果",
+              "正确性检查结论"
+            ],
+            "deviceFiles": [
+              {
+                "name": "ascend-ragsdk.sh",
+                "content": "#!/usr/bin/env bash\n# 按官方快速入门完成配套镜像与容器准备后，在该容器内执行。\n# 来源：https://github.com/Ascend/RAGSDK/blob/master/docs/zh/03-quickstart.md\nset -e\ncd /workspace/example/parse_document\npython3 parse_document.py --file_path ./agent.md\n"
+              }
+            ],
+            "deviceSourceUrl": "https://github.com/Ascend/RAGSDK/blob/master/docs/zh/03-quickstart.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "可信问答与工具能力",
+      "description": "通过重排、引用和拒答建立可信问答，再把外部能力封装为受约束的工具。",
+      "lessons": [
+        {
+          "id": "2-1",
+          "title": "组织重排、上下文与引用回答",
+          "description": "理解召回与重排解决不同的问题，掌握回答评估检查事实、引用与无答案场景。",
+          "durationSeconds": 1080,
+          "kind": "课程",
+          "knowledge": [
+            {
+              "title": "召回与重排解决不同的问题",
+              "columns": [
+                {
+                  "heading": "初步召回",
+                  "text": "召回阶段从索引中获取候选材料，关注是否包含回答问题所需的证据。"
+                },
+                {
+                  "heading": "候选重排",
+                  "text": "Reranker根据问题与候选内容重新排序，不能补回召回集合中完全缺失的材料。"
+                },
+                {
+                  "heading": "评估分层",
+                  "text": "分别检查召回覆盖与排序质量，避免仅凭最终回答把全部问题归因于模型生成。"
+                }
+              ],
+              "table": [
+                [
+                  "对象",
+                  "机制 / 设置",
+                  "检查点"
+                ],
+                [
+                  "召回",
+                  "获取候选材料",
+                  "证据覆盖"
+                ],
+                [
+                  "重排",
+                  "调整候选顺序",
+                  "相关性"
+                ],
+                [
+                  "分层评价",
+                  "定位检索问题",
+                  "候选是否包含证据"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "n0",
+                    "label": "问题"
+                  },
+                  {
+                    "id": "n1",
+                    "label": "候选召回"
+                  },
+                  {
+                    "id": "n2",
+                    "label": "候选重排"
+                  },
+                  {
+                    "id": "n3",
+                    "label": "证据选择"
+                  }
+                ]
+              },
+              "caption": "召回与重排解决不同的问题示意",
+              "id": "2-1-k1",
+              "timeSeconds": 0,
+              "sources": [
+                "https://github.com/Ascend/RAGSDK/blob/master/README.md",
+                "https://docs.langchain.com/oss/python/deepagents/retrieval"
+              ]
+            },
+            {
+              "title": "上下文组装受长度与证据约束",
+              "columns": [
+                {
+                  "heading": "内容选择",
+                  "text": "优先选择能直接支持问题的材料，去除重复或冲突内容，并保留来源标识。"
+                },
+                {
+                  "heading": "长度预算",
+                  "text": "问题、指令、检索材料与输出共同占用上下文资源，不能无限增加候选块。"
+                },
+                {
+                  "heading": "引用保留",
+                  "text": "将材料与来源对应关系带入生成输入，便于检查回答中的每个关键结论依据。"
+                }
+              ],
+              "table": [
+                [
+                  "对象",
+                  "机制 / 设置",
+                  "检查点"
+                ],
+                [
+                  "选择",
+                  "相关且可支持",
+                  "重复与冲突"
+                ],
+                [
+                  "预算",
+                  "输入及输出空间",
+                  "模型长度限制"
+                ],
+                [
+                  "引用",
+                  "材料对应来源",
+                  "结论可追踪"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "n0",
+                    "label": "问题与指令"
+                  },
+                  {
+                    "id": "n1",
+                    "label": "证据材料"
+                  },
+                  {
+                    "id": "n2",
+                    "label": "上下文预算"
+                  },
+                  {
+                    "id": "n3",
+                    "label": "生成输入"
+                  }
+                ]
+              },
+              "caption": "上下文组装受长度与证据约束示意",
+              "id": "2-1-k2",
+              "timeSeconds": 360,
+              "sources": [
+                "https://github.com/Ascend/RAGSDK/blob/master/README.md",
+                "https://docs.langchain.com/oss/python/deepagents/retrieval"
+              ]
+            },
+            {
+              "title": "回答评估检查事实、引用与无答案场景",
+              "columns": [
+                {
+                  "heading": "事实支持",
+                  "text": "核对回答中的关键断言能否由检索材料支持，流畅的文本不代表内容正确。"
+                },
+                {
+                  "heading": "引用质量",
+                  "text": "引用应指向真正支持结论的来源位置，而不是把所有候选文档统一列在答案后。"
+                },
+                {
+                  "heading": "缺少证据",
+                  "text": "没有足够材料时应明确不足、请求补充或按流程处理，不能强行补出未经支持的事实。"
+                }
+              ],
+              "table": [
+                [
+                  "对象",
+                  "机制 / 设置",
+                  "检查点"
+                ],
+                [
+                  "事实",
+                  "断言与材料",
+                  "是否受支持"
+                ],
+                [
+                  "引用",
+                  "定位支撑位置",
+                  "来源对应"
+                ],
+                [
+                  "不足",
+                  "缺少有效证据",
+                  "适当处理"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "n0",
+                    "label": "生成回答"
+                  },
+                  {
+                    "id": "n1",
+                    "label": "事实核对"
+                  },
+                  {
+                    "id": "n2",
+                    "label": "引用核对"
+                  },
+                  {
+                    "id": "n3",
+                    "label": "不足处理"
+                  }
+                ]
+              },
+              "caption": "回答评估检查事实、引用与无答案场景示意",
+              "id": "2-1-k3",
+              "timeSeconds": 720,
+              "sources": [
+                "https://github.com/Ascend/RAGSDK/blob/master/README.md",
+                "https://docs.langchain.com/oss/python/deepagents/retrieval"
+              ]
+            }
+          ],
+          "contentBasis": "依据所列官方资料整理的教学课件，非原视频逐字转录。"
+        },
+        {
+          "id": "2-2",
+          "title": "定义工具Schema与执行边界",
+          "description": "用清晰输入输出封装检索和业务查询，处理参数、权限与异常。",
+          "durationSeconds": 1200,
+          "kind": "实践",
+          "knowledge": [
+            {
+              "title": "把业务能力写成工具契约",
+              "columns": [
+                {
+                  "heading": "契约要素",
+                  "text": "工具名称和描述应说明何时使用，输入结构给出字段类型与约束，输出结构明确成功结果和错误信息。"
+                },
+                {
+                  "heading": "参数质量",
+                  "text": "避免把所有信息塞入自由文本字段；对版本、标识与时间范围等关键条件设清晰结构，便于校验与追踪。"
+                },
+                {
+                  "heading": "实践产出",
+                  "text": "为查询课程进度设计工具契约，区分用户身份上下文与模型可填写的参数，禁止模型自行指定任意身份。"
+                }
+              ],
+              "table": [
+                [
+                  "契约部分",
+                  "示例含义",
+                  "检查重点"
+                ],
+                [
+                  "工具描述",
+                  "何时查询课程进度",
+                  "能力边界清楚"
+                ],
+                [
+                  "输入结构",
+                  "课程标识与查询范围",
+                  "类型与必填校验"
+                ],
+                [
+                  "输出结构",
+                  "进度信息或错误类别",
+                  "可判定成功与失败"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "业务能力"
+                  },
+                  {
+                    "id": "2",
+                    "label": "工具描述"
+                  },
+                  {
+                    "id": "3",
+                    "label": "输入输出约定"
+                  },
+                  {
+                    "id": "4",
+                    "label": "服务端校验"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://docs.langchain.com/oss/python/langchain/tools"
+              ],
+              "timeSeconds": 0,
+              "id": "2-2-k1"
+            },
+            {
+              "title": "区分模型选择与实际执行",
+              "columns": [
+                {
+                  "heading": "执行链路",
+                  "text": "模型提出工具名称和参数，应用检查调用是否合法后执行，再把结果交回模型；模型产生调用不等于操作完成。"
+                },
+                {
+                  "heading": "权限来源",
+                  "text": "工具执行使用应用提供的身份与权限，不能把模型生成的参数当作授权依据，涉及外部写入应有明确业务约束。"
+                },
+                {
+                  "heading": "课堂练习",
+                  "text": "为只读查询和会改变业务状态的工具分别标注执行条件，明确需要由应用检查的权限与用户意图。"
+                }
+              ],
+              "table": [
+                [
+                  "阶段",
+                  "负责内容",
+                  "必要判断"
+                ],
+                [
+                  "模型提议",
+                  "选择工具与构造参数",
+                  "是否符合用户目标"
+                ],
+                [
+                  "应用校验",
+                  "类型权限与业务约束",
+                  "是否允许本次执行"
+                ],
+                [
+                  "工具执行",
+                  "调用后端并返回结果",
+                  "结果是否真实成功"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "模型提议"
+                  },
+                  {
+                    "id": "2",
+                    "label": "参数权限校验"
+                  },
+                  {
+                    "id": "3",
+                    "label": "实际执行"
+                  },
+                  {
+                    "id": "4",
+                    "label": "结果回传"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://docs.langchain.com/oss/python/langchain/tools"
+              ],
+              "timeSeconds": 400,
+              "id": "2-2-k2"
+            },
+            {
+              "title": "处理超时、错误与重复调用",
+              "columns": [
+                {
+                  "heading": "错误语义",
+                  "text": "工具返回应区分未找到、参数错误、权限不足与暂时失败，便于模型选择澄清或停止，避免统一包装成成功文本。"
+                },
+                {
+                  "heading": "重试边界",
+                  "text": "可重试错误需要次数和时间预算；会改变外部状态的操作还应考虑去重与幂等，不能盲目重复执行。"
+                },
+                {
+                  "heading": "实践任务",
+                  "text": "为工具超时、查询为空和格式错误分别设计返回样例，并说明助手如何向用户解释当前结果。"
+                }
+              ],
+              "table": [
+                [
+                  "异常",
+                  "工具返回",
+                  "助手动作"
+                ],
+                [
+                  "查询为空",
+                  "明确无匹配记录",
+                  "检查条件或解释无结果"
+                ],
+                [
+                  "参数错误",
+                  "指出可修正字段",
+                  "澄清后重新构造"
+                ],
+                [
+                  "暂时超时",
+                  "标注失败与重试条件",
+                  "受限重试或报告失败"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "执行调用"
+                  },
+                  {
+                    "id": "2",
+                    "label": "分类结果"
+                  },
+                  {
+                    "id": "3",
+                    "label": "有限重试或澄清"
+                  },
+                  {
+                    "id": "4",
+                    "label": "可解释反馈"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://docs.langchain.com/oss/python/langchain/tools"
+              ],
+              "timeSeconds": 800,
+              "id": "2-2-k3"
+            }
+          ],
+          "practice": {
+            "exerciseTitle": "校验工具调用参数",
+            "sourceUrl": "https://docs.langchain.com/oss/python/langchain/tools",
+            "pathSourceUrl": "https://www.hiascend.com/edu/growth/details/d75ff158fb3046e087440a47745b40f1",
+            "tasks": [
+              "在 IDE 中阅读并修改 task.js，完成「校验工具调用参数」。",
+              "运行输入样例，比较实际输出与参考结果；再修改输入测试边界条件。",
+              "在配套 RAG SDK 容器内执行 ascend-ragsdk.sh 的官方文档解析样例，记录文档数量、输入和输出；工具工作流部分继续依照对应框架资料验证。"
+            ],
+            "input": {
+              "schema": {
+                "required": [
+                  "query"
+                ]
+              },
+              "arguments": {
+                "query": "Ascend"
+              }
+            },
+            "solution": "return {valid:input.schema.required.every(k=>typeof input.arguments[k]===\"string\"&&input.arguments[k].trim().length>0)};",
+            "starter": "// 校验工具调用参数\n// 返回计算结果；点击运行会在浏览器隔离环境中执行此函数。\nfunction solve(input) {\n  // TODO: 完成这里的处理逻辑\n  return null;\n}\n",
+            "runtime": "javascript-worker",
+            "evidence": [
+              "执行环境与版本",
+              "实际配置与输入",
+              "执行日志与结果",
+              "正确性检查结论"
+            ],
+            "deviceFiles": [
+              {
+                "name": "ascend-ragsdk.sh",
+                "content": "#!/usr/bin/env bash\n# 按官方快速入门完成配套镜像与容器准备后，在该容器内执行。\n# 来源：https://github.com/Ascend/RAGSDK/blob/master/docs/zh/03-quickstart.md\nset -e\ncd /workspace/example/parse_document\npython3 parse_document.py --file_path ./agent.md\n"
+              }
+            ],
+            "deviceSourceUrl": "https://github.com/Ascend/RAGSDK/blob/master/docs/zh/03-quickstart.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "状态工作流与评估交付",
+      "description": "把检索与工具连接为有边界的工作流，用数据集与运行轨迹完成验收。",
+      "lessons": [
+        {
+          "id": "3-1",
+          "title": "构建可恢复的状态工作流",
+          "description": "明确状态、节点、分支与停止条件，理解推理服务与智能体编排的职责分工。",
+          "durationSeconds": 1260,
+          "kind": "实践",
+          "knowledge": [
+            {
+              "title": "把对话过程建模为状态",
+              "columns": [
+                {
+                  "heading": "状态内容",
+                  "text": "状态记录当前问题、已获得证据、工具结果与执行阶段；只保留完成任务所需信息，避免无界累积整段历史。"
+                },
+                {
+                  "heading": "更新规则",
+                  "text": "节点读入状态并输出明确更新，记录哪些字段覆盖、哪些追加，才能追踪结果来源并避免旧状态污染新任务。"
+                },
+                {
+                  "heading": "实践产出",
+                  "text": "为课程学习助手设计状态表，区分用户输入、检索证据和工具结果，标注每个字段由哪个节点产生。"
+                }
+              ],
+              "table": [
+                [
+                  "状态字段",
+                  "产生节点",
+                  "使用目的"
+                ],
+                [
+                  "当前问题",
+                  "输入处理",
+                  "确定本轮目标"
+                ],
+                [
+                  "证据集合",
+                  "知识检索",
+                  "支持回答与引用"
+                ],
+                [
+                  "工具结果",
+                  "业务查询",
+                  "反映真实执行状态"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "用户输入"
+                  },
+                  {
+                    "id": "2",
+                    "label": "状态建立"
+                  },
+                  {
+                    "id": "3",
+                    "label": "节点更新"
+                  },
+                  {
+                    "id": "4",
+                    "label": "结果追踪"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://docs.langchain.com/oss/python/langgraph/graph-api"
+              ],
+              "timeSeconds": 0,
+              "id": "3-1-k1"
+            },
+            {
+              "title": "明确路由、循环与停止条件",
+              "columns": [
+                {
+                  "heading": "路由设计",
+                  "text": "确定性的步骤用固定路径，只有确需动态选择的环节交给模型判断；每个分支都要有可解释的进入条件。"
+                },
+                {
+                  "heading": "循环约束",
+                  "text": "重试和多轮工具调用设置次数、时间与成本预算，证据不足或持续失败时转为澄清、停止或人工处理。"
+                },
+                {
+                  "heading": "课堂练习",
+                  "text": "画出检索、查询进度与直接回答三条路径，标出失败分支和停止节点，检查是否存在无法退出的循环。"
+                }
+              ],
+              "table": [
+                [
+                  "分支条件",
+                  "进入路径",
+                  "停止依据"
+                ],
+                [
+                  "需要知识证据",
+                  "检索后回答",
+                  "证据足够或明确不足"
+                ],
+                [
+                  "需要业务数据",
+                  "工具查询后回答",
+                  "取得结果或返回失败"
+                ],
+                [
+                  "条件缺失",
+                  "向用户澄清",
+                  "获得必要输入后继续"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "判断需求"
+                  },
+                  {
+                    "id": "2",
+                    "label": "检索或工具"
+                  },
+                  {
+                    "id": "3",
+                    "label": "检查结果"
+                  },
+                  {
+                    "id": "4",
+                    "label": "回答或澄清"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://docs.langchain.com/oss/python/langgraph/workflows-agents",
+                "https://docs.langchain.com/oss/python/langgraph/graph-api"
+              ],
+              "timeSeconds": 420,
+              "id": "3-1-k2"
+            },
+            {
+              "title": "理解昇腾推理与应用编排边界",
+              "columns": [
+                {
+                  "heading": "职责分工",
+                  "text": "昇腾推理服务负责模型生成能力，检索、权限、工具与状态由应用层组织；更换模型服务不等于自动获得完整智能体。"
+                },
+                {
+                  "heading": "接口约定",
+                  "text": "应用需要核对推理端支持的消息格式、流式响应与工具调用表达方式，不能假定所有服务接口行为完全相同。"
+                },
+                {
+                  "heading": "实践任务",
+                  "text": "绘制端到端链路，标出模型服务超时、检索无结果与工具失败分别由哪个组件处理，形成清晰的错误归属。"
+                }
+              ],
+              "table": [
+                [
+                  "组件",
+                  "主要职责",
+                  "独立验收"
+                ],
+                [
+                  "推理服务",
+                  "生成与模型请求处理",
+                  "协议质量与时延"
+                ],
+                [
+                  "应用编排",
+                  "状态路由与执行约束",
+                  "分支和停止行为"
+                ],
+                [
+                  "检索工具",
+                  "知识与业务数据获取",
+                  "正确性权限与错误语义"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "用户请求"
+                  },
+                  {
+                    "id": "2",
+                    "label": "应用编排"
+                  },
+                  {
+                    "id": "3",
+                    "label": "检索与工具"
+                  },
+                  {
+                    "id": "4",
+                    "label": "推理服务"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://www.hiascend.com/doc_center/source/zh/mindie/10RC2/mindieservice/servicedev/mindie_service0001.html",
+                "https://docs.langchain.com/oss/python/langchain/tools",
+                "https://docs.langchain.com/oss/python/langgraph/workflows-agents"
+              ],
+              "timeSeconds": 840,
+              "id": "3-1-k3"
+            }
+          ],
+          "practice": {
+            "exerciseTitle": "恢复状态工作流的下一步骤",
+            "sourceUrl": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+            "pathSourceUrl": "https://www.hiascend.com/edu/growth/details/d75ff158fb3046e087440a47745b40f1",
+            "tasks": [
+              "在 IDE 中阅读并修改 task.js，完成「恢复状态工作流的下一步骤」。",
+              "运行输入样例，比较实际输出与参考结果；再修改输入测试边界条件。",
+              "在配套 RAG SDK 容器内执行 ascend-ragsdk.sh 的官方文档解析样例，记录文档数量、输入和输出；工具工作流部分继续依照对应框架资料验证。"
+            ],
+            "input": {
+              "completed": [
+                "retrieve"
+              ],
+              "steps": [
+                "retrieve",
+                "answer",
+                "verify"
+              ]
+            },
+            "solution": "return {next:input.steps.find(s=>!input.completed.includes(s))||\"done\"};",
+            "starter": "// 恢复状态工作流的下一步骤\n// 返回计算结果；点击运行会在浏览器隔离环境中执行此函数。\nfunction solve(input) {\n  // TODO: 完成这里的处理逻辑\n  return null;\n}\n",
+            "runtime": "javascript-worker",
+            "evidence": [
+              "执行环境与版本",
+              "实际配置与输入",
+              "执行日志与结果",
+              "正确性检查结论"
+            ],
+            "deviceFiles": [
+              {
+                "name": "ascend-ragsdk.sh",
+                "content": "#!/usr/bin/env bash\n# 按官方快速入门完成配套镜像与容器准备后，在该容器内执行。\n# 来源：https://github.com/Ascend/RAGSDK/blob/master/docs/zh/03-quickstart.md\nset -e\ncd /workspace/example/parse_document\npython3 parse_document.py --file_path ./agent.md\n"
+              }
+            ],
+            "deviceSourceUrl": "https://github.com/Ascend/RAGSDK/blob/master/docs/zh/03-quickstart.md"
+          }
+        },
+        {
+          "id": "3-2",
+          "title": "建立评估集与交付检查",
+          "description": "以问题数据集、执行轨迹与质量成本指标验证智能体是否可靠完成任务。",
+          "durationSeconds": 1200,
+          "kind": "实践",
+          "knowledge": [
+            {
+              "title": "分层评价检索、回答与行动",
+              "columns": [
+                {
+                  "heading": "评价拆分",
+                  "text": "把正确证据是否召回、答案是否受证据支持、工具是否正确执行分别评价，端到端失败才能定位到具体环节。"
+                },
+                {
+                  "heading": "指标组合",
+                  "text": "除任务成功外观察引用完整性、失败处理、时延和调用成本，避免只追求回答流畅而忽视错误行动。"
+                },
+                {
+                  "heading": "实践产出",
+                  "text": "为知识问答、进度查询与无答案场景写评分表，每个维度明确可观察证据与不通过条件。"
+                }
+              ],
+              "table": [
+                [
+                  "层次",
+                  "评价问题",
+                  "证据"
+                ],
+                [
+                  "检索",
+                  "是否找到必要材料",
+                  "目标块与召回结果"
+                ],
+                [
+                  "回答",
+                  "是否有依据且完整",
+                  "结论引用对照"
+                ],
+                [
+                  "行动",
+                  "是否正确执行与反馈",
+                  "工具参数与真实返回"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "问题用例"
+                  },
+                  {
+                    "id": "2",
+                    "label": "检索评估"
+                  },
+                  {
+                    "id": "3",
+                    "label": "回答评估"
+                  },
+                  {
+                    "id": "4",
+                    "label": "行动评估"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://docs.langchain.com/langsmith/evaluation"
+              ],
+              "timeSeconds": 0,
+              "id": "3-2-k1"
+            },
+            {
+              "title": "把失败轨迹转成回归用例",
+              "columns": [
+                {
+                  "heading": "轨迹价值",
+                  "text": "一次运行记录应能还原路由、检索候选、模型响应和工具结果，排查时根据真实返回定位失误而非猜测原因。"
+                },
+                {
+                  "heading": "回归构建",
+                  "text": "将典型失败脱敏后纳入固定数据集，修改提示、工具或流程后重新执行，观察问题是否修复及其他场景是否退化。"
+                },
+                {
+                  "heading": "课堂练习",
+                  "text": "从引用错误与重复工具调用两种失败出发，写预期行为、复现输入和通过标准，形成持续回归条目。"
+                }
+              ],
+              "table": [
+                [
+                  "失败类型",
+                  "需要轨迹",
+                  "回归标准"
+                ],
+                [
+                  "引用不支持结论",
+                  "检索块与答案引用",
+                  "关键结论有直接证据"
+                ],
+                [
+                  "工具参数错误",
+                  "调用参数与校验结果",
+                  "输入符合契约约束"
+                ],
+                [
+                  "循环无法退出",
+                  "节点顺序与调用次数",
+                  "在预算内合理停止"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "失败轨迹"
+                  },
+                  {
+                    "id": "2",
+                    "label": "原因归类"
+                  },
+                  {
+                    "id": "3",
+                    "label": "固定用例"
+                  },
+                  {
+                    "id": "4",
+                    "label": "重复验证"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://docs.langchain.com/langsmith/evaluation",
+                "https://docs.langchain.com/oss/python/langgraph/workflows-agents"
+              ],
+              "timeSeconds": 400,
+              "id": "3-2-k2"
+            },
+            {
+              "title": "交付应用边界与验收证据",
+              "columns": [
+                {
+                  "heading": "交付内容",
+                  "text": "说明知识范围、模型服务、工具权限、状态策略与失败处理，再附用例和结果，便于接手者理解能力与限制。"
+                },
+                {
+                  "heading": "发布依据",
+                  "text": "离线评估用于比较候选方案，上线后仍需观察真实请求中的质量与故障；学习讲义不替代实际运行验收。"
+                },
+                {
+                  "heading": "结业任务",
+                  "text": "提交架构图、工具契约与评估表，标清哪些已验证、哪些待接入；示意流程与真实执行结果分开标注。"
+                }
+              ],
+              "table": [
+                [
+                  "材料",
+                  "交付重点",
+                  "验收目的"
+                ],
+                [
+                  "架构与边界",
+                  "知识模型工具职责",
+                  "确认系统能力范围"
+                ],
+                [
+                  "契约与策略",
+                  "权限状态和停止规则",
+                  "检查可控执行"
+                ],
+                [
+                  "评估记录",
+                  "用例轨迹与评分",
+                  "复核质量和稳定性"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "能力说明"
+                  },
+                  {
+                    "id": "2",
+                    "label": "执行契约"
+                  },
+                  {
+                    "id": "3",
+                    "label": "评估证据"
+                  },
+                  {
+                    "id": "4",
+                    "label": "验收交付"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://docs.langchain.com/langsmith/evaluation",
+                "https://docs.langchain.com/oss/python/langgraph/graph-api",
+                "https://docs.langchain.com/oss/python/langchain/tools"
+              ],
+              "timeSeconds": 800,
+              "id": "3-2-k3"
+            }
+          ],
+          "practice": {
+            "exerciseTitle": "计算评估用例通过率",
+            "sourceUrl": "https://docs.langchain.com/langsmith/evaluation",
+            "pathSourceUrl": "https://www.hiascend.com/edu/growth/details/d75ff158fb3046e087440a47745b40f1",
+            "tasks": [
+              "在 IDE 中阅读并修改 task.js，完成「计算评估用例通过率」。",
+              "运行输入样例，比较实际输出与参考结果；再修改输入测试边界条件。",
+              "在配套 RAG SDK 容器内执行 ascend-ragsdk.sh 的官方文档解析样例，记录文档数量、输入和输出；工具工作流部分继续依照对应框架资料验证。"
+            ],
+            "input": {
+              "cases": [
+                {
+                  "passed": true
+                },
+                {
+                  "passed": false
+                },
+                {
+                  "passed": true
+                }
+              ]
+            },
+            "solution": "const passed=input.cases.filter(c=>c.passed).length;return {total:input.cases.length,passed,rate:passed/input.cases.length};",
+            "starter": "// 计算评估用例通过率\n// 返回计算结果；点击运行会在浏览器隔离环境中执行此函数。\nfunction solve(input) {\n  // TODO: 完成这里的处理逻辑\n  return null;\n}\n",
+            "runtime": "javascript-worker",
+            "evidence": [
+              "执行环境与版本",
+              "实际配置与输入",
+              "执行日志与结果",
+              "正确性检查结论"
+            ],
+            "deviceFiles": [
+              {
+                "name": "ascend-ragsdk.sh",
+                "content": "#!/usr/bin/env bash\n# 按官方快速入门完成配套镜像与容器准备后，在该容器内执行。\n# 来源：https://github.com/Ascend/RAGSDK/blob/master/docs/zh/03-quickstart.md\nset -e\ncd /workspace/example/parse_document\npython3 parse_document.py --file_path ./agent.md\n"
+              }
+            ],
+            "deviceSourceUrl": "https://github.com/Ascend/RAGSDK/blob/master/docs/zh/03-quickstart.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "certification",
+      "title": "官方微认证考试",
+      "description": "查看认证考核范围与报考要求，前往昇腾社区参加正式考试。",
+      "lessons": [
+        {
+          "id": "certification-1",
+          "title": "昇腾RAG SDK能力认证",
+          "description": "官方认证考试入口，考试、实名认证及证书由昇腾社区完成。",
+          "durationSeconds": 0,
+          "kind": "微认证",
+          "knowledge": [],
+          "assessment": {
+            "mode": "official",
+            "officialUrl": "https://www.hiascend.com/edu/certification/detail/5607b62292fa4b278213e71ba529ce6c",
+            "sourceUrl": "https://www.hiascend.com/edu/certification/detail/5607b62292fa4b278213e71ba529ce6c",
+            "scope": [
+              "RAG 技术原理与 RAG SDK 架构",
+              "RAG SDK 部署、依赖和应用接口",
+              "知识检索与上下文注入"
+            ],
+            "audience": "具备大模型推理与 RAG 基础的应用开发者",
+            "requirements": [
+              "使用电脑访问官方考试入口",
+              "按官方要求完成考试资格与实名认证",
+              "证书与通过状态以昇腾社区记录为准"
+            ],
+            "learningMinutes": 115,
+            "verifiedOn": "2026-12-04"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "service",
+      "url": "https://www.hiascend.com/doc_center/source/zh/mindie/10RC2/mindieservice/servicedev/mindie_service0001.html",
+      "title": "MindIE Service 开发指南"
+    },
+    {
+      "id": "rag",
+      "url": "https://docs.langchain.com/oss/python/deepagents/retrieval",
+      "title": "LangChain Retrieval"
+    },
+    {
+      "id": "tools",
+      "url": "https://docs.langchain.com/oss/python/langchain/tools",
+      "title": "LangChain Tools"
+    },
+    {
+      "id": "graph",
+      "url": "https://docs.langchain.com/oss/python/langgraph/workflows-agents",
+      "title": "LangGraph Workflows and agents"
+    },
+    {
+      "id": "state",
+      "url": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+      "title": "LangGraph Graph API"
+    },
+    {
+      "id": "eval",
+      "url": "https://docs.langchain.com/langsmith/evaluation",
+      "title": "LangSmith Evaluation"
+    },
+    {
+      "id": "official-certification",
+      "title": "昇腾RAG SDK能力认证官方认证页",
+      "url": "https://www.hiascend.com/edu/certification/detail/5607b62292fa4b278213e71ba529ce6c"
+    },
+    {
+      "id": "lecture-source-1",
+      "url": "https://github.com/Ascend/RAGSDK/blob/master/README.md",
+      "title": "Ascend RAG SDK功能与模块"
+    },
+    {
+      "id": "lecture-source-2",
+      "url": "https://github.com/Ascend/RAGSDK/blob/master/docs/zh/03-quickstart.md",
+      "title": "RAG SDK官方快速入门"
+    }
+  ]
+}

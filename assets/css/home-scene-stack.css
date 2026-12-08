@@ -1,0 +1,19 @@
+/* Cards retain their original order around the selected, expanded course. */
+#scenes .scene-stack{--stack-peek:6.433333%;display:grid;grid-template-columns:calc(var(--stack-before)*var(--stack-peek)) minmax(0,1fr) calc(var(--stack-after)*var(--stack-peek));gap:0;overflow:visible;background:transparent;isolation:isolate;min-height:0}
+#scenes .scene-expanded{position:relative;z-index:10;display:grid;grid-template-columns:minmax(0,29fr) minmax(0,71fr);min-width:0;background:#f4fafc;border-radius:12px;box-shadow:0 10px 28px #243a5410,0 1px 4px #243a5408;overflow:hidden;outline:none;animation:scene-card-open .22s ease-out}
+#scenes .scene-expanded:focus-visible{outline:2px solid #7d9ff4;outline-offset:3px}
+#scenes .scene-stack>.scene-deck{position:relative;z-index:1;display:flex;align-items:stretch;min-width:0;min-height:0;height:auto;grid-column:auto;width:100%;overflow:visible;background:transparent}
+#scenes .scene-stack>.scene-deck[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+#scenes .scene-stack>.scene-deck>.scene-slide{flex:1;min-width:0;width:0;min-height:0;height:auto;transform:scaleY(calc(1 - var(--stack-depth)*.025));border:1px solid #e8eaf2;box-shadow:0 5px 14px #26365313;transition:filter .18s,transform .18s;overflow:hidden}
+#scenes .scene-deck-before>.scene-slide{border-radius:12px 0 0 12px;transform-origin:right center}
+#scenes .scene-deck-after>.scene-slide{border-radius:0 12px 12px 0;transform-origin:left center}
+#scenes .scene-stack>.scene-deck>.scene-slide:hover{filter:brightness(.985);transform:scaleY(.99)}
+#scenes .scene-deck-before{filter:drop-shadow(5px 0 5px #2636530b)}
+#scenes .scene-deck-before>.scene-slide .idx{left:2px}
+#scenes .scene-slide[data-slide="0"],#scenes .scene-slide[data-slide="1"]{background-image:url('../images/home-scenes/path-cover-1.png')}
+#scenes .scene-slide[data-slide="2"]{background-image:url('../images/home-scenes/path-cover-2.png')}
+#scenes .scene-slide[data-slide="3"]{background-image:url('../images/home-scenes/path-cover-3.png')}
+@keyframes scene-card-open{from{opacity:.7;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1050px){#scenes .scene-stack{--stack-peek:38px}#scenes .scene-expanded{grid-template-columns:28% minmax(0,1fr)}#scenes .scene-stack>.scene-deck>.scene-slide{height:auto;min-height:0;background-size:auto 100%!important;background-position:center!important}}
+@media(max-width:700px){#scenes .scene-stack{--stack-peek:22px}#scenes .scene-expanded{grid-template-columns:minmax(0,1fr)}#scenes .scene-stack>.scene-deck>.scene-slide .idx{font-size:10px;line-height:20px;padding:0 2px;left:0}#scenes .scene-expanded .scene-body{padding:20px 12px}#scenes .scene-expanded .scene-metrics{gap:8px}#scenes .scene-expanded .scene-title h3{padding-right:0}#scenes .scene-expanded .scene-detail{top:17px;right:12px}#scenes .scene-expanded .scene-eyebrow{padding-right:70px;white-space:normal}}
+@media(prefers-reduced-motion:reduce){#scenes .scene-expanded{animation:none}#scenes .scene-stack>.scene-deck>.scene-slide{transition:none}}

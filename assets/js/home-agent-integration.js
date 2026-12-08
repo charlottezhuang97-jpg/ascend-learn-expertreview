@@ -2,7 +2,15 @@
 (() => {
   const frame=document.getElementById('homeAgentFrame'),rail=document.getElementById('homeAgentRail'),panel=document.getElementById('homeAssistantWindow');
   if(!frame||!rail||!panel)return;
+  const trigger=document.getElementById('homeAssistantTrigger');
+  const closeButton=panel.querySelector('[data-ha-close]');
+  const floating=window.AscendFloatingWindow?.mount(panel,panel.querySelector('.ha-drag-handle'));
   function command(command,index){frame.contentWindow.postMessage({kind:'ascend-agent-command',command,index},location.origin)}
+  function setOpen(open){panel.hidden=!open;trigger?.setAttribute('aria-expanded',String(open));if(open){floating?.clamp();panel.focus({preventScroll:true})}else trigger?.focus({preventScroll:true})}
+  trigger?.addEventListener('click',()=>setOpen(panel.hidden));
+  closeButton?.addEventListener('click',()=>setOpen(false));
+  panel.querySelectorAll('[data-ha-section]').forEach(button=>button.addEventListener('click',()=>command(button.dataset.haSection==='homeAssistantPlan'?'plan':'ability')));
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){event.preventDefault();setOpen(false)}});
   frame.addEventListener('load',()=>command('sync'));
   addEventListener('message',event=>{
     if(event.source!==frame.contentWindow||event.origin!==location.origin)return;
@@ -20,4 +28,5 @@
       button.append(img,dot);button.addEventListener('click',()=>command('resume',a.index));rail.append(button);
     }
   });
+  if(['assistant','companion'].some(key=>new URLSearchParams(location.search).get(key)==='open')){window.AscendCompanion?.close?.();setOpen(true);}
 })();

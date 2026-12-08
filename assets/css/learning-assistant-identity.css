@@ -1,0 +1,4 @@
+/* Shared learning-assistant mark, redrawn from 学习视觉 / 默认态. */
+body .uac-header .uac-logo,body .iv-logo,body .path-navigation .icon-assistant,body .uac-fab{background:url('../images/assistant-reference-orb.svg') center/contain no-repeat!important;border:0!important;box-shadow:none!important}
+body .uac-header .uac-logo>svg,body .uac-header .uac-logo>img,body .uac-fab>svg{visibility:hidden}
+body .path-navigation .icon-assistant{background-size:contain!important}

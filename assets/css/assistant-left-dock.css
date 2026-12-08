@@ -8,15 +8,15 @@
   body.reference-immersive.assistant-left-docked:is([data-fixed-view=video],[data-fixed-view=board],[data-fixed-view=ide]) .uac-panel:not([hidden]) {
     left:8px!important;
     right:auto!important;
-    top:32px!important;
-    bottom:32px!important;
+    top:72px!important;
+    bottom:16px!important;
     width:calc(var(--iv-aside) - 20px)!important;
-    height:calc(100dvh - 64px)!important;
+    height:calc(100dvh - 88px)!important;
   }
   body.reference-immersive.assistant-left-docked[data-fixed-view=ide] .uac-panel:not([hidden]) {
-    top:56px!important;
-    bottom:8px!important;
-    height:calc(100dvh - 64px)!important;
+    top:72px!important;
+    bottom:16px!important;
+    height:calc(100dvh - 88px)!important;
   }
   body.reference-immersive.assistant-left-docked:is([data-fixed-view=video],[data-fixed-view=board],[data-fixed-view=ide]) .uac-panel.is-dragging {
     transition:none;
@@ -25,3 +25,18 @@
 @media (prefers-reduced-motion:reduce) {
   body.assistant-left-docked .iv-surface,body.assistant-left-docked .ex-surface{transition:none!important}
 }
+
+/* The viewport toolbar and movable learning workspace are separate frames. */
+.iv-fixed-topbar{position:fixed;z-index:230;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 24px;pointer-events:none;color:#191919;font:14px/22px IVHarmony,'PingFang SC',sans-serif}
+.iv-fixed-topbar>*{pointer-events:auto}
+.iv-fixed-topbar .iv-course-header{position:static!important;display:flex;flex:1;min-width:0;overflow:hidden;gap:12px}
+.iv-fixed-topbar .iv-course-back{flex:none}
+.iv-fixed-topbar .iv-course-name{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.iv-fixed-topbar .iv-part-title{position:static!important;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex-shrink:1}
+.iv-fixed-topbar .expert-canvas-controls,.iv-fixed-topbar>.iv-canvas-tools{position:static!important;display:flex;align-items:center;flex:none;gap:12px}
+.iv-fixed-topbar .iv-canvas-tools{position:static!important;flex:none}
+body.reference-immersive:is([data-fixed-view=video],[data-fixed-view=board],[data-fixed-view=ide]) .uac-panel:not([hidden]){top:72px!important;bottom:16px!important;height:calc(100dvh - 88px)!important}
+@media(max-width:600px){.iv-fixed-topbar{padding:0 12px;gap:12px}.iv-fixed-topbar .iv-course-header{gap:8px}.iv-fixed-topbar .iv-course-name{font-size:13px!important}.iv-fixed-topbar .iv-canvas-tools{gap:8px}.iv-fixed-topbar .iv-part-title{display:none!important}.iv-fixed-topbar .expert-canvas-controls{gap:6px}}
+/* One continuous dotted canvas under both movable panes and the fixed toolbar. */
+body.reference-immersive:is([data-fixed-view=video],[data-fixed-view=board]) .fixed1030-floor-learning{background-color:#fafafa;background-image:radial-gradient(#d0d0d0 1px,transparent 1px);background-size:26px 26px;background-position:-10px -8px}
+body.reference-immersive:is([data-fixed-view=video],[data-fixed-view=board]) .iv-surface{background:transparent}

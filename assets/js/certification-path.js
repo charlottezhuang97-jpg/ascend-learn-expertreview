@@ -1,5 +1,11 @@
 /* Certification path from the supplied Pixso frame 451:71447 (1920 × 2556). */
 (() => {
+  const navigation=document.querySelector('.path-navigation');
+  let navigationScheduled=false;
+  const updateNavigation=()=>{navigation.classList.toggle('is-glass',window.scrollY>64);navigationScheduled=false;};
+  window.addEventListener('scroll',()=>{if(!navigationScheduled){navigationScheduled=true;requestAnimationFrame(updateNavigation);}},{passive:true});
+  window.addEventListener('pageshow',updateNavigation);
+  updateNavigation();
   const canvas=document.getElementById('pathCanvas'),viewport=document.getElementById('pathViewport');
   const nodes=document.getElementById('pathNodes'),connections=document.getElementById('branchConnections');
   const dialog=document.getElementById('pathDialog'),dialogTitle=document.getElementById('pathDialogTitle'),dialogBody=document.getElementById('pathDialogBody');
@@ -23,48 +29,49 @@
   ];
   const courses=operatorTrack?operatorCourses:inferenceCourses;
   const certificationUrl=operatorTrack?'https://www.hiascend.com/edu/developer-certification/detail/92d0e017a21c4939af509ba985e635a5':'https://www.hiascend.com/edu/developer-certification/detail/583e838e9cfd4417b0c0f5e88eed6740';
+  // Demo estimates for planning; these are not official course or exam durations.
   const chapters=[
-    {title:'0.1 整体架构与关键技术',description:'VLLM与vLLM-ascend 的整体架构 · 推理引擎与昇腾执行层的协作'},
-    {title:'0.2 推理部署流程',description:'准备软件栈与模型权重 · 完成推理服务部署与调用'},
-    {title:'0.3 测试与迁移适配',description:'检查推理输出与精度 · 开展性能测试与模型适配'},
-    {title:'案例实践',description:'完成模型部署并验证推理结果',practice:true}
+    {title:'0.1 整体架构与关键技术',estimatedMinutes:20,description:'VLLM与vLLM-ascend 的整体架构 · 推理引擎与昇腾执行层的协作'},
+    {title:'0.2 推理部署流程',estimatedMinutes:25,description:'准备软件栈与模型权重 · 完成推理服务部署与调用'},
+    {title:'0.3 测试与迁移适配',estimatedMinutes:30,description:'检查推理输出与精度 · 开展性能测试与模型适配'},
+    {title:'案例实践',estimatedMinutes:40,description:'完成模型部署并验证推理结果',practice:true}
   ];
   const operatorChapters={
     'vector-intro':[
-      {title:'0.1 Ascend C编程基础',description:'认识算子开发流程、Kernel 与 Tiling 的作用'},
-      {title:'0.2 简单Vector算子实现',description:'完成数据搬运、向量计算与结果写回'},
-      {title:'0.3 编译与功能验证',description:'编译算子并核对运行结果与精度'},
-      {title:'案例实践',description:'独立开发并验证一个简单Vector算子',practice:true}
+      {title:'0.1 Ascend C编程基础',estimatedMinutes:20,description:'认识算子开发流程、Kernel 与 Tiling 的作用'},
+      {title:'0.2 简单Vector算子实现',estimatedMinutes:25,description:'完成数据搬运、向量计算与结果写回'},
+      {title:'0.3 编译与功能验证',estimatedMinutes:30,description:'编译算子并核对运行结果与精度'},
+      {title:'案例实践',estimatedMinutes:40,description:'独立开发并验证一个简单Vector算子',practice:true}
     ],
     'vector-advanced':[
-      {title:'0.1 泛化Shape与Tiling',description:'分析不同输入形状并设计分块策略'},
-      {title:'0.2 泛化Vector算子实现',description:'处理多种Shape、数据类型与边界条件'},
-      {title:'0.3 调试与性能分析',description:'定位精度问题并优化向量计算效率'},
-      {title:'案例实践',description:'完成泛化Vector算子的开发与验证',practice:true}
+      {title:'0.1 泛化Shape与Tiling',estimatedMinutes:20,description:'分析不同输入形状并设计分块策略'},
+      {title:'0.2 泛化Vector算子实现',estimatedMinutes:25,description:'处理多种Shape、数据类型与边界条件'},
+      {title:'0.3 调试与性能分析',estimatedMinutes:30,description:'定位精度问题并优化向量计算效率'},
+      {title:'案例实践',estimatedMinutes:40,description:'完成泛化Vector算子的开发与验证',practice:true}
     ],
     'cube-advanced':[
-      {title:'0.1 Cube矩阵计算基础',description:'理解矩阵计算单元与数据布局'},
-      {title:'0.2 Cube算子实现',description:'设计矩阵分块、数据搬运与计算流程'},
-      {title:'0.3 性能优化与验证',description:'分析计算瓶颈并核对算子输出'},
-      {title:'案例实践',description:'开发并验证一个Cube算子',practice:true}
+      {title:'0.1 Cube矩阵计算基础',estimatedMinutes:20,description:'理解矩阵计算单元与数据布局'},
+      {title:'0.2 Cube算子实现',estimatedMinutes:25,description:'设计矩阵分块、数据搬运与计算流程'},
+      {title:'0.3 性能优化与验证',estimatedMinutes:30,description:'分析计算瓶颈并核对算子输出'},
+      {title:'案例实践',estimatedMinutes:40,description:'开发并验证一个Cube算子',practice:true}
     ]
   };
   const operatorExamChapters={
     'theory-left':[
-      {title:'0.1 昇腾硬件与AI Core架构',description:'梳理计算单元、存储层级与数据搬运路径'},
-      {title:'0.2 Ascend C编程模型',description:'复习Kernel、Tiling与并行任务划分'},
-      {title:'0.3 算子开发流程',description:'串联设计、实现、编译与功能验证'}
+      {title:'0.1 昇腾硬件与AI Core架构',estimatedMinutes:20,description:'梳理计算单元、存储层级与数据搬运路径'},
+      {title:'0.2 Ascend C编程模型',estimatedMinutes:25,description:'复习Kernel、Tiling与并行任务划分'},
+      {title:'0.3 算子开发流程',estimatedMinutes:30,description:'串联设计、实现、编译与功能验证'}
     ],
     'theory-right':[
-      {title:'0.1 Vector与Cube计算',description:'对比向量计算和矩阵计算的适用场景'},
-      {title:'0.2 同步与精度排查',description:'理解流水同步及常见精度问题'},
-      {title:'0.3 性能调优方法',description:'回顾Tiling、访存与计算瓶颈定位'}
+      {title:'0.1 Vector与Cube计算',estimatedMinutes:20,description:'对比向量计算和矩阵计算的适用场景'},
+      {title:'0.2 同步与精度排查',estimatedMinutes:25,description:'理解流水同步及常见精度问题'},
+      {title:'0.3 性能调优方法',estimatedMinutes:30,description:'回顾Tiling、访存与计算瓶颈定位'}
     ],
     'programming-left':[
-      {title:'上机环境检查',description:'确认工具链、算子工程和测试环境就绪'}
+      {title:'上机环境检查',estimatedMinutes:20,description:'确认工具链、算子工程和测试环境就绪'}
     ],
     'programming-right':[
-      {title:'实操作业清单',description:'按需求完成编码、运行和结果验证'}
+      {title:'实操作业清单',estimatedMinutes:40,description:'按需求完成编码、运行和结果验证'}
     ]
   };
   const chaptersFor=(courseId,side)=>operatorTrack?(operatorExamChapters[`${courseId}-${side}`]||operatorChapters[courseId]||operatorChapters['vector-intro']):chapters;
@@ -87,7 +94,7 @@
   function branches(side,y,indices,courseId){
     return `<div class="path-branches ${side}" style="--branch-offset:${y}px">${indices.map(index=>{
       const item=chaptersFor(courseId,side)[index];
-      return `<button type="button" class="path-chapter ${item.practice?'practice':''}" data-chapter="${index}" data-course="${courseId}" data-side="${side}" aria-label="${esc(item.title)}：${esc(item.description)}"><span class="path-chapter-heading">${icon(item.practice?'code':'play')}<strong>${item.title}</strong>${icon('chevron')}</span><p>${item.description}</p></button>`;
+      return `<button type="button" class="path-chapter ${item.practice?'practice':''}" data-chapter="${index}" data-course="${courseId}" data-side="${side}" aria-label="${esc(item.title)}：预计 ${item.estimatedMinutes} 分钟（演示），${esc(item.description)}"><span class="path-chapter-heading">${icon(item.practice?'code':'play')}<strong>${item.title}</strong>${icon('chevron')}</span><p title="预计 ${item.estimatedMinutes} 分钟（演示）｜${esc(item.description)}"><span class="path-chapter-duration"><img src="assets/images/path-clock.svg" alt="" aria-hidden="true">${item.estimatedMinutes}min</span><span class="path-chapter-divider" aria-hidden="true">｜</span><span class="path-chapter-description">${esc(item.description)}</span></p></button>`;
     }).join('')}</div>`;
   }
   function branchLines(side,groupY,indices,centerY){
@@ -108,7 +115,7 @@
     }).join('');
     lines+=branchLines('left',1464,[0,1,2],1580)+branchLines('right',1504,[1,2],1580);
     lines+=branchLines('left',1919,[0],1954)+branchLines('right',1919,[0],1954);
-    nodes.innerHTML=courseRows+`<section class="path-row" data-kind="theory" data-phase="理论考试" style="--row-y:1525px" aria-label="理论考试"><article class="path-node path-exam node-theory"><div class="path-node-label">${icon('theory')}<h3>理论考试</h3></div><div class="path-node-meta"><span>时长：20mins</span><button type="button" data-exam="theory">查看考试</button></div></article>${branches('left',-61,[0,1,2],'theory')}${branches('right',-21,[1,2],'theory')}</section><section class="path-row" data-kind="programming" data-phase="编程考试" style="--row-y:1899px" aria-label="编程考试"><article class="path-node path-exam node-programming"><div class="path-node-label">${icon('programming')}<h3>编程考试</h3></div><div class="path-node-meta"><span>时长：20mins</span><button type="button" data-exam="programming">预约链接</button></div></article>${branches('left',20,[0],'programming')}${branches('right',20,[0],'programming')}</section><section class="path-row" data-kind="certificate" style="--row-y:2107px" aria-label="认证证书"><article class="path-node path-exam node-certificate"><div class="path-node-label">${icon('certificate')}<h3>${esc(pathTitle)}</h3></div><div class="path-node-meta"><span>时长：20mins</span><button type="button" data-exam="certificate">查看证书</button></div></article></section>`;
+    nodes.innerHTML=courseRows+`<section class="path-row" data-kind="theory" data-phase="理论考试" style="--row-y:1525px" aria-label="理论考试"><article class="path-node path-exam node-theory"><div class="path-node-label">${icon('theory')}<h3>理论考试</h3></div><div class="path-node-meta"><span>时长：20mins</span><button type="button" data-exam="theory">预约考试</button></div></article>${branches('left',-61,[0,1,2],'theory')}${branches('right',-21,[1,2],'theory')}</section><section class="path-row" data-kind="programming" data-phase="编程考试" style="--row-y:1899px" aria-label="编程考试"><article class="path-node path-exam node-programming"><div class="path-node-label">${icon('programming')}<h3>编程考试</h3></div><div class="path-node-meta"><span>时长：20mins</span><button type="button" data-exam="programming">预约考试</button></div></article>${branches('left',20,[0],'programming')}${branches('right',20,[0],'programming')}</section><section class="path-row" data-kind="certificate" style="--row-y:2107px" aria-label="认证证书"><article class="path-node path-exam node-certificate"><div class="path-node-label">${icon('certificate')}<h3>${esc(pathTitle)}</h3></div><div class="path-node-meta"><span>时长：20mins</span><button type="button" data-exam="certificate">查看证书</button></div></article></section>`;
     connections.innerHTML=lines;
   }
   function updatePlanButton(){
@@ -152,7 +159,7 @@
     } else if(chapterButton){
       const chapter=chaptersFor(chapterButton.dataset.course,chapterButton.dataset.side)[Number(chapterButton.dataset.chapter)];
       const course=courses.find(item=>item.id===chapterButton.dataset.course);
-      showDialog(chapter.title,`<p>${chapter.description}</p><p>${operatorTrack?'在算子开发学习环境中完成实现与验证。':chapter.practice?'在推理学习环境中完成部署，并核对输出。':'从推理课程中查看相关讲解和实践资料。'}</p><div class="path-dialog-actions"><a class="primary" href="${course?.url||certificationUrl}">查看相关课程</a></div>`);
+      showDialog(chapter.title,`<p>预计学习 ${chapter.estimatedMinutes}min（演示估算，非官方时长）</p><p>${chapter.description}</p><p>${operatorTrack?'在算子开发学习环境中完成实现与验证。':chapter.practice?'在推理学习环境中完成部署，并核对输出。':'从推理课程中查看相关讲解和实践资料。'}</p><div class="path-dialog-actions"><a class="primary" href="${course?.url||certificationUrl}">查看相关课程</a></div>`);
     } else if(examButton){
       const key=examButton.dataset.exam;
       const title=key==='certificate'?pathTitle:key==='theory'?'理论考试':'编程考试';

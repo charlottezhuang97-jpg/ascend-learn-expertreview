@@ -8,7 +8,7 @@
   remote.className = 'emotion-remote';
   remote.setAttribute('aria-label', '学习陪伴情境演示');
   remote.innerHTML = `<button type="button" class="emotion-remote-toggle" aria-expanded="false" aria-controls="emotionRemoteOptions" title="打开情境遥控器"><span class="emotion-remote-icon" aria-hidden="true">▦</span><span class="emotion-remote-caption">情境演示</span><span aria-hidden="true">⌄</span></button><div id="emotionRemoteOptions" class="emotion-remote-options" hidden><p>选择一个学习情境</p><button type="button" data-emotion-scene="question"><b>02</b><span>提出问题，获得下一步</span></button><button type="button" data-emotion-scene="stuck"><b>03</b><span>停留较久，轻声询问</span></button><button type="button" data-emotion-scene="pause"><b>04</b><span>视频暂停，回顾刚才一段</span></button><button type="button" data-emotion-scene="reset" class="emotion-remote-reset">返回普通学习状态</button></div>`;
-  document.body.append(remote);
+  // 情境演示入口按设计移除；播放按钮仍直接触发暂停回顾提示。
 
   const nudge = document.createElement('aside');
   nudge.className = 'emotion-nudge';
@@ -17,6 +17,7 @@
   nudge.setAttribute('aria-live', 'polite');
   surface.append(nudge);
   const assistantIcon = '<span class="emotion-assistant-icon iv-source iv-logo" aria-hidden="true"></span>';
+  let pausePromptPending = false;
 
   const toggle = remote.querySelector('.emotion-remote-toggle');
   const options = remote.querySelector('.emotion-remote-options');
@@ -40,6 +41,7 @@
     setSelected(scene);
     nudge.hidden = true;
     surface.dataset.emotionScene = scene;
+    pausePromptPending = scene === 'pause';
     if (scene === 'question') {
       locate('08:24');
       companion.beginIsolatedTool('为什么检查运行环境时要先初始化 ACL？', '<p>先初始化 ACL，运行时才能正确识别设备。接着调用设备检查代码，确认当前环境能看到 NPU。</p><p class="emotion-related">关联讲解 · 08:24 检查运行环境</p><button type="button" class="emotion-chat-action" data-emotion-action="seek">看 08:24 的讲解 →</button>');
@@ -49,7 +51,7 @@
     } else if (scene === 'pause') {
       locate('05:05');
       nudge.innerHTML = `<span class="emotion-nudge-source">${assistantIcon}学习助手 · 视频已暂停</span><p>要我帮你回顾刚才这一段吗？</p><small>05:05 · 同步局部梯度</small><div class="emotion-nudge-actions"><button type="button" data-emotion-action="review">回顾一下</button><button type="button" data-emotion-action="dismiss">继续观看</button><label><input type="checkbox" data-emotion-suppress>不再提示</label></div>`;
-      nudge.hidden = localStorage.getItem('ascend-pause-nudge-disabled') === '1';
+      nudge.hidden = true;
     } else {
       delete surface.dataset.emotionScene;
     }
@@ -59,6 +61,13 @@
       setTimeout(() => { if (surface.dataset.emotionScene === scene) companion.close(); }, 250);
     }
   };
+  const onVideoPlay = () => {
+    if (surface.dataset.emotionScene !== 'pause') show('pause');
+    pausePromptPending = false;
+    nudge.hidden = localStorage.getItem('ascend-pause-nudge-disabled') === '1';
+  };
+  document.getElementById('teacherPlay')?.addEventListener('click', onVideoPlay);
+  document.addEventListener('learning:video-play', onVideoPlay);
   toggle.addEventListener('click', event => { event.stopPropagation(); setExpanded(options.hidden); });
   remote.addEventListener('click', event => {
     event.stopPropagation();

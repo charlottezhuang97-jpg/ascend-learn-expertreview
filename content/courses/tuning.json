@@ -1,0 +1,1619 @@
+{
+  "courseKey": "tuning",
+  "title": "昇腾性能调优实战",
+  "summary": "建立可复现基线，学习性能数据采集、时间线判读、内存与通信瓶颈定位，并用受控实验验证优化假设。 本课程为学习讲义与流程示意，未代表已执行的部署或性能实验；环境、模型支持范围与参数须以匹配版本官方文档为准。",
+  "modules": [
+    {
+      "id": "1",
+      "title": "性能基线与采集设计",
+      "description": "先定义可比较的任务和统计口径，再选择合适的采集范围。",
+      "lessons": [
+        {
+          "id": "1-1",
+          "title": "定义任务基线与性能目标",
+          "description": "理解调优先明确任务与验收指标，掌握控制变量后再比较优化收益。",
+          "durationSeconds": 1080,
+          "kind": "课程",
+          "knowledge": [
+            {
+              "title": "调优先明确任务与验收指标",
+              "columns": [
+                {
+                  "heading": "任务定义",
+                  "text": "固定模型、输入形状、批量大小和数据类型，使基线代表明确的工作负载。"
+                },
+                {
+                  "heading": "优化目标",
+                  "text": "吞吐、时延与内存是不同目标，应预先确定主指标及不可牺牲的约束。"
+                },
+                {
+                  "heading": "正确性约束",
+                  "text": "记录输出或任务指标的验证方法，性能变化必须与正确性结果一起解释。"
+                }
+              ],
+              "table": [
+                [
+                  "对象",
+                  "机制 / 设置",
+                  "检查点"
+                ],
+                [
+                  "任务",
+                  "模型输入及批次",
+                  "固定设置"
+                ],
+                [
+                  "目标",
+                  "吞吐时延或内存",
+                  "验收指标"
+                ],
+                [
+                  "正确性",
+                  "输出与任务效果",
+                  "比较方法"
+                ]
+              ],
+              "diagram": {
+                "type": "comparison",
+                "nodes": [
+                  {
+                    "id": "n0",
+                    "label": "工作负载"
+                  },
+                  {
+                    "id": "n1",
+                    "label": "主指标"
+                  },
+                  {
+                    "id": "n2",
+                    "label": "正确性约束"
+                  }
+                ],
+                "edges": []
+              },
+              "caption": "调优先明确任务与验收指标示意",
+              "id": "1-1-k1",
+              "timeSeconds": 0,
+              "sources": [
+                "https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/910beta2/devaids/Profiling/atlasprofiling_16_0011.html",
+                "https://www.mindspore.cn/mindstudio/docs/zh-CN/stable/feature/performance.html"
+              ]
+            },
+            {
+              "title": "预热与稳态统计分开记录",
+              "columns": [
+                {
+                  "heading": "预热目的",
+                  "text": "首次编译、模型加载及缓存建立可能影响耗时，应与稳定执行阶段分别统计。"
+                },
+                {
+                  "heading": "统计区间",
+                  "text": "选择多个可比步骤或请求，记录统计范围及样本量，不用单次最快值代表性能。"
+                },
+                {
+                  "heading": "重复实验",
+                  "text": "同样的任务与采集口径下重复测量，判断波动是否足以解释看到的差异。"
+                }
+              ],
+              "table": [
+                [
+                  "对象",
+                  "机制 / 设置",
+                  "检查点"
+                ],
+                [
+                  "初始化",
+                  "编译及加载",
+                  "单独记录"
+                ],
+                [
+                  "稳态",
+                  "多个步骤或请求",
+                  "统计范围"
+                ],
+                [
+                  "重复",
+                  "相同实验口径",
+                  "结果波动"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "n0",
+                    "label": "初始化"
+                  },
+                  {
+                    "id": "n1",
+                    "label": "预热"
+                  },
+                  {
+                    "id": "n2",
+                    "label": "稳态窗口"
+                  },
+                  {
+                    "id": "n3",
+                    "label": "重复测量"
+                  }
+                ]
+              },
+              "caption": "预热与稳态统计分开记录示意",
+              "id": "1-1-k2",
+              "timeSeconds": 360,
+              "sources": [
+                "https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/910beta2/devaids/Profiling/atlasprofiling_16_0011.html",
+                "https://www.mindspore.cn/mindstudio/docs/zh-CN/stable/feature/performance.html"
+              ]
+            },
+            {
+              "title": "控制变量后再比较优化收益",
+              "columns": [
+                {
+                  "heading": "环境一致",
+                  "text": "记录芯片、设备数、框架与运行时版本，确认同一次对照使用相同环境条件。"
+                },
+                {
+                  "heading": "一次变更",
+                  "text": "仅改变可解释的因素，保留基线和候选的最终配置，避免多项变化混在一起。"
+                },
+                {
+                  "heading": "结果归因",
+                  "text": "将端到端指标、热点和等待变化联系起来，说明优化如何影响关键路径。"
+                }
+              ],
+              "table": [
+                [
+                  "对象",
+                  "机制 / 设置",
+                  "检查点"
+                ],
+                [
+                  "环境",
+                  "硬件与软件",
+                  "保持一致"
+                ],
+                [
+                  "变更",
+                  "一次一个因素",
+                  "配置可追踪"
+                ],
+                [
+                  "归因",
+                  "指标与时间线",
+                  "关键路径"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "n0",
+                    "label": "基线配置"
+                  },
+                  {
+                    "id": "n1",
+                    "label": "单项修改"
+                  },
+                  {
+                    "id": "n2",
+                    "label": "重新测量"
+                  },
+                  {
+                    "id": "n3",
+                    "label": "收益归因"
+                  }
+                ]
+              },
+              "caption": "控制变量后再比较优化收益示意",
+              "id": "1-1-k3",
+              "timeSeconds": 720,
+              "sources": [
+                "https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/910beta2/devaids/Profiling/atlasprofiling_16_0011.html",
+                "https://www.mindspore.cn/mindstudio/docs/zh-CN/stable/feature/performance.html"
+              ]
+            }
+          ],
+          "contentBasis": "依据所列官方资料整理的教学课件，非原视频逐字转录。"
+        },
+        {
+          "id": "1-2",
+          "title": "设计Profiling采集范围",
+          "description": "选择框架接口或命令行工具，控制采集开销并检查结果完整性。",
+          "durationSeconds": 1140,
+          "kind": "实践",
+          "knowledge": [
+            {
+              "title": "选择采集入口与粒度",
+              "columns": [
+                {
+                  "heading": "工具选择",
+                  "text": "框架Profiler便于关联训练步骤，命令行采集便于覆盖应用执行；选择取决于当前任务与框架支持情况。"
+                },
+                {
+                  "heading": "由粗到细",
+                  "text": "先采少量代表性迭代定位可疑区间，再对局部加深采集，避免一开始收集大量无关数据增加分析成本。"
+                },
+                {
+                  "heading": "实践产出",
+                  "text": "提交采集计划，列出工具入口、采集阶段和需要回答的问题；具体开关查本机对应版本文档。"
+                }
+              ],
+              "table": [
+                [
+                  "入口",
+                  "适用观察",
+                  "注意点"
+                ],
+                [
+                  "框架接口",
+                  "模型步骤与上层调用",
+                  "确认框架支持与版本"
+                ],
+                [
+                  "命令行采集",
+                  "应用级设备执行",
+                  "确认采集参数含义"
+                ],
+                [
+                  "局部深采",
+                  "可疑算子与指标",
+                  "评估额外采集开销"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "定位问题"
+                  },
+                  {
+                    "id": "2",
+                    "label": "选择入口"
+                  },
+                  {
+                    "id": "3",
+                    "label": "限定区间"
+                  },
+                  {
+                    "id": "4",
+                    "label": "采集计划"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/910beta2/devaids/Profiling/atlasprofiling_16_0011.html",
+                "https://www.mindspore.cn/mindstudio/docs/zh-CN/stable/feature/performance.html"
+              ],
+              "timeSeconds": 0,
+              "id": "1-2-k1"
+            },
+            {
+              "title": "区分性能开销与真实耗时",
+              "columns": [
+                {
+                  "heading": "采集影响",
+                  "text": "性能采集可能增加运行开销，采集时长主要用于定位瓶颈；最终收益需在相同条件的非采集运行中复核。"
+                },
+                {
+                  "heading": "深度取舍",
+                  "text": "算子属性、硬件计数器和调用堆栈可提供更多线索，也可能扩大数据量，应围绕假设按需开启。"
+                },
+                {
+                  "heading": "实践任务",
+                  "text": "设计采集与非采集两组观察，说明哪些数据用于解释原因，哪些数据用于最终性能比较。"
+                }
+              ],
+              "table": [
+                [
+                  "观察类型",
+                  "主要用途",
+                  "结果解释"
+                ],
+                [
+                  "非采集运行",
+                  "验证真实耗时",
+                  "作为收益比较依据"
+                ],
+                [
+                  "基础采集",
+                  "定位阶段与热点",
+                  "注意采集扰动"
+                ],
+                [
+                  "深度采集",
+                  "验证局部瓶颈假设",
+                  "确认硬件与版本支持"
+                ]
+              ],
+              "diagram": {
+                "type": "comparison",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "基线运行"
+                  },
+                  {
+                    "id": "2",
+                    "label": "基础采集"
+                  },
+                  {
+                    "id": "3",
+                    "label": "按需深采"
+                  },
+                  {
+                    "id": "4",
+                    "label": "非采集复核"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/910beta2/devaids/Profiling/atlasprofiling_16_0011.html",
+                "https://www.hiascend.com/doc_center/source/zh/canncommercial/80RC3/devaids/opdev/optool/atlasopdev_16_0092.html"
+              ],
+              "timeSeconds": 380,
+              "id": "1-2-k2"
+            },
+            {
+              "title": "检查采集结果能否回答问题",
+              "columns": [
+                {
+                  "heading": "完整性核验",
+                  "text": "采集结束后检查进程是否正常完成、目标迭代是否覆盖以及结果是否成功解析，不能只看输出目录存在。"
+                },
+                {
+                  "heading": "可用性判断",
+                  "text": "时间线缺少目标设备或关键阶段时，先排查采集条件与支持范围，再讨论模型是否存在性能问题。"
+                },
+                {
+                  "heading": "课堂交付",
+                  "text": "整理采集清单，注明原始数据位置、解析方式与缺失项，保留失败记录方便他人复核采集过程。"
+                }
+              ],
+              "table": [
+                [
+                  "检查项",
+                  "预期状态",
+                  "异常线索"
+                ],
+                [
+                  "应用结束",
+                  "完成目标步骤",
+                  "崩溃或提前退出"
+                ],
+                [
+                  "范围覆盖",
+                  "包含目标迭代和设备",
+                  "采集窗口不匹配"
+                ],
+                [
+                  "解析结果",
+                  "存在可读统计与时间线",
+                  "解析失败或文件缺失"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "运行结束"
+                  },
+                  {
+                    "id": "2",
+                    "label": "范围核验"
+                  },
+                  {
+                    "id": "3",
+                    "label": "解析核验"
+                  },
+                  {
+                    "id": "4",
+                    "label": "数据可用"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/910beta2/devaids/Profiling/atlasprofiling_16_0011.html"
+              ],
+              "timeSeconds": 760,
+              "id": "1-2-k3"
+            }
+          ],
+          "practice": {
+            "exerciseTitle": "筛选稳态采样窗口",
+            "sourceUrl": "https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/910beta2/devaids/Profiling/atlasprofiling_16_0011.html",
+            "pathSourceUrl": "https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/910beta2/devaids/Profiling/atlasprofiling_16_0011.html",
+            "tasks": [
+              "在 IDE 中阅读并修改 task.js，完成「筛选稳态采样窗口」。",
+              "运行输入样例，比较实际输出与参考结果；再修改输入测试边界条件。",
+              "依据官方资料，在配套昇腾环境完成设备侧步骤，保留配置、日志与结果文件。"
+            ],
+            "input": {
+              "steps": [
+                {
+                  "id": 0,
+                  "ms": 300
+                },
+                {
+                  "id": 1,
+                  "ms": 120
+                },
+                {
+                  "id": 2,
+                  "ms": 100
+                }
+              ],
+              "warmup": 1
+            },
+            "solution": "const a=input.steps.slice(input.warmup);return {steps:a.map(s=>s.id),meanMs:a.reduce((s,x)=>s+x.ms,0)/a.length};",
+            "starter": "// 筛选稳态采样窗口\n// 返回计算结果；点击运行会在浏览器隔离环境中执行此函数。\nfunction solve(input) {\n  // TODO: 完成这里的处理逻辑\n  return null;\n}\n",
+            "runtime": "javascript-worker",
+            "evidence": [
+              "执行环境与版本",
+              "实际配置与输入",
+              "执行日志与结果",
+              "正确性检查结论"
+            ],
+            "deviceFiles": [
+              {
+                "name": "collect-profile.sh",
+                "content": "#!/usr/bin/env bash\n# 在配套CANN运行环境中配置实际应用，再采集真实性能数据。\nset -e\n: \"${PROFILE_APP:?请设置实际应用的可执行文件路径}\"\nmsprof --output=./profiling \"$PROFILE_APP\"\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "从时间线定位瓶颈",
+      "description": "把主机下发、设备计算与数据搬运放入同一执行链分析。",
+      "lessons": [
+        {
+          "id": "2-1",
+          "title": "判读主机与设备时间线",
+          "description": "理解时间线同时观察主机与设备，掌握从空闲区间追溯供给与依赖。",
+          "durationSeconds": 1080,
+          "kind": "课程",
+          "knowledge": [
+            {
+              "title": "时间线同时观察主机与设备",
+              "columns": [
+                {
+                  "heading": "主机侧",
+                  "text": "主机上的数据准备、框架调用和任务下发影响设备何时获得可执行工作。"
+                },
+                {
+                  "heading": "设备侧",
+                  "text": "设备时间线上展示计算、搬运和通信等任务，应先定位同一个训练步骤或请求。"
+                },
+                {
+                  "heading": "事件关联",
+                  "text": "结合工具提供的事件关联识别主机调用与设备任务，避免只按屏幕位置猜测关系。"
+                }
+              ],
+              "table": [
+                [
+                  "对象",
+                  "机制 / 设置",
+                  "检查点"
+                ],
+                [
+                  "主机",
+                  "准备和下发",
+                  "API耗时"
+                ],
+                [
+                  "设备",
+                  "计算搬运通信",
+                  "任务区间"
+                ],
+                [
+                  "关联",
+                  "同一执行过程",
+                  "事件对应"
+                ]
+              ],
+              "diagram": {
+                "type": "parallel",
+                "nodes": [
+                  {
+                    "id": "n0",
+                    "label": "主机调用"
+                  },
+                  {
+                    "id": "n1",
+                    "label": "设备任务"
+                  },
+                  {
+                    "id": "n2",
+                    "label": "关联时间线"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "n0",
+                    "to": "n1"
+                  },
+                  {
+                    "from": "n0",
+                    "to": "n2"
+                  }
+                ]
+              },
+              "caption": "时间线同时观察主机与设备示意",
+              "id": "2-1-k1",
+              "timeSeconds": 0,
+              "sources": [
+                "https://www.mindspore.cn/mindstudio/docs/zh-CN/stable/feature/performance.html",
+                "https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/910beta2/devaids/Profiling/atlasprofiling_16_0011.html"
+              ]
+            },
+            {
+              "title": "区分累计耗时与关键路径耗时",
+              "columns": [
+                {
+                  "heading": "累计统计",
+                  "text": "多个设备或任务的累计时间可能互相重叠，不能简单相加当成端到端时长。"
+                },
+                {
+                  "heading": "关键路径",
+                  "text": "限制完成时间的是依赖链上的执行与等待，应在时间线上识别真正阻塞后续的部分。"
+                },
+                {
+                  "heading": "热点筛选",
+                  "text": "算子累计耗时可帮助筛选候选，但还要核对调用次数、单次代价及所在上下文。"
+                }
+              ],
+              "table": [
+                [
+                  "对象",
+                  "机制 / 设置",
+                  "检查点"
+                ],
+                [
+                  "累计",
+                  "任务时间求和",
+                  "可能存在重叠"
+                ],
+                [
+                  "单次",
+                  "每次调用代价",
+                  "输入与次数"
+                ],
+                [
+                  "关键路径",
+                  "决定完成时刻",
+                  "依赖及等待"
+                ]
+              ],
+              "diagram": {
+                "type": "comparison",
+                "nodes": [
+                  {
+                    "id": "n0",
+                    "label": "累计统计"
+                  },
+                  {
+                    "id": "n1",
+                    "label": "重叠关系"
+                  },
+                  {
+                    "id": "n2",
+                    "label": "关键路径"
+                  }
+                ],
+                "edges": []
+              },
+              "caption": "区分累计耗时与关键路径耗时示意",
+              "id": "2-1-k2",
+              "timeSeconds": 360,
+              "sources": [
+                "https://www.mindspore.cn/mindstudio/docs/zh-CN/stable/feature/performance.html",
+                "https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/910beta2/devaids/Profiling/atlasprofiling_16_0011.html"
+              ]
+            },
+            {
+              "title": "从空闲区间追溯供给与依赖",
+              "columns": [
+                {
+                  "heading": "数据等待",
+                  "text": "设备空闲前若主机仍在读取或预处理数据，应先检查数据供给链路。"
+                },
+                {
+                  "heading": "下发等待",
+                  "text": "主机侧调用和任务提交间隙可能使设备没有工作，需结合框架及运行时事件分析。"
+                },
+                {
+                  "heading": "同步通信",
+                  "text": "依赖或通信等待也可能造成空闲，应查找相关参与者及前置任务再做优化。"
+                }
+              ],
+              "table": [
+                [
+                  "对象",
+                  "机制 / 设置",
+                  "检查点"
+                ],
+                [
+                  "供给",
+                  "读取和预处理",
+                  "批次就绪"
+                ],
+                [
+                  "下发",
+                  "主机提交任务",
+                  "调用间隙"
+                ],
+                [
+                  "依赖",
+                  "同步及通信",
+                  "前置参与者"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "n0",
+                    "label": "数据准备"
+                  },
+                  {
+                    "id": "n1",
+                    "label": "任务下发"
+                  },
+                  {
+                    "id": "n2",
+                    "label": "同步通信"
+                  },
+                  {
+                    "id": "n3",
+                    "label": "设备空闲"
+                  }
+                ]
+              },
+              "caption": "从空闲区间追溯供给与依赖示意",
+              "id": "2-1-k3",
+              "timeSeconds": 720,
+              "sources": [
+                "https://www.mindspore.cn/mindstudio/docs/zh-CN/stable/feature/performance.html",
+                "https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/910beta2/devaids/Profiling/atlasprofiling_16_0011.html"
+              ]
+            }
+          ],
+          "contentBasis": "依据所列官方资料整理的教学课件，非原视频逐字转录。"
+        },
+        {
+          "id": "2-2",
+          "title": "分析数据搬运与内存压力",
+          "description": "区分主机设备拷贝、设备内搬运与显存峰值，避免只凭利用率判断瓶颈。",
+          "durationSeconds": 1200,
+          "kind": "实践",
+          "knowledge": [
+            {
+              "title": "识别重复的主机设备拷贝",
+              "columns": [
+                {
+                  "heading": "定位现象",
+                  "text": "先统计数据拷贝出现的阶段与频次，确认是否重复搬运同一数据，再看其是否阻塞后续计算。"
+                },
+                {
+                  "heading": "优化假设",
+                  "text": "减少不必要的往返、复用设备上的中间结果可能降低开销，但必须保证数据生命周期与计算语义正确。"
+                },
+                {
+                  "heading": "实践任务",
+                  "text": "画出一个输入到输出的数据流，标记每次跨端搬运，选择一处可疑重复并设计前后对照实验。"
+                }
+              ],
+              "table": [
+                [
+                  "搬运位置",
+                  "检查问题",
+                  "候选方向"
+                ],
+                [
+                  "输入阶段",
+                  "是否重复复制固定输入",
+                  "复用合适的数据缓存"
+                ],
+                [
+                  "中间阶段",
+                  "是否频繁跨端处理",
+                  "减少无必要往返"
+                ],
+                [
+                  "输出阶段",
+                  "是否过早取回结果",
+                  "调整结果消费时机"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "主机数据"
+                  },
+                  {
+                    "id": "2",
+                    "label": "输入拷贝"
+                  },
+                  {
+                    "id": "3",
+                    "label": "设备计算"
+                  },
+                  {
+                    "id": "4",
+                    "label": "结果拷贝"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/910beta2/devaids/Profiling/atlasprofiling_16_0011.html",
+                "https://www.hiascend.com/document/detail/zh/mindstudio/81RC1/practicalcases/GeneralPerformanceIssue/toolsample6_022.html"
+              ],
+              "timeSeconds": 0,
+              "id": "2-2-k1"
+            },
+            {
+              "title": "理解带宽限制与计算限制",
+              "columns": [
+                {
+                  "heading": "判断依据",
+                  "text": "计算单元忙碌程度、内存带宽与算子形状需要联合解释，单个利用率低并不足以证明计算资源闲置。"
+                },
+                {
+                  "heading": "形状影响",
+                  "text": "不同形状会改变数据复用与计算量，同一算子名称不代表相同瓶颈，比较前先核对输入规模和布局。"
+                },
+                {
+                  "heading": "练习设计",
+                  "text": "对同一算子安排不同形状的观测表，分别记录耗时与可用硬件指标，再提出计算或搬运限制的假设。"
+                }
+              ],
+              "table": [
+                [
+                  "线索",
+                  "可能指向",
+                  "补充证据"
+                ],
+                [
+                  "带宽较高",
+                  "数据搬运约束",
+                  "数据量与复用分析"
+                ],
+                [
+                  "计算较忙",
+                  "计算执行约束",
+                  "计算量与指令指标"
+                ],
+                [
+                  "两者都低",
+                  "等待或任务粒度过小",
+                  "时间线与主机下发"
+                ]
+              ],
+              "diagram": {
+                "type": "comparison",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "输入形状"
+                  },
+                  {
+                    "id": "2",
+                    "label": "硬件指标"
+                  },
+                  {
+                    "id": "3",
+                    "label": "耗时分布"
+                  },
+                  {
+                    "id": "4",
+                    "label": "瓶颈假设"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/910beta2/devaids/Profiling/atlasprofiling_16_0011.html",
+                "https://www.hiascend.com/doc_center/source/zh/canncommercial/80RC3/devaids/opdev/optool/atlasopdev_16_0092.html"
+              ],
+              "timeSeconds": 400,
+              "id": "2-2-k2"
+            },
+            {
+              "title": "分析峰值内存与生命周期",
+              "columns": [
+                {
+                  "heading": "峰值组成",
+                  "text": "内存占用包括参数、激活、中间结果和运行工作区，应按执行阶段观察峰值，不能只看任务结束后的残留。"
+                },
+                {
+                  "heading": "生命周期",
+                  "text": "中间数据过早创建或过晚释放可能抬高峰值；复用缓存前要确认异步计算是否仍在使用该数据。"
+                },
+                {
+                  "heading": "实践产出",
+                  "text": "为一个简化计算图写生命周期表，说明候选改动如何影响峰值，以及需要怎样验证数值结果一致。"
+                }
+              ],
+              "table": [
+                [
+                  "数据类型",
+                  "关注时机",
+                  "验证重点"
+                ],
+                [
+                  "参数",
+                  "加载与常驻阶段",
+                  "容量与精度配套"
+                ],
+                [
+                  "中间结果",
+                  "前后算子交接",
+                  "引用与异步使用边界"
+                ],
+                [
+                  "工作空间",
+                  "特定算子执行",
+                  "峰值与形状关联"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "创建数据"
+                  },
+                  {
+                    "id": "2",
+                    "label": "计算使用"
+                  },
+                  {
+                    "id": "3",
+                    "label": "依赖完成"
+                  },
+                  {
+                    "id": "4",
+                    "label": "释放或复用"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://www.hiascend.com/doc_center/source/zh/canncommercial/80RC3/devaids/opdev/optool/atlasopdev_16_0092.html",
+                "https://www.mindspore.cn/mindstudio/docs/zh-CN/stable/feature/performance.html"
+              ],
+              "timeSeconds": 800,
+              "id": "2-2-k3"
+            }
+          ],
+          "practice": {
+            "exerciseTitle": "统计搬运时间占比",
+            "sourceUrl": "https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/910beta2/devaids/Profiling/atlasprofiling_16_0011.html",
+            "pathSourceUrl": "https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/910beta2/devaids/Profiling/atlasprofiling_16_0011.html",
+            "tasks": [
+              "在 IDE 中阅读并修改 task.js，完成「统计搬运时间占比」。",
+              "运行输入样例，比较实际输出与参考结果；再修改输入测试边界条件。",
+              "依据官方资料，在配套昇腾环境完成设备侧步骤，保留配置、日志与结果文件。"
+            ],
+            "input": {
+              "events": [
+                {
+                  "type": "copy",
+                  "ms": 20
+                },
+                {
+                  "type": "compute",
+                  "ms": 60
+                },
+                {
+                  "type": "copy",
+                  "ms": 20
+                }
+              ]
+            },
+            "solution": "const sum=input.events.reduce((s,e)=>s+e.ms,0);return {copyRatio:input.events.filter(e=>e.type===\"copy\").reduce((s,e)=>s+e.ms,0)/sum};",
+            "starter": "// 统计搬运时间占比\n// 返回计算结果；点击运行会在浏览器隔离环境中执行此函数。\nfunction solve(input) {\n  // TODO: 完成这里的处理逻辑\n  return null;\n}\n",
+            "runtime": "javascript-worker",
+            "evidence": [
+              "执行环境与版本",
+              "实际配置与输入",
+              "执行日志与结果",
+              "正确性检查结论"
+            ],
+            "deviceFiles": [
+              {
+                "name": "collect-profile.sh",
+                "content": "#!/usr/bin/env bash\n# 在配套CANN运行环境中配置实际应用，再采集真实性能数据。\nset -e\n: \"${PROFILE_APP:?请设置实际应用的可执行文件路径}\"\nmsprof --output=./profiling \"$PROFILE_APP\"\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "通信优化与收益回归",
+      "description": "理解多卡通信等待，形成基于证据的优化记录和回归验收。",
+      "lessons": [
+        {
+          "id": "3-1",
+          "title": "分析通信与计算重叠",
+          "description": "识别集群中慢节点、集合通信与有效重叠，区分通信时长和关键路径影响。",
+          "durationSeconds": 1200,
+          "kind": "实践",
+          "knowledge": [
+            {
+              "title": "从通信统计定位异常节点",
+              "columns": [
+                {
+                  "heading": "观察入口",
+                  "text": "先比较各节点或各卡的迭代与通信耗时分布，找出稳定偏慢的对象，再进一步分析数据量和链路表现。"
+                },
+                {
+                  "heading": "原因边界",
+                  "text": "通信等待可能由某个参与方计算更晚完成引起，不能看到集合通信时间长就直接判断网络带宽不足。"
+                },
+                {
+                  "heading": "练习任务",
+                  "text": "构造节点对比表，区分所有节点普遍变慢与单节点落后的情形，分别列出后续需要查看的数据。"
+                }
+              ],
+              "table": [
+                [
+                  "现象",
+                  "候选原因",
+                  "下一步证据"
+                ],
+                [
+                  "单卡偏慢",
+                  "计算负载不均或资源干扰",
+                  "该卡计算与等待分布"
+                ],
+                [
+                  "全体通信长",
+                  "数据量或链路约束",
+                  "通信量与带宽统计"
+                ],
+                [
+                  "耗时波动大",
+                  "同步或外部竞争",
+                  "跨轮分布与环境记录"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "跨卡对比"
+                  },
+                  {
+                    "id": "2",
+                    "label": "异常节点"
+                  },
+                  {
+                    "id": "3",
+                    "label": "计算关联"
+                  },
+                  {
+                    "id": "4",
+                    "label": "通信核验"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://www.hiascend.com/document/detail/zh/mindstudio/830/T%26ITools/Profiling/atlasprofiling_16_0019.html",
+                "https://www.mindspore.cn/mindstudio/docs/zh-CN/stable/feature/performance.html"
+              ],
+              "timeSeconds": 0,
+              "id": "3-1-k1"
+            },
+            {
+              "title": "区分通信执行与通信等待",
+              "columns": [
+                {
+                  "heading": "时间拆分",
+                  "text": "通信事件可能包含等待参与方或传输数据的过程，分析时结合分段耗时与带宽信息，避免只报单一总时长。"
+                },
+                {
+                  "heading": "对齐方法",
+                  "text": "比较不同参与方的通信开始时间和之前的计算完成点，确认是否因为到达不齐而形成等待。"
+                },
+                {
+                  "heading": "实践产出",
+                  "text": "在示意时间线上标出先到达和后到达的节点，说明缩短慢节点计算如何影响其他节点的等待。"
+                }
+              ],
+              "table": [
+                [
+                  "观察项",
+                  "分析问题",
+                  "解释方向"
+                ],
+                [
+                  "开始时刻",
+                  "各参与方是否同时到达",
+                  "负载不均与依赖"
+                ],
+                [
+                  "数据量",
+                  "各轮传输是否一致",
+                  "任务配置变化"
+                ],
+                [
+                  "有效带宽",
+                  "传输效率是否异常",
+                  "链路与消息规模"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "前置计算"
+                  },
+                  {
+                    "id": "2",
+                    "label": "参与方到达"
+                  },
+                  {
+                    "id": "3",
+                    "label": "通信执行"
+                  },
+                  {
+                    "id": "4",
+                    "label": "后续计算"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://www.hiascend.com/document/detail/zh/mindstudio/830/T%26ITools/Profiling/atlasprofiling_16_0019.html",
+                "https://www.hiascend.com/document/detail/zh/mindstudio/81RC1/practicalcases/GeneralPerformanceIssue/toolsample6_022.html"
+              ],
+              "timeSeconds": 400,
+              "id": "3-1-k2"
+            },
+            {
+              "title": "验证重叠是否缩短关键路径",
+              "columns": [
+                {
+                  "heading": "有效重叠",
+                  "text": "通信与计算在时间线上同时出现只是起点，还需确认没有资源竞争导致彼此变慢，并最终缩短迭代完成时间。"
+                },
+                {
+                  "heading": "依赖约束",
+                  "text": "只有计算不依赖尚未完成的通信结果时才可能重叠，设计优化应先写清数据依赖与同步边界。"
+                },
+                {
+                  "heading": "课堂练习",
+                  "text": "比较串行与重叠两种示意执行，分别记录总耗时、等待和正确性检查点，不预设重叠一定带来收益。"
+                }
+              ],
+              "table": [
+                [
+                  "方案",
+                  "观察内容",
+                  "验收依据"
+                ],
+                [
+                  "串行基线",
+                  "计算与通信先后执行",
+                  "可复现的完成时长"
+                ],
+                [
+                  "重叠候选",
+                  "同时执行与资源争用",
+                  "关键路径是否缩短"
+                ],
+                [
+                  "结果校验",
+                  "同步边界与输出",
+                  "数值和业务结果一致"
+                ]
+              ],
+              "diagram": {
+                "type": "comparison",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "依赖分析"
+                  },
+                  {
+                    "id": "2",
+                    "label": "安排重叠"
+                  },
+                  {
+                    "id": "3",
+                    "label": "观察争用"
+                  },
+                  {
+                    "id": "4",
+                    "label": "端到端验证"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://www.mindspore.cn/mindstudio/docs/zh-CN/stable/feature/performance.html",
+                "https://www.hiascend.com/document/detail/zh/mindstudio/830/T%26ITools/Profiling/atlasprofiling_16_0019.html"
+              ],
+              "timeSeconds": 800,
+              "id": "3-1-k3"
+            }
+          ],
+          "practice": {
+            "exerciseTitle": "计算计算与通信重叠区间",
+            "sourceUrl": "https://www.hiascend.com/document/detail/zh/mindstudio/830/T%26ITools/Profiling/atlasprofiling_16_0019.html",
+            "pathSourceUrl": "https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/910beta2/devaids/Profiling/atlasprofiling_16_0011.html",
+            "tasks": [
+              "在 IDE 中阅读并修改 task.js，完成「计算计算与通信重叠区间」。",
+              "运行输入样例，比较实际输出与参考结果；再修改输入测试边界条件。",
+              "依据官方资料，在配套昇腾环境完成设备侧步骤，保留配置、日志与结果文件。"
+            ],
+            "input": {
+              "compute": [
+                0,
+                100
+              ],
+              "communication": [
+                70,
+                130
+              ]
+            },
+            "solution": "return {overlapMs:Math.max(0,Math.min(input.compute[1],input.communication[1])-Math.max(input.compute[0],input.communication[0]))};",
+            "starter": "// 计算计算与通信重叠区间\n// 返回计算结果；点击运行会在浏览器隔离环境中执行此函数。\nfunction solve(input) {\n  // TODO: 完成这里的处理逻辑\n  return null;\n}\n",
+            "runtime": "javascript-worker",
+            "evidence": [
+              "执行环境与版本",
+              "实际配置与输入",
+              "执行日志与结果",
+              "正确性检查结论"
+            ],
+            "deviceFiles": [
+              {
+                "name": "collect-profile.sh",
+                "content": "#!/usr/bin/env bash\n# 在配套CANN运行环境中配置实际应用，再采集真实性能数据。\nset -e\n: \"${PROFILE_APP:?请设置实际应用的可执行文件路径}\"\nmsprof --output=./profiling \"$PROFILE_APP\"\n"
+              }
+            ]
+          }
+        },
+        {
+          "id": "3-2",
+          "title": "完成优化实验与回归报告",
+          "description": "以一个假设驱动一次变更，把性能收益、正确性与适用范围放在一起交付。",
+          "durationSeconds": 1140,
+          "kind": "实践",
+          "knowledge": [
+            {
+              "title": "把优化方案写成实验假设",
+              "columns": [
+                {
+                  "heading": "假设格式",
+                  "text": "用现象、原因、改动和预期指标组成可证伪假设，例如减少重复拷贝应降低某阶段耗时，并解释影响路径。"
+                },
+                {
+                  "heading": "变量控制",
+                  "text": "一次只验证一个主要因素，保留原始配置与代码差异；多个改动一起生效时难以确认收益来源。"
+                },
+                {
+                  "heading": "课堂交付",
+                  "text": "写出一份实验卡，包含失败时怎样解释结果及回退方式，让无收益的实验也能为下一步提供信息。"
+                }
+              ],
+              "table": [
+                [
+                  "实验部分",
+                  "填写内容",
+                  "判断问题"
+                ],
+                [
+                  "原因假设",
+                  "瓶颈与证据",
+                  "证据是否足够"
+                ],
+                [
+                  "实施改动",
+                  "单一主要变量",
+                  "是否可独立回退"
+                ],
+                [
+                  "预期结果",
+                  "指标变化方向",
+                  "什么结果推翻假设"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "现象证据"
+                  },
+                  {
+                    "id": "2",
+                    "label": "原因假设"
+                  },
+                  {
+                    "id": "3",
+                    "label": "受控改动"
+                  },
+                  {
+                    "id": "4",
+                    "label": "结果判断"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://www.mindspore.cn/mindstudio/docs/zh-CN/stable/feature/performance.html"
+              ],
+              "timeSeconds": 0,
+              "id": "3-2-k1"
+            },
+            {
+              "title": "让正确性检查伴随性能比较",
+              "columns": [
+                {
+                  "heading": "双重验证",
+                  "text": "融合、精度调整或异步执行可能改变数值行为，性能提升需要同时通过输出与任务质量检查。"
+                },
+                {
+                  "heading": "覆盖范围",
+                  "text": "回归集覆盖常见形状、边界规模和异常输入；只验证一个理想形状容易遗漏其他负载下的退化。"
+                },
+                {
+                  "heading": "练习产出",
+                  "text": "为候选优化准备正确性与性能双列表，注明误差口径和业务阈值来源，未运行项保留待验证状态。"
+                }
+              ],
+              "table": [
+                [
+                  "场景",
+                  "正确性检查",
+                  "性能检查"
+                ],
+                [
+                  "常见形状",
+                  "输出与基线对齐",
+                  "重复运行比较"
+                ],
+                [
+                  "边界规模",
+                  "无越界与异常结果",
+                  "峰值资源和尾部耗时"
+                ],
+                [
+                  "其他负载",
+                  "业务行为保持可接受",
+                  "确认无显著退化"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "候选变更"
+                  },
+                  {
+                    "id": "2",
+                    "label": "输出校验"
+                  },
+                  {
+                    "id": "3",
+                    "label": "性能对照"
+                  },
+                  {
+                    "id": "4",
+                    "label": "回归结论"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://www.hiascend.com/doc_center/source/zh/canncommercial/80RC3/devaids/opdev/optool/atlasopdev_16_0092.html",
+                "https://www.mindspore.cn/mindstudio/docs/zh-CN/stable/feature/performance.html"
+              ],
+              "timeSeconds": 380,
+              "id": "3-2-k2"
+            },
+            {
+              "title": "交付可复核的性能报告",
+              "columns": [
+                {
+                  "heading": "报告结构",
+                  "text": "先写问题与适用范围，再附环境、输入、配置、原始数据和结论，读者应能追溯每个判断的证据来源。"
+                },
+                {
+                  "heading": "收益表达",
+                  "text": "报告基线与候选的相同口径指标，并说明波动、采集开销和未覆盖场景，避免把局部收益推广到所有模型。"
+                },
+                {
+                  "heading": "结业任务",
+                  "text": "整理一份调优报告模板，明确已观察、待验证与后续建议，使用学习示意数据时必须显著标明。"
+                }
+              ],
+              "table": [
+                [
+                  "报告材料",
+                  "内容重点",
+                  "复核用途"
+                ],
+                [
+                  "复现说明",
+                  "环境与负载固定条件",
+                  "重新运行基线"
+                ],
+                [
+                  "分析证据",
+                  "时间线与统计关联",
+                  "检查因果推断"
+                ],
+                [
+                  "回归结果",
+                  "质量与性能适用范围",
+                  "支持采纳或回退"
+                ]
+              ],
+              "diagram": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "1",
+                    "label": "问题定义"
+                  },
+                  {
+                    "id": "2",
+                    "label": "分析证据"
+                  },
+                  {
+                    "id": "3",
+                    "label": "受控结果"
+                  },
+                  {
+                    "id": "4",
+                    "label": "交付结论"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "1",
+                    "to": "2"
+                  },
+                  {
+                    "from": "2",
+                    "to": "3"
+                  },
+                  {
+                    "from": "3",
+                    "to": "4"
+                  }
+                ]
+              },
+              "sources": [
+                "https://www.mindspore.cn/mindstudio/docs/zh-CN/stable/feature/performance.html",
+                "https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/910beta2/devaids/Profiling/atlasprofiling_16_0011.html"
+              ],
+              "timeSeconds": 760,
+              "id": "3-2-k3"
+            }
+          ],
+          "practice": {
+            "exerciseTitle": "计算优化前后时延变化",
+            "sourceUrl": "https://www.mindspore.cn/mindstudio/docs/zh-CN/stable/feature/performance.html",
+            "pathSourceUrl": "https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/910beta2/devaids/Profiling/atlasprofiling_16_0011.html",
+            "tasks": [
+              "在 IDE 中阅读并修改 task.js，完成「计算优化前后时延变化」。",
+              "运行输入样例，比较实际输出与参考结果；再修改输入测试边界条件。",
+              "依据官方资料，在配套昇腾环境完成设备侧步骤，保留配置、日志与结果文件。"
+            ],
+            "input": {
+              "baselineMs": 100,
+              "candidateMs": 80,
+              "correctnessPassed": true
+            },
+            "solution": "return {speedup:input.baselineMs/input.candidateMs,accepted:input.correctnessPassed&&input.candidateMs<input.baselineMs};",
+            "starter": "// 计算优化前后时延变化\n// 返回计算结果；点击运行会在浏览器隔离环境中执行此函数。\nfunction solve(input) {\n  // TODO: 完成这里的处理逻辑\n  return null;\n}\n",
+            "runtime": "javascript-worker",
+            "evidence": [
+              "执行环境与版本",
+              "实际配置与输入",
+              "执行日志与结果",
+              "正确性检查结论"
+            ],
+            "deviceFiles": [
+              {
+                "name": "collect-profile.sh",
+                "content": "#!/usr/bin/env bash\n# 在配套CANN运行环境中配置实际应用，再采集真实性能数据。\nset -e\n: \"${PROFILE_APP:?请设置实际应用的可执行文件路径}\"\nmsprof --output=./profiling \"$PROFILE_APP\"\n"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "prof",
+      "url": "https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/910beta2/devaids/Profiling/atlasprofiling_16_0011.html",
+      "title": "msprof AI任务性能数据采集"
+    },
+    {
+      "id": "timeline",
+      "url": "https://www.hiascend.com/document/detail/zh/mindstudio/81RC1/practicalcases/GeneralPerformanceIssue/toolsample6_022.html",
+      "title": "MindStudio 时间线分析"
+    },
+    {
+      "id": "comm",
+      "url": "https://www.hiascend.com/document/detail/zh/mindstudio/830/T%26ITools/Profiling/atlasprofiling_16_0019.html",
+      "title": "MindStudio 通信性能数据解析"
+    },
+    {
+      "id": "perf",
+      "url": "https://www.mindspore.cn/mindstudio/docs/zh-CN/stable/feature/performance.html",
+      "title": "MindStudio 性能调优"
+    },
+    {
+      "id": "op",
+      "url": "https://www.hiascend.com/doc_center/source/zh/canncommercial/80RC3/devaids/opdev/optool/atlasopdev_16_0092.html",
+      "title": "msProf 算子性能分析"
+    }
+  ]
+}

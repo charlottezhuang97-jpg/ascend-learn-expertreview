@@ -16,7 +16,7 @@ body.reference-immersive[data-fixed-view=video] .emotion-remote{display:block}
 .emotion-remote-options button span{flex:1}
 .emotion-remote-options .emotion-remote-reset{min-height:34px;margin-top:5px;border-top:1px solid #dce2ed;border-radius:0;color:#60718d;font-size:12px}
 .emotion-remote :focus-visible,.emotion-nudge :focus-visible,.emotion-chat-action:focus-visible{outline:2px solid #95b4ff;outline-offset:2px}
-.emotion-nudge{position:absolute;z-index:210;right:32px;bottom:194px;width:min(348px,calc(100% - 64px));padding:17px 19px;border:1px solid #d6ddf4;border-radius:18px;background:linear-gradient(120deg,#f3fbff,#fff 55%,#f8f3ff);box-shadow:0 12px 32px #263d5c1c;color:#26344d;font:14px/1.5 IVHarmony,'PingFang SC',sans-serif}
+.emotion-nudge{position:absolute;z-index:210;right:32px;bottom:194px;width:min(348px,calc(100% - 64px));padding:17px 19px;border:0;border-radius:18px;background:linear-gradient(120deg,#f3fbff,#fff 55%,#f8f3ff);box-shadow:0 12px 32px #263d5c1c;color:#26344d;font:14px/1.5 IVHarmony,'PingFang SC',sans-serif}
 .emotion-nudge[hidden]{display:none}
 .emotion-nudge-source{display:flex;align-items:center;gap:7px;color:#6555bd;font-size:12px;font-weight:600}
 .emotion-assistant-icon{width:28px;height:28px}

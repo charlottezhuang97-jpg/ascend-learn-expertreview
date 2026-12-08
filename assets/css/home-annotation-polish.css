@@ -1,0 +1,19 @@
+/* Current path number on the expanded illustration. */
+#scenes .scene-selected-index{position:absolute;z-index:2;left:8px;top:10px;display:flex;align-items:center;justify-content:center;min-width:38px;height:34px;padding:0 4px;box-sizing:border-box;background:#edf6ff;color:#333;font:12px/1 ui-monospace,monospace;pointer-events:none}
+/* The active category tab reflects progress through its course cards. */
+#scenes #sceneTabs{background:#e8eaee}
+#scenes #sceneTabs button{position:relative;isolation:isolate;overflow:hidden}
+#scenes #sceneTabs button[aria-selected=true]{background:#e0e3e9;box-shadow:none}
+#scenes #sceneTabs button[aria-selected=true]::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:0;width:var(--card-progress,25%);border-radius:26px;background:white;transition:width .25s ease}
+#scenes #sceneTabs button>span{position:relative;z-index:1}
+/* Same section heading ramp for scenarios and certifications. */
+#certifications .section-head h2{font-size:clamp(30px,2.6vw,48px);line-height:1.4;margin:0 0 22px;color:#191919}
+#certifications .section-head p{font-size:clamp(13px,1.1vw,18px);color:#808080;line-height:1.8;margin:0 auto;max-width:none;text-align:center}
+.cert-card:nth-child(3) .cert-art{background:linear-gradient(#e7e8eb55 1px,transparent 1px),linear-gradient(90deg,#e7e8eb55 1px,transparent 1px),#fafafa;background-size:24px 24px}
+/* The list and calendar use the same color semantics. */
+.event-item>strong{position:relative;padding-left:12px}
+.event-item>strong::before{content:'';position:absolute;left:0;top:.22em;width:3px;height:.9em;min-height:12px;border-radius:2px;background:#2863d9}
+.event-item.green>strong::before{background:#1b8051}
+.event-item.purple>strong::before{background:#8050d4}
+.event-item.blue>strong::before{background:#2863d9}
+@media(prefers-reduced-motion:reduce){#scenes #sceneTabs button[aria-selected=true]::before{transition:none}}

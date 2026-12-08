@@ -38,11 +38,11 @@ const courses = {
   operator: {
     title:'Ascend C 算子开发', summary:'完成从任务分析、Kernel 与 Tiling 实现，到工程部署和性能验收的完整链路。', previewTitle:'完成一次可运行的自定义算子开发', intro:'依据官方工程化流程，从输入输出分析开始，逐步完成 Kernel、Host 侧 Tiling、编译部署、单算子调用与入图验证。', meta:['9 单元','约 13 小时','4 个实践','适合：有 C/C++ 基础'], outcome:'提交可运行的自定义算子、正确性测试与性能对比，形成可复用的工程记录。',
     stages:[
-      {title:'明确算子边界',unitRange:'单元 1–2',reason:'先确认输入输出、数据类型和计算图位置，避免在 Kernel 实现后反复修改接口。',units:[['课程','单元 1：算子任务分析与规格定义','28 分钟'],['课程','单元 2：Ascend C 编程模型与流水任务','36 分钟']]},
-      {title:'完成 Kernel 实现',unitRange:'单元 3–4',reason:'先掌握 CopyIn、Compute、CopyOut 的职责，再完成可运行的矢量算子。',units:[['实践','单元 3：Add 矢量算子 Kernel','48 分钟'],['课程','单元 4：Queue、Pipe 与 Double Buffer','35 分钟']]},
-      {title:'适配动态输入',unitRange:'单元 5–6',reason:'Local Memory 无法容纳全部数据，需要由 Host 侧 Tiling 指导多核与分块计算。',units:[['课程','单元 5：Host 侧 Tiling 与 TilingData','38 分钟'],['实践','单元 6：多核与尾块切分','52 分钟']]},
-      {title:'工程化与入图',unitRange:'单元 7–8',reason:'完成编译部署和单算子验证后，再接入图执行流程并定位工程问题。',units:[['实践','单元 7：工程创建、编译与单算子调用','46 分钟'],['课程','单元 8：算子入图与框架调用','32 分钟']]},
-      {title:'性能验收',unitRange:'单元 9',reason:'正确性通过后，用 Profiling 结果验证数据搬运、并行切分与吞吐收益。',units:[['实践','单元 9：自定义算子性能优化挑战','60 分钟']]}
+      {title:'明确算子边界',unitRange:'单元 1–2',reason:'先确认输入输出、数据类型和计算图位置，避免在 Kernel 实现后反复修改接口。',units:[['课程','单元 1：算子任务分析与规格定义','28 分钟','梳理输入输出、张量形状与数据类型，明确计算规则和验收条件。'],['课程','单元 2：Ascend C 编程模型与流水任务','36 分钟','认识 Host 与 Device 分工，理解搬运、计算与同步任务的协作方式。']]},
+      {title:'完成 Kernel 实现',unitRange:'单元 3–4',reason:'先掌握 CopyIn、Compute、CopyOut 的职责，再完成可运行的矢量算子。',units:[['实践','单元 3：Add 矢量算子 Kernel','48 分钟','实现 CopyIn、Compute 与 CopyOut，完成输入相加和结果写回。'],['课程','单元 4：Queue、Pipe 与 Double Buffer','35 分钟','管理张量的申请、入队、出队与释放，通过双缓冲协调搬运和计算。']]},
+      {title:'适配动态输入',unitRange:'单元 5–6',reason:'Local Memory 无法容纳全部数据，需要由 Host 侧 Tiling 指导多核与分块计算。',units:[['课程','单元 5：Host 侧 Tiling 与 TilingData','38 分钟','根据输入规模确定分核与分块参数，通过 TilingData 传递切分方案。'],['实践','单元 6：多核与尾块切分','52 分钟','为多个 AI Core 分配数据块，处理尾部元素并检查越界。']]},
+      {title:'工程化与入图',unitRange:'单元 7–8',reason:'完成编译部署和单算子验证后，再接入图执行流程并定位工程问题。',units:[['实践','单元 7：工程创建、编译与单算子调用','46 分钟','搭建算子工程、编译部署并执行单算子测试，对照参考结果验证输出。'],['课程','单元 8：算子入图与框架调用','32 分钟','将自定义算子接入计算图与框架调用流程，检查接口、参数和运行结果。']]},
+      {title:'性能验收',unitRange:'单元 9',reason:'正确性通过后，用 Profiling 结果验证数据搬运、并行切分与吞吐收益。',units:[['实践','单元 9：自定义算子性能优化挑战','60 分钟','采集 Profiling 数据，定位性能瓶颈，对比优化前后的正确性和性能。']]}
     ],
     peers:[['NPU_Leo','完成 Kernel 实现',35,'male'],['林深见鹿','适配动态输入',60,'female-left'],['KernelCat','工程化与入图',78,'female-right']],peerTotal:'860+',proofIntro:'已在 CANN 8.0.RC3、Ascend 910B 环境复现 Kernel、Tiling、编译与单算子调用流程。',proof:[['16','个真实复现案例','▤'],['10','项关键指标已核验','▥']],proofVersion:'适用 CANN 8.0.RC3 · 最近验证 2026.09'
   },
@@ -72,6 +72,7 @@ const courses = {
   }
 };
 
+window.extendCourseCatalog?.(courses);
 window.AscendCourseCatalog = courses;
 
 if (document.getElementById('stageNav')) {
@@ -97,6 +98,16 @@ setText('[data-route-outcome]',course.outcome);
 setText('[data-peer-total]',course.peerTotal);
 setText('[data-proof-intro]',course.proofIntro);
 
+const blueprint=window.CourseLessonBlueprints?.[courseKey];
+if(blueprint){
+ document.title=blueprint.title+' · 课程详情';
+ const minutes=Math.round(blueprint.modules.flatMap(m=>m.lessons).reduce((sum,l)=>sum+l.durationSeconds,0)/60);
+ const durationStat=[...document.querySelectorAll('.stat-item')].find(el=>el.querySelector(':scope>small')?.textContent==='学习时长');
+ if(durationStat)durationStat.querySelector('strong').innerHTML=minutes+' <small>min</small>';
+ const nextKey=({training:'deployment',deployment:'tuning',tuning:'agent',agent:'deployment'})[courseKey],next=window.CourseLessonBlueprints[nextKey];
+ const recommendation=document.querySelector('.popular-course');
+ if(recommendation&&next){recommendation.href='course-preview.html?course='+nextKey;recommendation.querySelector('strong').textContent=next.title;recommendation.querySelector(':scope>span').textContent=next.modules[0].description;recommendation.querySelector('.popular-metrics').textContent=next.modules.length+' 模块 · '+next.modules.flatMap(m=>m.lessons).length+' 学习环节';}
+}
 const escapeHtml = value => String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const meta=document.querySelector('.preview-meta');
 if(meta)meta.replaceChildren(...[`${course.stages.length} 课程模块`,...course.meta].map(value=>{const chip=document.createElement('span');chip.textContent=value;return chip;}));
@@ -107,7 +118,8 @@ const normalizeUnit=(raw,fallbackNumber)=>Array.isArray(raw)
   ? {number:fallbackNumber,title:raw[1].replace(/^单元\s*\d+[：:]\s*/,''),description:'',lessons:[raw]}
   : raw;
 const kindIcon={课程:'⊙',实践:'▧',测验:'♙'};
-const kindResource={课程:'视频课节',实践:'动手实践',测验:'单元测验'};
+const kindResource={课程:'视频课节',实践:'IDE 实践',测验:'章节测验',认证:'官方认证考试',微认证:'官方微认证考试'};
+const lessonUrl=(id,kind)=>blueprint?window.courseLessonUrl(courseKey,id,kind):`learn.html?course=${encodeURIComponent(courseKey==='inference'?'mindie':courseKey)}&unit=${id}`;
 let lessonCount=0;
 let unitCount=0;
 let resourceItems=[];
@@ -124,16 +136,17 @@ nav.innerHTML=course.stages.map((stage,index)=>{
   lessonCount+=count;
   const unitRows=units.map((unit,unitIndex)=>{
     const displayNumber=courseKey==='inference'?previousUnits+unitIndex+1:unit.number;
-    const lessons=unit.lessons.map(([kind,title,duration],lessonIndex)=>{
+    const lessons=unit.lessons.map(([kind,title,duration,description,routeId],lessonIndex)=>{
       resourceItems.push({kind,title,duration,unit:unit.number});
-      return `<li class="stage-unit lesson-row" data-kind="${escapeHtml(kind)}"><a class="lesson-link" href="learn.html?course=${encodeURIComponent(courseKey==='inference'?'mindie':courseKey)}&unit=${unit.number}-${lessonIndex+1}"><span class="lesson-play" aria-hidden="true">${courseKey==='inference'?learningContentIcon:'⊙'}</span><span class="lesson-number">${courseKey==='inference'?`${displayNumber}.${lessonIndex+1}`:`${lessonIndex+1}.`}</span><span class="unit-title">${escapeHtml(title)}</span><span class="unit-duration">${escapeHtml(duration)}</span><span class="lesson-status" aria-hidden="true"></span></a></li>`;
+      return `<li class="stage-unit lesson-row" data-kind="${escapeHtml(kind)}"><a class="lesson-link" href="${lessonUrl(routeId||`${unit.number}-${lessonIndex+1}`,kind)}"><span class="lesson-play" aria-hidden="true">${courseKey==='inference'?learningContentIcon:'⊙'}</span><span class="lesson-number">${courseKey==='inference'?`${displayNumber}.${lessonIndex+1}`:`${lessonIndex+1}.`}</span><span class="unit-title">${escapeHtml(description||title)}</span><span class="unit-duration">${escapeHtml(duration)}</span><span class="lesson-status" aria-hidden="true"></span></a></li>`;
     }).join('');
     const heading=units.length>1||courseKey==='inference'||document.documentElement.dataset.courseLayout==='reference'?`<div class="unit-card-head"><span class="unit-card-number">${displayNumber}</span><div><h4>${escapeHtml(unit.title)}</h4>${unit.description?`<p>${escapeHtml(unit.description)}</p>`:''}</div></div>`:'';
     return `<li class="unit-card" data-unit-number="${displayNumber}">${heading}<ol class="lesson-list" aria-label="单元 ${unit.number} 的课节">${lessons}</ol></li>`;
   }).join('');
-  const phase=index===0?'理论篇':courseKey==='inference'?'实践篇':index===course.stages.length-1?'微认证':'实践篇';
+  const kinds=units.flatMap(u=>u.lessons.map(l=>l[0])),onlyExams=kinds.every(k=>['测验','认证','微认证'].includes(k)),onlyPractice=kinds.every(k=>k==='实践');
+  const phase=blueprint?(onlyExams?'考试与认证':onlyPractice?'IDE 实践':'课程学习'):index===0?'理论篇':'实践篇';
   const start=index===0?`<a class="module-start" href="learn.html?course=${encodeURIComponent(courseKey==='inference'?'mindie':courseKey)}&unit=${units[0]?.number||1}-1">从这开始学</a>`:'';
-  return `<li class="module-item"><span class="timeline-node" aria-hidden="true">${courseKey==='inference'&&index===1?practiceIcon:timelineBookIcon}</span><article class="module-card"><div class="module-card-heading"><div class="module-heading-top"><span class="module-kicker">章节${moduleRoman[index]||index+1}：${phase}</span><div class="module-heading-actions"><span class="module-meta">${count}项学习内容</span><button type="button" class="module-toggle" data-stage-index="${index}" aria-controls="module-content-${index}" aria-expanded="true" aria-pressed="${selected}" ${selected?'aria-current="step"':''}>收起⌃</button></div></div><h3>${escapeHtml(stage.title)}</h3><div class="module-description-row"><p>${escapeHtml(stage.reason)}</p>${start}</div></div><div class="module-content" id="module-content-${index}"><ol class="module-units" aria-label="${escapeHtml(stage.title)}课程内容">${unitRows}</ol>${index===course.stages.length-1&&courseKey!=='inference'?'<p class="module-certificate">完成课程学习并通过考核后，可获得课程认证。</p>':''}</div></article></li>`;
+  return `<li class="module-item"><span class="timeline-node" aria-hidden="true">${courseKey==='inference'&&index===1?practiceIcon:timelineBookIcon}</span><article class="module-card"><div class="module-card-heading"><div class="module-heading-top"><span class="module-kicker">章节${moduleRoman[index]||index+1}：${phase}</span><div class="module-heading-actions"><span class="module-meta">${count}项学习内容</span><button type="button" class="module-toggle" data-stage-index="${index}" aria-controls="module-content-${index}" aria-expanded="true" aria-pressed="${selected}" ${selected?'aria-current="step"':''}>收起⌃</button></div></div><h3>${escapeHtml(stage.title)}</h3><div class="module-description-row"><p>${escapeHtml(stage.reason)}</p>${start}</div></div><div class="module-content" id="module-content-${index}"><ol class="module-units" aria-label="${escapeHtml(stage.title)}课程内容">${unitRows}</ol>${onlyExams&&kinds.some(k=>['认证','微认证'].includes(k))?'<p class="module-certificate">通过昇腾社区正式考试及身份审核后，由社区发放对应证书。</p>':''}</div></article></li>`;
 }).join('');
 const totalLessons=course.stages.reduce((sum,stage)=>sum+stage.units.reduce((inner,raw,index)=>inner+normalizeUnit(raw,index+1).lessons.length,0),0);
 const curriculumTotal=document.querySelector('#curriculumTotal');
@@ -205,25 +218,125 @@ resourcesTab.addEventListener('click',()=>setReviewTab(true,false));
   }
 }));
 document.querySelector('#resourceList').innerHTML=resourceItems.map(item=>`<li><span>▤ ${escapeHtml(item.title)}</span><small>${escapeHtml(kindResource[item.kind]||item.kind)} · 单元 ${item.unit} · ${escapeHtml(item.duration)}</small></li>`).join('');
+// Fictional reviews for the prototype, not collected learner feedback.
 const reviewSamples=[
-  ['杰克马','4.0','2026-10-20 11:54','哦~ 这真是个不错的课程，对我的学习很有帮助。'],
-  ['张敏峰','3.5','2026-10-20 10:20','很棒的课程！我喜欢浅显易懂的方式讲解概念。实践课也帮助我把理论用起来。']
+  [
+    "林间风",
+    "4.5",
+    "2026-11-28",
+    "按章节走下来，终于把开发流程串起来了。实践里的结果核对也让我知道该怎样判断任务是否完成。"
+  ],
+  [
+    "代码小舟",
+    "4.0",
+    "2026-11-26",
+    "概念讲解比较清楚，配图能帮助理解各部分的关系。建议难点章节多补一个完整案例，第一次学会更容易跟上。"
+  ],
+  [
+    "小满",
+    "5.0",
+    "2026-11-24",
+    "视频和讲解白板切换很方便，遇到不理解的地方可以停下来做笔记。回到对应时间点复习也省了不少时间。"
+  ],
+  [
+    "星河",
+    "4.5",
+    "2026-11-22",
+    "课程把准备环境、实现和验证放在同一条学习路径里，顺序很清晰。跟着做完后，能独立检查自己的输出结果。"
+  ],
+  [
+    "向量猫",
+    "4.0",
+    "2026-11-20",
+    "理论部分适合先建立整体认识，再结合实践巩固。部分接口细节我还需要查资料，希望后续补充常见问题。"
+  ],
+  [
+    "晨光",
+    "5.0",
+    "2026-11-18",
+    "每个单元都有明确的学习目标，学完知道自己应该掌握什么。保存笔记后回看关键步骤，对复习很有帮助。"
+  ],
+  [
+    "木木",
+    "4.5",
+    "2026-11-16",
+    "从基础概念逐步进入动手练习，难度安排比较自然。遇到错误时对照验证步骤排查，比直接看答案更有收获。"
+  ],
+  [
+    "北斗",
+    "4.0",
+    "2026-11-14",
+    "讲解有条理，章节之间的衔接比较顺畅。实践环节如果增加更多错误示例，会更贴近实际开发。"
+  ],
+  [
+    "纸飞机",
+    "4.5",
+    "2026-11-12",
+    "喜欢把知识点和对应实践连起来的安排，不容易学完就忘。现在会先明确输入和预期结果，再开始实现。"
+  ],
+  [
+    "青禾",
+    "5.0",
+    "2026-11-10",
+    "课程内容拆分得比较合适，可以利用零散时间完成一个单元。完成练习再回顾理论，理解比第一次看时更扎实。"
+  ]
 ];
 const reviewList=document.querySelector('#reviewList');
-function addReview(name,message,time){
+let reviewSequence=0;
+function reviewReactionButton(kind,label){
+  const button=document.createElement('button');button.type='button';button.className='review-reaction';
+  button.setAttribute('aria-pressed','false');
+  const icon=document.createElement('img');icon.src='assets/images/review-reactions/'+kind+'-outline.svg';icon.alt='';icon.width=18;icon.height=18;icon.setAttribute('aria-hidden','true');
+  const text=document.createElement('span');text.textContent=label;button.append(icon,text);
+  return button;
+}
+function setReviewReaction(button,kind,selected){
+  button.setAttribute('aria-pressed',String(selected));
+  button.querySelector('img').src='assets/images/review-reactions/'+kind+(selected?'-solid.svg':'-outline.svg');
+}
+function addReview(name,score,time,message){
+  const id='course-review-'+(++reviewSequence);
   const article=document.createElement('article');article.className='review-item';
   const head=document.createElement('div');head.className='review-head';
   const author=document.createElement('strong');author.textContent=name;
-  const rating=document.createElement('span');rating.className='review-stars';rating.textContent='★★★★★';
+  const rating=document.createElement('span');rating.className='review-stars';rating.textContent='★ '+score;rating.setAttribute('aria-label',score+' 分，满分 5 分');
   const date=document.createElement('time');date.textContent=time;
   head.append(author,rating,date);
-  const body=document.createElement('p');body.textContent=message;
-  const actions=document.createElement('div');actions.className='review-reactions';actions.innerHTML='<span>♡ 有帮助</span><span>回复</span>';
-  article.append(head,body,actions);reviewList.append(article);
+  const body=document.createElement('p');body.className='review-body';body.textContent=message;
+  const actions=document.createElement('div');actions.className='review-reactions';
+  const helpful=reviewReactionButton('helpful','有帮助');
+  const reply=reviewReactionButton('reply','回复');
+  reply.setAttribute('aria-expanded','false');reply.setAttribute('aria-controls',id+'-reply');
+  actions.append(helpful,reply);
+  const replyPanel=document.createElement('div');replyPanel.className='review-reply-panel';replyPanel.id=id+'-reply';replyPanel.hidden=true;
+  const replies=document.createElement('div');replies.className='review-local-replies';
+  const form=document.createElement('form');form.className='review-reply-form';
+  const label=document.createElement('label');label.htmlFor=id+'-input';label.textContent='回复 '+name;
+  const input=document.createElement('textarea');input.id=id+'-input';input.name='reply';input.rows=2;input.maxLength=240;input.required=true;input.placeholder='写下你的回复';
+  const submit=document.createElement('button');submit.type='submit';submit.textContent='添加回复';
+  const status=document.createElement('p');status.className='review-reply-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+  form.append(label,input,submit,status);replyPanel.append(replies,form);
+  helpful.addEventListener('click',()=>setReviewReaction(helpful,'helpful',helpful.getAttribute('aria-pressed')!=='true'));
+  reply.addEventListener('click',()=>{
+    const expanded=reply.getAttribute('aria-expanded')!=='true';
+    replyPanel.hidden=!expanded;reply.setAttribute('aria-expanded',String(expanded));setReviewReaction(reply,'reply',expanded);
+    if(expanded)input.focus({preventScroll:true});
+  });
+  form.addEventListener('submit',event=>{
+    event.preventDefault();const text=input.value.trim();
+    if(!text){input.setCustomValidity('请填写回复内容');input.reportValidity();return;}
+    const entry=document.createElement('p');entry.className='review-local-reply';
+    const who=document.createElement('strong');who.textContent='我';
+    const content=document.createElement('span');content.textContent=text;
+    entry.append(who,content);replies.append(entry);input.value='';status.textContent='回复已添加，仅在本页预览中可见。';
+  });
+  input.addEventListener('input',()=>input.setCustomValidity(''));
+  article.append(head,body,actions,replyPanel);reviewList.append(article);
 }
 reviewSamples.forEach(item=>addReview(...item));
+reviewList.setAttribute('tabindex','0');reviewList.setAttribute('aria-label','课程评价列表，向下滚动查看更多');
 document.querySelector('#reviewForm').addEventListener('submit',event=>{
   event.preventDefault();const input=event.currentTarget.elements.review;const message=input.value.trim();if(!message)return;
-  addReview('我',message,'刚刚');input.value='';document.querySelector('#reviewFeedback').textContent='评论已加入本页预览。发布服务尚未连接。';
+  addReview('我','5.0','刚刚',message);reviewList.scrollTop=reviewList.scrollHeight;input.value='';document.querySelector('#reviewFeedback').textContent='评论已加入本页预览。发布服务尚未连接。';
 });
 }

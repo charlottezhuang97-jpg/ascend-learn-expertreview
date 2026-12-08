@@ -28,7 +28,7 @@
 .nav-learning-assistant img{width:24px;height:24px;display:block;flex:none}
 .nav-learning-assistant:hover span{text-decoration:underline;text-underline-offset:3px}
 body.homepage-latest .uac-fab{display:none}
-body.homepage-latest .uac-logo{background:url('../images/assistant-five-color-stone.svg') center/contain no-repeat;box-shadow:none;border:0}
+body.homepage-latest .uac-logo{background:url('../images/assistant-reference-orb.svg') center/contain no-repeat;box-shadow:none;border:0}
 body.homepage-latest .uac-logo>svg{visibility:hidden}
 @media(max-width:600px){.nav-learning-assistant span{display:none}}
 
@@ -92,3 +92,28 @@ body.homepage-latest .uac-logo>svg{visibility:hidden}
 .community-card .art{position:absolute;top:110px;right:0;bottom:0;width:100%;max-width:none;height:144px;opacity:1;overflow:hidden}
 .community-card .art img{width:100%;height:144px;object-fit:fill}
 .community-card .more{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+
+/* Selected activity and its expanded details share a white surface. */
+.event-entry:has(.event-item[aria-current="true"]){position:relative;z-index:1;display:flow-root;background:#fff;box-shadow:0 -5px 14px -8px rgba(49,39,88,.16),0 7px 18px -9px rgba(49,39,88,.2)}
+.event-entry:has(.event-item[aria-current="true"]) .event-detail{background:#fff}
+
+.event-detail-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;color:#595959;margin-bottom:12px}
+.event-detail-meta>span{display:inline-flex;align-items:center;gap:6px}
+.event-detail-meta svg{width:16px;height:16px;flex:none}
+.event-entry .event-detail{margin:8px 20px 16px;padding:16px 18px;border-radius:10px;background:#f5f6f8}
+.event-detail-meta{margin-bottom:8px}
+.event-detail-note{margin:0 0 8px}
+.event-topics{margin:8px 0 4px;color:#454950}
+.event-topics strong{font-weight:700}
+.event-topics ul{display:grid;gap:4px;margin:6px 0 0;padding-left:20px}
+.event-topics li{padding-left:2px}
+.event-item[data-event="devday"]>span{white-space:nowrap}
+.event-entry:has(.event-item[aria-current="true"]) .event-detail{background:#f5f6f8}
+.event-entry:has(.event-item[aria-current="true"])>.event-item{padding-bottom:8px}
+.event-list{display:block;height:430px;max-height:430px;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c7cad1 transparent}
+.event-entry:has(.event-item[aria-current="true"]):has(.event-detail){display:flex;height:430px;flex-direction:column;overflow:hidden;box-sizing:border-box}
+.event-entry:has(.event-detail)>.event-item{flex:none}
+.event-entry:has(.event-detail)>.event-detail{flex:1;min-height:0;height:auto;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c7cad1 transparent}
+.event-list::-webkit-scrollbar,.event-detail::-webkit-scrollbar{width:6px}
+.event-list::-webkit-scrollbar-thumb,.event-detail::-webkit-scrollbar-thumb{border-radius:6px;background:#c7cad1}
+@media(max-width:700px){.event-list{height:340px;max-height:340px}.event-entry:has(.event-item[aria-current="true"]):has(.event-detail){height:340px}}

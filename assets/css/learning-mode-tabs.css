@@ -1,0 +1,6 @@
+/* All learning perspectives keep the same type and pill geometry in every state. */
+body.reference-immersive :is(.iv-footer,.ex-footer)>nav{box-sizing:border-box;display:grid;grid-template-columns:72px 104px 72px;gap:4px;flex:none;width:264px;height:42px;margin:0;padding:4px;border:1px solid #fff;border-radius:26px;background:#f2f3f6}
+body.reference-immersive :is(.iv-footer,.ex-footer)>nav>button,
+body.reference-immersive :is(.iv-footer,.ex-footer)>nav>button:is(.active,:hover,:focus,:active){box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;height:32px;margin:0;padding:4px 8px;border:0;border-radius:22px;font-family:inherit;font-size:16px;line-height:24px;font-weight:600;letter-spacing:0;white-space:nowrap;transform:none;transition:background-color .15s,color .15s,box-shadow .15s}
+body.reference-immersive :is(.iv-footer,.ex-footer)>nav>button{background:transparent;color:#777}
+body.reference-immersive :is(.iv-footer,.ex-footer)>nav>button.active{background:#fff;color:#191919;box-shadow:0 2px 8px #25375212}

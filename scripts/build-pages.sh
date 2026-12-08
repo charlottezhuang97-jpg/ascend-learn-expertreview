@@ -10,7 +10,8 @@ rm -rf "$dist"
 mkdir -p "$dist" "$dist/archive/legacy-v1" "$dist/prototypes/lowfi" "$dist/research" "$dist/lab"
 
 cp "$repo_root/index.html" "$repo_root/course-preview.html" "$repo_root/learn.html" "$repo_root/learn-stepwise.html" "$repo_root/experiment-coach.html" "$repo_root/ai-companion.html" "$repo_root/knowledge-map.html" "$repo_root/catalog.html" "$repo_root/page-registry.json" "$dist/"
-cp "$repo_root/certification-path.html" "$repo_root/custom-path.html" "$dist/"
+cp "$repo_root/certification-path.html" "$repo_root/certification-mountain.html" "$repo_root/custom-path.html" "$repo_root/course-activity.html" "$dist/"
+cp -R "$repo_root/previews" "$repo_root/content" "$dist/"
 cp -R "$repo_root/assets" "$dist/assets"
 if [[ -f "$repo_root/favicon.ico" ]]; then cp "$repo_root/favicon.ico" "$dist/favicon.ico"; fi
 cp -R "$repo_root/design-system" "$dist/design-system"

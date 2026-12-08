@@ -1,0 +1,11 @@
+.operator-course .iv-board-art .operator-frame-board{padding:24px 26px 40px;min-width:0}
+.operator-course .operator-frame-board>h2{font-size:clamp(26px,2.3vw,38px);color:#191919;font-weight:600;line-height:1.4;margin:0 0 30px}
+.operator-course .operator-frame-board .board-three-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.operator-course .operator-frame-board .board-three-column{min-width:0}
+.operator-course .operator-frame-board h3{font-size:18px;line-height:1.5;color:#202124;margin:0 0 18px;font-weight:600}
+.operator-course .operator-frame-board p{font-size:16px;line-height:1.9;color:#24272c;margin:0;min-height:1em}
+.operator-course .operator-frame-board .operator-frame-figure{margin:30px auto 0;max-width:760px;text-align:center}
+.operator-course .iv-board-art .operator-frame-figure img{position:static;display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:0}
+.operator-course .operator-frame-figure figcaption{font-size:13px;color:#707780;margin-top:10px}
+.operator-frame-board [hidden]{display:none!important}
+@media(max-width:800px){.operator-course .operator-frame-board .board-three-columns{grid-template-columns:1fr;gap:24px}.operator-course .iv-board-art .operator-frame-board{padding:20px 16px}.operator-course .operator-frame-board .operator-frame-figure{margin-top:24px}}

@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>算子开发者认证（工作级）· 矩阵山峰路径预览</title>
+  <script src="assets/vendor/tailwind-reference.min.js"></script>
+  <style>
+    @keyframes floatStar {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-7px) scale(1.03); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.65; transform: scale(0.96); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    .float-star {
+      animation: floatStar 3.8s ease-in-out infinite;
+    }
+    .pulse-glow {
+      animation: pulseGlow 3.2s ease-in-out infinite;
+    }
+    .dot-bg {
+      background-image: radial-gradient(rgba(100, 116, 139, 0.18) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .mountain-stage-icon{display:block;width:24px;height:24px;flex:none}
+    .roadmap-glass{background:linear-gradient(135deg,rgba(255,255,255,.64),rgba(255,255,255,.22))!important;backdrop-filter:blur(18px) saturate(160%)!important;-webkit-backdrop-filter:blur(18px) saturate(160%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.38),0 8px 28px rgba(69,97,131,.09)!important;position:relative}
+    header.roadmap-glass,#detailModal>.roadmap-glass{border-color:rgba(255,255,255,.9)}
+    #detailModal>.roadmap-glass{background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(242,248,255,.78))!important}
+    .step-completed{border-color:rgba(22,163,105,.65)!important}
+    .pass-stamp{display:flex;align-items:center;justify-content:center;flex-direction:column;width:54px;height:54px;box-sizing:border-box;margin:8px 0 0 auto;border:3px double #189565;border-radius:50%;color:#16875d;font-size:14px;font-weight:700;line-height:1.15;letter-spacing:2px;transform:rotate(-14deg);text-shadow:0 1px 0 #fff9;box-shadow:inset 0 0 0 2px #18956518;pointer-events:none}
+    .pass-stamp b{font-size:13px;white-space:nowrap;letter-spacing:2px}.pass-stamp>span{font-size:11px;line-height:10px}.pass-stamp small{font-size:7px;letter-spacing:1px;margin-top:3px}
+    .badge-earned svg{filter:drop-shadow(0 5px 14px #d6a22a66)}
+    .badge-earned svg>path,.badge-earned svg>g{stroke:#b58a27}
+    .completion-action{margin-top:12px;width:100%;padding:9px 14px;border:1px solid #92d5b7;border-radius:12px;background:#eaf9f1;color:#14744c;font-size:12px;cursor:pointer}
+    .completion-action:disabled{cursor:default;color:#42856b;background:#eff7f3}
+    @media(prefers-reduced-motion:reduce){.float-star,.pulse-glow{animation:none}}
+  </style>
+  <link rel="stylesheet" href="assets/css/certification-mountain-canvas.css?v=6">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased m-0 p-0 min-h-screen">
+  <div class="dot-bg min-h-screen py-5 px-3 sm:px-6 bg-gradient-to-b from-sky-50/70 via-slate-50 to-indigo-50/40">
+    <div class="max-w-6xl mx-auto space-y-4">
+
+      <div class="mountain-fixed-header"><nav class="mountain-navigation" aria-label="认证路径导航"><a href="index.html">← 退出认证路径</a></nav>
+      <header class="mountain-intro"><div class="mountain-title-row"><h1>算子开发者认证（工作级）</h1><button id="mountainPlan" type="button" aria-pressed="false">＋ 加入学习计划</button></div><p>已有 <strong>1,280</strong> 位开发者获得认证，开启算子开发与性能优化工作。<span class="sample-label">示例数据</span></p></header></div>
+<div class="matrix-controls" role="group" aria-label="矩阵显示样式">
+        <button data-style="squares" class="matrix-btn is-active" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h5v5h-5z"/></svg>方块矩阵</button>
+        <button data-style="dots" class="matrix-btn" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="5" r="2.5"/><circle cx="15" cy="5" r="2.5"/><circle cx="5" cy="15" r="2.5"/><circle cx="15" cy="15" r="2.5"/></svg>光点矩阵</button>
+        <button data-style="hybrid" class="matrix-btn" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 8 8-8 8-8-8zM2 10h16M10 2v16"/></svg>混合晶格</button>
+      </div>
+      <div class="mountain-progress"><span id="progressBadge" role="status">当前节点：山脚 · 理论学习</span><button id="advanceBtn" type="button">模拟完成下一步</button></div>
+
+      <!-- Light Mountain Canvas & Roadmap -->
+      <div id="mountainStage" class="mountain-canvas">
+        <canvas id="mountainCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+        <!-- Dynamic S-Curve Road & Branch Connectors SVG (Desktop/Tablet) -->
+        <svg id="roadSvg" class="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-0">
+          <defs>
+            <linearGradient id="roadGlow" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.88"/>
+              <stop offset="45%" stop-color="#10b981" stop-opacity="0.9"/>
+              <stop offset="72%" stop-color="#6366f1" stop-opacity="0.92"/>
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.95"/>
+            </linearGradient>
+            <filter id="roadBlur" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="8" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <g id="roadLayer"></g>
+          <g id="branchLayer"></g>
+        </svg>
+
+        <!-- Foreground Grid -->
+        <div class="mountain-content">
+
+          <!-- ================= STAGE 4: 山顶 (SUMMIT) · 获得证书 ================= -->
+          <section class="flex flex-col items-center text-center pt-1">
+            <!-- Floating Star Emblem from Image 4 -->
+            <div class="relative flex items-center justify-center mb-2">
+              <div class="pulse-glow absolute w-28 h-28 rounded-full bg-gradient-to-tr from-amber-300/45 via-sky-200/40 to-indigo-200/40 blur-xl"></div>
+              <div class="float-star relative cursor-pointer" onclick="openDetail('cert')" title="点击查看证书详情">
+                <svg width="92" height="92" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-[0_8px_18px_rgba(99,102,241,0.28)]">
+                  <defs>
+                    <linearGradient id="silverTop" x1="25" y1="20" x2="95" y2="85" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#ffffff"/>
+                      <stop offset="45%" stop-color="#cbd5e1"/>
+                      <stop offset="100%" stop-color="#64748b"/>
+                    </linearGradient>
+                    <linearGradient id="silverDark" x1="30" y1="50" x2="90" y2="105" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#e2e8f0"/>
+                      <stop offset="100%" stop-color="#475569"/>
+                    </linearGradient>
+                    <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#ffffff"/>
+                      <stop offset="60%" stop-color="#fde68a"/>
+                      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <circle cx="60" cy="18" r="14" fill="url(#starGlow)" opacity="0.85"/>
+                  <path d="M60 4 L64 14 L74 18 L64 22 L60 32 L56 22 L46 18 L56 14 Z" fill="url(#silverTop)" stroke="#94a3b8" stroke-width="1"/>
+                  <path d="M44 21 A42 42 0 0 0 21 56" stroke="url(#silverTop)" stroke-width="4.5" stroke-linecap="round"/>
+                  <path d="M76 21 A42 42 0 0 1 99 56" stroke="url(#silverTop)" stroke-width="4.5" stroke-linecap="round"/>
+                  <path d="M60 52 L86 68 L60 84 L34 68 Z" fill="url(#silverDark)" stroke="#64748b" stroke-width="1.2"/>
+                  <path d="M60 37 L86 53 L60 69 L34 53 Z" fill="url(#silverTop)" stroke="#94a3b8" stroke-width="1.2"/>
+                  <g fill="url(#silverTop)" stroke="#64748b" stroke-width="0.9">
+                    <path d="M23 64 C20 74, 24 85, 34 94 C31 83, 30 73, 23 64 Z"/>
+                    <path d="M31 76 C26 83, 29 94, 42 100 C37 91, 35 83, 31 76 Z"/>
+                    <path d="M41 88 C39 95, 43 103, 54 105 C49 98, 46 92, 41 88 Z"/>
+                    <path d="M18 53 C16 62, 18 71, 26 78 C24 69, 22 60, 18 53 Z"/>
+                    <path d="M97 64 C100 74, 96 85, 86 94 C89 83, 90 73, 97 64 Z"/>
+                    <path d="M89 76 C94 83, 91 94, 78 100 C83 91, 85 83, 89 76 Z"/>
+                    <path d="M79 88 C81 95, 77 103, 66 105 C71 98, 74 92, 79 88 Z"/>
+                    <path d="M102 53 C104 62, 102 71, 94 78 C96 69, 98 60, 102 53 Z"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Summit Milestone Node ON the Road -->
+            <div id="node-cert" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500 text-white text-xs font-semibold shadow-[0_6px_18px_rgba(245,158,11,0.38)] border-2 border-white mb-2.5">
+              <span>★</span>
+              <span>获得证书</span>
+            </div>
+
+            <!-- Certificate Card -->
+            <div id="card-cert" class="w-full max-w-md bg-white/95 backdrop-blur border-2 border-amber-300 rounded-2xl p-3.5 sm:p-4 shadow-sm flex items-center justify-between gap-3">
+              <div class="text-left">
+                <h2 class="text-sm sm:text-base font-semibold text-slate-900">算子开发者认证（工作级）</h2>
+                <p class="text-xs text-slate-500 mt-0.5">山顶终点 · 解锁官方星徽证书</p>
+              </div>
+              <button onclick="openDetail('cert')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium border border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100 transition cursor-pointer">
+                查看证书
+              </button>
+            </div>
+          </section>
+
+          <!-- ================= STAGE 3: 山顶下方一点点 · 编程考试 ================= -->
+          <section class="grid grid-cols-1 md:grid-cols-[1fr_210px_1fr] gap-4 items-center">
+            <!-- Left of Road: 编程考试大纲（统一样式） -->
+            <div class="order-2 md:order-1 flex md:justify-end">
+              <div id="card-coding-left" class="w-full max-w-sm bg-white/95 backdrop-blur border border-indigo-200 rounded-2xl p-3.5 shadow-xs hover:border-indigo-400 hover:shadow-sm transition relative space-y-2 cursor-pointer" onclick="openDetail('coding')">
+                <div class="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600">
+                  <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                  考试大纲
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+                  <div class="font-medium text-slate-800">上机环境检查</div>
+                  <div class="text-slate-500 mt-0.5">确认工具链、算子工程和测试环境就绪</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Center ON Road: 编程考试阶段节点（稍大，含icon时长与预约考试按钮） -->
+            <div class="order-1 md:order-2 flex justify-center">
+              <div id="node-coding" class="w-full max-w-[210px] bg-white border-2 border-indigo-400 rounded-2xl p-3.5 text-center shadow-[0_8px_24px_rgba(99,102,241,0.18)]">
+                <div class="inline-flex items-center justify-center gap-2">
+                  <img class="mountain-stage-icon" src="assets/images/mountain-coding.svg" alt="">
+                  <h3 class="text-sm font-semibold text-slate-900">编程考试</h3>
+                </div>
+                <div class="mt-1.5 inline-flex items-center justify-center gap-1 text-xs text-slate-500">
+                  <svg class="w-3.5 h-3.5 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  <span>20mins · 上机实操</span>
+                </div>
+                <button onclick="openDetail('coding')" class="mt-2.5 w-full py-1.5 rounded-xl text-xs font-medium bg-indigo-600 hover:bg-indigo-500 text-white transition cursor-pointer">
+                  预约考试
+                </button>
+              </div>
+            </div>
+
+            <!-- Right of Road: 编程考试大纲（左右统一样式） -->
+            <div class="order-3 flex md:justify-start">
+              <div id="card-coding-right" class="w-full max-w-sm bg-white/95 backdrop-blur border border-indigo-200 rounded-2xl p-3.5 shadow-xs hover:border-indigo-400 hover:shadow-sm transition relative space-y-2 cursor-pointer" onclick="openDetail('coding')">
+                <div class="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600">
+                  <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                  考试大纲
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+                  <div class="font-medium text-slate-800">实操作业清单</div>
+                  <div class="text-slate-500 mt-0.5">按需求完成编码、运行和结果验证</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= STAGE 2: 山腰 · 理论考试 ================= -->
+          <section class="grid grid-cols-1 md:grid-cols-[1fr_210px_1fr] gap-4 items-center">
+            <!-- Left of Road: 理论考试大纲（统一样式） -->
+            <div class="order-2 md:order-1 flex md:justify-end">
+              <div id="card-theory-left" class="w-full max-w-sm bg-white/95 backdrop-blur border border-emerald-200 rounded-2xl p-3.5 shadow-xs hover:border-emerald-400 hover:shadow-sm transition relative space-y-2 cursor-pointer" onclick="openDetail('theory-exam')">
+                <div class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  考试大纲
+                </div>
+                <div class="space-y-1.5 text-xs">
+                  <div class="p-2 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div class="font-medium text-slate-800">1 昇腾硬件与AI Core架构</div>
+                    <div class="text-slate-500 mt-0.5">梳理计算单元、存储层级与数据搬运路径</div>
+                  </div>
+                  <div class="p-2 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div class="font-medium text-slate-800">2 Ascend C编程模型</div>
+                    <div class="text-slate-500 mt-0.5">复习Kernel、Tiling与并行任务划分</div>
+                  </div>
+                  <div class="p-2 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div class="font-medium text-slate-800">3 算子开发流程</div>
+                    <div class="text-slate-500 mt-0.5">串联设计、实现、编译与功能验证</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Center ON Road: 理论考试阶段节点（稍大，含icon时长与预约考试按钮） -->
+            <div class="order-1 md:order-2 flex justify-center">
+              <div id="node-theory" class="w-full max-w-[210px] bg-white border-2 border-emerald-400 rounded-2xl p-3.5 text-center shadow-[0_8px_24px_rgba(16,185,129,0.18)]">
+                <div class="inline-flex items-center justify-center gap-2">
+                  <img class="mountain-stage-icon" src="assets/images/mountain-theory.svg" alt="">
+                  <h3 class="text-sm font-semibold text-slate-900">理论考试</h3>
+                </div>
+                <div class="mt-1.5 inline-flex items-center justify-center gap-1 text-xs text-slate-500">
+                  <svg class="w-3.5 h-3.5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  <span>20mins · 理论测评</span>
+                </div>
+                <button onclick="openDetail('theory-exam')" class="mt-2.5 w-full py-1.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer">
+                  预约考试
+                </button>
+              </div>
+            </div>
+
+            <!-- Right of Road: 理论考试大纲（左右统一样式） -->
+            <div class="order-3 flex md:justify-start">
+              <div id="card-theory-right" class="w-full max-w-sm bg-white/95 backdrop-blur border border-emerald-200 rounded-2xl p-3.5 shadow-xs hover:border-emerald-400 hover:shadow-sm transition relative space-y-2 cursor-pointer" onclick="openDetail('theory-exam')">
+                <div class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  考试大纲
+                </div>
+                <div class="space-y-1.5 text-xs">
+                  <div class="p-2 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div class="font-medium text-slate-800">2 同步与精度排查</div>
+                    <div class="text-slate-500 mt-0.5">理解流水同步及常见精度问题</div>
+                  </div>
+                  <div class="p-2 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div class="font-medium text-slate-800">3 性能调优方法</div>
+                    <div class="text-slate-500 mt-0.5">回顾Tiling、访存与计算瓶颈定位</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= STAGE 1: 山脚 · 理论学习（紧凑间距，无左右方向标注） ================= -->
+          <section class="space-y-3 pb-1">
+            <!-- Center Milestone Node ON the Road at Mountain Foot -->
+            <div class="flex justify-center">
+              <div id="node-study" class="w-full max-w-[210px] bg-white border-2 border-blue-400 rounded-2xl p-3.5 text-center shadow-[0_8px_24px_rgba(59,130,246,0.18)]">
+                <div class="inline-flex items-center justify-center gap-2"><img class="mountain-stage-icon" src="assets/images/mountain-study.svg" alt=""><h3 class="text-sm font-semibold text-slate-900">理论学习</h3></div>
+                <p class="mt-1.5 text-xs text-slate-500">3 门课程 · Ascend C 算子开发</p>
+              </div>
+            </div>
+
+            <!-- Row 3: 课程03 (Right) -->
+            <div class="grid grid-cols-1 md:grid-cols-[1fr_210px_1fr] gap-4 items-center">
+              <div class="hidden md:block"></div>
+              <div class="hidden md:flex justify-center">
+                <span id="dot-c3" class="md:translate-x-4 w-4 h-4 rounded-full bg-blue-500 border-2 border-white shadow-[0_0_0_4px_rgba(59,130,246,0.18)]"></span>
+              </div>
+              <div class="flex md:justify-start">
+                <div id="card-c3" class="w-full max-w-md bg-white/95 backdrop-blur border border-blue-200 rounded-2xl p-3.5 shadow-xs hover:border-blue-400 hover:shadow-sm transition relative">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-50 text-blue-600 border border-blue-200/70">课程03</span>
+                      <span class="inline-flex items-center gap-1 text-xs text-slate-500">
+                        <svg class="w-3.5 h-3.5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                        20mins
+                      </span>
+                    </div>
+                    <button onclick="openDetail('c3')" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400 hover:text-blue-600 transition cursor-pointer">查看课程</button>
+                  </div>
+                  <h3 class="text-sm font-semibold text-slate-900">Ascend C高级Cube算子开发</h3>
+                  <div class="mt-2 grid grid-cols-2 gap-1.5 text-xs text-slate-600">
+                    <span class="px-2 py-1 rounded-lg bg-slate-50 border border-slate-200/80 truncate">1 Cube矩阵计算基础</span>
+                    <span class="px-2 py-1 rounded-lg bg-slate-50 border border-slate-200/80 truncate">2 Cube算子实现</span>
+                    <span class="px-2 py-1 rounded-lg bg-slate-50 border border-slate-200/80 truncate">3 性能优化与验证</span>
+                    <span class="px-2 py-1 rounded-lg bg-slate-50 border border-slate-200/80 truncate">&lt;/&gt; 案例实践</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Row 2: 课程02 (Left) -->
+            <div class="grid grid-cols-1 md:grid-cols-[1fr_210px_1fr] gap-4 items-center">
+              <div class="flex md:justify-end">
+                <div id="card-c2" class="w-full max-w-md bg-white/95 backdrop-blur border border-blue-200 rounded-2xl p-3.5 shadow-xs hover:border-blue-400 hover:shadow-sm transition relative">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-50 text-blue-600 border border-blue-200/70">课程02</span>
+                      <span class="inline-flex items-center gap-1 text-xs text-slate-500">
+                        <svg class="w-3.5 h-3.5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                        20mins
+                      </span>
+                    </div>
+                    <button onclick="openDetail('c2')" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400 hover:text-blue-600 transition cursor-pointer">查看课程</button>
+                  </div>
+                  <h3 class="text-sm font-semibold text-slate-900">Ascend C进阶泛化Vector算子开发</h3>
+                  <div class="mt-2 grid grid-cols-2 gap-1.5 text-xs text-slate-600">
+                    <span class="px-2 py-1 rounded-lg bg-slate-50 border border-slate-200/80 truncate">1 泛化Shape与Tiling</span>
+                    <span class="px-2 py-1 rounded-lg bg-slate-50 border border-slate-200/80 truncate">2 泛化Vector算子实现</span>
+                    <span class="px-2 py-1 rounded-lg bg-slate-50 border border-slate-200/80 truncate">3 调试与性能分析</span>
+                    <span class="px-2 py-1 rounded-lg bg-slate-50 border border-slate-200/80 truncate">&lt;/&gt; 案例实践</span>
+                  </div>
+                </div>
+              </div>
+              <div class="hidden md:flex justify-center">
+                <span id="dot-c2" class="md:-translate-x-4 w-4 h-4 rounded-full bg-blue-500 border-2 border-white shadow-[0_0_0_4px_rgba(59,130,246,0.18)]"></span>
+              </div>
+              <div class="hidden md:block"></div>
+            </div>
+
+            <!-- Row 1: 课程01 (Right) -->
+            <div class="grid grid-cols-1 md:grid-cols-[1fr_210px_1fr] gap-4 items-center">
+              <div class="hidden md:block"></div>
+              <div class="hidden md:flex justify-center">
+                <span id="dot-c1" class="md:translate-x-4 w-4 h-4 rounded-full bg-blue-500 border-2 border-white shadow-[0_0_0_4px_rgba(59,130,246,0.18)]"></span>
+              </div>
+              <div class="flex md:justify-start">
+                <div id="card-c1" class="w-full max-w-md bg-white/95 backdrop-blur border border-blue-200 rounded-2xl p-3.5 shadow-xs hover:border-blue-400 hover:shadow-sm transition relative">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-50 text-blue-600 border border-blue-200/70">课程01</span>
+                      <span class="inline-flex items-center gap-1 text-xs text-slate-500">
+                        <svg class="w-3.5 h-3.5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                        20mins
+                      </span>
+                    </div>
+                    <button onclick="openDetail('c1')" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400 hover:text-blue-600 transition cursor-pointer">查看课程</button>
+                  </div>
+                  <h3 class="text-sm font-semibold text-slate-900">Ascend C入门简单Vector算子开发</h3>
+                  <div class="mt-2 grid grid-cols-2 gap-1.5 text-xs text-slate-600">
+                    <span class="px-2 py-1 rounded-lg bg-slate-50 border border-slate-200/80 truncate">1 Ascend C编程基础</span>
+                    <span class="px-2 py-1 rounded-lg bg-slate-50 border border-slate-200/80 truncate">2 简单Vector算子实现</span>
+                    <span class="px-2 py-1 rounded-lg bg-slate-50 border border-slate-200/80 truncate">3 编译与功能验证</span>
+                    <span class="px-2 py-1 rounded-lg bg-slate-50 border border-slate-200/80 truncate">&lt;/&gt; 案例实践</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="mountainFoot" class="mountain-foot" aria-label="您在这：山脚，开始理论学习"><img src="assets/images/mountain-you-here.png" alt="张开双臂的学习伙伴" width="100" height="100"><span class="you-are-here">您在这<span>从第一门课程开始攀登</span></span></div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- Light Detail Modal -->
+      <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeDetail()">
+        <div class="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-3 text-slate-800">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span id="modalTag" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-600 border border-blue-200/70"></span>
+              <h3 id="modalTitle" class="text-base font-semibold text-slate-900 mt-1"></h3>
+            </div>
+            <button onclick="closeDetail()" class="text-xs px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 cursor-pointer">关闭</button>
+          </div>
+          <p id="modalDesc" class="text-xs text-slate-500"></p>
+          <div id="modalItems" class="space-y-2 pt-1"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('mountainCanvas');
+    const ctx = canvas.getContext('2d');
+    let matrixStyle = 'squares';
+    let currentStage = 0;
+    let tick = 0;
+
+    const STAGE_LABELS = [
+      '当前节点：山脚 · 理论学习',
+      '当前节点：山腰 · 理论考试',
+      '当前节点：山顶下方 · 编程考试',
+      '当前节点：山顶 · 获得星徽证书 ★'
+    ];
+
+    const DETAILS = {
+  "c1": {
+    "tag": "山脚 · 理论学习 · 课程01",
+    "title": "Ascend C入门简单Vector算子开发（20mins）",
+    "desc": "认识 Ascend C 编程模型，完成数据搬运、向量计算、编译与功能验证。",
+    "items": [
+      [
+        "1 Ascend C编程基础",
+        "认识算子开发流程、Kernel 与 Tiling 的作用"
+      ],
+      [
+        "2 简单Vector算子实现",
+        "完成数据搬运、向量计算与结果写回"
+      ],
+      [
+        "3 编译与功能验证",
+        "编译算子并核对运行结果与精度"
+      ],
+      [
+        "案例实践",
+        "独立开发并验证一个简单Vector算子"
+      ]
+    ]
+  },
+  "c2": {
+    "tag": "山脚 · 理论学习 · 课程02",
+    "title": "Ascend C进阶泛化Vector算子开发（20mins）",
+    "desc": "掌握泛化 Shape、Tiling 与调试方法，完成泛化 Vector 算子开发。",
+    "items": [
+      [
+        "1 泛化Shape与Tiling",
+        "分析不同输入形状并设计分块策略"
+      ],
+      [
+        "2 泛化Vector算子实现",
+        "处理多种Shape、数据类型与边界条件"
+      ],
+      [
+        "3 调试与性能分析",
+        "定位精度问题并优化向量计算效率"
+      ],
+      [
+        "案例实践",
+        "完成泛化Vector算子的开发与验证"
+      ]
+    ]
+  },
+  "c3": {
+    "tag": "山脚 · 理论学习 · 课程03",
+    "title": "Ascend C高级Cube算子开发（20mins）",
+    "desc": "理解 Cube 矩阵计算、数据布局与性能优化，开发并验证 Cube 算子。",
+    "items": [
+      [
+        "1 Cube矩阵计算基础",
+        "理解矩阵计算单元与数据布局"
+      ],
+      [
+        "2 Cube算子实现",
+        "设计矩阵分块、数据搬运与计算流程"
+      ],
+      [
+        "3 性能优化与验证",
+        "分析计算瓶颈并核对算子输出"
+      ],
+      [
+        "案例实践",
+        "开发并验证一个Cube算子"
+      ]
+    ]
+  },
+  "theory-exam": {
+    "tag": "山腰 · 理论考试",
+    "title": "理论考试（20mins）",
+    "desc": "围绕昇腾硬件、AI Core、Ascend C 编程模型、算子开发流程及性能优化复习。实际考试安排以认证官方说明为准。",
+    "items": [
+      [
+        "1 昇腾硬件与AI Core架构",
+        "梳理计算单元、存储层级与数据搬运路径"
+      ],
+      [
+        "2 Ascend C编程模型",
+        "复习Kernel、Tiling与并行任务划分"
+      ],
+      [
+        "3 算子开发流程",
+        "串联设计、实现、编译与功能验证"
+      ],
+      [
+        "1 Vector与Cube计算",
+        "对比向量计算和矩阵计算的适用场景"
+      ],
+      [
+        "2 同步与精度排查",
+        "理解流水同步及常见精度问题"
+      ],
+      [
+        "3 性能调优方法",
+        "回顾Tiling、访存与计算瓶颈定位"
+      ]
+    ]
+  },
+  "coding": {
+    "tag": "山顶下方 · 编程考试",
+    "title": "编程考试（20mins）",
+    "desc": "检查上机环境，按任务要求完成算子编码、编译、运行与结果验证。实际考试安排以认证官方说明为准。",
+    "items": [
+      [
+        "上机环境检查",
+        "确认工具链、算子工程和测试环境就绪"
+      ],
+      [
+        "实操作业清单",
+        "按需求完成编码、运行和结果验证"
+      ]
+    ]
+  },
+  "cert": {
+    "tag": "山顶 · 获得证书",
+    "title": "算子开发者认证（工作级）",
+    "desc": "完成学习、理论考试与编程考试，申请算子开发者工作级认证；最终认证条件以官方说明为准。",
+    "items": [
+      [
+        "认证等级",
+        "工作级 · 算子开发者认证"
+      ],
+      [
+        "能力目标",
+        "独立开发、调试和验证 Ascend C 算子"
+      ]
+    ]
+  }
+};
+
+    function openDetail(key) {
+      const data = DETAILS[key];
+      if (!data) return;
+      document.getElementById('modalTag').textContent = data.tag;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalDesc').textContent = data.desc;
+      document.getElementById('modalItems').innerHTML = data.items.map(([k, v]) => `
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+          <div class="text-xs font-medium text-slate-800">${k}</div>
+          <div class="text-xs text-slate-500 mt-0.5">${v}</div>
+        </div>
+      `).join('');
+      const action=document.createElement('button');action.className='completion-action';action.type='button';action.dataset.completeStep=key;
+      action.textContent=completedSteps.has(key)?'✓ 本步骤已完成（演示）':'标记本步骤完成（演示）';action.disabled=completedSteps.has(key);
+      action.addEventListener('click',()=>{completeStep(key);openDetail(key)});
+      document.getElementById('modalItems').append(action);
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function closeDetail() {
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    function mountainHalfWidth(normY) {
+      if (normY < 0.06) return 0;
+      const t = (normY - 0.06) / 0.94;
+      return 0.06 + 0.49 * Math.pow(t, 0.86);
+    }
+
+    function drawMountain() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const w = rect.width;
+      const h = rect.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const cellSize = w < 640 ? 11 : 14;
+      const gap = 3;
+      const cols = Math.floor(w / cellSize);
+      const rows = Math.floor(h / cellSize);
+      const centerX = w / 2;
+
+      for (let r = 0; r < rows; r++) {
+        const ny = r / rows;
+        const halfW = mountainHalfWidth(ny) * w;
+        if (halfW <= 0) continue;
+
+        const stageThreshold = 1 - (currentStage + 1) * 0.24;
+        const litZone = ny >= stageThreshold;
+
+        for (let c = 0; c < cols; c++) {
+          const x = c * cellSize + cellSize / 2;
+          const y = r * cellSize + cellSize / 2;
+          const dist = Math.abs(x - centerX);
+          if (dist > halfW) continue;
+
+          const edgeRatio = dist / halfW;
+          const hash = Math.sin(r * 12.9898 + c * 78.233) * 43758.5453;
+          const rand = hash - Math.floor(hash);
+          if (edgeRatio > 0.88 && rand > 0.55) continue;
+
+          const shimmer = 0.8 + 0.2 * Math.sin(tick * 0.04 + r * 0.35 + c * 0.25);
+
+          let rCol, gCol, bCol;
+          if (ny < 0.22) {
+            rCol = 139; gCol = 92; bCol = 246;   // summit soft violet
+          } else if (ny < 0.45) {
+            rCol = 79; gCol = 70; bCol = 229;    // upper indigo
+          } else if (ny < 0.72) {
+            rCol = 14; gCol = 165; bCol = 233;   // waist sky blue
+          } else {
+            rCol = 20; gCol = 184; bCol = 166;   // foot teal
+          }
+
+          const rightSlopeBoost = x > centerX ? 0.12 : 0.0;
+          const baseAlpha = (litZone ? 0.30 : 0.16) + rightSlopeBoost;
+          const alpha = Math.min(0.55, baseAlpha * shimmer * (1 - edgeRatio * 0.35));
+
+          ctx.fillStyle = `rgba(${rCol}, ${gCol}, ${bCol}, ${alpha.toFixed(3)})`;
+          const size = cellSize - gap;
+
+          if (matrixStyle === 'dots' || (matrixStyle === 'hybrid' && (r + c) % 2 === 0)) {
+            ctx.beginPath();
+            ctx.arc(x, y, size * 0.36, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            const rad = 2.5;
+            ctx.beginPath();
+            ctx.roundRect(x - size / 2, y - size / 2, size, size, rad);
+            ctx.fill();
+          }
+        }
+      }
+    }
+
+    function animate() {
+      tick++;
+      drawMountain();
+      requestAnimationFrame(animate);
+    }
+
+    document.querySelectorAll('.matrix-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        matrixStyle = btn.dataset.style;
+        document.querySelectorAll('.matrix-btn').forEach(b => {
+          b.classList.remove('bg-blue-600', 'text-white', 'shadow-xs');
+          b.classList.add('text-slate-600');
+        });
+        btn.classList.add('bg-blue-600', 'text-white', 'shadow-xs');
+        btn.classList.remove('text-slate-600');
+        document.querySelectorAll('.matrix-btn').forEach(b=>{b.classList.toggle('is-active',b===btn);b.setAttribute('aria-pressed',String(b===btn));});
+        drawMountain();
+      });
+    });
+
+    function getAnchor(el, side, baseRect) {
+      const r = el.getBoundingClientRect();
+      const cy = r.top - baseRect.top + r.height / 2;
+      if (side === 'left') return { x: r.left - baseRect.left, y: cy };
+      if (side === 'right') return { x: r.right - baseRect.left, y: cy };
+      return { x: r.left - baseRect.left + r.width / 2, y: cy };
+    }
+
+    function drawConnectors() {
+      const stage = document.getElementById('mountainStage');
+      const roadSvg = document.getElementById('roadSvg');
+      const roadLayer = document.getElementById('roadLayer');
+      const branchLayer = document.getElementById('branchLayer');
+      if (!stage || !roadSvg || window.innerWidth < 768) return;
+
+      const stageRect = stage.getBoundingClientRect();
+      const w = stageRect.width;
+      const h = stageRect.height;
+      roadSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+      const roadIds = ['dot-c1', 'dot-c2', 'dot-c3', 'node-study', 'node-theory', 'node-coding', 'node-cert'];
+      const pts = [{ x: w / 2, y: h }];
+      for (const id of roadIds) {
+        const el = document.getElementById(id);
+        if (el) pts.push(getAnchor(el, 'center', stageRect));
+      }
+
+      // Build smooth S-curve road passing exactly through every road node & dot
+      let roadD = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i];
+        const p1 = pts[i + 1];
+        const midY = (p0.y + p1.y) / 2;
+        const dx = Math.abs(p1.x - p0.x);
+        // Add subtle S-wave between vertically aligned nodes while keeping exact endpoint alignment
+        const sway = dx < 4 ? (i % 2 === 0 ? 22 : -22) : 0;
+        const c1x = p0.x + sway;
+        const c2x = p1.x - sway;
+        roadD += ` C ${c1x.toFixed(1)} ${midY.toFixed(1)}, ${c2x.toFixed(1)} ${midY.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+      }
+
+      roadLayer.innerHTML = `
+        <path d="${roadD}" fill="none" stroke="url(#roadGlow)" stroke-width="30" stroke-linecap="round" opacity="0.24" filter="url(#roadBlur)"/>
+        <path d="${roadD}" fill="none" stroke="url(#roadGlow)" stroke-width="10" stroke-linecap="round"/>
+        <path d="${roadD}" fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="2.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      `;
+
+      const branches = [
+        ['card-coding-left', 'right', 'node-coding', 'left', '#6366f1'],
+        ['card-coding-right', 'left', 'node-coding', 'right', '#6366f1'],
+        ['card-theory-left', 'right', 'node-theory', 'left', '#10b981'],
+        ['card-theory-right', 'left', 'node-theory', 'right', '#10b981'],
+        ['card-c1', 'left', 'dot-c1', 'center', '#3b82f6'],
+        ['card-c2', 'right', 'dot-c2', 'center', '#3b82f6'],
+        ['card-c3', 'left', 'dot-c3', 'center', '#3b82f6']
+      ];
+
+      branchLayer.innerHTML = branches.map(([fromId, fromSide, toId, toSide, color]) => {
+        const fromEl = document.getElementById(fromId);
+        const toEl = document.getElementById(toId);
+        if (!fromEl || !toEl) return '';
+        const p1 = getAnchor(fromEl, fromSide, stageRect);
+        const p2 = getAnchor(toEl, toSide, stageRect);
+        const mx = (p1.x + p2.x) / 2;
+        const d = `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} C ${mx.toFixed(1)} ${p1.y.toFixed(1)}, ${mx.toFixed(1)} ${p2.y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+        return `
+          <path d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-dasharray="5 5" stroke-opacity="0.78" stroke-linecap="round"/>
+          <circle cx="${p1.x.toFixed(1)}" cy="${p1.y.toFixed(1)}" r="3.5" fill="${color}" fill-opacity="0.85"/>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('advanceBtn').addEventListener('click', () => {
+      const next=completionOrder.find(key=>!completedSteps.has(key));
+      if(next)completeStep(next);else{completedSteps.clear();saveCompletion();renderCompletion();}
+    });
+
+    const resizeObserver = new ResizeObserver(() => {
+      drawMountain();
+      drawConnectors();
+    });
+    resizeObserver.observe(document.getElementById('mountainStage'));
+
+    window.addEventListener('resize', () => {
+      drawMountain();
+      drawConnectors();
+    });
+    window.addEventListener('load', drawConnectors);
+    requestAnimationFrame(drawConnectors);
+
+    document.querySelectorAll('[id^=card-theory] .text-slate-500,[id^=card-c] .truncate').forEach(item=>item.title=item.textContent.trim());
+    const planButton=document.getElementById('mountainPlan');
+    const planKey='ascend-certification-operator-acdp-plan-v1';
+    const refreshPlan=()=>{let saved=false;try{saved=!!localStorage.getItem(planKey);}catch{}planButton.setAttribute('aria-pressed',String(saved));planButton.textContent=saved?'✓ 已加入学习计划':'＋ 加入学习计划';};
+    planButton.addEventListener('click',()=>{try{if(localStorage.getItem(planKey))localStorage.removeItem(planKey);else localStorage.setItem(planKey,JSON.stringify({title:'算子开发者认证（工作级）',track:'operator',courses:['vector-intro','vector-advanced','cube-advanced'],addedAt:new Date().toISOString()}));refreshPlan();}catch{}});refreshPlan();
+    const completionOrder=['c1','c2','c3','theory-exam','coding','cert'];
+    const completionKey='ascend-mountain-operator-completion-v1';
+    let completedSteps=new Set();
+    try{const saved=JSON.parse(localStorage.getItem(completionKey)||'[]');if(Array.isArray(saved))completedSteps=new Set(saved.filter(key=>completionOrder.includes(key)));}catch{}
+    document.querySelectorAll('header[class*="bg-white"],div[class*="bg-white"]').forEach(card=>card.classList.add('roadmap-glass'));
+    const silverStops=[...document.querySelectorAll('#silverTop stop,#silverDark stop')];
+    const silverColors=silverStops.map(stop=>stop.getAttribute('stop-color'));
+    const goldColors=['#fff6c3','#edc85b','#b77d1b','#f8dd85','#9e6918'];
+    function saveCompletion(){try{localStorage.setItem(completionKey,JSON.stringify([...completedSteps]));}catch{}}
+    function completeStep(key){
+      if(!completionOrder.includes(key))return;
+      if(key==='cert'&&!completionOrder.slice(0,5).every(item=>completedSteps.has(item))){document.querySelector('.completion-action').textContent='请先完成课程与两项考试（演示）';return;}
+      completedSteps.add(key);saveCompletion();renderCompletion();
+    }
+    function renderCompletion(){
+      const flags={'card-c1':completedSteps.has('c1'),'card-c2':completedSteps.has('c2'),'card-c3':completedSteps.has('c3'),'node-study':['c1','c2','c3'].every(key=>completedSteps.has(key)),'node-theory':completedSteps.has('theory-exam'),'node-coding':completedSteps.has('coding'),'card-cert':completedSteps.has('cert')};
+      for(const [id,done] of Object.entries(flags)){
+        const card=document.getElementById(id);card.classList.toggle('step-completed',done);
+        let stamp=card.querySelector('.pass-stamp');
+        if(done&&!stamp){stamp=document.createElement('span');stamp.className='pass-stamp';stamp.setAttribute('role','img');stamp.setAttribute('aria-label','本步骤已通过（演示）');stamp.innerHTML='<span>✓</span><b>通过</b><small>PASSED</small>';card.append(stamp);}
+        if(!done)stamp?.remove();
+      }
+      const earned=completedSteps.has('cert');document.querySelector('.float-star').classList.toggle('badge-earned',earned);
+      silverStops.forEach((stop,index)=>stop.setAttribute('stop-color',earned?goldColors[index]:silverColors[index]));
+      currentStage=earned?3:completedSteps.has('theory-exam')?2:['c1','c2','c3'].every(key=>completedSteps.has(key))?1:0;
+      const labels={c1:'课程01已通过',c2:'课程02已通过',c3:'理论学习已通过','theory-exam':'理论考试已通过',coding:'编程考试已通过',cert:'全部步骤已通过 · 金色认证徽章已点亮'};
+      const latest=[...completionOrder].reverse().find(key=>completedSteps.has(key));
+      document.getElementById('progressBadge').textContent=latest?labels[latest]:STAGE_LABELS[0];
+      document.getElementById('progressBadge').setAttribute('role','status');
+      document.getElementById('advanceBtn').textContent=earned?'重新体验':'模拟完成下一步';
+      drawMountain();requestAnimationFrame(drawConnectors);
+    }
+    renderCompletion();
+    function enterAtMountainFoot(){requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById('mountainFoot').scrollIntoView({block:'end',behavior:'instant'})));}
+    if(document.readyState==='complete')enterAtMountainFoot();else window.addEventListener('load',enterAtMountainFoot,{once:true});
+    animate();
+  </script>
+</body>
+</html>

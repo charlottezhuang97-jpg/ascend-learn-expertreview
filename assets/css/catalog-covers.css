@@ -1,0 +1,80 @@
+/* Current-scheme covers: seven cells from one consistent illustration atlas. */
+.cards { gap: 20px; }
+.cards > .card { border: 0; }
+.group-head { margin-bottom: 18px; }
+.group-head > span { color: var(--secondary); font-size: 12px; white-space: nowrap; }
+.illustrated-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(230px, 1fr) auto;
+  min-height: 410px;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 6px 24px rgba(35, 65, 105, .035);
+}
+.card-cover {
+  display: flex;
+  grid-area: 1 / 1 / -1 / -1;
+  height: 100%;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  background: #f4f8ff;
+}
+.cover-art {
+  display: block;
+  flex: 0 0 100%;
+  height: auto;
+  aspect-ratio: 1;
+  background-image: url('../images/catalog/current-covers.png');
+  background-size: 400% 200%;
+  background-position: var(--cover-x) var(--cover-y);
+}
+.card-content {
+  grid-area: 2 / 1;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 34px 24px 24px;
+  background: linear-gradient(180deg, rgba(232,240,255,.08) 0%, rgba(64,76,101,.82) 22%, #1a2435 55%, #111824 100%);
+}
+.card-kicker { color: #5874a8; font-size: 11px; }
+.illustrated-card code { font-size: 10px; }
+.illustrated-card h3 { font-size: 18px; line-height: 1.5; }
+.illustrated-card p { min-height: 42px; font-size: 13px; line-height: 1.7; }
+.illustrated-card .open { margin-top: auto; padding-top: 14px; }
+.card:focus-visible { outline: 3px solid #658cfa; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+@media (max-width: 600px) {
+  .illustrated-card { min-height: 400px; }
+  .card-content { padding: 34px 20px 22px; }
+  .group-head { align-items: start; gap: 12px; }
+}
+
+[hidden] { display: none !important; }
+@media (max-width: 900px) {
+  .top { flex-wrap: wrap; height: auto; min-height: 64px; padding-top: 12px; padding-bottom: 12px; }
+  .top .catalog-header-brand span { display: none; }
+  .top .asset-switch { position: static; margin-left: auto; transform: none; }
+  .top .asset-home-link { display: none; }
+}
+@media (max-width: 480px) {
+  .top .asset-switch { width: 100%; margin-left: 0; }
+  .top .asset-switch a { flex: 1; }
+}
+
+.research-cover-art { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* Text sits on the illustration, above the fading lower-third surface. */
+.illustrated-card h3 { color: #f5f7fd; }
+.illustrated-card p { color: #bac5da; }
+.illustrated-card .card-kicker { color: #c5d2ff; }
+.illustrated-card code { color: #b4bfd3; }
+.illustrated-card .research-cover-art { height: auto; min-height: 230px; object-fit: contain; }

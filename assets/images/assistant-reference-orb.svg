@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="warm" x1="23" y1="3" x2="16" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF6260"/>
+      <stop offset=".42" stop-color="#FFA47F"/>
+      <stop offset="1" stop-color="#FFDCAD"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="33" y1="8" x2="57" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F074D7"/>
+      <stop offset=".31" stop-color="#BF86FC"/>
+      <stop offset=".69" stop-color="#A46CFF"/>
+      <stop offset="1" stop-color="#7750FF"/>
+    </linearGradient>
+    <linearGradient id="cool" x1="4" y1="40" x2="49" y2="43" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3D70FF"/>
+      <stop offset=".38" stop-color="#61C7EF"/>
+      <stop offset=".70" stop-color="#77F0EA"/>
+      <stop offset="1" stop-color="#B9C3FF"/>
+    </linearGradient>
+    <linearGradient id="coolLight" x1="31" y1="39" x2="30" y2="61" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#81FFF0" stop-opacity=".48"/>
+      <stop offset=".53" stop-color="#66DCEF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#75A1FF" stop-opacity=".58"/>
+    </linearGradient>
+  </defs>
+  <path d="M35.8 3.3C25.6 2.1 15.3 7.2 10.4 15.4C7.9 19.5 7.6 23.8 10.2 26.4C12.5 28.7 16.5 28.6 20.2 26.9C23.8 25.3 25.3 22.3 25.8 18.1C26.4 11.9 28.3 7.3 35.8 3.3Z" fill="url(#warm)"/>
+  <path d="M39.5 6.2C34.4 6.1 30.9 9.9 30.1 15.5C29.3 21.3 31 26.7 35.6 29.5C39.4 31.8 44 33 47.5 36C52.2 40 54 45.8 52.5 52.4C59.3 45.4 62.2 36.5 60.8 27.3C59.5 18.1 53.5 10.1 45.9 7.3C43.8 6.6 41.5 6.2 39.5 6.2Z" fill="url(#violet)"/>
+  <path id="lower" d="M5.3 22.3C2.8 27.3 2.3 32.8 3.4 38.6C5.5 50.3 15.2 59.5 27.2 60.9C35.1 61.9 43.4 59.2 47.3 53.8C50.1 49.9 50.4 45.6 47.5 42.2C44.5 38.7 38.8 38.6 33.6 38.4C24.7 38.2 17.1 36.5 11.7 32.3C8.1 29.5 6.3 26.1 5.3 22.3Z" fill="url(#cool)"/>
+  <path d="M5.3 22.3C2.8 27.3 2.3 32.8 3.4 38.6C5.5 50.3 15.2 59.5 27.2 60.9C35.1 61.9 43.4 59.2 47.3 53.8C50.1 49.9 50.4 45.6 47.5 42.2C44.5 38.7 38.8 38.6 33.6 38.4C24.7 38.2 17.1 36.5 11.7 32.3C8.1 29.5 6.3 26.1 5.3 22.3Z" fill="url(#coolLight)"/>
+</svg>

@@ -158,6 +158,7 @@
     input.value = shortcutPrompts[selectedShortcut]?.[0] || button.dataset.prompt || button.textContent.trim();
     setQuickMenu(false);
     updateShortcutActionPosition();
+    input.dispatchEvent(new Event('input', { bubbles: true }));
     input.focus();
   }
 
@@ -167,6 +168,7 @@
     selectedPromptIndex = (selectedPromptIndex + 1) % prompts.length;
     input.value = prompts[selectedPromptIndex];
     updateShortcutActionPosition();
+    input.dispatchEvent(new Event('input', { bubbles: true }));
     input.select();
   }
 
@@ -241,6 +243,7 @@
     if (!quickMenu.hidden && event.key === 'Enter') {
       event.preventDefault();
       chooseShortcut(quickOptions[quickIndex < 0 ? 0 : quickIndex]);
+      return;
     }
     if (event.key === 'Tab' && selectedShortcut && quickMenu.hidden) {
       event.preventDefault();
@@ -303,6 +306,7 @@
     const isGenerating = quizIndex === quizSteps.length;
     const isSummary = quizIndex > quizSteps.length;
     quizDialog.classList.toggle('quiz-dialog-results', isSummary);
+    quizDialog.querySelector('.quiz-restart-top')?.remove();
     quizDialog.classList.toggle('quiz-dialog-generating', isGenerating);
     if (isGenerating) {
       const experience = quizAnswers[0];
@@ -325,8 +329,19 @@
         { type: '学习路径', title: rec.path, description: rec.pathDescription, duration: rec.duration, relevance: 93, href: base, action: '查看学习路径', pattern: 'path' },
         { type: '认证', title: rec.cert, description: '通过认证学习与能力验证，检验并证明你的开发能力。', duration: '待确定', relevance: 89, href: `${base}&certification=ACDA`, action: '查看认证', pattern: 'cert' }
       ];
-      quizStage.innerHTML = `<div class="quiz-results"><div class="quiz-results-heading"><span class="quiz-results-kicker">YOUR LEARNING PLAN</span><h2>为你推荐的学习方案</h2><p>根据你的学习目标，匹配适合的学习内容。</p></div><div class="quiz-goal"><span>你的学习目标</span><strong>${quizEscape(goal)}</strong><small>${quizEscape(experience)} · ${quizEscape(interests.join("、"))}</small></div><div class="quiz-result-grid">${cards.map(card => `<article class="quiz-result-card"><div class="quiz-card-art quiz-card-art--${card.pattern}"><span>${card.type}</span><i aria-hidden="true"></i></div><div class="quiz-card-body"><h3>${card.title}</h3><p>${card.description}</p><div class="quiz-card-meta"><span>${card.type === '认证' ? '预计备考时长' : '学习时长'}</span><strong>${card.duration}</strong></div><div class="quiz-card-relevance"><span>与你的目标相关性</span><strong>${card.relevance}%</strong></div><div class="quiz-card-track" aria-hidden="true"><span style="width:${card.relevance}%"></span></div><a href="${card.href}">${card.action}<span aria-hidden="true">↗</span></a></div></article>`).join('')}</div><button class="quiz-edit" type="button">← 修改测评答案</button></div>`;
-      quizStage.querySelector('.quiz-edit').addEventListener('click', () => { quizIndex = 0; renderQuiz(); quizDialog.focus(); });
+      const avatarIndex=quizSteps[0].options.indexOf(experience);
+      const metricIcon={star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/>',level:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h2M7 14h2M13 10h4M13 14h4"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M21 20v-2a6 6 0 0 0-3-5"/>'};
+      const metricSvg=key=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">${metricIcon[key]}</svg>`;
+      let savedPlans=[];try{savedPlans=JSON.parse(localStorage.getItem('ascend-quiz-learning-plans')||'[]');if(!Array.isArray(savedPlans))savedPlans=[];}catch{}
+      const planIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 9h16M9 15h6M12 12v6"/></svg>';
+      quizStage.innerHTML = `<div class="quiz-reference-results"><div class="quiz-reference-heading"><h2>AI已为你生成专属学习路径</h2><p>基于你的技术经验、技术领域和学习目标，匹配适合的学习内容</p><div class="quiz-reference-tags"><span><span class="quiz-avatar quiz-avatar--small" data-avatar="${avatarIndex}" aria-hidden="true"></span>${quizEscape(experience)}</span><span>${quizEscape(interests.join('、'))}</span><span>${quizEscape(goal)}</span></div></div><div class="quiz-reference-rows">${cards.map((card,index)=>{const joined=savedPlans.some(p=>p.id===course+'-'+card.pattern);return `<article class="quiz-reference-row"><a class="quiz-reference-main" href="${card.href}" aria-label="${card.action}：${quizEscape(card.title)}"><img class="quiz-reference-art" src="assets/images/quiz-results/shape-${card.pattern}.png?v=shapes1207" alt="${card.type}"><div class="quiz-reference-copy"><span class="quiz-result-kind">${card.type}</span><h3>${quizEscape(card.title)}</h3><p>${quizEscape(card.description)}</p><div class="quiz-reference-metrics"><span>${metricSvg('star')}4.9</span><span>${metricSvg('level')}初级</span><span>${metricSvg('users')}2.3K</span></div></div></a><div class="quiz-reference-match"><div class="quiz-match-score"><svg class="quiz-match-ring" viewBox="0 0 28 28" aria-hidden="true"><circle class="quiz-match-track" cx="14" cy="14" r="11"/><circle class="quiz-match-progress" cx="14" cy="14" r="11" pathLength="100" stroke-dasharray="${Math.max(0,card.relevance-4.34)} 100" transform="rotate(-82.2 14 14)"/></svg><span>目标相关性：${card.relevance}%</span></div><div class="quiz-row-actions"><a class="quiz-start-learning" href="${index===0?`learn.html?course=${course}&unit=1-1&mode=video`:card.href}">开始学习<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><button type="button" class="quiz-add-plan" data-quiz-plan="${index}" aria-pressed="${joined}" aria-label="${joined?'已加入学习计划':'加入学习计划'}" title="${joined?'已加入学习计划':'加入学习计划'}">${planIcon}</button></div></div></article>`}).join('')}</div><p class="quiz-plan-status" role="status" aria-live="polite"></p></div>`;
+      const restart=document.createElement('button');restart.type='button';restart.className='quiz-restart-top';restart.textContent='重新测评';quizDialog.querySelector('.quiz-header').append(restart);
+      restart.addEventListener('click',()=>{quizIndex=0;quizAnswers=[];renderQuiz();quizDialog.scrollTop=0;quizDialog.focus();});
+      quizStage.querySelectorAll('[data-quiz-plan]').forEach(button=>button.addEventListener('click',()=>{
+        const card=cards[Number(button.dataset.quizPlan)],id=course+'-'+card.pattern,joined=button.getAttribute('aria-pressed')==='true';
+        const next=savedPlans.filter(p=>p.id!==id);if(!joined)next.push({id,course,title:card.title,type:card.type,href:card.href,createdAt:new Date().toISOString()});
+        try{localStorage.setItem('ascend-quiz-learning-plans',JSON.stringify(next));savedPlans=next;button.setAttribute('aria-pressed',String(!joined));button.setAttribute('aria-label',joined?'加入学习计划':'已加入学习计划');button.title=joined?'加入学习计划':'已加入学习计划';quizStage.querySelector('.quiz-plan-status').textContent=joined?'已从学习计划移除':'已加入学习计划';}catch{quizStage.querySelector('.quiz-plan-status').textContent='暂时无法保存，请重试';}
+      }));
       return;
     }
     const step = quizSteps[quizIndex];
@@ -334,7 +349,7 @@
     const multi = step.multiple === true;
     const selected = multi && Array.isArray(chosen) ? chosen : [];
     const otherValue = quizIndex === 1 ? (selected.find(value => value.startsWith('其他：')) || '').slice(3) : '';
-    quizStage.innerHTML = `<div class="quiz-content"><div class="quiz-prompt"><h2 aria-label="${step.question}">${step.description}</h2>${multi?'<p class="quiz-multi-hint">可多选，至少选择一项</p>':''}</div><div class="quiz-options ${step.avatars?'quiz-options--avatars':'quiz-options--numbered'} ${multi?'quiz-options--multi':''} quiz-options--count-${step.options.length}">${step.options.map((option,index) => option === '其他' ? `<label class="quiz-option quiz-option-other"><span class="quiz-option-number" aria-hidden="true">${index+1}</span><input class="quiz-other-input" type="text" maxlength="60" aria-label="其他感兴趣的技术领域" placeholder="其他，请输入感兴趣的内容" value="${quizEscape(otherValue)}"><span class="quiz-option-check" aria-hidden="true">✓</span></label>` : `<button class="quiz-option" type="button" data-answer="${option}" aria-pressed="${multi?selected.includes(option):chosen===option}">${step.avatars?`<span class="quiz-avatar" data-avatar="${index}" aria-hidden="true"></span>`:`<span class="quiz-option-number" aria-hidden="true">${index+1}</span>`}<span class="quiz-option-label">${option}</span><span class="quiz-option-check" aria-hidden="true">✓</span></button>`).join('')}</div>${multi?`<div class="quiz-step-actions"><button class="quiz-step-next" type="button" ${selected.length?'':'disabled'}>继续${selected.length?`（${selected.length}）`:''}</button></div>`:''}</div>`;
+    quizStage.innerHTML = `<div class="quiz-content"><div class="quiz-prompt"><h2 aria-label="${step.question}">${step.description}</h2>${multi?'<p class="quiz-multi-hint">可多选，至少选择一项</p>':''}</div><div class="quiz-options ${step.avatars?'quiz-options--avatars':'quiz-options--numbered'} ${multi?'quiz-options--multi':''} quiz-options--count-${step.options.length}">${step.options.map((option,index) => option === '其他' ? `<label class="quiz-option quiz-option-other"><span class="quiz-option-number" aria-hidden="true">${index+1}</span><input class="quiz-other-input" type="text" maxlength="60" aria-label="其他感兴趣的技术领域" placeholder="其他，请输入感兴趣的内容" value="${quizEscape(otherValue)}"><span class="quiz-option-check" aria-hidden="true"><img src="assets/images/quiz-selected-check.svg" alt=""></span></label>` : `<button class="quiz-option" type="button" data-answer="${option}" aria-pressed="${multi?selected.includes(option):chosen===option}">${step.avatars?`<span class="quiz-avatar" data-avatar="${index}" aria-hidden="true"></span>`:`<span class="quiz-option-number" aria-hidden="true">${index+1}</span>`}<span class="quiz-option-label">${option}</span><span class="quiz-option-check" aria-hidden="true"><img src="assets/images/quiz-selected-check.svg" alt=""></span></button>`).join('')}</div>${multi?`<div class="quiz-step-actions"><button class="quiz-step-next" type="button" ${selected.length?'':'disabled'}>继续${selected.length?`（${selected.length}）`:''}</button></div>`:''}</div>`;
     quizStage.querySelectorAll('button.quiz-option[data-answer]').forEach(button => {
       button.addEventListener('click', () => {
         if (multi) {
@@ -393,16 +408,7 @@
     event.stopPropagation();
     openQuiz();
   });
-  quizBackButton.addEventListener('click', () => {
-    if (quizIndex > 0 && quizIndex <= quizSteps.length) {
-      window.clearTimeout(quizTimer);
-      quizIndex -= 1;
-      renderQuiz();
-      quizDialog.focus();
-      return;
-    }
-    closeQuiz();
-  });
+  quizBackButton.addEventListener('click', closeQuiz);
   quiz.addEventListener('keydown', event => {
     if (event.key === 'Escape') { event.preventDefault(); closeQuiz(); }
     if (event.key === 'Tab') {

@@ -1,0 +1,15 @@
+/* Homepage assistant: shared evidence content and an inset send control. */
+.embedded .home-hero{display:flex;align-items:flex-start}
+.home-hero .assistant-user-avatar{width:64px;height:64px;flex:0 0 64px;object-fit:cover;border-radius:50%;border:3px solid #fff;align-self:flex-start;margin-top:8px}
+.welcome-description{color:#7b8190}
+#homeAssistantPlan+.ha-ability{margin-top:20px}
+.ha-recommendation-head .ha-study-link{margin-left:auto;white-space:nowrap;flex-shrink:0}
+.ha-evidence-row:hover{background:transparent;color:#292b32}
+.composer-field{position:relative;width:100%;min-width:0}
+.composer .composer-field input{height:56px;padding:14px 60px 14px 18px;width:100%;font:inherit}
+.composer .composer-send{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;padding:0;border:0;border-radius:50%;background:#191919;box-shadow:none;cursor:pointer}
+.composer .composer-send img{display:block;width:23px;height:23px}
+.composer .composer-send:disabled{background:#c7cbd2;cursor:default;opacity:1}
+.composer .composer-send:enabled:hover{background:#333}
+.composer .composer-send:focus-visible{outline:2px solid #386aff;outline-offset:3px}
+@media(max-width:400px){.home-hero .assistant-user-avatar{width:48px;height:48px;flex-basis:48px}.ha-recommendation-head .ha-study-link{margin-left:auto}}

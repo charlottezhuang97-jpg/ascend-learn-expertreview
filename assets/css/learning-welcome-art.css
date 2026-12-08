@@ -1,0 +1,4 @@
+/* One continuous illustration includes the floor under the floating glass timeline. */
+.learning-welcome .lw-visual{display:flex;flex-direction:column;gap:0;padding:0;min-height:0;background:#b8d5f4}
+.lw-glass-art{width:100%;margin:0;position:relative}
+.lw-glass-art>img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:3/2;object-fit:cover;mix-blend-mode:normal}

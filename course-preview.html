@@ -14,8 +14,9 @@
   <link rel="stylesheet" href="assets/css/course-inference-review.css?v=11">
 <link rel="icon" href="assets/images/ascend-favicon.png?v=ascend1" type="image/png" sizes="256x256">
 <link rel="shortcut icon" href="favicon.ico?v=ascend1">
-<script>if(["operator","training","inference"].includes(new URLSearchParams(location.search).get("course")||"training"))document.documentElement.dataset.courseLayout="reference";</script>
-<link rel="stylesheet" href="assets/css/course-detail-reference.css?v=unit22">
+<script>if(["operator","training","inference","deployment","tuning","agent"].includes(new URLSearchParams(location.search).get("course")||"training"))document.documentElement.dataset.courseLayout="reference";</script>
+<link rel="stylesheet" href="assets/css/course-detail-reference.css?v=content1204-final-reviews1204-unit22">
+<link rel="stylesheet" href="assets/css/learning-assistant-identity.css?v=orb29">
 </head>
 <body class="course-detail-page reference-immersive" data-fixed-view="video">
   <header class="preview-header detail-header">
@@ -31,15 +32,15 @@
           <p data-unit-intro>了解昇腾技术与开发实践，沿着课程模块逐步完成学习目标。</p>
         </div>
         <div class="detail-hero-actions">
-          <button class="plan-button" id="planButton" type="button" aria-pressed="false"><img class="course-plan-icon" src="assets/images/course-detail/icons/plus.svg" width="16" height="16" alt=""><span>加入学习计划</span></button>
+          <button class="plan-button" id="planButton" type="button" aria-pressed="false"><img class="course-plan-icon" src="assets/images/course-detail/reference-stats/plus.svg" width="16" height="16" alt=""><span>加入学习计划</span></button>
         </div>
       </div>
       <div class="detail-stats" aria-label="课程学习数据">
         <div class="learning-progress-block"><div class="progress-head"><strong>学习进度 <span>24%</span></strong><span>已学 2 / 12 课时</span><span class="progress-cert">◇ 课程认证</span></div><div class="progress-track" role="progressbar" aria-label="我的课程学习进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="24"><span></span></div></div>
-        <div class="stat-item"><span aria-hidden="true"><img class="course-stat-icon" src="assets/images/course-detail/icons/rating.svg" width="16" height="16" alt=""></span><small>课程评分</small><strong>4.84 <small>分</small></strong></div>
-        <div class="stat-item"><span aria-hidden="true"><img class="course-stat-icon" src="assets/images/course-detail/icons/learners.svg" width="16" height="16" alt=""></span><small>学习人数</small><strong>2,520 <small>人</small></strong></div>
-        <div class="stat-item"><span aria-hidden="true"><img class="course-stat-icon" src="assets/images/course-detail/icons/duration.svg" width="16" height="16" alt=""></span><small>学习时长</small><strong>160 <small>min</small></strong></div>
-        <div class="stat-item"><span aria-hidden="true"><img class="course-stat-icon" src="assets/images/course-detail/icons/difficulty.svg" width="16" height="16" alt=""></span><small>难度等级</small><strong>中级</strong></div>
+        <div class="stat-item"><span aria-hidden="true"><img class="course-stat-icon" src="assets/images/course-detail/reference-stats/rating.svg" width="40" height="40" alt=""></span><small>课程评分</small><strong>4.84 <small>分</small></strong></div>
+        <div class="stat-item"><span aria-hidden="true"><img class="course-stat-icon" src="assets/images/course-detail/reference-stats/learners.svg" width="40" height="40" alt=""></span><small>学习人数</small><strong>2,520 <small>人</small></strong></div>
+        <div class="stat-item"><span aria-hidden="true"><img class="course-stat-icon" src="assets/images/course-detail/reference-stats/duration.svg" width="40" height="40" alt=""></span><small>学习时长</small><strong>160 <small>min</small></strong></div>
+        <div class="stat-item"><span aria-hidden="true"><img class="course-stat-icon" src="assets/images/course-detail/reference-stats/difficulty.svg" width="40" height="40" alt=""></span><small>难度等级</small><strong>中级</strong></div>
       </div>
     </section>
 
@@ -60,7 +61,7 @@
           <div class="review-tabs" role="tablist" aria-label="课程讨论与资料"><button id="reviewsTab" role="tab" aria-selected="true" aria-controls="reviewsContent">课程评论 <span>197</span></button><button id="resourcesTab" role="tab" aria-selected="false" aria-controls="reviewsContent">学习资料 <span id="resourceCount">0</span></button><button type="button" class="quiet-toggle" data-toggle-panel="reviewsContent" aria-expanded="true">收起 <span aria-hidden="true">⌃</span></button></div>
           <div id="reviewsContent" role="tabpanel" aria-labelledby="reviewsTab"><div id="reviewsListing">
             <div class="rating-overview"><div class="rating-score"><strong>4.84</strong><span><b aria-label="5 星">★★★★★</b><small>140 人评价</small></span></div><div class="rating-bars"><div><span>好评</span><i><b style="width:77%"></b></i><strong>108</strong></div><div><span>中评</span><i><b style="width:14%"></b></i><strong>20</strong></div><div><span>差评</span><i><b style="width:9%"></b></i><strong>12</strong></div></div></div>
-            <form class="review-form" id="reviewForm"><span class="review-avatar" aria-hidden="true">学</span><label class="sr-only" for="reviewInput">分享你的课程学习心得</label><input id="reviewInput" name="review" maxlength="240" placeholder="分享你的学习心得" required><button type="submit">↗ 发布</button></form>
+            <form class="review-form" id="reviewForm"><span class="review-avatar" aria-hidden="true">学</span><label class="sr-only" for="reviewInput">分享你的课程学习心得</label><input id="reviewInput" name="review" maxlength="240" placeholder="分享你的学习心得" required><button type="submit">发布</button></form>
             <div class="review-list" id="reviewList" aria-live="polite"></div>
             <p class="local-feedback" id="reviewFeedback" role="status" aria-live="polite"></p>
           </div><div id="reviewResources" hidden><p class="resources-intro">课程资料随章节整理，选择章节并开始学习后即可查看对应课件、实践手册与视频。</p><ul id="resourceList" class="resource-list"></ul></div></div>
@@ -78,10 +79,15 @@
     </div>
   </main>
 
-  <script src="assets/js/course-preview.js?v=unit22"></script>
-  <script src="assets/js/course-detail-reference.js?v=unit22"></script>
-  <script src="assets/js/unified-companion.js?v=course-home-4"></script>
+  <script src="assets/js/generated-course-training.js?v=content1204-final"></script>
+  <script src="assets/js/generated-course-deployment.js?v=content1204-final"></script>
+  <script src="assets/js/generated-course-tuning.js?v=content1204-final"></script>
+  <script src="assets/js/generated-course-agent.js?v=content1204-final"></script>
+  <script src="assets/js/course-library-adapter.js?v=shared-ide1208"></script>
+  <script src="assets/js/course-preview.js?v=content1204-final"></script>
+  <script src="assets/js/course-detail-reference.js?v=content1207-final"></script>
+  <script src="assets/js/unified-companion.js?v=orb29"></script>
   <script src="assets/js/video-reference-content.js?v=3"></script>
-  <script src="assets/js/course-preview-assistant.js?v=4"></script>
+  <script src="assets/js/course-preview-assistant.js?v=orb29"></script>
 </body>
 </html>

@@ -153,28 +153,41 @@
     }
   ];
 
+  scenes.forEach(scene=>scene.slides.forEach(slide=>{if(slide.title==='大模型推理服务部署'){slide.course='deployment';slide.chapters='3模块 ｜ 6课节';}if(slide.title==='昇腾性能调优实战'){slide.course='tuning';slide.chapters='3模块 ｜ 6课节';}if(slide.title==='从 RAG 到智能体应用')slide.chapters='3模块 ｜ 6课节';if(slide.title==='大模型分布式训练')slide.chapters='10单元 ｜ 50课节';}));
+
+  // Official learning paths requested for featured cards 02–04.
+  const officialPaths=[
+    {kind:'微认证',meta:'模型训练 / MindSpeed LLM',title:'大语言模型训练',chapters:'6门课程 ｜ 1项微认证 ｜ 1个案例',tags:['分布式预训练','指令微调','LoRA微调','模型适配'],rows:[row('初级','b','大模型预训练-初级'),row('中级','m','大模型预训练-中级'),row('高级','a','大模型预训练-高级'),row('微调','m','大模型微调-中级 / 高级'),row('实践','p','Qwen2.5模型预训练实践'),row('实践','p','Qwen3模型微调实践'),row('适配','a','MindSpeed LLM基于Qwen2.5-7B模型的开发实践')],metrics:[['课程评分','暂无评分',''],['学习人数','731',' 人'],['学习时长','120',' min']],course:'training',source:'https://www.hiascend.com/edu/growth/details/f81218a9cc1641fa8ca1467651da1418',art:svgArt('network','violet','MindSpeed LLM · 大语言模型训练')},
+    {kind:'微认证',meta:'模型训练 / MindSpeed MM',title:'多模态大模型训练',chapters:'1门课程 ｜ 1项微认证 ｜ 2个案例',tags:['多模态','分布式训练','预训练','微调'],rows:[row('课程','b','多模态大模型训练微调'),row('实践','p','Qwen3VL-30B-MoE模型微调实践'),row('实践','p','Wan2.2模型微调实践'),row('案例','m','完全分片数据并行 fsdp2'),row('案例','m','张量并行 tensor-parallel'),row('适配','a','模型迁移指导手册'),row('开发','a','新模型开发')],metrics:[['课程评分','暂无评分',''],['学习人数','67',' 人'],['学习时长','120',' min']],course:'training',source:'https://www.hiascend.com/edu/growth/details/c80f8b9d99bf42969ef0c67d286febfb',art:svgArt('network','blue','MindSpeed MM · 多模态大模型训练')},
+    {kind:'微认证',meta:'AI 应用 / RAG SDK',title:'RAG应用开发',chapters:'2门课程 ｜ 1项微认证 ｜ 1个案例',tags:['检索增强生成','RAG SDK','知识库','问答应用'],rows:[row('原理','b','RAG SDK技术原理和功能介绍'),row('开发','m','RAG SDK部署和应用开发'),row('案例','a','chat_with_ascend'),row('认证','p','昇腾RAG SDK能力认证')],metrics:[['课程评分','暂无评分',''],['学习人数','318',' 人'],['学习时长','60',' min']],course:'agent',source:'https://www.hiascend.com/edu/growth/details/d75ff158fb3046e087440a47745b40f1',art:svgArt('network','pink','RAG SDK · 检索增强问答')}
+  ];
+  officialPaths.forEach((path,i)=>{path.metrics[0]=['课程评分（示例）',['4.86','4.82','4.88'][i],' 分'];path.rows.forEach(r=>{if(r.lv==='适配')r.lv='高级'});path.official=true;scenes[0].slides[i+1]=path;});
+
   let sceneIndex = 0;
   let slideIndex = 0;
 
   function renderTabs() {
-    $('#sceneTabs').innerHTML = scenes.map((s, i) => `<button type="button" role="tab" data-scene="${i}" aria-selected="${i === sceneIndex}">${esc(s.label)}</button>`).join('');
+    $('#sceneTabs').innerHTML = scenes.map((s, i) => `<button type="button" role="tab" data-scene="${i}" aria-selected="${i === sceneIndex}"><span>${esc(s.label)}</span></button>`).join('');
   }
 
   function renderScene() {
     const scene = scenes[sceneIndex];
     const slide = scene.slides[slideIndex];
-    const deck = [1, 2, 3].map((n) => {
+    const tab=$('#sceneTabs [aria-selected="true"]');if(tab){tab.style.setProperty('--card-progress',`${(slideIndex+1)/scene.slides.length*100}%`);tab.title=`当前路径 ${slideIndex+1} / ${scene.slides.length}`;}
+    const renderDeck = indices => indices.map((n) => {
       const target = scene.slides[n];
       const cube = `<svg class="wire" viewBox="0 0 60 60" fill="none" stroke="#a9b6d8" stroke-width=".9" aria-hidden="true"><path d="M30 9 51 20 30 31 9 20Z"/><path d="M9 20v19l21 12V31M51 20v19L30 51"/><path d="M30 31v10" opacity=".6"/></svg>`;
       if (!target) return `<button class="scene-slide" type="button" disabled aria-label="暂无更多课程"><span class="idx">0${n + 1}</span>${cube}</button>`;
-      return `<button class="scene-slide" type="button" data-slide="${n}" aria-current="${n === slideIndex}" aria-label="查看课程：${esc(target.title)}"><span class="idx">0${n + 1}</span>${cube}</button>`;
+      return `<button class="scene-slide" type="button" data-slide="${n}" style="--stack-depth:${Math.abs(n-slideIndex)}" aria-current="${n === slideIndex}" aria-label="查看课程：${esc(target.title)}"><span class="idx">0${n + 1}</span>${cube}</button>`;
     }).join('');
-    const rowHtml = (r) => {const practice=r.tone==='p';const course=slide.course==='inference'?'mindie':slide.course;return `<a class="scene-row${r.current ? ' is-current' : ''}" href="learn.html?course=${encodeURIComponent(course)}&${practice&&course==='mindie'?'mode=ide':'unit=1-1'}"><span class="lv ${r.tone}">${r.lv}</span><span>${esc(r.text)}</span></a>`;};
+    const before=scene.slides.map((_,i)=>i).filter(i=>i<slideIndex),after=scene.slides.map((_,i)=>i).filter(i=>i>slideIndex);
+    const rowHtml = (r, index=0) => {const practice=r.tone==='p';const course=slide.course==='inference'?'mindie':slide.course;return `<a class="scene-row${r.current ? ' is-current' : ''}" href="${slide.source||`learn.html?course=${encodeURIComponent(course)}&${practice&&course==='mindie'?'mode=ide':'unit=1-1'}`}"><span class="lv ${r.tone}">${r.lv}</span><span title="${esc(r.text)}">${esc(r.text)}</span></a>`;};
     const rightRows = slide.rows.length >= 4 ? rowHtml(slide.rows[3]) : '';
     const leftRows = slide.rows.filter((_, i) => i !== 3).map(rowHtml).join('');
     const metrics = slide.metrics.map(([label, value, unit]) => `<div class="scene-metric"><small>${label}</small><strong>${value}<i>${unit}</i></strong></div>`).join('');
-    $('#scenePanel').innerHTML = `<section class="scene-panel">
-      ${slide.art}
+    $('#scenePanel').innerHTML = `<section class="scene-panel scene-stack" style="--stack-before:${before.length};--stack-after:${after.length}" aria-label="开发场景课程卡片">
+      <div class="scene-deck scene-deck-before" aria-label="前面的课程" ${before.length?'':'hidden'}>${renderDeck(before)}</div>
+      <article class="scene-expanded" tabindex="-1" aria-label="${String(slideIndex+1).padStart(2,'0')} ${esc(slide.title)}">${slide.art.replace('</div>',`<span class="scene-selected-index">${String(slideIndex+1).padStart(2,'0')}</span></div>`)}
       <div class="scene-body">
         <div class="scene-left">
           <div class="scene-eyebrow"><span class="badge${slide.kind === '实践' ? ' practice' : ''}">${esc(slide.kind)}</span><span>${esc(slide.meta)}</span></div>
@@ -183,10 +196,10 @@
           <div class="scene-tags">${slide.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
           <div class="scene-metrics">${metrics}</div>
         </div>
-        <a class="scene-detail" href="course-preview.html?course=${encodeURIComponent(slide.course)}">课程详情</a>
-        <div class="scene-rows"><div class="scene-col">${leftRows}</div><div class="scene-col">${rightRows}</div></div>
+        <a class="scene-detail" href="${slide.source||`course-preview.html?course=${encodeURIComponent(slide.course)}`}">课程详情</a>
+        <div class="scene-rows${slide.official?' scene-official-rows':''}">${slide.official?slide.rows.map((r,i)=>`<div class="scene-official-cell" style="grid-column:${Math.floor(i/4)+1};grid-row:${i%4+1}">${rowHtml(r)}</div>`).join(''):`<div class="scene-col">${leftRows}</div><div class="scene-col scene-col-secondary">${rightRows}</div>`}</div>
       </div>
-      <div class="scene-deck" aria-label="更多课程">${deck}</div>
+      </article><div class="scene-deck scene-deck-after" aria-label="后面的课程" ${after.length?'':'hidden'}>${renderDeck(after)}</div>
     </section>`;
   }
 
@@ -205,15 +218,15 @@
   });
   $('#scenePanel').addEventListener('click', (e) => {
     const b = e.target.closest('[data-slide]');
-    if (b) { slideIndex = Number(b.dataset.slide); renderScene(); }
+    if (b) { slideIndex = Number(b.dataset.slide); renderScene(); $('#scenePanel .scene-expanded')?.focus({preventScroll:true}); }
   });
 
   /* ---------- events ---------- */
   const eventCatalog = [
-    { id: 'sig', title: 'CANN SIG 会议', desc: 'CANN 算子开发与社区议题交流', kind: '会议', date: '2026-11-03', time: '14:00–16:00', place: '线上会议', note: '围绕 CANN 算子能力、社区议题与共建计划展开交流。' },
+    { id: 'sig', title: 'CANN SIG 会议', desc: 'CANN 算子开发与社区议题交流', kind: '会议', date: '2026-11-03', time: '14:00–16:00', place: '线上会议', note: '围绕 CANN 算子开发实践与社区协作展开交流。', topics: ['Ascend C 算子开发中的常见问题与性能调优实践', 'CANN 工具链体验、接口演进与开发者反馈', '算子样例共建、文档完善及 SIG 后续分享计划', '开放讨论：社区协作提案与开发者需求'] },
     { id: 'operator-camp', title: 'Ascend C 算子开发训练营', desc: '从基础算子实现到性能分析，动手完成开发实践', kind: '活动', date: '2026-11-03', time: '09:30–17:00', place: '线下训练营', note: '从 Vector 算子开始，完成一次可运行的算子实践与性能分析。' },
     { id: 'mindspore', title: 'MindSpore 开发者交流', desc: '模型训练与分布式实践经验分享', kind: '活动', date: '2026-11-06', time: '19:00–20:30', place: '线上直播', note: '围绕数据并行、梯度同步与训练稳定性展开经验分享。' },
-    { id: 'devday', title: 'CANN Developer Day 2026', desc: '2026/10/12 09:00-17:00 ｜ 峰会', kind: '峰会', date: '2026-11-23', time: '09:00–17:00', place: '线下峰会', note: '活动内容：开发者技术分享、社区共建与现场交流；参与方式：线下活动；日程说明：线设计演示，正式活动以社区公告为准。' },
+    { id: 'devday', title: 'CANN Developer Day 2026', desc: '2026/10/12 09:00–17:00 ｜ 峰会', kind: '峰会', date: '2026-11-23', time: '09:00–17:00', place: '线下峰会', note: '开发者技术分享、社区共建与现场交流。具体日程以社区公告为准。' },
     { id: 'challenge', title: 'CANN 算子挑战赛报名', desc: '以赛代练，完成算子实现与调优', kind: '活动', date: '2026-11-23', time: '全天', place: '线上报名', note: '报名后可按赛题完成算子实现与性能调优，优秀作品将在社区展示。' },
     { id: 'cert-training', title: '训练开发认证 ACDA 训练营', desc: '按认证大纲完成训练开发能力训练', kind: '活动', date: '2026-11-27', time: '14:00–17:00', place: '线上训练营', note: '围绕训练开发认证的四个能力域，安排一次集中训练与答疑。' },
     { id: 'sig-10', title: 'CANN SIG 会议训练营', desc: 'CANN 算子开发与社区议题交流', kind: '会议', date: '2026-11-10', time: '14:00–16:00', place: '线上会议', note: '本期聚焦算子开发中的常见问题与社区协作方式。' },
@@ -270,8 +283,9 @@
     $('#sideDate').innerHTML = `${d.getMonth() + 1}<small>/${String(d.getDate()).padStart(2, '0')}</small>`;
     const featured = eventCatalog.filter((e) => ['sig', 'operator-camp', 'mindspore', 'devday'].includes(e.id));
     if(!featured.some(e=>e.id===event.id))featured.push(event);
-    const detail=`<div class="event-detail" id="eventDetail"><div><b>${esc(event.title)}</b></div><div class="tags">${esc(event.date)} ${esc(event.time)} ｜ ${esc(event.kind)}</div><div style="margin-top:6px">${esc(event.note)}</div><a href="course-preview.html?course=${event.kind === '峰会' ? 'training' : 'operator'}">[ 探索相关学习资源 &gt;</a></div>`;
-    $('#eventList').innerHTML = featured.map(e=>`<div class="event-entry"><button class="event-item" type="button" data-event="${e.id}" aria-current="${e.id===selectedEvent}" aria-expanded="${e.id===selectedEvent}"${e.id===selectedEvent?' aria-controls="eventDetail"':''}><strong>${esc(e.title)}</strong><span>${esc(e.desc)}</span></button>${e.id===selectedEvent?detail:''}</div>`).join('');
+    const topics=event.topics?.length?`<section class="event-topics" aria-label="会议议题"><strong>本次议题</strong><ul>${event.topics.map(topic=>`<li>${esc(topic)}</li>`).join('')}</ul></section>`:'';
+    const detail=`<div class="event-detail" id="eventDetail"><div class="event-detail-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17M8 14h2M14 14h2M8 17h2"/></svg>${esc(event.date)} ${esc(event.time)}</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V4h6v3M4 7h16v14H4zM4 12h16M10 12v3h4v-3"/></svg>${esc(event.kind)}</span></div><div class="event-detail-note">${esc(event.note)}</div>${topics}<a href="course-preview.html?course=${event.kind === '峰会' ? 'training' : 'operator'}">[ 探索相关学习资源 &gt;</a></div>`;
+    $('#eventList').innerHTML = featured.map(e=>`<div class="event-entry"><button class="event-item ${kindClass[e.kind] || 'blue'}" type="button" data-event="${e.id}" aria-current="${e.id===selectedEvent}" aria-expanded="${e.id===selectedEvent}"${e.id===selectedEvent?' aria-controls="eventDetail"':''}><strong>${esc(e.title)}</strong><span>${esc(e.desc)}</span></button>${e.id===selectedEvent?detail:''}</div>`).join('');
   }
 
   function renderEvents() {
