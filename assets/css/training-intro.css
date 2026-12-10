@@ -17,10 +17,10 @@ body.training-intro-course .iv-board-art .unified-lecture-board .board-media-dia
 body.training-intro-course .iv-board-art .unified-lecture-board .board-media-table th{background:#e9f0ff;color:#344255}
 @media(max-width:800px){body.training-intro-course .iv-board-art .unified-lecture-board .operator-frame-figure{display:flex;flex-direction:column}body.training-intro-course .iv-board-art .unified-lecture-board .board-media-table{order:0;width:100%}body.training-intro-course .iv-board-art .unified-lecture-board .board-media-diagram{order:1;width:100%}}
 /* The assistant can leave a narrow board even in a wide browser. */
-.training-intro-course .iv-board-viewport{container-type:inline-size}
+.operator-course .iv-board-viewport{container-type:inline-size}
 @container (max-width:640px){
- body.training-intro-course .iv-board-art .unified-lecture-board .operator-frame-figure{display:flex;flex-direction:column;gap:24px}
- body.training-intro-course .iv-board-art .unified-lecture-board .board-media-table,.unified-lecture-board .board-media-diagram{width:100%;min-width:0}
- body.training-intro-course .iv-board-art .unified-lecture-board .board-media-table{order:0}
- body.training-intro-course .iv-board-art .unified-lecture-board .board-media-diagram{order:1}
+ body.operator-course .iv-board-art .expert-board-copy>figure{display:flex;flex-direction:column;gap:24px}
+ body.operator-course .iv-board-art .expert-board-copy .board-media-table,body.operator-course .iv-board-art .expert-board-copy .board-media-diagram{width:100%;min-width:0}
+ body.operator-course .iv-board-art .expert-board-copy .board-media-table{order:0}
+ body.operator-course .iv-board-art .expert-board-copy .board-media-diagram{order:1}
 }
