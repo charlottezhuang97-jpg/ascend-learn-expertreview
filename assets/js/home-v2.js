@@ -153,6 +153,29 @@
     }
   ];
 
+  // Curated learning groups use real lesson ids; display text always comes from the curriculum.
+  const lessonGroups={
+    '混合精度与训练性能':{title:'模型适配与精度对齐',ids:['7-1','7-4','7-3']},
+    '训练稳定性与断点续训':{title:'训练稳定性与故障诊断',ids:['9-1','9-2','9-3']},
+    '推理性能与并发调优':{course:'deployment',ids:['2-1','1-1','3-1']},
+    'Triton 算子开发入门':{title:'Ascend C 工程化开发',meta:'Ascend C / 工程',tags:['工程创建','编译','框架调用'],ids:['2-1','8-1','7-1']},
+    'Cube 算子性能优化':{title:'Tiling 与流水调优',meta:'Ascend C / 性能',tags:['Tiling','Double Buffer','Pipe'],ids:['4-1','5-1','6-1']},
+    '计算通信重叠调优':{ids:['10-1','10-2','10-4']},
+    '算子调试与 Profiling':{ids:['8-1','5-1','9-1']},
+    '大模型应用编排':{ids:['1-1','2-1','3-1']},
+    '智能体服务部署':{title:'智能体评估与交付',ids:['2-1','3-1','3-2']}
+  };
+  scenes.forEach(scene=>scene.slides.forEach(slide=>{
+    if(slide.source)return;
+    const group=lessonGroups[slide.title];if(!group)return;
+    if(group.course)slide.course=group.course;
+    const key=slide.course==='inference'?'mindie':slide.course,items=window.AscendLearningRoutes?.[key]?.lessons||[];
+    const lessons=group.ids.map(id=>items.find(l=>l.id===id)).filter(Boolean);
+    if(lessons.length){slide.rows=lessons.map(l=>({...row(l.kind==='实践'?'实践':'课程',l.kind==='实践'?'p':'b',l.title),lessonId:l.id}));}
+    if(group.title){slide.art=slide.art.replace(/Triton Kernel/g,'Ascend C 工程').replace(/Cube 计算/g,'Tiling 与流水');slide.title=group.title;}
+    if(group.meta)slide.meta=group.meta;if(group.tags)slide.tags=group.tags;
+  }));
+
   scenes.forEach(scene=>scene.slides.forEach(slide=>{if(slide.title==='大模型推理服务部署'){slide.course='deployment';slide.chapters='3模块 ｜ 6课节';}if(slide.title==='昇腾性能调优实战'){slide.course='tuning';slide.chapters='3模块 ｜ 6课节';}if(slide.title==='从 RAG 到智能体应用')slide.chapters='3模块 ｜ 6课节';if(slide.title==='大模型分布式训练')slide.chapters='10单元 ｜ 50课节';}));
 
   // Official learning paths requested for featured cards 02–04.
@@ -181,9 +204,19 @@
       return `<button class="scene-slide" type="button" data-slide="${n}" style="--stack-depth:${Math.abs(n-slideIndex)}" aria-current="${n === slideIndex}" aria-label="查看课程：${esc(target.title)}"><span class="idx">0${n + 1}</span>${cube}</button>`;
     }).join('');
     const before=scene.slides.map((_,i)=>i).filter(i=>i<slideIndex),after=scene.slides.map((_,i)=>i).filter(i=>i>slideIndex);
-    const rowHtml = (r, index=0) => {const practice=r.tone==='p';const course=slide.course==='inference'?'mindie':slide.course;return `<a class="scene-row${r.current ? ' is-current' : ''}" href="${slide.source||`learn.html?course=${encodeURIComponent(course)}&${practice&&course==='mindie'?'mode=ide':'unit=1-1'}`}"><span class="lv ${r.tone}">${r.lv}</span><span title="${esc(r.text)}">${esc(r.text)}</span></a>`;};
-    const rightRows = slide.rows.length >= 4 ? rowHtml(slide.rows[3]) : '';
-    const leftRows = slide.rows.filter((_, i) => i !== 3).map(rowHtml).join('');
+    const renderedLessons=new Set();
+    const rowHtml = (r, index=0) => {
+      const practice=r.tone==='p',course=slide.course==='inference'?'mindie':slide.course;
+      const candidates=(window.AscendLearningRoutes?.[course]?.lessons||[]).filter(l=>l.kind===(practice?'实践':'课程'));
+      const lectureIndex=slide.rows.slice(0,index).filter(row=>practice?row.tone==='p':row.tone!=='p').length;
+      const lesson=r.lessonId?candidates.find(l=>l.id===r.lessonId):candidates[Math.min(lectureIndex,candidates.length-1)];
+      if(!slide.source&&lesson){const identity=lesson.kind+':'+lesson.id;if(renderedLessons.has(identity))return '';renderedLessons.add(identity);}
+      const href=slide.source||(lesson?`learn.html?course=${encodeURIComponent(lesson.courseKey)}&unit=${encodeURIComponent(lesson.id)}${practice?'&mode=ide':''}`:`course-preview.html?course=${encodeURIComponent(course)}`);
+      const title=slide.source?r.text:lesson?.title||r.text;
+      return `<a class="scene-row${r.current ? ' is-current' : ''}" href="${esc(href)}"><span class="lv ${r.tone}">${r.lv}</span><span title="${esc(title)}">${esc(title)}</span></a>`;
+    };
+    const rightRows = slide.rows.length >= 4 ? rowHtml(slide.rows[3],3) : '';
+    const leftRows = slide.rows.filter((_, i) => i !== 3).map(r=>rowHtml(r,slide.rows.indexOf(r))).join('');
     const metrics = slide.metrics.map(([label, value, unit]) => `<div class="scene-metric"><small>${label}</small><strong>${value}<i>${unit}</i></strong></div>`).join('');
     $('#scenePanel').innerHTML = `<section class="scene-panel scene-stack" style="--stack-before:${before.length};--stack-after:${after.length}" aria-label="开发场景课程卡片">
       <div class="scene-deck scene-deck-before" aria-label="前面的课程" ${before.length?'':'hidden'}>${renderDeck(before)}</div>

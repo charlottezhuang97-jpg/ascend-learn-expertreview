@@ -76,8 +76,10 @@ window.extendCourseCatalog?.(courses);
 window.AscendCourseCatalog = courses;
 
 if (document.getElementById('stageNav')) {
-const courseKey = new URLSearchParams(location.search).get('course') || 'training';
+const requestedCourse = new URLSearchParams(location.search).get('course') || 'training';
+const courseKey = window.CourseDetailRoute?.key || (requestedCourse === 'mindie' ? 'inference' : requestedCourse);
 const course = courses[courseKey] || courses.training;
+document.title = course.title + ' · 课程详情';
 const startLink=document.querySelector('.start-button');
 if(startLink)startLink.href=`learn.html?course=${encodeURIComponent(courseKey==='inference'?'mindie':courseKey)}&unit=1-1`;
 if(courseKey==='inference'){
@@ -119,7 +121,7 @@ const normalizeUnit=(raw,fallbackNumber)=>Array.isArray(raw)
   : raw;
 const kindIcon={课程:'⊙',实践:'▧',测验:'♙'};
 const kindResource={课程:'视频课节',实践:'IDE 实践',测验:'章节测验',认证:'官方认证考试',微认证:'官方微认证考试'};
-const lessonUrl=(id,kind)=>blueprint?window.courseLessonUrl(courseKey,id,kind):`learn.html?course=${encodeURIComponent(courseKey==='inference'?'mindie':courseKey)}&unit=${id}`;
+const lessonUrl=(id,kind)=>blueprint?window.courseLessonUrl(courseKey,id,kind):`learn.html?course=${encodeURIComponent(courseKey==='inference'?'mindie':courseKey)}&unit=${id}${kind==='实践'?'&mode=ide':''}`;
 let lessonCount=0;
 let unitCount=0;
 let resourceItems=[];
