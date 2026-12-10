@@ -172,3 +172,19 @@ node scripts/course-production-workflow.mjs build /absolute/path/course.json --o
 视觉与交互直接复用MindIE文本生成实验：experiment-reference.js建立同一个IDE及欢迎页，unified-companion.js提供同一个助手。course-practice-session.js只接入蓝图、课节文件和自动准备；不再建立独立CSS工作台。
 
 初始页为空项目树。开始实验 → 助手准备卡片 → 初始化本地Worker → 装载本课文件 → 校验input.json → 创建workspace.env.json → 打开task.js。失败可修正重试。参考实现、本地运行、项目导出与官方脚本按课节独立保存；不把本地初始化标记为NPU部署完成。
+
+## 2026-12-09：Ascend C 风格媒体统一与一键工作流
+
+现行生产入口为 [ascend-course-media skill](../.agents/skills/ascend-course-media/SKILL.md)：
+
+```sh
+node .agents/skills/ascend-course-media/scripts/run.mjs
+```
+
+构建器动态读取 content/courses 的课程蓝图；生成完整 PPT 图、透明视频前景、独立图解与白板 HTML，再生成首页目录路由。新版版式以当前 Ascend C 参考为准，采用上方三段正文、下方左表右图，覆盖此前的三列版式描述。短节点自适应字号，英文专名按词保留。Ascend C 原始已确认课件不被重画，按实际单元选择帧并生成正确页码。
+
+MindIE 新增八讲、28个知识点（84份 SVG）；其他四课103个知识点同时重生。与 Ascend C 五个讲解单元合计46个本地讲解课节、143个课节知识点引用。此处为讲义式播放器，不表示重新录制了真人视频。
+
+自动校验结果见 immersive-media-manifest.json；浏览器46讲首尾节点与进度/白板切换结果见 immersive-media-browser-check.json；30个实践的IDE分流检查见 immersive-practice-browser-check.json；首页19张卡片入口与三个官方外链边界见 immersive-media-route-audit.json；独立视觉抽查及两轮修正见 immersive-media-visual-review.json。人工视觉审核覆盖样本截图，不能替代全部知识点的人工事实审阅，也不表示执行过NPU训练或部署。
+
+首页不再用不存在的独立 Triton/Cube 教材名称指向 Ascend C 首讲；相关学习组显示已有工程化、Tiling与流水的实际课节。短课程不通过重复同一课节填充高级条目。认证页面不在本轮改造范围。

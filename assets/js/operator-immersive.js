@@ -9,12 +9,23 @@
   document.title=activeCourseTitle+' · 沉浸式学习';
   const root=training?training.root:'assets/images/operator-theory/';
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const knowledge=training?training.frames.map(f=>[f.title,f.description]):[["算子任务与规格定义", "确认输入输出、形状、数据类型和计算逻辑。"], ["AI Core内部并行计算架构抽象", "异步指令流、同步信号流与计算数据流协同组织 AI Core 内部并行计算。"], ["Add 矢量算子 Kernel", "按 CopyIn、Compute、CopyOut 完成数据处理。"], ["Queue、Pipe 与 Double Buffer", "管理任务依赖、队列与缓冲区，组织流水执行。"], ["Host 侧 Tiling", "通过 TilingData 传递数据切分和计算参数。"], ["多核与尾块切分", "划分核心工作量，正确处理不能整除的尾部数据。"], ["运行验证与性能验收", "检查正确性，再以 Profiling 结果定位瓶颈。"]];
-  const videoNodes=knowledge.map(([title,description],index)=>({title,description,image:training?.frames[index].image||root+(`node-${index+1}.svg?v=illustrated-3`)}));
+  let knowledge=training?training.frames.map(f=>[f.title,f.description]):[["算子任务与规格定义", "确认输入输出、形状、数据类型和计算逻辑。"], ["AI Core内部并行计算架构抽象", "异步指令流、同步信号流与计算数据流协同组织 AI Core 内部并行计算。"], ["Add 矢量算子 Kernel", "按 CopyIn、Compute、CopyOut 完成数据处理。"], ["Queue、Pipe 与 Double Buffer", "管理任务依赖、队列与缓冲区，组织流水执行。"], ["Host 侧 Tiling", "通过 TilingData 传递数据切分和计算参数。"], ["多核与尾块切分", "划分核心工作量，正确处理不能整除的尾部数据。"], ["运行验证与性能验收", "检查正确性，再以 Profiling 结果定位瓶颈。"]];
+  let videoNodes=knowledge.map(([title,description],index)=>({title,description,image:training?.frames[index].image||root+(`node-${index+1}.svg?v=illustrated-3`)}));
   window.OperatorVideoNodes=videoNodes;
   const nodeImage=index=>videoNodes[index].image;
-  const boards=training?training.frames:[{"title": "算子任务与规格定义", "lines": ["先明确算子输入、输出、形状及数据类型，再描述每个输出元素的计算规则。", "以 Add 为例，输入 x 和 y 的对应元素相加，得到输出 z。", "规格是 Kernel、Host 侧切分与结果验证共同遵守的边界。"], "diagram": "node-1.svg", "alt": "算子任务与规格定义学习示意图"}, {"title": "AI Core内部并行计算架构抽象", "lines": ["Scalar计算单元读取指令序列，并把向量计算、矩阵计算、数据搬运指令发射给对应单元的指令队列，向量计算单元、矩阵计算单元、数据搬运单元异步的并行执行接收到的指令", "指令间可能会存在依赖关系，为了保证不同指令队列间的指令按照正确的逻辑关系执行，Scalar计算单元也会给对应单元下发同步指令", "DMA搬入单元把数据搬运到Local Memory，Vector/Cube计算单元完成数据计算，并把计算结果写回Local Memory，DMA搬出单元把处理好的数据搬运回Global Memory"], "diagram": "node-2.svg", "alt": "AI Core内部并行计算架构抽象示意图"}, {"title": "Add 矢量算子 Kernel", "lines": ["CopyIn：将输入从 Global Memory 搬入 Local Memory。", "Compute：对 LocalTensor 调用矢量 Add 接口。", "CopyOut：把结果从 Local Memory 搬回 Global Memory，并核对预期输出。"], "diagram": "node-3.svg", "alt": "Add 矢量算子 Kernel学习示意图"}, {"title": "Queue、Pipe 与 Double Buffer", "lines": ["Pipe 管理流水与缓冲区资源，Queue 描述任务之间的数据依赖。", "通过 AllocTensor、EnQue、DeQue 和 FreeTensor 管理张量生命周期。", "Double Buffer 使用交替缓冲区，让搬运和计算在依赖正确时协同执行。"], "diagram": "node-4.svg", "alt": "Queue、Pipe 与 Double Buffer学习示意图"}, {"title": "Host 侧 Tiling", "lines": ["Local Memory 容量有限，不能把所有输入一次性搬入。", "Host 侧计算分核、分块与尾块参数，并通过 TilingData 传递给 Kernel。", "Kernel 按收到的参数处理各自的数据范围，避免越界。"], "diagram": "node-5.svg", "alt": "Host 侧 Tiling学习示意图"}, {"title": "多核与尾块切分", "lines": ["将总数据量合理分配给多个 AI Core，让各核心处理独立的数据块。", "不能整除时，需要明确最后一块的有效元素数。", "测试不同形状和小规模输入，检查漏算、重复计算及越界。"], "diagram": "node-6.svg", "alt": "多核与尾块切分学习示意图"}, {"title": "运行验证与性能验收", "lines": ["先完成工程创建、编译与单算子调用，检查输出与参考值。", "正确性通过后接入框架或计算图，记录环境与构建参数。", "结合 Profiling 分析搬运、计算与流水等待，比较优化前后的结果。"], "diagram": "node-7.svg", "alt": "运行验证与性能验收学习示意图"}];
-  const boardRenderer=training?window.TrainingThreeBoard:window.OperatorThreeBoard;
+  let boards=training?training.frames:[{"title": "算子任务与规格定义", "lines": ["先明确算子输入、输出、形状及数据类型，再描述每个输出元素的计算规则。", "以 Add 为例，输入 x 和 y 的对应元素相加，得到输出 z。", "规格是 Kernel、Host 侧切分与结果验证共同遵守的边界。"], "diagram": "node-1.svg", "alt": "算子任务与规格定义学习示意图"}, {"title": "AI Core内部并行计算架构抽象", "lines": ["Scalar计算单元读取指令序列，并把向量计算、矩阵计算、数据搬运指令发射给对应单元的指令队列，向量计算单元、矩阵计算单元、数据搬运单元异步的并行执行接收到的指令", "指令间可能会存在依赖关系，为了保证不同指令队列间的指令按照正确的逻辑关系执行，Scalar计算单元也会给对应单元下发同步指令", "DMA搬入单元把数据搬运到Local Memory，Vector/Cube计算单元完成数据计算，并把计算结果写回Local Memory，DMA搬出单元把处理好的数据搬运回Global Memory"], "diagram": "node-2.svg", "alt": "AI Core内部并行计算架构抽象示意图"}, {"title": "Add 矢量算子 Kernel", "lines": ["CopyIn：将输入从 Global Memory 搬入 Local Memory。", "Compute：对 LocalTensor 调用矢量 Add 接口。", "CopyOut：把结果从 Local Memory 搬回 Global Memory，并核对预期输出。"], "diagram": "node-3.svg", "alt": "Add 矢量算子 Kernel学习示意图"}, {"title": "Queue、Pipe 与 Double Buffer", "lines": ["Pipe 管理流水与缓冲区资源，Queue 描述任务之间的数据依赖。", "通过 AllocTensor、EnQue、DeQue 和 FreeTensor 管理张量生命周期。", "Double Buffer 使用交替缓冲区，让搬运和计算在依赖正确时协同执行。"], "diagram": "node-4.svg", "alt": "Queue、Pipe 与 Double Buffer学习示意图"}, {"title": "Host 侧 Tiling", "lines": ["Local Memory 容量有限，不能把所有输入一次性搬入。", "Host 侧计算分核、分块与尾块参数，并通过 TilingData 传递给 Kernel。", "Kernel 按收到的参数处理各自的数据范围，避免越界。"], "diagram": "node-5.svg", "alt": "Host 侧 Tiling学习示意图"}, {"title": "多核与尾块切分", "lines": ["将总数据量合理分配给多个 AI Core，让各核心处理独立的数据块。", "不能整除时，需要明确最后一块的有效元素数。", "测试不同形状和小规模输入，检查漏算、重复计算及越界。"], "diagram": "node-6.svg", "alt": "多核与尾块切分学习示意图"}, {"title": "运行验证与性能验收", "lines": ["先完成工程创建、编译与单算子调用，检查输出与参考值。", "正确性通过后接入框架或计算图，记录环境与构建参数。", "结合 Profiling 分析搬运、计算与流水等待，比较优化前后的结果。"], "diagram": "node-7.svg", "alt": "运行验证与性能验收学习示意图"}];
+  // The opening lecture remains the confirmed seven-frame overview. Later units
+  // reuse only the existing frames belonging to that unit, not the whole overview.
+  const operatorUnit=lessonParams.get('unit')||'1-1';
+  const operatorLecture=window.OperatorLectureUnits?.[operatorUnit]||window.OperatorLectureUnits?.['1-1'];
+  const operatorAssetRoot=`assets/course-content/operator/${operatorUnit}/`;
+  const sourcePages=training?training.frames.map((_,i)=>i):(operatorLecture?.frames||[0,1,2,3,4,5,6]);
+  if(!training&&operatorLecture){document.getElementById('lessonTitle').textContent=operatorLecture.title;document.getElementById('videoLessonTitle').textContent=operatorLecture.title;}
+  window.OperatorLessonSelection={unit:operatorUnit,sourcePages,title:training?.title||operatorLecture?.title};
+  const sourceRenderer=training?window.TrainingThreeBoard:window.OperatorThreeBoard;
+  if(!training){knowledge=sourcePages.map(i=>knowledge[i]);videoNodes=sourcePages.map((i,page)=>({...videoNodes[i],image:operatorAssetRoot+`page-${page+1}.svg?v=unified-slides1209c`}));boards=sourcePages.map(i=>boards[i]);window.OperatorVideoNodes=videoNodes;}
+  const boardRenderer=sourceRenderer&&{hasPage:page=>sourceRenderer.hasPage(sourcePages[page]),markup:page=>sourceRenderer.markup(sourcePages[page]),render:(roots,page,isCurrent)=>sourceRenderer.render(roots,sourcePages[page],isCurrent)};
+
   let typing=0,currentBoardPage=0,playbackReady=false;
   const visibleBoardViewport=document.querySelector('.iv-board-viewport');
   if(visibleBoardViewport){
@@ -33,7 +44,7 @@
     currentBoardPage=page;
     sections.forEach((section,i)=>{section.hidden=i!==0;section.classList.toggle('media-ready',i===0);});
     const el=sections[0];
-    const markup=boardRenderer?.markup(page)||`<div class="expert-board-copy iv-board-selectable"><h2 data-type-text="${esc(data.title)}" aria-label="${esc(data.title)}"></h2><ul>${data.lines.map(line=>`<li data-type-text="${esc(line)}" aria-label="${esc(line)}"></li>`).join('')}</ul><figure class="expert-board-figure${data.fullSlide?' expert-board-full-slide':''}">${window.LearningBoardMedia.markup(training?'training':'operator',page,root+data.diagram,data.alt)}</figure></div>`;
+    const markup=boardRenderer?.markup(page)||`<div class="expert-board-copy iv-board-selectable"><h2 data-type-text="${esc(data.title)}" aria-label="${esc(data.title)}"></h2><ul>${data.lines.map(line=>`<li data-type-text="${esc(line)}" aria-label="${esc(line)}"></li>`).join('')}</ul><figure class="expert-board-figure${data.fullSlide?' expert-board-full-slide':''}">${window.LearningBoardMedia.markup(training?'training':'operator',sourcePages[page],root+data.diagram,data.alt)}</figure></div>`;
     el.innerHTML=markup;
     const visibleBoard=document.querySelector('.iv-board-art');if(visibleBoard)visibleBoard.innerHTML=markup;
     document.getElementById('boardPageValue').textContent=`${page+1} / ${boards.length}`;
@@ -59,8 +70,8 @@
   const stage=document.querySelector('#videoWorkspace .video-stage');
   const image=stage?.querySelector('img');
   const subtitle=stage?.querySelector('.teacher-subtitle');
-  const playbackDuration=training?training.duration:1120;
-  const knowledgeTimes=training?training.times:[0,95,230,355,525,710,880];
+  const playbackDuration=training?training.duration:operatorLecture?.duration||1120;
+  const knowledgeTimes=training?training.times:operatorLecture?.times||sourcePages.map((_,i)=>Math.floor(i*playbackDuration/sourcePages.length));
   const nodeAt=i=>5+knowledgeTimes[i]/playbackDuration*92;
   const nearestNode=percent=>knowledgeTimes.reduce((best,_,i)=>Math.abs(nodeAt(i)-percent)<Math.abs(nodeAt(best)-percent)?i:best,0);
   let playbackSeconds=0,playbackRunning=false;
@@ -76,13 +87,13 @@ document.querySelectorAll('[data-expert-time]').forEach(el=>el.textContent=`${fo
     document.body.dataset.operatorKnowledge=String(n);
     currentBoardPage=n;playbackSeconds=knowledgeTimes[n];updatePlayback();
     if(document.body.dataset.fixedView==='board'){window.AscendLearning?.renderBoardPage(n);if(visibleBoardViewport)visibleBoardViewport.scrollTop=0;}
-    image.src=training?.frames[n].foreground||`${root}node-${n+1}-content.svg?v=full-1`;
+    image.src=training?.frames[n].foreground||`${operatorAssetRoot}page-${n+1}-content.svg?v=unified-slides1209c`;
     image.alt=`知识节点 ${n+1}：${knowledge[n][0]} · ${activeCourseTitle}学习讲义`;
     if(subtitle)subtitle.textContent=`知识 ${String(n+1).padStart(2,'0')} / ${String(knowledge.length).padStart(2,'0')} · ${knowledge[n][0]}`;
     document.getElementById('timelineCurrentTime').textContent=`节点 ${String(n+1).padStart(2,'0')}`;
     document.getElementById('videoPlayed').style.width=`${nodeAt(n)}%`;
     const iv=document.querySelector('.iv-video-art');
-    if(iv){for(const img of iv.querySelectorAll('img')){img.src=training?.frames[n].foreground||`${root}node-${n+1}-content.svg?v=full-1`;img.alt=`知识节点 ${n+1}：${knowledge[n][0]}`;img.hidden=img.classList.contains('iv-subtitle-cover');}}
+    if(iv){for(const img of iv.querySelectorAll('img')){img.src=training?.frames[n].foreground||`${operatorAssetRoot}page-${n+1}-content.svg?v=unified-slides1209c`;img.alt=`知识节点 ${n+1}：${knowledge[n][0]}`;img.hidden=img.classList.contains('iv-subtitle-cover');}}
     const ivTime=document.querySelector('.iv-player-controls time');if(ivTime)ivTime.textContent=`${formatTime(playbackSeconds)} / ${formatTime(playbackDuration)}`;
     const cursor=document.querySelector('.iv-timeline-cursor');if(cursor){cursor.style.left=`${nodeAt(n)}%`;cursor.querySelector('small').textContent=knowledge[n][0];}
     document.querySelectorAll('[data-expert-iv-node]').forEach(button=>button.classList.toggle('is-current',Number(button.dataset.expertIvNode)===n));
@@ -165,7 +176,7 @@ document.querySelectorAll('[data-expert-time]').forEach(el=>el.textContent=`${fo
   setInterval(()=>{if(!playbackRunning||!['video','board'].includes(document.body.dataset.fixedView))return;const next=Math.min(playbackDuration,playbackSeconds+1),node=knowledgeTimes.reduce((found,time,i)=>next>=time?i:found,0);if(node!==currentBoardPage)showKnowledge(node);playbackSeconds=next;if(next===playbackDuration)playbackRunning=false;updatePlayback();},1000);
   if(training)document.addEventListener('click',event=>{if(event.target.closest('[data-iv-mode=ide],.fixed1030-footer [data-fixed-view=ide]')){event.preventDefault();event.stopImmediatePropagation();enterPractice();}},true);
   function enterPractice(){
-    if(training){const course=window.CourseLessonBlueprints[training.courseKey],module=course.modules.find(m=>m.lessons.some(l=>l.id===training.lessonId)),practice=module?.lessons.find(l=>l.kind==='实践')||course.modules.flatMap(m=>m.lessons).find(l=>l.kind==='实践');if(practice)location.href=window.courseLessonUrl(training.courseKey,practice.id,'实践');return;}
+    if(training){if(training.courseKey==='mindie'){location.href='learn.html?course=mindie&unit=1-1&mode=ide';return;}const course=window.CourseLessonBlueprints[training.courseKey],module=course.modules.find(m=>m.lessons.some(l=>l.id===training.lessonId)),practice=module?.lessons.find(l=>l.kind==='实践')||course.modules.flatMap(m=>m.lessons).find(l=>l.kind==='实践');if(practice)location.href=window.courseLessonUrl(training.courseKey,practice.id,'实践');return;}
     window.AscendLearning?.setView('experiment');
     
     const input=document.getElementById('uacQuestion');

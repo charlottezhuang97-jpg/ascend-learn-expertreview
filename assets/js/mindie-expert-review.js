@@ -1,6 +1,6 @@
 /* Expert walkthrough content: seven knowledge frames, eight board pages, and one practice entry. */
 (() => {
-  if(new URLSearchParams(location.search).get('course')!=='mindie')return;
+  if(new URLSearchParams(location.search).get('course')!=='mindie'||window.ActiveImmersiveLesson)return;
   document.title='文本生成推理课程 · 沉浸式学习';
   const root='assets/images/mindie-theory/';
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

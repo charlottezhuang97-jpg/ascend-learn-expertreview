@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-import {mkdtemp,cp,readFile,writeFile,mkdir,rm} from 'node:fs/promises';
+import {mkdtemp,cp,readFile,writeFile,mkdir,rm,readdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 const root=fileURLToPath(new URL('../',import.meta.url));
-const keys=['training','deployment','tuning','agent'];
+const keys=(await readdir(path.join(root,'content/courses'))).filter(name=>name.endsWith('.json')).sort().map(name=>name.slice(0,-5));
+console.log('Course blueprint inputs: '+keys.join(', '));
 for(const key of keys){
  const input=path.join(root,'content/courses',key+'.json');
  const temp=await mkdtemp(path.join(tmpdir(),'ascend-course-'));
@@ -21,4 +22,6 @@ for(const key of keys){
   await writeFile(path.join(root,'assets/js/generated-course-'+key+'.js'),await readFile(path.join(temp,'course-lesson-blueprints.js')));
  }finally{await rm(temp,{recursive:true,force:true});}
 }
-console.log('Built all four course libraries.');
+execFileSync(process.execPath,[path.join(root,'scripts/build-learning-route-manifest.mjs')],{stdio:'inherit'});
+execFileSync(process.execPath,[path.join(root,'scripts/build-operator-lecture-assets.mjs')],{stdio:'inherit'});
+console.log('Built all course libraries and their entry routes.');

@@ -1,5 +1,5 @@
 (() => {
-  if(new URLSearchParams(location.search).get('course')!=='mindie')return;
+  if(new URLSearchParams(location.search).get('course')!=='mindie'||window.ActiveImmersiveLesson)return;
   const api=window.AscendLearning,$=id=>document.getElementById(id),lab=window.MindIELab;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const body=document.querySelector('#videoIde .ide-body'),explorer=body.querySelector('.ide-explorer'),editor=$('ideEditor');

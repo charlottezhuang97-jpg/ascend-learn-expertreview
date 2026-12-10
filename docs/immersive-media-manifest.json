@@ -1,0 +1,1557 @@
+{
+  "generatedAt": "2026-12-10T12:46:29.485Z",
+  "status": "passed",
+  "note": "Data/resource/content parity check; browser visual review is separate.",
+  "courses": [
+    "agent",
+    "deployment",
+    "mindie",
+    "training",
+    "tuning",
+    "operator"
+  ],
+  "lectures": 46,
+  "knowledge": 143,
+  "assets": 417,
+  "routes": [
+    {
+      "course": "agent",
+      "unit": "1-1",
+      "title": "规划文档来源与切分策略",
+      "route": "learn.html?course=agent&unit=1-1&mode=video",
+      "duration": 1140,
+      "pages": [
+        {
+          "id": "1-1-k1",
+          "title": "RAG把外部知识连接到生成模型",
+          "seconds": 0,
+          "slide": "agent/1/1-1/1-1-k1.svg",
+          "foreground": "agent/1/1-1/1-1-k1-content.svg",
+          "diagram": "agent/1/1-1/1-1-k1-diagram.svg"
+        },
+        {
+          "id": "1-1-k2",
+          "title": "解析与切分保留文档的语义边界",
+          "seconds": 380,
+          "slide": "agent/1/1-1/1-1-k2.svg",
+          "foreground": "agent/1/1-1/1-1-k2-content.svg",
+          "diagram": "agent/1/1-1/1-1-k2-diagram.svg"
+        },
+        {
+          "id": "1-1-k3",
+          "title": "知识块需要来源与版本信息",
+          "seconds": 760,
+          "slide": "agent/1/1-1/1-1-k3.svg",
+          "foreground": "agent/1/1-1/1-1-k3-content.svg",
+          "diagram": "agent/1/1-1/1-1-k3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "agent",
+      "unit": "2-1",
+      "title": "组织重排、上下文与引用回答",
+      "route": "learn.html?course=agent&unit=2-1&mode=video",
+      "duration": 1080,
+      "pages": [
+        {
+          "id": "2-1-k1",
+          "title": "召回与重排解决不同的问题",
+          "seconds": 0,
+          "slide": "agent/2/2-1/2-1-k1.svg",
+          "foreground": "agent/2/2-1/2-1-k1-content.svg",
+          "diagram": "agent/2/2-1/2-1-k1-diagram.svg"
+        },
+        {
+          "id": "2-1-k2",
+          "title": "上下文组装受长度与证据约束",
+          "seconds": 360,
+          "slide": "agent/2/2-1/2-1-k2.svg",
+          "foreground": "agent/2/2-1/2-1-k2-content.svg",
+          "diagram": "agent/2/2-1/2-1-k2-diagram.svg"
+        },
+        {
+          "id": "2-1-k3",
+          "title": "回答评估检查事实、引用与无答案场景",
+          "seconds": 720,
+          "slide": "agent/2/2-1/2-1-k3.svg",
+          "foreground": "agent/2/2-1/2-1-k3-content.svg",
+          "diagram": "agent/2/2-1/2-1-k3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "deployment",
+      "unit": "1-1",
+      "title": "核对软硬件与模型支持",
+      "route": "learn.html?course=deployment&unit=1-1&mode=video",
+      "duration": 1080,
+      "pages": [
+        {
+          "id": "1-1-k1",
+          "title": "部署环境按芯片与软件栈配套",
+          "seconds": 0,
+          "slide": "deployment/1/1-1/1-1-k1.svg",
+          "foreground": "deployment/1/1-1/1-1-k1-content.svg",
+          "diagram": "deployment/1/1-1/1-1-k1-diagram.svg"
+        },
+        {
+          "id": "1-1-k2",
+          "title": "模型目录不仅包含权重文件",
+          "seconds": 360,
+          "slide": "deployment/1/1-1/1-1-k2.svg",
+          "foreground": "deployment/1/1-1/1-1-k2-content.svg",
+          "diagram": "deployment/1/1-1/1-1-k2-diagram.svg"
+        },
+        {
+          "id": "1-1-k3",
+          "title": "从设备可见逐步验证到服务响应",
+          "seconds": 720,
+          "slide": "deployment/1/1-1/1-1-k3.svg",
+          "foreground": "deployment/1/1-1/1-1-k3-content.svg",
+          "diagram": "deployment/1/1-1/1-1-k3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "deployment",
+      "unit": "2-1",
+      "title": "理解服务配置与启动状态",
+      "route": "learn.html?course=deployment&unit=2-1&mode=video",
+      "duration": 1080,
+      "pages": [
+        {
+          "id": "2-1-k1",
+          "title": "MindIE服务配置由多个部分组成",
+          "seconds": 0,
+          "slide": "deployment/2/2-1/2-1-k1.svg",
+          "foreground": "deployment/2/2-1/2-1-k1-content.svg",
+          "diagram": "deployment/2/2-1/2-1-k1-diagram.svg"
+        },
+        {
+          "id": "2-1-k2",
+          "title": "模型部署配置要相互一致",
+          "seconds": 360,
+          "slide": "deployment/2/2-1/2-1-k2.svg",
+          "foreground": "deployment/2/2-1/2-1-k2-content.svg",
+          "diagram": "deployment/2/2-1/2-1-k2-diagram.svg"
+        },
+        {
+          "id": "2-1-k3",
+          "title": "启动成功与模型可用分阶段判断",
+          "seconds": 720,
+          "slide": "deployment/2/2-1/2-1-k3.svg",
+          "foreground": "deployment/2/2-1/2-1-k3-content.svg",
+          "diagram": "deployment/2/2-1/2-1-k3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "mindie",
+      "unit": "1-1",
+      "title": "生成式AI概述",
+      "route": "learn.html?course=mindie&unit=1-1&mode=video",
+      "duration": 1200,
+      "pages": [
+        {
+          "id": "1-1-k1",
+          "title": "什么是生成式 AI？",
+          "seconds": 0,
+          "slide": "mindie/basics/1-1/1-1-k1.svg",
+          "foreground": "mindie/basics/1-1/1-1-k1-content.svg",
+          "diagram": "mindie/basics/1-1/1-1-k1-diagram.svg"
+        },
+        {
+          "id": "1-1-k2",
+          "title": "用提示词表达任务",
+          "seconds": 171,
+          "slide": "mindie/basics/1-1/1-1-k2.svg",
+          "foreground": "mindie/basics/1-1/1-1-k2-content.svg",
+          "diagram": "mindie/basics/1-1/1-1-k2-diagram.svg"
+        },
+        {
+          "id": "1-1-k3",
+          "title": "识别式任务与生成式任务",
+          "seconds": 343,
+          "slide": "mindie/basics/1-1/1-1-k3.svg",
+          "foreground": "mindie/basics/1-1/1-1-k3-content.svg",
+          "diagram": "mindie/basics/1-1/1-1-k3-diagram.svg"
+        },
+        {
+          "id": "1-1-k4",
+          "title": "内容生产中的人机协作",
+          "seconds": 514,
+          "slide": "mindie/basics/1-1/1-1-k4.svg",
+          "foreground": "mindie/basics/1-1/1-1-k4-content.svg",
+          "diagram": "mindie/basics/1-1/1-1-k4-diagram.svg"
+        },
+        {
+          "id": "1-1-k5",
+          "title": "生成式 AI 的价值与边界",
+          "seconds": 686,
+          "slide": "mindie/basics/1-1/1-1-k5.svg",
+          "foreground": "mindie/basics/1-1/1-1-k5-content.svg",
+          "diagram": "mindie/basics/1-1/1-1-k5-diagram.svg"
+        },
+        {
+          "id": "1-1-k6",
+          "title": "从 GAN、VAE 到 Transformer",
+          "seconds": 857,
+          "slide": "mindie/basics/1-1/1-1-k6.svg",
+          "foreground": "mindie/basics/1-1/1-1-k6-content.svg",
+          "diagram": "mindie/basics/1-1/1-1-k6-diagram.svg"
+        },
+        {
+          "id": "1-1-k7",
+          "title": "变分自编码器的生成思路",
+          "seconds": 1029,
+          "slide": "mindie/basics/1-1/1-1-k7.svg",
+          "foreground": "mindie/basics/1-1/1-1-k7-content.svg",
+          "diagram": "mindie/basics/1-1/1-1-k7-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "mindie",
+      "unit": "1-2",
+      "title": "昇腾AI基础软硬件平台",
+      "route": "learn.html?course=mindie&unit=1-2&mode=video",
+      "duration": 1200,
+      "pages": [
+        {
+          "id": "1-2-k1",
+          "title": "从应用到昇腾计算平台",
+          "seconds": 0,
+          "slide": "mindie/basics/1-2/1-2-k1.svg",
+          "foreground": "mindie/basics/1-2/1-2-k1-content.svg",
+          "diagram": "mindie/basics/1-2/1-2-k1-diagram.svg"
+        },
+        {
+          "id": "1-2-k2",
+          "title": "先核对版本，再准备环境",
+          "seconds": 400,
+          "slide": "mindie/basics/1-2/1-2-k2.svg",
+          "foreground": "mindie/basics/1-2/1-2-k2-content.svg",
+          "diagram": "mindie/basics/1-2/1-2-k2-diagram.svg"
+        },
+        {
+          "id": "1-2-k3",
+          "title": "MindIE 在文本推理中的职责",
+          "seconds": 800,
+          "slide": "mindie/basics/1-2/1-2-k3.svg",
+          "foreground": "mindie/basics/1-2/1-2-k3-content.svg",
+          "diagram": "mindie/basics/1-2/1-2-k3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "mindie",
+      "unit": "1-3",
+      "title": "生成式AI在昇腾平台上的应用案例",
+      "route": "learn.html?course=mindie&unit=1-3&mode=video",
+      "duration": 1200,
+      "pages": [
+        {
+          "id": "1-3-k1",
+          "title": "文本生成请求如何得到回答",
+          "seconds": 0,
+          "slide": "mindie/basics/1-3/1-3-k1.svg",
+          "foreground": "mindie/basics/1-3/1-3-k1-content.svg",
+          "diagram": "mindie/basics/1-3/1-3-k1-diagram.svg"
+        },
+        {
+          "id": "1-3-k2",
+          "title": "把模型能力组织成应用",
+          "seconds": 400,
+          "slide": "mindie/basics/1-3/1-3-k2.svg",
+          "foreground": "mindie/basics/1-3/1-3-k2-content.svg",
+          "diagram": "mindie/basics/1-3/1-3-k2-diagram.svg"
+        },
+        {
+          "id": "1-3-k3",
+          "title": "案例验证应保留哪些记录",
+          "seconds": 800,
+          "slide": "mindie/basics/1-3/1-3-k3.svg",
+          "foreground": "mindie/basics/1-3/1-3-k3-content.svg",
+          "diagram": "mindie/basics/1-3/1-3-k3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "mindie",
+      "unit": "1-4",
+      "title": "生成式AI展望",
+      "route": "learn.html?course=mindie&unit=1-4&mode=video",
+      "duration": 900,
+      "pages": [
+        {
+          "id": "1-4-k1",
+          "title": "从单次生成到任务协作",
+          "seconds": 0,
+          "slide": "mindie/basics/1-4/1-4-k1.svg",
+          "foreground": "mindie/basics/1-4/1-4-k1-content.svg",
+          "diagram": "mindie/basics/1-4/1-4-k1-diagram.svg"
+        },
+        {
+          "id": "1-4-k2",
+          "title": "效果、成本与响应共同决定体验",
+          "seconds": 300,
+          "slide": "mindie/basics/1-4/1-4-k2.svg",
+          "foreground": "mindie/basics/1-4/1-4-k2-content.svg",
+          "diagram": "mindie/basics/1-4/1-4-k2-diagram.svg"
+        },
+        {
+          "id": "1-4-k3",
+          "title": "可靠应用需要持续评估",
+          "seconds": 600,
+          "slide": "mindie/basics/1-4/1-4-k3.svg",
+          "foreground": "mindie/basics/1-4/1-4-k3-content.svg",
+          "diagram": "mindie/basics/1-4/1-4-k3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "mindie",
+      "unit": "2-1",
+      "title": "大模型如何生成文本：Token 与逐词预测",
+      "route": "learn.html?course=mindie&unit=2-1&mode=video",
+      "duration": 900,
+      "pages": [
+        {
+          "id": "2-1-k1",
+          "title": "Token 是模型处理文本的单位",
+          "seconds": 0,
+          "slide": "mindie/generation/2-1/2-1-k1.svg",
+          "foreground": "mindie/generation/2-1/2-1-k1-content.svg",
+          "diagram": "mindie/generation/2-1/2-1-k1-diagram.svg"
+        },
+        {
+          "id": "2-1-k2",
+          "title": "自回归生成逐步续写序列",
+          "seconds": 300,
+          "slide": "mindie/generation/2-1/2-1-k2.svg",
+          "foreground": "mindie/generation/2-1/2-1-k2-content.svg",
+          "diagram": "mindie/generation/2-1/2-1-k2-diagram.svg"
+        },
+        {
+          "id": "2-1-k3",
+          "title": "生成停止与结果还原",
+          "seconds": 600,
+          "slide": "mindie/generation/2-1/2-1-k3.svg",
+          "foreground": "mindie/generation/2-1/2-1-k3-content.svg",
+          "diagram": "mindie/generation/2-1/2-1-k3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "mindie",
+      "unit": "2-2",
+      "title": "从预训练、微调到推理：理解模型的学习与使用",
+      "route": "learn.html?course=mindie&unit=2-2&mode=video",
+      "duration": 1200,
+      "pages": [
+        {
+          "id": "2-2-k1",
+          "title": "预训练学习通用统计规律",
+          "seconds": 0,
+          "slide": "mindie/generation/2-2/2-2-k1.svg",
+          "foreground": "mindie/generation/2-2/2-2-k1-content.svg",
+          "diagram": "mindie/generation/2-2/2-2-k1-diagram.svg"
+        },
+        {
+          "id": "2-2-k2",
+          "title": "微调让模型适应特定目标",
+          "seconds": 400,
+          "slide": "mindie/generation/2-2/2-2-k2.svg",
+          "foreground": "mindie/generation/2-2/2-2-k2-content.svg",
+          "diagram": "mindie/generation/2-2/2-2-k2-diagram.svg"
+        },
+        {
+          "id": "2-2-k3",
+          "title": "推理使用已准备的模型",
+          "seconds": 800,
+          "slide": "mindie/generation/2-2/2-2-k3.svg",
+          "foreground": "mindie/generation/2-2/2-2-k3-content.svg",
+          "diagram": "mindie/generation/2-2/2-2-k3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "mindie",
+      "unit": "2-3",
+      "title": "提示词基础：任务、上下文与输出要求",
+      "route": "learn.html?course=mindie&unit=2-3&mode=video",
+      "duration": 900,
+      "pages": [
+        {
+          "id": "2-3-k1",
+          "title": "把模糊需求写成可执行任务",
+          "seconds": 0,
+          "slide": "mindie/generation/2-3/2-3-k1.svg",
+          "foreground": "mindie/generation/2-3/2-3-k1-content.svg",
+          "diagram": "mindie/generation/2-3/2-3-k1-diagram.svg"
+        },
+        {
+          "id": "2-3-k2",
+          "title": "上下文与示例帮助表达要求",
+          "seconds": 300,
+          "slide": "mindie/generation/2-3/2-3-k2.svg",
+          "foreground": "mindie/generation/2-3/2-3-k2-content.svg",
+          "diagram": "mindie/generation/2-3/2-3-k2-diagram.svg"
+        },
+        {
+          "id": "2-3-k3",
+          "title": "用样本迭代提示词",
+          "seconds": 600,
+          "slide": "mindie/generation/2-3/2-3-k3.svg",
+          "foreground": "mindie/generation/2-3/2-3-k3-content.svg",
+          "diagram": "mindie/generation/2-3/2-3-k3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "mindie",
+      "unit": "2-4",
+      "title": "文本生成参数：输出长度、温度与采样",
+      "route": "learn.html?course=mindie&unit=2-4&mode=video",
+      "duration": 900,
+      "pages": [
+        {
+          "id": "2-4-k1",
+          "title": "输出长度决定生成的上限",
+          "seconds": 0,
+          "slide": "mindie/generation/2-4/2-4-k1.svg",
+          "foreground": "mindie/generation/2-4/2-4-k1-content.svg",
+          "diagram": "mindie/generation/2-4/2-4-k1-diagram.svg"
+        },
+        {
+          "id": "2-4-k2",
+          "title": "温度与采样控制候选选择",
+          "seconds": 300,
+          "slide": "mindie/generation/2-4/2-4-k2.svg",
+          "foreground": "mindie/generation/2-4/2-4-k2-content.svg",
+          "diagram": "mindie/generation/2-4/2-4-k2-diagram.svg"
+        },
+        {
+          "id": "2-4-k3",
+          "title": "参数选择要服从任务目标",
+          "seconds": 600,
+          "slide": "mindie/generation/2-4/2-4-k3.svg",
+          "foreground": "mindie/generation/2-4/2-4-k3-content.svg",
+          "diagram": "mindie/generation/2-4/2-4-k3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "1-1",
+      "title": "昇腾 NPU 与 Da Vinci 计算架构",
+      "route": "learn.html?course=training&unit=1-1&mode=video",
+      "duration": 1320,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "从训练框架到昇腾 NPU",
+          "seconds": 0,
+          "slide": "training/1/1-1/knowledge-1.svg",
+          "foreground": "training/1/1-1/knowledge-1-content.svg",
+          "diagram": "training/1/1-1/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "Da Vinci 架构中的计算单元",
+          "seconds": 150,
+          "slide": "training/1/1-1/knowledge-2.svg",
+          "foreground": "training/1/1-1/knowledge-2-content.svg",
+          "diagram": "training/1/1-1/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "存储层级与数据驻留",
+          "seconds": 330,
+          "slide": "training/1/1-1/knowledge-3.svg",
+          "foreground": "training/1/1-1/knowledge-3-content.svg",
+          "diagram": "training/1/1-1/knowledge-3-diagram.svg"
+        },
+        {
+          "id": "knowledge-4",
+          "title": "数据搬运、计算与同步",
+          "seconds": 510,
+          "slide": "training/1/1-1/knowledge-4.svg",
+          "foreground": "training/1/1-1/knowledge-4-content.svg",
+          "diagram": "training/1/1-1/knowledge-4-diagram.svg"
+        },
+        {
+          "id": "knowledge-5",
+          "title": "把训练运算映射到硬件",
+          "seconds": 690,
+          "slide": "training/1/1-1/knowledge-5.svg",
+          "foreground": "training/1/1-1/knowledge-5-content.svg",
+          "diagram": "training/1/1-1/knowledge-5-diagram.svg"
+        },
+        {
+          "id": "knowledge-6",
+          "title": "多核任务与数据分块",
+          "seconds": 900,
+          "slide": "training/1/1-1/knowledge-6.svg",
+          "foreground": "training/1/1-1/knowledge-6-content.svg",
+          "diagram": "training/1/1-1/knowledge-6-diagram.svg"
+        },
+        {
+          "id": "knowledge-7",
+          "title": "从架构理解走向性能观察",
+          "seconds": 1110,
+          "slide": "training/1/1-1/knowledge-7.svg",
+          "foreground": "training/1/1-1/knowledge-7-content.svg",
+          "diagram": "training/1/1-1/knowledge-7-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "1-2",
+      "title": "CANN 软件栈与训练任务执行链",
+      "route": "learn.html?course=training&unit=1-2&mode=video",
+      "duration": 1440,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "训练任务如何跨越软件层",
+          "seconds": 0,
+          "slide": "training/1/1-2/knowledge-1.svg",
+          "foreground": "training/1/1-2/knowledge-1-content.svg",
+          "diagram": "training/1/1-2/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "计算图与算子之间的关系",
+          "seconds": 480,
+          "slide": "training/1/1-2/knowledge-2.svg",
+          "foreground": "training/1/1-2/knowledge-2-content.svg",
+          "diagram": "training/1/1-2/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "区分编译、运行与同步",
+          "seconds": 960,
+          "slide": "training/1/1-2/knowledge-3.svg",
+          "foreground": "training/1/1-2/knowledge-3-content.svg",
+          "diagram": "training/1/1-2/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "1-4",
+      "title": "片上内存、数据搬运与算力单元",
+      "route": "learn.html?course=training&unit=1-4&mode=video",
+      "duration": 1560,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "计算单元按任务类型分工",
+          "seconds": 0,
+          "slide": "training/1/1-4/knowledge-1.svg",
+          "foreground": "training/1/1-4/knowledge-1-content.svg",
+          "diagram": "training/1/1-4/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "存储层级决定数据搬运路径",
+          "seconds": 520,
+          "slide": "training/1/1-4/knowledge-2.svg",
+          "foreground": "training/1/1-4/knowledge-2-content.svg",
+          "diagram": "training/1/1-4/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "用分块同时考虑容量与复用",
+          "seconds": 1040,
+          "slide": "training/1/1-4/knowledge-3.svg",
+          "foreground": "training/1/1-4/knowledge-3-content.svg",
+          "diagram": "training/1/1-4/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "2-1",
+      "title": "动态图、静态图与动静统一",
+      "route": "learn.html?course=training&unit=2-1&mode=video",
+      "duration": 1440,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "动态图与静态图的执行方式",
+          "seconds": 0,
+          "slide": "training/2/2-1/knowledge-1.svg",
+          "foreground": "training/2/2-1/knowledge-1-content.svg",
+          "diagram": "training/2/2-1/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "模式切换不等于忽略语法约束",
+          "seconds": 480,
+          "slide": "training/2/2-1/knowledge-2.svg",
+          "foreground": "training/2/2-1/knowledge-2-content.svg",
+          "diagram": "training/2/2-1/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "正确比较两种模式的性能",
+          "seconds": 960,
+          "slide": "training/2/2-1/knowledge-3.svg",
+          "foreground": "training/2/2-1/knowledge-3-content.svg",
+          "diagram": "training/2/2-1/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "2-2",
+      "title": "Cell、计算图与执行生命周期",
+      "route": "learn.html?course=training&unit=2-2&mode=video",
+      "duration": 1560,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "Cell组织网络层与参数",
+          "seconds": 0,
+          "slide": "training/2/2-2/knowledge-1.svg",
+          "foreground": "training/2/2-2/knowledge-1-content.svg",
+          "diagram": "training/2/2-2/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "训练模式与推理模式应显式区分",
+          "seconds": 520,
+          "slide": "training/2/2-2/knowledge-2.svg",
+          "foreground": "training/2/2-2/knowledge-2-content.svg",
+          "diagram": "training/2/2-2/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "一次Cell调用的执行生命周期",
+          "seconds": 1040,
+          "slide": "training/2/2-2/knowledge-3.svg",
+          "foreground": "training/2/2-2/knowledge-3-content.svg",
+          "diagram": "training/2/2-2/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "2-4",
+      "title": "自动微分与参数更新链路",
+      "route": "learn.html?course=training&unit=2-4&mode=video",
+      "duration": 1380,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "前向计算同时提供损失与预测",
+          "seconds": 0,
+          "slide": "training/2/2-4/knowledge-1.svg",
+          "foreground": "training/2/2-4/knowledge-1-content.svg",
+          "diagram": "training/2/2-4/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "value_and_grad连接损失与梯度",
+          "seconds": 460,
+          "slide": "training/2/2-4/knowledge-2.svg",
+          "foreground": "training/2/2-4/knowledge-2-content.svg",
+          "diagram": "training/2/2-4/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "优化器完成一次参数更新",
+          "seconds": 920,
+          "slide": "training/2/2-4/knowledge-3.svg",
+          "foreground": "training/2/2-4/knowledge-3-content.svg",
+          "diagram": "training/2/2-4/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "3-1",
+      "title": "MindFormers 组件与训练入口",
+      "route": "learn.html?course=training&unit=3-1&mode=video",
+      "duration": 1320,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "从运行入口追踪训练组件",
+          "seconds": 0,
+          "slide": "training/3/3-1/knowledge-1.svg",
+          "foreground": "training/3/3-1/knowledge-1-content.svg",
+          "diagram": "training/3/3-1/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "按运行模式选择工作流程",
+          "seconds": 440,
+          "slide": "training/3/3-1/knowledge-2.svg",
+          "foreground": "training/3/3-1/knowledge-2-content.svg",
+          "diagram": "training/3/3-1/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "把环境问题与组件问题分开",
+          "seconds": 880,
+          "slide": "training/3/3-1/knowledge-3.svg",
+          "foreground": "training/3/3-1/knowledge-3-content.svg",
+          "diagram": "training/3/3-1/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "3-2",
+      "title": "YAML 配置的继承与覆盖规则",
+      "route": "learn.html?course=training&unit=3-2&mode=video",
+      "duration": 1440,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "YAML集中描述训练任务",
+          "seconds": 0,
+          "slide": "training/3/3-2/knowledge-1.svg",
+          "foreground": "training/3/3-2/knowledge-1-content.svg",
+          "diagram": "training/3/3-2/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "以最终生效值解释运行行为",
+          "seconds": 480,
+          "slide": "training/3/3-2/knowledge-2.svg",
+          "foreground": "training/3/3-2/knowledge-2-content.svg",
+          "diagram": "training/3/3-2/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "权重加载与恢复训练有不同语义",
+          "seconds": 960,
+          "slide": "training/3/3-2/knowledge-3.svg",
+          "foreground": "training/3/3-2/knowledge-3-content.svg",
+          "diagram": "training/3/3-2/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "3-4",
+      "title": "Tokenizer、数据集与 Checkpoint 装配",
+      "route": "learn.html?course=training&unit=3-4&mode=video",
+      "duration": 1560,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "Tokenizer决定文本到标记的映射",
+          "seconds": 0,
+          "slide": "training/3/3-4/knowledge-1.svg",
+          "foreground": "training/3/3-4/knowledge-1-content.svg",
+          "diagram": "training/3/3-4/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "数据集字段应对齐训练目标",
+          "seconds": 520,
+          "slide": "training/3/3-4/knowledge-2.svg",
+          "foreground": "training/3/3-4/knowledge-2-content.svg",
+          "diagram": "training/3/3-4/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "Checkpoint应匹配模型与并行策略",
+          "seconds": 1040,
+          "slide": "training/3/3-4/knowledge-3.svg",
+          "foreground": "training/3/3-4/knowledge-3-content.svg",
+          "diagram": "training/3/3-4/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "4-1",
+      "title": "数据并行与梯度同步",
+      "route": "learn.html?course=training&unit=4-1&mode=video",
+      "duration": 1500,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "数据并行为每个副本分配样本",
+          "seconds": 0,
+          "slide": "training/4/4-1/knowledge-1.svg",
+          "foreground": "training/4/4-1/knowledge-1-content.svg",
+          "diagram": "training/4/4-1/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "区分局部批次与有效批次",
+          "seconds": 500,
+          "slide": "training/4/4-1/knowledge-2.svg",
+          "foreground": "training/4/4-1/knowledge-2-content.svg",
+          "diagram": "training/4/4-1/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "同步通信会影响扩展效率",
+          "seconds": 1000,
+          "slide": "training/4/4-1/knowledge-3.svg",
+          "foreground": "training/4/4-1/knowledge-3-content.svg",
+          "diagram": "training/4/4-1/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "4-2",
+      "title": "张量并行、流水线并行与序列并行",
+      "route": "learn.html?course=training&unit=4-2&mode=video",
+      "duration": 1800,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "张量并行切分单层计算",
+          "seconds": 0,
+          "slide": "training/4/4-2/knowledge-1.svg",
+          "foreground": "training/4/4-2/knowledge-1-content.svg",
+          "diagram": "training/4/4-2/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "流水线并行沿模型层分段",
+          "seconds": 600,
+          "slide": "training/4/4-2/knowledge-2.svg",
+          "foreground": "training/4/4-2/knowledge-2-content.svg",
+          "diagram": "training/4/4-2/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "序列切分需匹配框架实现",
+          "seconds": 1200,
+          "slide": "training/4/4-2/knowledge-3.svg",
+          "foreground": "training/4/4-2/knowledge-3-content.svg",
+          "diagram": "training/4/4-2/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "4-4",
+      "title": "混合并行配置与通信代价",
+      "route": "learn.html?course=training&unit=4-4&mode=video",
+      "duration": 1680,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "并行维度共同约束设备布局",
+          "seconds": 0,
+          "slide": "training/4/4-4/knowledge-1.svg",
+          "foreground": "training/4/4-4/knowledge-1-content.svg",
+          "diagram": "training/4/4-4/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "通信拓扑影响切分方案选择",
+          "seconds": 560,
+          "slide": "training/4/4-4/knowledge-2.svg",
+          "foreground": "training/4/4-4/knowledge-2-content.svg",
+          "diagram": "training/4/4-4/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "逐次验证混合并行的收益",
+          "seconds": 1120,
+          "slide": "training/4/4-4/knowledge-3.svg",
+          "foreground": "training/4/4-4/knowledge-3-content.svg",
+          "diagram": "training/4/4-4/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "5-1",
+      "title": "MindSpeed-LLM 工程结构与启动器",
+      "route": "learn.html?course=training&unit=5-1&mode=video",
+      "duration": 1440,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "MindSpeed LLM采用独立训练后端",
+          "seconds": 0,
+          "slide": "training/5/5-1/knowledge-1.svg",
+          "foreground": "training/5/5-1/knowledge-1-content.svg",
+          "diagram": "training/5/5-1/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "从任务脚本定位项目目录",
+          "seconds": 480,
+          "slide": "training/5/5-1/knowledge-2.svg",
+          "foreground": "training/5/5-1/knowledge-2-content.svg",
+          "diagram": "training/5/5-1/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "训练、预处理与转换是不同任务",
+          "seconds": 960,
+          "slide": "training/5/5-1/knowledge-3.svg",
+          "foreground": "training/5/5-1/knowledge-3-content.svg",
+          "diagram": "training/5/5-1/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "5-2",
+      "title": "Rank Table、通信域与启动参数",
+      "route": "learn.html?course=training&unit=5-2&mode=video",
+      "duration": 1680,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "Rank标识进程而非任意文件序号",
+          "seconds": 0,
+          "slide": "training/5/5-2/knowledge-1.svg",
+          "foreground": "training/5/5-2/knowledge-1-content.svg",
+          "diagram": "training/5/5-2/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "Rank Table与动态协商各有入口",
+          "seconds": 560,
+          "slide": "training/5/5-2/knowledge-2.svg",
+          "foreground": "training/5/5-2/knowledge-2-content.svg",
+          "diagram": "training/5/5-2/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "从日志确认通信域已建立",
+          "seconds": 1120,
+          "slide": "training/5/5-2/knowledge-3.svg",
+          "foreground": "training/5/5-2/knowledge-3-content.svg",
+          "diagram": "training/5/5-2/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "6-1",
+      "title": "大模型语料处理流水线",
+      "route": "learn.html?course=training&unit=6-1&mode=video",
+      "duration": 1440,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "语料清洗先于编码与打包",
+          "seconds": 0,
+          "slide": "training/6/6-1/knowledge-1.svg",
+          "foreground": "training/6/6-1/knowledge-1-content.svg",
+          "diagram": "training/6/6-1/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "分词与打包决定训练序列",
+          "seconds": 480,
+          "slide": "training/6/6-1/knowledge-2.svg",
+          "foreground": "training/6/6-1/knowledge-2-content.svg",
+          "diagram": "training/6/6-1/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "预训练与SFT需要不同数据语义",
+          "seconds": 960,
+          "slide": "training/6/6-1/knowledge-3.svg",
+          "foreground": "training/6/6-1/knowledge-3-content.svg",
+          "diagram": "training/6/6-1/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "6-2",
+      "title": "MindRecord 与二进制索引格式",
+      "route": "learn.html?course=training&unit=6-2&mode=video",
+      "duration": 1620,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "MindRecord与二进制索引属于不同管线",
+          "seconds": 0,
+          "slide": "training/6/6-2/knowledge-1.svg",
+          "foreground": "training/6/6-2/knowledge-1-content.svg",
+          "diagram": "training/6/6-2/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "记录Schema决定可读取的字段",
+          "seconds": 540,
+          "slide": "training/6/6-2/knowledge-2.svg",
+          "foreground": "training/6/6-2/knowledge-2-content.svg",
+          "diagram": "training/6/6-2/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "数据文件应与索引及元信息配套",
+          "seconds": 1080,
+          "slide": "training/6/6-2/knowledge-3.svg",
+          "foreground": "training/6/6-2/knowledge-3-content.svg",
+          "diagram": "training/6/6-2/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "6-4",
+      "title": "数据分片、打乱与流式读取",
+      "route": "learn.html?course=training&unit=6-4&mode=video",
+      "duration": 1560,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "数据分片与数据并行组对应",
+          "seconds": 0,
+          "slide": "training/6/6-4/knowledge-1.svg",
+          "foreground": "training/6/6-4/knowledge-1-content.svg",
+          "diagram": "training/6/6-4/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "随机打乱与随机种子共同影响复现",
+          "seconds": 520,
+          "slide": "training/6/6-4/knowledge-2.svg",
+          "foreground": "training/6/6-4/knowledge-2-content.svg",
+          "diagram": "training/6/6-4/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "流式读取需要稳定的数据供给",
+          "seconds": 1040,
+          "slide": "training/6/6-4/knowledge-3.svg",
+          "foreground": "training/6/6-4/knowledge-3-content.svg",
+          "diagram": "training/6/6-4/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "7-1",
+      "title": "异构迁移中的结构与算子差异",
+      "route": "learn.html?course=training&unit=7-1&mode=video",
+      "duration": 1500,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "先匹配模型结构再讨论权重转换",
+          "seconds": 0,
+          "slide": "training/7/7-1/knowledge-1.svg",
+          "foreground": "training/7/7-1/knowledge-1-content.svg",
+          "diagram": "training/7/7-1/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "注意力与位置编码可能影响对齐",
+          "seconds": 500,
+          "slide": "training/7/7-1/knowledge-2.svg",
+          "foreground": "training/7/7-1/knowledge-2-content.svg",
+          "diagram": "training/7/7-1/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "迁移验证应按层缩小差异",
+          "seconds": 1000,
+          "slide": "training/7/7-1/knowledge-3.svg",
+          "foreground": "training/7/7-1/knowledge-3-content.svg",
+          "diagram": "training/7/7-1/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "7-2",
+      "title": "权重映射、切分与合并规则",
+      "route": "learn.html?course=training&unit=7-2&mode=video",
+      "duration": 1680,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "权重映射包含名称、形状与布局",
+          "seconds": 0,
+          "slide": "training/7/7-2/knowledge-1.svg",
+          "foreground": "training/7/7-2/knowledge-1-content.svg",
+          "diagram": "training/7/7-2/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "分布式检查点与并行策略绑定",
+          "seconds": 560,
+          "slide": "training/7/7-2/knowledge-2.svg",
+          "foreground": "training/7/7-2/knowledge-2-content.svg",
+          "diagram": "training/7/7-2/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "转换完成后单独验证加载与计算",
+          "seconds": 1120,
+          "slide": "training/7/7-2/knowledge-3.svg",
+          "foreground": "training/7/7-2/knowledge-3-content.svg",
+          "diagram": "training/7/7-2/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "7-4",
+      "title": "Logits、Loss 与精度对齐方法",
+      "route": "learn.html?course=training&unit=7-4&mode=video",
+      "duration": 1620,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "Logits比较应对齐输入与位置",
+          "seconds": 0,
+          "slide": "training/7/7-4/knowledge-1.svg",
+          "foreground": "training/7/7-4/knowledge-1-content.svg",
+          "diagram": "training/7/7-4/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "Loss对照需要相同标签与归约",
+          "seconds": 540,
+          "slide": "training/7/7-4/knowledge-2.svg",
+          "foreground": "training/7/7-4/knowledge-2-content.svg",
+          "diagram": "training/7/7-4/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "数值对齐与任务效果相互补充",
+          "seconds": 1080,
+          "slide": "training/7/7-4/knowledge-3.svg",
+          "foreground": "training/7/7-4/knowledge-3-content.svg",
+          "diagram": "training/7/7-4/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "8-1",
+      "title": "SFT 数据组织与训练目标",
+      "route": "learn.html?course=training&unit=8-1&mode=video",
+      "duration": 1440,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "SFT将任务示例组织为监督信号",
+          "seconds": 0,
+          "slide": "training/8/8-1/knowledge-1.svg",
+          "foreground": "training/8/8-1/knowledge-1-content.svg",
+          "diagram": "training/8/8-1/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "训练集与评估集承担不同职责",
+          "seconds": 480,
+          "slide": "training/8/8-1/knowledge-2.svg",
+          "foreground": "training/8/8-1/knowledge-2-content.svg",
+          "diagram": "training/8/8-1/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "从基础权重开始建立微调基线",
+          "seconds": 960,
+          "slide": "training/8/8-1/knowledge-3.svg",
+          "foreground": "training/8/8-1/knowledge-3-content.svg",
+          "diagram": "training/8/8-1/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "8-2",
+      "title": "LoRA 原理与关键超参数",
+      "route": "learn.html?course=training&unit=8-2&mode=video",
+      "duration": 1560,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "LoRA用低秩增量适配基座模型",
+          "seconds": 0,
+          "slide": "training/8/8-2/knowledge-1.svg",
+          "foreground": "training/8/8-2/knowledge-1-content.svg",
+          "diagram": "training/8/8-2/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "Rank与缩放参数有不同作用",
+          "seconds": 520,
+          "slide": "training/8/8-2/knowledge-2.svg",
+          "foreground": "training/8/8-2/knowledge-2-content.svg",
+          "diagram": "training/8/8-2/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "保存适配器时保留基座信息",
+          "seconds": 1040,
+          "slide": "training/8/8-2/knowledge-3.svg",
+          "foreground": "training/8/8-2/knowledge-3-content.svg",
+          "diagram": "training/8/8-2/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "9-1",
+      "title": "分布式训练故障分层诊断法",
+      "route": "learn.html?course=training&unit=9-1&mode=video",
+      "duration": 1500,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "按出错阶段划分训练故障",
+          "seconds": 0,
+          "slide": "training/9/9-1/knowledge-1.svg",
+          "foreground": "training/9/9-1/knowledge-1-content.svg",
+          "diagram": "training/9/9-1/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "跨Rank日志用于寻找首个异常",
+          "seconds": 500,
+          "slide": "training/9/9-1/knowledge-2.svg",
+          "foreground": "training/9/9-1/knowledge-2-content.svg",
+          "diagram": "training/9/9-1/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "最小复现应保留关键条件",
+          "seconds": 1000,
+          "slide": "training/9/9-1/knowledge-3.svg",
+          "foreground": "training/9/9-1/knowledge-3-content.svg",
+          "diagram": "training/9/9-1/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "9-2",
+      "title": "Loss 异常、溢出与梯度问题",
+      "route": "learn.html?course=training&unit=9-2&mode=video",
+      "duration": 1680,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "Loss异常先核对数据与目标",
+          "seconds": 0,
+          "slide": "training/9/9-2/knowledge-1.svg",
+          "foreground": "training/9/9-2/knowledge-1-content.svg",
+          "diagram": "training/9/9-2/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "混合精度可能引入数值范围问题",
+          "seconds": 560,
+          "slide": "training/9/9-2/knowledge-2.svg",
+          "foreground": "training/9/9-2/knowledge-2-content.svg",
+          "diagram": "training/9/9-2/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "梯度问题需要沿求导路径检查",
+          "seconds": 1120,
+          "slide": "training/9/9-2/knowledge-3.svg",
+          "foreground": "training/9/9-2/knowledge-3-content.svg",
+          "diagram": "training/9/9-2/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "9-4",
+      "title": "收敛曲线与超参数联合分析",
+      "route": "learn.html?course=training&unit=9-4&mode=video",
+      "duration": 1620,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "解释收敛曲线前先统一统计口径",
+          "seconds": 0,
+          "slide": "training/9/9-4/knowledge-1.svg",
+          "foreground": "training/9/9-4/knowledge-1-content.svg",
+          "diagram": "training/9/9-4/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "学习率计划应与训练进度对应",
+          "seconds": 540,
+          "slide": "training/9/9-4/knowledge-2.svg",
+          "foreground": "training/9/9-4/knowledge-2-content.svg",
+          "diagram": "training/9/9-4/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "训练损失与评估效果一起判断",
+          "seconds": 1080,
+          "slide": "training/9/9-4/knowledge-3.svg",
+          "foreground": "training/9/9-4/knowledge-3-content.svg",
+          "diagram": "training/9/9-4/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "10-1",
+      "title": "吞吐、时延、显存与利用率指标",
+      "route": "learn.html?course=training&unit=10-1&mode=video",
+      "duration": 1440,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "吞吐、时延与批次是不同口径",
+          "seconds": 0,
+          "slide": "training/10/10-1/knowledge-1.svg",
+          "foreground": "training/10/10-1/knowledge-1-content.svg",
+          "diagram": "training/10/10-1/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "显存指标需要区分状态与峰值",
+          "seconds": 480,
+          "slide": "training/10/10-1/knowledge-2.svg",
+          "foreground": "training/10/10-1/knowledge-2-content.svg",
+          "diagram": "training/10/10-1/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "利用率必须与时间线相互解释",
+          "seconds": 960,
+          "slide": "training/10/10-1/knowledge-3.svg",
+          "foreground": "training/10/10-1/knowledge-3-content.svg",
+          "diagram": "training/10/10-1/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "training",
+      "unit": "10-2",
+      "title": "MindSpore Profiler 与时间线分析",
+      "route": "learn.html?course=training&unit=10-2&mode=video",
+      "duration": 1680,
+      "pages": [
+        {
+          "id": "knowledge-1",
+          "title": "Profiler采集围绕目标问题设计",
+          "seconds": 0,
+          "slide": "training/10/10-2/knowledge-1.svg",
+          "foreground": "training/10/10-2/knowledge-1-content.svg",
+          "diagram": "training/10/10-2/knowledge-1-diagram.svg"
+        },
+        {
+          "id": "knowledge-2",
+          "title": "Timeline关联主机与设备事件",
+          "seconds": 560,
+          "slide": "training/10/10-2/knowledge-2.svg",
+          "foreground": "training/10/10-2/knowledge-2-content.svg",
+          "diagram": "training/10/10-2/knowledge-2-diagram.svg"
+        },
+        {
+          "id": "knowledge-3",
+          "title": "从算子统计回到端到端步骤",
+          "seconds": 1120,
+          "slide": "training/10/10-2/knowledge-3.svg",
+          "foreground": "training/10/10-2/knowledge-3-content.svg",
+          "diagram": "training/10/10-2/knowledge-3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "tuning",
+      "unit": "1-1",
+      "title": "定义任务基线与性能目标",
+      "route": "learn.html?course=tuning&unit=1-1&mode=video",
+      "duration": 1080,
+      "pages": [
+        {
+          "id": "1-1-k1",
+          "title": "调优先明确任务与验收指标",
+          "seconds": 0,
+          "slide": "tuning/1/1-1/1-1-k1.svg",
+          "foreground": "tuning/1/1-1/1-1-k1-content.svg",
+          "diagram": "tuning/1/1-1/1-1-k1-diagram.svg"
+        },
+        {
+          "id": "1-1-k2",
+          "title": "预热与稳态统计分开记录",
+          "seconds": 360,
+          "slide": "tuning/1/1-1/1-1-k2.svg",
+          "foreground": "tuning/1/1-1/1-1-k2-content.svg",
+          "diagram": "tuning/1/1-1/1-1-k2-diagram.svg"
+        },
+        {
+          "id": "1-1-k3",
+          "title": "控制变量后再比较优化收益",
+          "seconds": 720,
+          "slide": "tuning/1/1-1/1-1-k3.svg",
+          "foreground": "tuning/1/1-1/1-1-k3-content.svg",
+          "diagram": "tuning/1/1-1/1-1-k3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "tuning",
+      "unit": "2-1",
+      "title": "判读主机与设备时间线",
+      "route": "learn.html?course=tuning&unit=2-1&mode=video",
+      "duration": 1080,
+      "pages": [
+        {
+          "id": "2-1-k1",
+          "title": "时间线同时观察主机与设备",
+          "seconds": 0,
+          "slide": "tuning/2/2-1/2-1-k1.svg",
+          "foreground": "tuning/2/2-1/2-1-k1-content.svg",
+          "diagram": "tuning/2/2-1/2-1-k1-diagram.svg"
+        },
+        {
+          "id": "2-1-k2",
+          "title": "区分累计耗时与关键路径耗时",
+          "seconds": 360,
+          "slide": "tuning/2/2-1/2-1-k2.svg",
+          "foreground": "tuning/2/2-1/2-1-k2-content.svg",
+          "diagram": "tuning/2/2-1/2-1-k2-diagram.svg"
+        },
+        {
+          "id": "2-1-k3",
+          "title": "从空闲区间追溯供给与依赖",
+          "seconds": 720,
+          "slide": "tuning/2/2-1/2-1-k3.svg",
+          "foreground": "tuning/2/2-1/2-1-k3-content.svg",
+          "diagram": "tuning/2/2-1/2-1-k3-diagram.svg"
+        }
+      ]
+    },
+    {
+      "course": "operator",
+      "unit": "1-1",
+      "title": "算子任务分析与规格定义",
+      "route": "learn.html?course=operator&unit=1-1&mode=video",
+      "duration": 1120,
+      "pages": [
+        {
+          "sourceFrame": 0,
+          "slide": "assets/course-content/operator/1-1/page-1.svg",
+          "foreground": "assets/course-content/operator/1-1/page-1-content.svg",
+          "seconds": 0
+        },
+        {
+          "sourceFrame": 1,
+          "slide": "assets/course-content/operator/1-1/page-2.svg",
+          "foreground": "assets/course-content/operator/1-1/page-2-content.svg",
+          "seconds": 95
+        },
+        {
+          "sourceFrame": 2,
+          "slide": "assets/course-content/operator/1-1/page-3.svg",
+          "foreground": "assets/course-content/operator/1-1/page-3-content.svg",
+          "seconds": 230
+        },
+        {
+          "sourceFrame": 3,
+          "slide": "assets/course-content/operator/1-1/page-4.svg",
+          "foreground": "assets/course-content/operator/1-1/page-4-content.svg",
+          "seconds": 355
+        },
+        {
+          "sourceFrame": 4,
+          "slide": "assets/course-content/operator/1-1/page-5.svg",
+          "foreground": "assets/course-content/operator/1-1/page-5-content.svg",
+          "seconds": 525
+        },
+        {
+          "sourceFrame": 5,
+          "slide": "assets/course-content/operator/1-1/page-6.svg",
+          "foreground": "assets/course-content/operator/1-1/page-6-content.svg",
+          "seconds": 710
+        },
+        {
+          "sourceFrame": 6,
+          "slide": "assets/course-content/operator/1-1/page-7.svg",
+          "foreground": "assets/course-content/operator/1-1/page-7-content.svg",
+          "seconds": 880
+        }
+      ],
+      "verification": "Accepted source asset / unit selection; live board parity requires separate browser evidence"
+    },
+    {
+      "course": "operator",
+      "unit": "2-1",
+      "title": "Ascend C 编程模型与流水任务",
+      "route": "learn.html?course=operator&unit=2-1&mode=video",
+      "duration": 2160,
+      "pages": [
+        {
+          "sourceFrame": 1,
+          "slide": "assets/course-content/operator/2-1/page-1.svg",
+          "foreground": "assets/course-content/operator/2-1/page-1-content.svg",
+          "seconds": 0
+        }
+      ],
+      "verification": "Accepted source asset / unit selection; live board parity requires separate browser evidence"
+    },
+    {
+      "course": "operator",
+      "unit": "4-1",
+      "title": "Queue、Pipe 与 Double Buffer",
+      "route": "learn.html?course=operator&unit=4-1&mode=video",
+      "duration": 2100,
+      "pages": [
+        {
+          "sourceFrame": 3,
+          "slide": "assets/course-content/operator/4-1/page-1.svg",
+          "foreground": "assets/course-content/operator/4-1/page-1-content.svg",
+          "seconds": 0
+        }
+      ],
+      "verification": "Accepted source asset / unit selection; live board parity requires separate browser evidence"
+    },
+    {
+      "course": "operator",
+      "unit": "5-1",
+      "title": "Host 侧 Tiling 与 TilingData",
+      "route": "learn.html?course=operator&unit=5-1&mode=video",
+      "duration": 2280,
+      "pages": [
+        {
+          "sourceFrame": 4,
+          "slide": "assets/course-content/operator/5-1/page-1.svg",
+          "foreground": "assets/course-content/operator/5-1/page-1-content.svg",
+          "seconds": 0
+        },
+        {
+          "sourceFrame": 5,
+          "slide": "assets/course-content/operator/5-1/page-2.svg",
+          "foreground": "assets/course-content/operator/5-1/page-2-content.svg",
+          "seconds": 1140
+        }
+      ],
+      "verification": "Accepted source asset / unit selection; live board parity requires separate browser evidence"
+    },
+    {
+      "course": "operator",
+      "unit": "8-1",
+      "title": "算子入图与框架调用",
+      "route": "learn.html?course=operator&unit=8-1&mode=video",
+      "duration": 1920,
+      "pages": [
+        {
+          "sourceFrame": 6,
+          "slide": "assets/course-content/operator/8-1/page-1.svg",
+          "foreground": "assets/course-content/operator/8-1/page-1-content.svg",
+          "seconds": 0
+        }
+      ],
+      "verification": "Accepted source asset / unit selection; live board parity requires separate browser evidence"
+    }
+  ]
+}

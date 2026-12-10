@@ -1,7 +1,7 @@
 /* Course content adapter: consumes the existing learning room, never a new page shell. */
 (() => {
   const params=new URLSearchParams(location.search);
-  if(params.get('course')!=='mindie')return;
+  if(params.get('course')!=='mindie'||window.ActiveImmersiveLesson)return;
   const api=window.AscendLearning,lab=window.MindIELab;
   const $=id=>document.getElementById(id);
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

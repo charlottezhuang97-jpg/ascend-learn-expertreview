@@ -86,12 +86,22 @@ const defs = `<defs><linearGradient id="bg" x2=".4" y2="1"><stop stop-color="#ed
 function textBlock(text, x, y, size, max, color = '#2c3a50', weight = 400, anchor = 'start') {
   return wrap(text, max).map((line, i) => `<text x="${x}" y="${y + i * size * 1.4}" font-size="${size}" font-weight="${weight}" fill="${color}" text-anchor="${anchor}">${esc(line)}</text>`).join('');
 }
+function nodeLabelLines(text, max) {
+  const tokens = text.match(/[A-Za-z0-9_.+\/-]+|\s+|./gu)||[];
+  const lines=[];let line='';
+  for(const token of tokens){if(line&&width(line+token)>max){lines.push(line.trim());line='';}line+=token;}
+  if(line)lines.push(line.trim());
+  if(lines.length>1&&width(lines.at(-1))<1.5){const previous=lines.at(-2),match=previous.match(/^(.*?)([\u4e00-\u9fff]{1,2})$/u);if(match&&width(match[2]+lines.at(-1))<=max){lines[lines.length-2]=match[1];lines[lines.length-1]=match[2]+lines.at(-1);}}
+  return lines;
+}
 function diagramMarkup(d) {
   const count = d.nodes.length;
+  const nodeW=count<=3?240:210,nodeH=count<=3?(d.type==='cycle'?140:180):120,font=count<=3?36:28;
   const positions = d.nodes.map((_, i) => {
     if (d.type === 'cycle') { const angle = i / count * Math.PI * 2 - Math.PI / 2; return [400 + Math.cos(angle) * 250, 205 + Math.sin(angle) * 125]; }
     if (['parallel','mindmap'].includes(d.type)) {
-      if (i === 0) return [110, 205];
+      if (i === 0) return [130, 205];
+      if (count <= 3) return [550, count === 2 ? 205 : 105 + (i - 1) * 200];
       if (count <= 4) return [550, 80 + (i - 1) * 250 / Math.max(1, count - 2)];
       return [390 + ((i - 1) % 2) * 270, 80 + Math.floor((i - 1) / 2) * 125];
     }
@@ -102,15 +112,18 @@ function diagramMarkup(d) {
   const connections = edges.map(edge => {
     const a = positions[d.nodes.findIndex(n => n.id === edge.from)], b = positions[d.nodes.findIndex(n => n.id === edge.to)];
     const dx = b[0] - a[0], dy = b[1] - a[1];
-    const ratio = Math.min(85 / (Math.abs(dx) || 1), 42 / (Math.abs(dy) || 1), .4);
+    const ratio = Math.min((nodeW/2) / (Math.abs(dx) || 1), (nodeH/2) / (Math.abs(dy) || 1), .46);
     return `<path d="M${a[0] + dx * ratio} ${a[1] + dy * ratio}L${b[0] - dx * ratio} ${b[1] - dy * ratio}" fill="none" stroke="#7898ce" stroke-width="3" marker-end="url(#arrow)"/>`;
   }).join('');
   return connections + d.nodes.map((node, i) => {
     const [x, y] = positions[i]; const blue = i === 1;
-    return `<g><path d="M${x-80} ${y-44}l12-10h148l-12 10Z" fill="#e4edff"/><rect x="${x-85}" y="${y-42}" width="170" height="84" rx="18" fill="url(#${blue ? 'blue' : 'glass'})" stroke="#fff" stroke-width="2" filter="url(#shadow)"/>${textBlock(node.label,x,y-(wrap(node.label,10).length-1)*14+8,21,10,blue?'#fff':'#3c5e91',600,'middle')}</g>`;
+    const labelFont=Math.max(22,Math.min(font,Math.floor((nodeW-32)/width(node.label))));
+    const lines=nodeLabelLines(node.label,(nodeW-28)/labelFont);
+    const label=lines.map((line,index)=>`<text x="${x}" y="${y-(lines.length-1)*labelFont*.7+labelFont*.34+index*labelFont*1.4}" font-size="${labelFont}" font-weight="500" fill="${blue?'#fff':'#344255'}" text-anchor="middle">${esc(line)}</text>`).join('');
+    return `<g><rect x="${x-nodeW/2}" y="${y-nodeH/2+10}" width="${nodeW}" height="${nodeH}" rx="26" fill="#ccd9f0" opacity=".72"/><rect x="${x-nodeW/2}" y="${y-nodeH/2}" width="${nodeW}" height="${nodeH}" rx="26" fill="url(#${blue ? 'blue' : 'glass'})" stroke="#fff" stroke-width="3" filter="url(#shadow)"/>${label}</g>`;
   }).join('');
 }
-function svg(k, mode) {
+function svg(k, mode, context = {}) {
   const diagramOnly = mode === 'diagram'; const body = [];
   if (mode === 'full') {
     body.push('<rect width="1600" height="900" rx="16" fill="url(#bg)"/>');
@@ -121,23 +134,42 @@ function svg(k, mode) {
   }
   if (diagramOnly) body.push(diagramMarkup(k.diagram));
   else {
-    body.push(textBlock(k.title,72,105,44,31,'#bd211b',650));
-    k.columns.forEach((c, i) => { body.push(textBlock(c.heading,76,180+i*145,25,25,'#4b81c6',600)); body.push(textBlock(c.text,76,220+i*145,24,25)); });
-    body.push(`<svg x="760" y="165" width="750" height="420" viewBox="0 0 800 410">${diagramMarkup(k.diagram)}</svg>`);
-    if (k.caption) body.push(textBlock(k.caption,1135,606,19,35,'#6b83ab',400,'middle'));
-    const rowH = 210 / k.table.length, colW = 1450 / k.table[0].length;
-    body.push('<rect x="75" y="640" width="1450" height="210" rx="15" fill="#ffffffc9" stroke="#d5e2f5"/>');
-    body.push(`<path d="M90 640h1420q15 0 15 15v${rowH-15}H75v-${rowH-15}q0-15 15-15" fill="#e8f0ff"/>`);
-    k.table.forEach((row, ri) => {
-      if (ri) body.push(`<path d="M85 ${640+ri*rowH}H1515" stroke="#e5ecf6"/>`);
-      row.forEach((cell, ci) => body.push(textBlock(cell,91+ci*colW,640+ri*rowH+rowH/2-(wrap(cell,(colW-32)/19).length-1)*13+6,19,(colW-32)/19,ri?'#3b4a60':'#4c6797',ri?400:600)));
+    body.push(textBlock(k.title,94,111,44,31,'#bf231c',600));
+    // Match the confirmed Ascend C lecture: explanatory copy above, table left, diagram right.
+    let copyY = 185;
+    for (const c of k.columns) {
+      const paragraph = c.heading + '：' + c.text;
+      const lines = wrap(paragraph, 57);
+      body.push(textBlock(paragraph,94,copyY,26,57,'#344255'));
+      copyY += Math.max(58, lines.length * 36.4 + 14);
+    }
+    const contentY = Math.max(425, copyY + 12);
+    body.push(textBlock(k.tableTitle || '要点与检查标准',94,contentY,27,25,'#527eb2',600));
+    body.push(textBlock(k.diagramTitle || '关系与执行过程',880,contentY,27,25,'#527eb2',600));
+    const tableY=contentY+30, tableH=Math.min(305,795-tableY), tableW=690;
+    const rowH=tableH/k.table.length, colW=tableW/k.table[0].length;
+    body.push(`<rect x="94" y="${tableY}" width="${tableW}" height="${tableH}" rx="15" fill="#fff" stroke="#dbe6f3"/>`);
+    body.push(`<path d="M109 ${tableY}H769Q784 ${tableY} 784 ${tableY+15}V${tableY+rowH}H94V${tableY+15}Q94 ${tableY} 109 ${tableY}" fill="#e9f0ff"/>`);
+    k.table.forEach((row,ri)=>{
+      if(ri)body.push(`<path d="M94 ${tableY+ri*rowH}H784" stroke="#e2eaf4"/>`);
+      row.forEach((cell,ci)=>{
+        let font=22;
+        while(font>14 && wrap(cell,(colW-30)/font).length*font*1.4>rowH-14)font--;
+        const max=(colW-30)/font, lines=wrap(cell,max);
+        body.push(textBlock(cell,109+ci*colW,tableY+ri*rowH+(rowH-lines.length*font*1.4)/2+font,font,max,'#344255',ri?400:500));
+        if(ri===0&&ci)body.push(`<path d="M${94+ci*colW} ${tableY}V${tableY+tableH}" stroke="#e2eaf4"/>`);
+      });
     });
+    body.push(`<svg x="850" y="${tableY+8}" width="675" height="${Math.min(300,tableH)}" viewBox="0 0 800 410">${diagramMarkup(k.diagram)}</svg>`);
+    if(k.caption)body.push(textBlock(k.caption,1185,Math.min(817,tableY+tableH+30),20,34,'#7889a3',400,'middle'));
+    body.push(textBlock((context.courseTitle||'昇腾开发课程')+' · 学习讲义',94,856,17,70,'#76879e'));
+    body.push(textBlock(`${context.page||1} / ${context.count||1}`,1460,856,17,15,'#76879e'));
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${diagramOnly?'800 410':'1600 900'}" role="img" aria-label="${esc(k.title)}"><title>${esc(k.title)}</title>${defs}<g font-family="HarmonyOS Sans SC,PingFang SC,Microsoft YaHei,sans-serif">${body.join('')}</g></svg>\n`;
 }
 function boardHtml(k, diagramPath) {
-  const rows = k.table;
-  return `<div class="expert-board-copy iv-board-selectable board-three operator-frame-board"><h2>${esc(k.title)}</h2><div class="board-three-columns">${k.columns.map(c=>`<section class="board-three-column"><h3>${esc(c.heading)}</h3><p>${esc(c.text)}</p></section>`).join('')}</div><figure class="operator-frame-figure"><div class="board-media-diagram"><img src="${esc(diagramPath)}" alt="${esc(k.title)}">${k.caption?`<figcaption>${esc(k.caption)}</figcaption>`:''}</div><div class="board-media-table"><table><caption>要点对照</caption><thead><tr>${rows[0].map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(row=>`<tr>${row.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></figure></div>`;
+  const rows=k.table;
+  return `<div class="expert-board-copy iv-board-selectable board-three operator-frame-board lecture-slide-board"><h2>${esc(k.title)}</h2><div class="lecture-slide-copy">${k.columns.map(c=>`<section class="board-three-column"><p>${esc(c.heading)}：${esc(c.text)}</p></section>`).join('')}</div><figure class="operator-frame-figure"><div class="board-media-table"><table><caption>${esc(k.tableTitle||'要点与检查标准')}</caption><thead><tr>${rows[0].map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(row=>`<tr>${row.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="board-media-diagram"><h3>${esc(k.diagramTitle||'关系与执行过程')}</h3><img src="${esc(diagramPath)}" alt="${esc(k.title)}">${k.caption?`<figcaption>${esc(k.caption)}</figcaption>`:''}</div></figure></div>`;
 }
 export async function buildBlueprint(data, outputDir) {
   const errors = validateBlueprint(data);
@@ -150,7 +182,7 @@ export async function buildBlueprint(data, outputDir) {
       const base = `${result.courseKey}/${module.id}/${lesson.id}/${id}`;
       const generated = {video: `${base}.svg`, foreground: `${base}-content.svg`, diagram: `${base}-diagram.svg`};
       k.generated = {...generated, boardHtml: boardHtml(k, generated.diagram)};
-      for (const [key, mode] of [['video','full'],['foreground','foreground'],['diagram','diagram']]) planned.push([generated[key], svg(k,mode)]);
+      for (const [key, mode] of [['video','full'],['foreground','foreground'],['diagram','diagram']]) planned.push([generated[key], svg(k,mode,{courseTitle:result.title,page:index+1,count:lesson.knowledge.length})]);
     });
   }
   // JSON content cannot terminate a surrounding script if consumers inline the file.

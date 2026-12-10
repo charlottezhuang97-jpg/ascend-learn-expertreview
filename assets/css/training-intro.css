@@ -3,3 +3,24 @@
 .training-intro-course .training-note-image{aspect-ratio:auto;padding:12px}
 
 .course-frame-sources{font-size:12px;color:#66768e;margin-top:20px}.course-frame-sources a{display:block;color:#476caa;margin-top:8px}
+
+/* Same reading order, blue table and topic diagram as the shared lecture slides. */
+.training-intro-course .iv-board-art .unified-lecture-board>h2{color:#bf231c}
+body.training-intro-course .iv-board-art .unified-lecture-board .board-three-columns{display:block}
+body.training-intro-course .iv-board-art .unified-lecture-board .board-three-column{margin-bottom:18px}
+body.training-intro-course .iv-board-art .unified-lecture-board .board-three-column h3{display:inline;margin:0;color:#344255;font-size:16px}
+body.training-intro-course .iv-board-art .unified-lecture-board .board-three-column h3::after{content:'：'}
+body.training-intro-course .iv-board-art .unified-lecture-board .board-three-column p{display:inline;color:#344255}
+body.training-intro-course .iv-board-art .unified-lecture-board .operator-frame-figure{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:28px}
+body.training-intro-course .iv-board-art .unified-lecture-board .board-media-table{grid-column:1;grid-row:1}
+body.training-intro-course .iv-board-art .unified-lecture-board .board-media-diagram{grid-column:2;grid-row:1}
+body.training-intro-course .iv-board-art .unified-lecture-board .board-media-table th{background:#e9f0ff;color:#344255}
+@media(max-width:800px){body.training-intro-course .iv-board-art .unified-lecture-board .operator-frame-figure{display:flex;flex-direction:column}body.training-intro-course .iv-board-art .unified-lecture-board .board-media-table{order:0;width:100%}body.training-intro-course .iv-board-art .unified-lecture-board .board-media-diagram{order:1;width:100%}}
+/* The assistant can leave a narrow board even in a wide browser. */
+.training-intro-course .iv-board-viewport{container-type:inline-size}
+@container (max-width:640px){
+ body.training-intro-course .iv-board-art .unified-lecture-board .operator-frame-figure{display:flex;flex-direction:column;gap:24px}
+ body.training-intro-course .iv-board-art .unified-lecture-board .board-media-table,.unified-lecture-board .board-media-diagram{width:100%;min-width:0}
+ body.training-intro-course .iv-board-art .unified-lecture-board .board-media-table{order:0}
+ body.training-intro-course .iv-board-art .unified-lecture-board .board-media-diagram{order:1}
+}

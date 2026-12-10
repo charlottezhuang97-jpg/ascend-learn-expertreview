@@ -62,7 +62,8 @@
     }
   };
   const onVideoPlay = () => {
-    if (surface.dataset.emotionScene !== 'pause') show('pause');
+    // A normal play action must never seek to the demo's fixed 05:05 scenario.
+    if (surface.dataset.emotionScene !== 'pause') return;
     pausePromptPending = false;
     nudge.hidden = localStorage.getItem('ascend-pause-nudge-disabled') === '1';
   };
