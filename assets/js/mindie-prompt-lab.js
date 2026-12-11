@@ -7,7 +7,7 @@
 
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('../css/mindie-prompt-lab.css?v=7', document.currentScript.src).href;
+  stylesheet.href = new URL('../css/mindie-prompt-lab.css?v=check-icon1211', document.currentScript.src).href;
   document.head.append(stylesheet);
 
   const check = '<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m6 16 7 7L27 8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -36,7 +36,7 @@
         const icon = state === 'done' ? check : state === 'loading' ? loading : waiting;
         return `<li class="${state} lab-step-with-details"><details ${index===phase?'open':''}><summary aria-label="${label}：${state==='done'?'已完成':state==='loading'?'正在准备':'待开始'}"><span class="mindie-prompt-lab-status">${icon}</span><span class="mindie-prompt-lab-label">${label}</span><span class="mindie-prompt-lab-chevron" aria-hidden="true">⌄</span></summary>${index<3?`<div class="lab-step-body">${stepBodies[index]}</div>`:'<p class="lab-step-body">按下方命令示例发送文本生成请求，并核验返回结果。</p>'}</details></li>`;
       }).join('')}</ol>
-      ${phase >= 2 ? `<div class="mindie-prompt-lab-detail"><p><b>实验目标：</b><br>向执行请求所在实验环境的 127.0.0.1:1025/generate 发一次请求。</p><p><b>执行要点：</b><br>1、确认提示词与生成参数<br>2、发送一次请求<br>3、展示文本与检查响应</p><div class="mindie-prompt-command-head"><b>命令示例：</b><button type="button" data-mindie-insert-command>一键置入</button></div><pre>${esc(window.MindIELab?.steps?.[7]?.code||'')}</pre><div class="mindie-prompt-acceptance"><div class="mindie-prompt-check-head"><b>达标结果</b><button type="button" data-mindie-check-result>一键检测</button></div><p>您能看到一段介绍Qwen2-7B功能的文字，它常以“介绍下Qwen2-7B 的参数和功能特点。Qwen2-7B是一款基于GPT-2模型的大型语言模型，具有以下参数和功能特点”开头。即为实验<strong class="mindie-success-word">成功</strong>。</p><p class="mindie-result-feedback" role="status" aria-live="polite" hidden></p></div></div>` : ''}
+      ${phase >= 2 ? `<div class="mindie-prompt-lab-detail"><p><b>实验目标：</b><br>向执行请求所在实验环境的 127.0.0.1:1025/generate 发一次请求。</p><p><b>执行要点：</b><br>1、确认提示词与生成参数<br>2、发送一次请求<br>3、展示文本与检查响应</p><div class="mindie-prompt-command-head"><b>命令示例：</b><button type="button" data-mindie-insert-command>一键置入</button></div><pre>${esc(window.MindIELab?.steps?.[7]?.code||'')}</pre><div class="mindie-prompt-acceptance"><div class="mindie-prompt-check-head"><b>达标结果</b><button type="button" data-mindie-check-result><svg class="mindie-check-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M7.5 12l3 3 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>一键检测</span></button></div><p>您能看到一段介绍Qwen2-7B功能的文字，它常以“介绍下Qwen2-7B 的参数和功能特点。Qwen2-7B是一款基于GPT-2模型的大型语言模型，具有以下参数和功能特点”开头。即为实验<strong class="mindie-success-word">成功</strong>。</p><p class="mindie-result-feedback" role="status" aria-live="polite" hidden></p></div></div>` : ''}
       </div>
     </section>`;
   }
