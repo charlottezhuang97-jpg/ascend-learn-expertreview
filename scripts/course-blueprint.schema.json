@@ -126,6 +126,10 @@
         "timeSeconds"
       ],
       "properties": {
+        "layout": {
+          "type": "string",
+          "enum": ["lecture", "three-column"]
+        },
         "id": {
           "$ref": "#/$defs/id"
         },

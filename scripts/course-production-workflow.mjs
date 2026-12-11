@@ -73,7 +73,7 @@ export function validateBlueprint(data) {
         (k.sourceRefs ?? []).forEach(ref => { if (!sources.has(ref)) errors.push(`${at}.sourceRefs: unknown source ${ref}`); });
         (k.sources ?? []).forEach(url => { if (!sourceUrls.has(url)) errors.push(`${at}.sources: URL missing from course.sources: ${url}`); });
         fit(k.title, 31, 1, `${at}.title`, errors);
-        k.columns.forEach((c, ci) => { fit(c.heading, 25, 1, `${at}.columns[${ci}].heading`, errors); fit(c.text, 25, 3, `${at}.columns[${ci}].text`, errors); });
+        k.columns.forEach((c, ci) => { fit(c.heading, k.layout==='three-column'?17.5:25, 1, `${at}.columns[${ci}].heading`, errors); fit(c.text, k.layout==='three-column'?17.5:25, k.layout==='three-column'?10:3, `${at}.columns[${ci}].text`, errors); });
         k.diagram.nodes.forEach((n, ni) => fit(n.label, 10, 2, `${at}.diagram.nodes[${ni}].label`, errors));
         if (k.caption) fit(k.caption, 35, 1, `${at}.caption`, errors);
         k.table.forEach((row, ri) => row.forEach((cell, ci) => fit(cell, (1450 / row.length - 32) / 19, k.table.length > 4 ? 1 : 2, `${at}.table[${ri}][${ci}]`, errors)));
@@ -137,13 +137,21 @@ function svg(k, mode, context = {}) {
     body.push(textBlock(k.title,94,111,44,31,'#bf231c',600));
     // Match the confirmed Ascend C lecture: explanatory copy above, table left, diagram right.
     let copyY = 185;
-    for (const c of k.columns) {
+    if(k.layout==='three-column'){
+      k.columns.forEach((c,i)=>{
+        const x=94+i*485;
+        body.push(textBlock(c.heading,x,185,27,17.5,'#344255',600));
+        body.push(textBlock(c.text,x,237,24,17.5,'#344255'));
+        copyY=Math.max(copyY,237+wrap(c.text,17.5).length*33.6);
+      });
+    }else for (const c of k.columns) {
       const paragraph = c.heading + '：' + c.text;
       const lines = wrap(paragraph, 57);
       body.push(textBlock(paragraph,94,copyY,26,57,'#344255'));
       copyY += Math.max(58, lines.length * 36.4 + 14);
     }
-    const contentY = Math.max(425, copyY + 12);
+    const contentY = Math.max(k.layout==='three-column'?575:425, copyY + 12);
+    if(contentY>640)throw new Error(`${k.id}: lecture prose leaves insufficient space for its table and diagram`);
     body.push(textBlock(k.tableTitle || '要点与检查标准',94,contentY,27,25,'#527eb2',600));
     body.push(textBlock(k.diagramTitle || '关系与执行过程',880,contentY,27,25,'#527eb2',600));
     const tableY=contentY+30, tableH=Math.min(305,795-tableY), tableW=690;

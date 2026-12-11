@@ -31,7 +31,7 @@
  window.ActiveCourseActivity={...lesson,courseKey:key,courseTitle:course.title};
  if(lesson.kind==='实践'){window.ActiveCoursePractice=window.ActiveCourseActivity;if(location.pathname.endsWith('/learn.html')){document.body.classList.add('mindie-course','course-practice-session');const u=new URL(location.href);u.searchParams.set('mode','ide');history.replaceState(null,'',u);}return;}
  if(lesson.kind!=='课程'){if(location.pathname.endsWith('/learn.html'))location.replace(window.courseLessonUrl(key,lesson.id,lesson.kind));return;}
- const asset=value=>'assets/course-content/'+value+'?v=unified-slides1209b';
+ const asset=value=>'assets/course-content/'+value+'?v='+(value.startsWith('mindie/basics/1-1/1-1-k1')?'rich-intro1211':'unified-slides1209b');
  window.ActiveImmersiveLesson={courseKey:key,lessonId:lesson.id,title:lesson.title,courseTitle:course.title,root:'assets/course-content/',duration:lesson.durationSeconds,times:lesson.knowledge.map(k=>k.timeSeconds),
   frames:lesson.knowledge.map((k,i)=>({id:k.id||'knowledge-'+(i+1),title:k.title,description:k.columns[0].text,columns:k.columns.map(c=>[c.heading,c.text]),table:k.table,tableTitle:k.tableTitle||'要点与检查标准',diagramTitle:k.diagramTitle||'关系与执行过程',caption:k.caption||k.title+'关系图',alt:k.title+'学习示意图',image:asset(k.generated.video),foreground:asset(k.generated.foreground),diagramImage:asset(k.generated.diagram),layout:k.layout||'lecture',sources:course.sources.filter(s=>(k.sourceRefs||[]).includes(s.id)||(k.sources||[]).includes(s.url))}))};
 })();
