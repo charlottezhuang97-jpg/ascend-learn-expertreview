@@ -10,14 +10,9 @@
   const currentSeconds=()=>{const t=document.querySelector('[data-expert-time]')?.textContent.split('/')[0].trim()||'00:00';return t.split(':').reduce((a,v)=>a*60+Number(v),0)};
   const timeLabel=s=>`${String(Math.floor((s||0)/60)).padStart(2,'0')}:${String(Math.floor((s||0)%60)).padStart(2,'0')}`;
   const pens=[['铅笔','#454853',1.5],['钢笔','#2864d9',3],['水彩笔','#9865d1',10],['划线笔','#efc34a',18]];
-  const penArt=[
-    '<path d="M9 5h12v28l-6 10-6-10z" fill="#b7cb84"/><path d="M9 10h12M13 12v20M17 12v20" stroke="#eaf3ce"/><path d="m9 33 6 10 6-10" fill="#dfc6a0"/><path d="m13 40 2 3 2-3" fill="#333"/><rect x="9" y="2" width="12" height="5" rx="2" fill="#96ab66"/>',
-    '<rect x="8" y="2" width="14" height="27" rx="4" fill="#df4c54"/><rect x="10" y="6" width="3" height="17" rx="1.5" fill="#ffb1b2"/><path d="M10 29h10l-5 14z" fill="#d4dce8"/><path d="M15 32v9" stroke="#4e5564"/><circle cx="15" cy="33" r="1.3" fill="#4e5564"/>',
-    '<rect x="8" y="2" width="14" height="24" rx="5" fill="#d8dce5"/><rect x="8" y="16" width="14" height="13" rx="2" fill="#454653"/><path d="M11 29h8l-1 5-3 9-3-9z" fill="#9d6ad1"/><path d="M12 30h6" stroke="#e7cdfa"/>',
-    '<rect x="5" y="3" width="20" height="29" rx="4" fill="#edf0f5"/><rect x="5" y="3" width="20" height="7" rx="2" fill="#35b9df"/><path d="M10 32h10v6l-10 5z" fill="#35b9df"/><path d="M8 13h14M8 17h14" stroke="#bfcbd7"/>'
-  ];
+  const penArt=['pencil','fountain','watercolor','highlighter'];
   const toolbar=document.createElement('div');toolbar.className='explanation-note-toolbar';toolbar.hidden=true;
-  toolbar.innerHTML='<span role="status">自由笔记模式</span><div class="explanation-pens">'+pens.map((p,i)=>`<button type="button" data-note-pen="${i}" aria-label="${p[0]}" title="${p[0]}" style="--ink:${p[1]}"><svg viewBox="0 0 30 46" aria-hidden="true">${penArt[i]}</svg></button>`).join('')+'<button type="button" data-note-pen="4" aria-label="输入文字" title="输入文字">T</button></div><small role="status" data-note-status>已自动保存</small><button type="button" data-note-exit>完成</button>';
+  toolbar.innerHTML='<span role="status">自由笔记模式</span><div class="explanation-pens">'+pens.map((p,i)=>`<button type="button" data-note-pen="${i}" aria-label="${p[0]}" title="${p[0]}" style="--ink:${p[1]}"><img src="assets/images/note-tools/${penArt[i]}.svg?v=illustrated1211" width="36" height="36" alt="" draggable="false"></button>`).join('')+'<button type="button" data-note-pen="4" aria-label="输入文字" title="输入文字">T</button></div><small role="status" data-note-status>已自动保存</small><button type="button" data-note-exit>完成</button>';
   viewport.before(toolbar);
   const layer=document.createElement('div');layer.className='explanation-note-layer';layer.hidden=true;
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 1000 800');svg.setAttribute('preserveAspectRatio','none');layer.append(svg);viewport.append(layer);
@@ -70,14 +65,22 @@
   }
   function noteFilters(list){
     let controls=list.querySelector('.note-filter-bar');
-    if(!controls){controls=document.createElement('div');controls.className='note-filter-bar';controls.innerHTML='<div><label>课程<select data-note-filter="course" aria-label="筛选笔记课程"></select></label><label>章节<select data-note-filter="chapter" aria-label="筛选笔记章节"></select></label></div><input data-note-filter="query" type="search" placeholder="搜索笔记标题" aria-label="搜索笔记标题">';list.prepend(controls);
-      controls.addEventListener('change',event=>{const field=event.target.dataset.noteFilter;if(!field)return;noteFilter[field]=event.target.value;if(field==='course'){noteFilter.chapter='all';noteFilters(list)}applyNoteFilter(list)});
+    if(!controls){
+      controls=document.createElement('div');controls.className='note-filter-bar';controls.innerHTML='<input data-note-filter="query" type="search" placeholder="搜索笔记标题" aria-label="搜索笔记标题">';controls.querySelector('input').value=noteFilter.query;list.prepend(controls);
+      const selectors=document.createElement('div');selectors.className='note-filter-selects';selectors.innerHTML='<label><span class="note-filter-caption">课程</span><select data-note-filter="course" aria-label="筛选笔记课程"></select></label><label><span class="note-filter-caption">章节</span><select data-note-filter="chapter" aria-label="筛选笔记章节"></select></label>';
+      controls.noteSelectors=selectors;
+      const heading=document.createElement('div');heading.className='note-heading-row';
+      let title=[...list.parentElement.children].find(el=>el.matches('.iv-feature-title,.uac-result-subtitle'));
+      if(title){title.before(heading);heading.append(title)}else{title=document.createElement('h3');title.className='iv-feature-title';title.textContent='学习笔记';list.before(heading);heading.append(title)}
+      heading.append(selectors);
+      selectors.addEventListener('change',event=>{const field=event.target.dataset.noteFilter;if(!field)return;noteFilter[field]=event.target.value;if(field==='course'){noteFilter.chapter='all';noteFilters(list)}applyNoteFilter(list)});
       controls.addEventListener('input',event=>{if(event.target.dataset.noteFilter==='query'){noteFilter.query=event.target.value.trim();applyNoteFilter(list)}});
     }
-    const all=Object.values(records).filter(hasContent),courses=[...new Set([course,...all.map(r=>r.course)])],courseSelect=controls.querySelector('select[data-note-filter="course"]');
+    const selectors=controls.noteSelectors;
+    const all=Object.values(records).filter(hasContent),courses=[...new Set([course,...all.map(r=>r.course)])],courseSelect=selectors.querySelector('select[data-note-filter="course"]');
     courseSelect.replaceChildren(new Option('全部课程','all'),...courses.map(c=>new Option(courseName(c),c)));courseSelect.value=noteFilter.course;
     const chapters=[...new Set(['1',...all.filter(r=>noteFilter.course==='all'||r.course===noteFilter.course).map(chapterOf)])].sort((a,b)=>Number(a)-Number(b));
-    const chapterSelect=controls.querySelector('select[data-note-filter="chapter"]');chapterSelect.replaceChildren(new Option('全部章节','all'),...chapters.map(c=>new Option('章节 '+c,c)));chapterSelect.value=noteFilter.chapter;
+    const chapterSelect=selectors.querySelector('select[data-note-filter="chapter"]');chapterSelect.replaceChildren(new Option('全部章节','all'),...chapters.map(c=>new Option('章节 '+c,c)));chapterSelect.value=noteFilter.chapter;
     let empty=list.querySelector('.note-filter-empty');if(!empty){empty=document.createElement('p');empty.className='note-filter-empty';empty.textContent='没有匹配的笔记，请调整筛选条件。';empty.hidden=true;list.append(empty)}
   }
   function renderNotes(){document.querySelectorAll('.uac-note-list,.iv-note-sections').forEach(list=>{
@@ -108,7 +111,7 @@
     }if(changed){try{localStorage.setItem(key,JSON.stringify(records))}catch{}renderNotes()}
   }
   upgradeOldNotes();
-  const body=document.getElementById('uacBody');if(body)new MutationObserver(changes=>{if(changes.some(change=>!change.target.closest?.('.iv-note-sections,.uac-note-list')&&[...change.addedNodes].some(n=>n.nodeType===1)))renderNotes()}).observe(body,{childList:true,subtree:true});
+  const body=document.getElementById('uacBody');if(body)new MutationObserver(changes=>{if(changes.some(change=>!change.target.closest?.('.iv-note-sections,.uac-note-list,.note-heading-row')&&[...change.addedNodes].some(n=>n.nodeType===1)))renderNotes()}).observe(body,{childList:true,subtree:true});
   const noteParams=new URLSearchParams(location.search);if(noteParams.has('noteTime'))window.addEventListener('load',()=>{document.querySelector('[data-iv-mode="video"]')?.click();document.dispatchEvent(new CustomEvent('learning:seek-seconds',{detail:{seconds:Number(noteParams.get('noteTime'))||0,node:Number(noteParams.get('noteNode'))||0}}));},{once:true});
   const rename=root=>{const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode()){if(['SCRIPT','STYLE','TEXTAREA'].includes(n.parentElement?.tagName))continue;if(n.textContent.includes('白板')&&!n.textContent.includes('讲解白板'))n.textContent=n.textContent.replaceAll('白板','讲解白板')}};
   rename(document.body);document.querySelectorAll('[aria-label]').forEach(e=>{const v=e.getAttribute('aria-label');if(v.includes('白板')&&!v.includes('讲解白板'))e.setAttribute('aria-label',v.replaceAll('白板','讲解白板'))});

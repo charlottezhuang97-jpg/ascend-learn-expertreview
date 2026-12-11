@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs><linearGradient id="barrel" x1="22" y1="12" x2="43" y2="37" gradientUnits="userSpaceOnUse"><stop stop-color="#25548B"/><stop offset="1" stop-color="#14283F"/></linearGradient></defs>
+  <g transform="rotate(30 32 32)" stroke="#24252A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 10C24 6 27 4 32 4C37 4 40 6 40 10V14H24Z" fill="#B6BCC0"/>
+    <path d="M21 17C21 12 25 10 32 10C39 10 43 12 43 17V35L39 43H25L21 35Z" fill="url(#barrel)"/>
+    <path d="M25 16C26 14 28 14 30 14V31" stroke="#5482AA" stroke-width="2.4"/>
+    <path d="M21 28H43V34H21Z" fill="#C5CAD0"/>
+    <path d="M23 30H40" stroke="#F3F1E9" stroke-width="1.5"/>
+    <path d="M40 14V25" stroke="#E1B95C" stroke-width="3"/>
+    <path d="M25 41H39L43 47L32 59L21 47Z" fill="#D9DDE0"/>
+    <path d="M25 44L24 47L29 53" stroke="#F9F9ED" stroke-width="2"/>
+    <path d="M32 48V59" stroke-width="1.8"/>
+    <circle cx="32" cy="46" r="1.7" fill="#24252A" stroke="none"/>
+  </g>
+</svg>
