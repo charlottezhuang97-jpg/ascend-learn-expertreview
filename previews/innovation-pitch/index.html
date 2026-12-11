@@ -1115,6 +1115,202 @@
     @media (max-width: 360px) {
       .slide[data-group] .slide-head h2 { min-height: 3.72em; }
     }
+    /* Slide 7: Prototype Evaluation Results (User Voices + Vertical Bar Chart) */
+    .eval-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    .eval-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 20px 22px;
+    }
+    .eval-panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .eval-panel-head h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .eval-panel-head span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .eval-voices {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .eval-voice-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .eval-voice-item .voice-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: #f5efe8;
+      flex: none;
+      margin-top: 2px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.34);
+    }
+    .eval-voice-item .voice-avatar img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+    .eval-voice-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .eval-voice-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .eval-voice-meta strong {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #c4b5fd;
+    }
+    .eval-voice-meta span {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .eval-voice-quote {
+      font-size: 13px;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+    .eval-hl {
+      background: linear-gradient(120deg, rgba(52, 211, 153, 0.24), rgba(56, 189, 248, 0.22));
+      color: #ecfdf5;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 5px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    /* Vertical Bar Chart for Design Point Ratings */
+    .eval-chart-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 8px;
+    }
+    .eval-bars {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      align-items: end;
+      height: 292px;
+      padding: 26px 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      background-image: linear-gradient(to top, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 100% 25%;
+    }
+    .eval-bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 8px;
+    }
+    .eval-bar-val {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      text-shadow: 0 2px 10px rgba(56, 189, 248, 0.35);
+    }
+    .eval-bar-track {
+      width: 100%;
+      max-width: 54px;
+      height: 215px;
+      border-radius: 12px 12px 4px 4px;
+      background: rgba(255, 255, 255, 0.04);
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .eval-bar-fill {
+      width: 100%;
+      height: var(--h, 90%);
+      border-radius: 12px 12px 4px 4px;
+      background: linear-gradient(180deg, #34d399 0%, #38bdf8 55%, #6366f1 100%);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.28);
+      position: relative;
+    }
+    .eval-bar-fill.v2 {
+      background: linear-gradient(180deg, #60a5fa 0%, #6366f1 55%, #7c3aed 100%);
+    }
+    .eval-bar-fill.v3 {
+      background: linear-gradient(180deg, #a78bfa 0%, #818cf8 55%, #38bdf8 100%);
+    }
+    .eval-bar-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.32), transparent 34%);
+    }
+    .eval-bar-labels {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      padding: 2px 4px 0;
+    }
+    .eval-bar-label {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .eval-bar-label strong {
+      font-size: 12px;
+      line-height: 1.38;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .eval-bar-label small {
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+    @media (max-width: 980px) {
+      .eval-grid { grid-template-columns: 1fr; }
+      .eval-bars { height: 220px; }
+      .eval-bar-track { height: 155px; }
+    }
   </style>
 </head>
 <body>
@@ -1581,7 +1777,128 @@
       </div>
     </section>
 
-    <!-- SLIDE 7: BUSINESS VALUE (APPLE KEYNOTE VIBRANT CARDS ON PURE BLACK) -->
+    <!-- SLIDE 7: PROTOTYPE EVALUATION RESULTS -->
+    <section class="slide eval-slide" data-group="innov">
+      <div class="slide-inner">
+        <div class="slide-head">
+          <h2>原型评估结果</h2>
+        </div>
+
+        <div class="eval-grid">
+          <!-- Left: Positive User Voices with Avatars & Highlighted Praise -->
+          <section class="card eval-panel" aria-label="原型评估积极用户原声">
+            <header class="eval-panel-head">
+              <h3>积极用户原声</h3>
+              <span>原型评估深度访谈摘录</span>
+            </header>
+            <ul class="eval-voices">
+              <li class="eval-voice-item">
+                <div class="voice-avatar"><img src="pitch-assets/avatar-xu.jpg" alt="许同学头像" /></div>
+                <div class="eval-voice-body">
+                  <div class="eval-voice-meta">
+                    <strong>许同学 · 视频与白板各有作用</strong>
+                    <span>系统学习 + 快速回顾</span>
+                  </div>
+                  <p class="eval-voice-quote">“这个也可以做一个相当于复习回顾，或者说就<mark class="eval-hl">快速找到我要的东西的一个途径</mark>。然后视频的话就可能<mark class="eval-hl">比较体系化一些</mark>。”</p>
+                </div>
+              </li>
+              <li class="eval-voice-item">
+                <div class="voice-avatar"><img src="pitch-assets/avatar-wang.jpg" alt="良同学头像" /></div>
+                <div class="eval-voice-body">
+                  <div class="eval-voice-meta">
+                    <strong>良同学 · 认可时间线与白板联动</strong>
+                    <span>拖动进度条联动白板</span>
+                  </div>
+                  <p class="eval-voice-quote">“<mark class="eval-hl">就比如那挺好的，挺好</mark>。”（确认拖动共享进度条会同步显示对应白板内容后的即时反馈）</p>
+                </div>
+              </li>
+              <li class="eval-voice-item">
+                <div class="voice-avatar"><img src="pitch-assets/avatar-wang.jpg" alt="良同学头像" /></div>
+                <div class="eval-voice-body">
+                  <div class="eval-voice-meta">
+                    <strong>良同学 · 预制实验环境降低门槛</strong>
+                    <span>环境一键配置</span>
+                  </div>
+                  <p class="eval-voice-quote">“<mark class="eval-hl">挺好</mark>，就是因为平时配环境也非常的麻烦了，要是它可以自己直接就是<mark class="eval-hl">所有东西都配好的话是简单很多</mark>。”</p>
+                </div>
+              </li>
+              <li class="eval-voice-item">
+                <div class="voice-avatar"><img src="pitch-assets/avatar-xu.jpg" alt="许同学头像" /></div>
+                <div class="eval-voice-body">
+                  <div class="eval-voice-meta">
+                    <strong>许同学 · 认可在线 IDE 作为学习途径</strong>
+                    <span>视频后接着写代码验证</span>
+                  </div>
+                  <p class="eval-voice-quote">“就是作为一个学习的途径，我觉得<mark class="eval-hl">还是很不错的。就它是一个完善的产品</mark>。”</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Right: Design Point Ratings Vertical Bar Chart -->
+          <section class="card eval-panel" aria-label="设计点量化评分柱形图">
+            <header class="eval-panel-head">
+              <h3>核心设计点量化评分</h3>
+              <span>原始评估问卷核对结果</span>
+            </header>
+            <div class="eval-chart-wrap">
+              <div class="eval-bars" role="img" aria-label="五项核心设计点正向评分柱形图：视频与白板无缝切换100%、步骤式指引环境一键配置100%、一键配置使用意向100%、沉浸式学习与进度查看9.33分、在线IDE 4.60分">
+                <div class="eval-bar-col">
+                  <span class="eval-bar-val">100%</span>
+                  <div class="eval-bar-track"><div class="eval-bar-fill" style="--h:100%;"></div></div>
+                </div>
+                <div class="eval-bar-col">
+                  <span class="eval-bar-val">100%</span>
+                  <div class="eval-bar-track"><div class="eval-bar-fill" style="--h:100%;"></div></div>
+                </div>
+                <div class="eval-bar-col">
+                  <span class="eval-bar-val">100%</span>
+                  <div class="eval-bar-track"><div class="eval-bar-fill v3" style="--h:100%;"></div></div>
+                </div>
+                <div class="eval-bar-col">
+                  <span class="eval-bar-val">9.33/10</span>
+                  <div class="eval-bar-track"><div class="eval-bar-fill v2" style="--h:93.3%;"></div></div>
+                </div>
+                <div class="eval-bar-col">
+                  <span class="eval-bar-val">4.60/5</span>
+                  <div class="eval-bar-track"><div class="eval-bar-fill v2" style="--h:92%;"></div></div>
+                </div>
+              </div>
+              <div class="eval-bar-labels">
+                <div class="eval-bar-label">
+                  <strong>视频/白板切换<br/>与边看边记</strong>
+                  <small>6/6 人“我很喜欢”</small>
+                </div>
+                <div class="eval-bar-label">
+                  <strong>步骤式指引<br/>环境一键配置</strong>
+                  <small>5/5 人“我很喜欢”</small>
+                </div>
+                <div class="eval-bar-label">
+                  <strong>一键配置<br/>使用意向</strong>
+                  <small>5/5 人选为常用</small>
+                </div>
+                <div class="eval-bar-label">
+                  <strong>沉浸式学习与<br/>进度查看</strong>
+                  <small>6 人均评分 ≥ 8</small>
+                </div>
+                <div class="eval-bar-label">
+                  <strong>边学边练的<br/>在线 IDE</strong>
+                  <small>4/5 人“我很喜欢”</small>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="evidence-sources">
+          <span>数据来源</span>
+          <cite>《昇腾社区学习场景原型评估调研》</cite>
+          <cite>《原型评估原始问卷核对（n=5~6）》</cite>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: BUSINESS VALUE (APPLE KEYNOTE VIBRANT CARDS ON PURE BLACK) -->
     <section class="slide slide-apple" data-group="value">
       <div class="slide-inner">
         <div class="slide-head">
