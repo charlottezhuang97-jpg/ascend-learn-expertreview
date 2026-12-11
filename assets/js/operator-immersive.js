@@ -102,7 +102,7 @@ document.querySelectorAll('[data-expert-time]').forEach(el=>el.textContent=`${fo
   }
   showKnowledge(0);
   document.querySelector('.iv-course-name')?.replaceChildren(document.createTextNode(activeCourseTitle));
-  const ivPart=document.querySelector('.iv-part-title');if(ivPart){ivPart.innerHTML=`<span class="iv-chapter-number">${esc(new URLSearchParams(location.search).get('unit')?.split('-')[0]||'1')}</span><span>${esc(selectedLesson)}</span>`;document.querySelector('.iv-course-header')?.append(ivPart);}
+  const ivPart=document.querySelector('.iv-part-title');if(ivPart){ivPart.innerHTML=`<span>${esc(selectedLesson)}</span>`;document.querySelector('.iv-course-header')?.append(ivPart);}
   document.querySelector('.iv-video-frame')?.setAttribute('aria-label',activeCourseTitle+'知识视频');
   document.querySelector('.iv-board-viewport')?.setAttribute('aria-label',training?training.title+'讲解白板':'算子任务与编程基础白板');
   const ivBack=document.querySelector('.iv-course-back');if(ivBack)ivBack.href='course-preview.html?course='+(training?training.courseKey||'training':'operator');
