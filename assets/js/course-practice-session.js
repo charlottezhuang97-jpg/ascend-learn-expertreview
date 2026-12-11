@@ -11,7 +11,7 @@
  const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href='assets/css/mindie-prompt-lab.css?v=7';document.head.append(sheet);
  document.title=lesson.title+' · IDE 实践';
  for(const id of ['lessonTitle','videoLessonTitle','courseName']){const x=document.getElementById(id);if(x)x.textContent=id==='courseName'?lesson.courseTitle:lesson.title;}
- surface.querySelector('.ex-course>a').href='course-preview.html?course='+lesson.courseKey;
+ surface.querySelector('.ex-course>a').href='course-preview.html?course='+(lesson.courseKey==='mindie'?'inference':lesson.courseKey);
  surface.querySelector('[data-ex-directory]').innerHTML=esc(lesson.courseTitle)+' <span class="ex-icon ex-chevron" aria-hidden="true"></span>';
  surface.querySelector('[data-ex-directory]').setAttribute('aria-label','打开'+lesson.courseTitle+'课程目录');
  const crumb=document.createElement('span');crumb.className='immersive-lesson-breadcrumb';crumb.textContent='/ '+lesson.id.split('-')[0]+' '+lesson.title;surface.querySelector('.ex-course').append(crumb);
