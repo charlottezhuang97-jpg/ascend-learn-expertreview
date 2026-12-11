@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学练验一线贯通 · 部门创新 Idea 评选汇报</title>
+  <style>
+    :root {
+      --bg: #05070c;
+      --bg-card: rgba(18, 23, 36, 0.82);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --ink: #f5f7fd;
+      --ink-secondary: #bcc6da;
+      --muted: #828ea6;
+      --accent: #8c82ff;
+      --accent-soft: rgba(140, 130, 255, 0.16);
+      --video: #7c8cff;
+      --video-soft: rgba(124, 140, 255, 0.16);
+      --board: #34d399;
+      --board-soft: rgba(52, 211, 153, 0.15);
+      --ide: #38bdf8;
+      --ide-soft: rgba(56, 189, 248, 0.16);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.16);
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.15);
+      --radius: 18px;
+      --primary-nav-h: 50px;
+      --secondary-nav-h: 40px;
+      --topbar-h: calc(var(--primary-nav-h) + var(--secondary-nav-h));
+      --content-title-top: clamp(calc(var(--topbar-h) + 12px), calc(18.67vh - 28px), 140px);
+      --slide-gutter: 36px;
+      --slide-max-width: 1360px;
+      --progress-height: 2px;
+      --slide-heading-size: clamp(20px, calc(2.35vw - 4px), 29px);
+      --font: "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(860px 500px at 14% 12%, rgba(124, 140, 255, 0.14), transparent 62%),
+        radial-gradient(760px 460px at 88% 85%, rgba(56, 189, 248, 0.10), transparent 60%),
+        radial-gradient(560px 360px at 78% 16%, rgba(168, 85, 247, 0.08), transparent 58%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top Chrome (hidden on Cover, shown from Slide 2 onward) */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      padding: 0 var(--slide-gutter);
+    }
+    .topbar[hidden] { display: none; }
+    .topbar-inner {
+      max-width: var(--slide-max-width);
+      margin: 0 auto;
+    }
+    .nav-pills {
+      display: flex;
+      flex: none;
+      align-items: center;
+      gap: 24px;
+      height: var(--primary-nav-h);
+    }
+    .nav-pill {
+      position: relative;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 0 2px;
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      transition: color 0.18s ease;
+      white-space: nowrap;
+    }
+    .nav-pill:hover { color: var(--ink-secondary); }
+    .nav-pill.active {
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .subnav-bar {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      height: var(--secondary-nav-h);
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .subnav-bar[hidden] { display: none; }
+    .subnav-pill {
+      flex: none;
+      max-width: 100%;
+      min-height: 34px;
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font: 500 13px/1.15 var(--font);
+      padding: 5px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: color 0.16s ease, background-color 0.16s ease;
+    }
+    .subnav-pill:hover { color: var(--ink); background: var(--bg-card); }
+    .subnav-pill[aria-current="page"] {
+      color: #d9d0ff;
+      background: var(--accent-soft);
+    }
+    .nav-pill:focus-visible,
+    .subnav-pill:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+    body.is-cover .slide {
+      top: 0;
+    }
+
+    /* Deck Viewport */
+    .deck {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      padding-top: var(--topbar-h);
+      padding-bottom: var(--progress-height);
+    }
+    .slide {
+      position: absolute;
+      inset: var(--topbar-h) 0 var(--progress-height) 0;
+      padding: 20px var(--slide-gutter) 18px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+      overflow-y: auto;
+    }
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .slide-inner {
+      width: 100%;
+      max-width: var(--slide-max-width);
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .slide[data-group] { padding-top: calc(var(--content-title-top) - var(--topbar-h)); }
+    .slide[data-group] .slide-inner { margin-block: 0; }
+    .slide[data-group] .slide-head { align-items: flex-start; }
+
+    /* Typography */
+    .slide-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    .kicker-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(140, 130, 255, 0.34);
+      font-size: 11px;
+    }
+    h1 {
+      font-size: clamp(40px, 4.6vw, 58px);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    h2 {
+      font-size: var(--slide-heading-size);
+      line-height: 1.24;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    h3 { font-size: 17px; line-height: 1.38; font-weight: 600; }
+    .subtitle {
+      font-size: clamp(15px, 1.35vw, 18px);
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 820px;
+    }
+    .gradient-text {
+      background: linear-gradient(95deg, #ffffff 8%, #c4b5fd 52%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      backdrop-filter: blur(12px);
+    }
+
+    /* Slide 1: Cover */
+    .slide-cover {
+      overflow: hidden;
+      user-select: none;
+    }
+    .cover-matrix {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 50%;
+      height: 100%;
+      pointer-events: none;
+      mask-image: linear-gradient(90deg, #000 0 46%,
+        rgba(0, 0, 0, 0.96) 54%,
+        rgba(0, 0, 0, 0.84) 63%,
+        rgba(0, 0, 0, 0.62) 73%,
+        rgba(0, 0, 0, 0.35) 82%,
+        rgba(0, 0, 0, 0.13) 90%,
+        rgba(0, 0, 0, 0.025) 96%, transparent 100%);
+    }
+
+    .slide-cover .slide-inner {
+      position: relative;
+      z-index: 1;
+    }
+    .slide-cover h1 {
+      font-size: clamp(32px, 4.2vw, 50px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .cover-card-title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.25px;
+    }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .cover-visual {
+      background: transparent;
+      border: 0;
+      border-radius: 24px;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cover-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.45));
+    }
+    .stem-pulse {
+      stroke-dasharray: 12 180;
+      stroke-linecap: round;
+      animation: stemFlow 3.2s linear infinite;
+    }
+    @keyframes stemFlow {
+      from { stroke-dashoffset: 192; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .learning-evidence .slide-inner { gap: 20px; }
+    .evidence-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+      gap: 20px;
+    }
+    .evidence-panel {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: clamp(16px, 2.1vw, 30px);
+      gap: 18px;
+    }
+    .evidence-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 14px;
+    }
+    .evidence-panel-head h3 {
+      font-size: clamp(17px, 1.55vw, 23px);
+      color: var(--ink);
+    }
+    .evidence-panel-head p { font-size: 13px; color: var(--muted); }
+    .evidence-list {
+      display: grid;
+      gap: 10px;
+      list-style: none;
+    }
+    .evidence-demand {
+      display: grid;
+      gap: 8px;
+      min-height: 64px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink);
+      font-size: clamp(15px, 1.38vw, 20px);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .evidence-demand-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 34px;
+    }
+    .evidence-demand-head h4 { font: inherit; }
+    .demand-badge {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      flex: none;
+      padding: 6px 11px;
+      gap: 4px;
+      min-width: 65px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #d9d0ff;
+      font: 650 22px/1 var(--font);
+      font-variant-numeric: tabular-nums;
+    }
+    .demand-badge small { font-size: 12px; font-weight: 500; }
+    .evidence-voice {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+    }
+    .evidence-voice .voice-avatar {
+      width: 38px;
+      height: 38px;
+      overflow: hidden;
+      border: 2px solid var(--border-strong);
+      border-radius: 50%;
+      background: #f5efe8;
+    }
+    .evidence-voice .voice-avatar img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .evidence-voice blockquote {
+      width: fit-content;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px 12px 12px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink);
+      font-size: clamp(14px, 1.25vw, 18px);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    .evidence-sources {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 3px 8px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: right;
+    }
+    .evidence-sources cite { font-style: normal; }
+
+    /* Unified Left-Text (30%) + Right-LARGE 16:9 Media (70%) Split — Frameless & Clean */
+    .split-hero-media {
+      display: grid;
+      grid-template-columns: minmax(290px, 0.44fr) minmax(680px, 1.56fr);
+      gap: 28px;
+      align-items: center;
+    }
+    .left-narrative {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      padding: 4px 0;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+    .narrative-lead { font-size: 14.5px; line-height: 1.65; color: var(--ink-secondary); }
+    .bullet-stack { display: flex; flex-direction: column; gap: 16px; }
+    .bullet-item {
+      display: flex;
+      gap: 11px;
+      padding: 2px 0;
+      border-radius: 0;
+      background: transparent;
+      border: 0;
+    }
+    .bullet-item strong { display: block; font-size: 14px; margin-bottom: 4px; color: var(--ink); }
+    .bullet-item p { font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+
+    .slide-inner.innovation-layout {
+      --image-bleed: clamp(24px, 2.45vw, 32px);
+      --mateview-width: 1310;
+      --mateview-source-crop: 932;
+      --mateview-crop-height: 874;
+      display: grid;
+      grid-template-columns: clamp(300px, 28.2vw, 406px) minmax(0, 1fr);
+      grid-template-areas: "title image" "copy image";
+      grid-template-rows: auto 1fr;
+      align-items: start;
+      column-gap: clamp(16px, 1.5vw, 22px);
+    }
+    .innovation-layout .slide-head { grid-area: title; }
+    .innovation-layout .left-narrative { grid-area: copy; padding: 0; gap: 20px; }
+    .innovation-layout .media-stage {
+      grid-area: image;
+      justify-self: end;
+      width: min(calc(100% + var(--image-bleed)),
+        calc((100vh - var(--content-title-top) - 48px) * var(--mateview-width) / var(--mateview-crop-height)));
+      margin-inline-end: calc(-1 * var(--image-bleed));
+    }
+    .innovation-layout .mateview-stage { gap: 0; }
+    .mateview-hardware {
+      position: relative;
+      isolation: isolate;
+      aspect-ratio: var(--mateview-width) / var(--mateview-crop-height);
+      overflow: hidden;
+    }
+    .mateview-product {
+      position: absolute;
+      inset: 0 auto auto 0;
+      display: block;
+      width: 100%;
+      height: calc(100% * 1166 / var(--mateview-source-crop));
+      mask-image: linear-gradient(#000 77.1%, transparent 79.93%);
+    }
+    .mateview-display {
+      position: absolute;
+      inset: calc(10 / var(--mateview-source-crop) * 100%) 0.99% auto 0.92%;
+      height: calc(861 / var(--mateview-source-crop) * 100%);
+      display: grid;
+      align-items: center;
+      background: #0d0e12;
+      overflow: hidden;
+    }
+    .mateview-display .large-img-box {
+      max-height: none;
+      border: 0;
+      border-radius: 0;
+    }
+    .innovation-layout .bullet-stack { gap: clamp(18px, 2vw, 26px); }
+    .innovation-layout .bullet-item { padding: 0; gap: 12px; }
+    .innovation-layout .bullet-item strong { font-size: 17px; line-height: 1.4; margin-bottom: 5px; }
+    .innovation-layout .bullet-item p { font-size: 14px; line-height: 1.55; }
+    .bullet-icon {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f8f8f8;
+      color: #171719;
+    }
+    .bullet-icon svg { width: 23px; height: 23px; fill: currentColor; }
+
+    /* Right-Hand LARGE 16:9 (1920x1080) Visual Stage — Frameless */
+    .media-stage {
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: none;
+    }
+    .stage-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 2px 4px;
+      border-bottom: 0;
+    }
+    .window-dots { display: flex; gap: 6px; align-items: center; }
+    .window-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.2); display: block; }
+    .stage-title { font-size: 12.5px; color: var(--ink-secondary); font-weight: 500; }
+    .gallery-controls {
+      position: relative;
+      align-self: flex-end;
+      display: flex;
+      gap: 8px;
+      margin-top: -12px;
+      margin-inline-end: 4px;
+    }
+    .gallery-arrow {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border-strong);
+      border-radius: 50%;
+      background: var(--bg-card);
+      color: var(--ink);
+      font: 24px/1 var(--font);
+      cursor: pointer;
+    }
+    .gallery-arrow:hover { background: var(--bg); }
+    .gallery-arrow:focus-visible { outline: 2px solid var(--accent); }
+
+    .pain-view {
+      --content-width: min(calc(100vw - 2 * var(--slide-gutter)), var(--slide-max-width));
+      --previous-media-width: calc(var(--content-width) - 28px - max(290px, (var(--content-width) - 28px) * 0.22));
+      position: relative;
+      isolation: isolate;
+      container-type: size;
+      width: min(100%, 1200px);
+      height: min(calc(var(--previous-media-width) * 9 / 16), calc(100vh - 215px));
+      margin-inline: auto;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      background: var(--bg);
+    }
+    .pain-view.pain-view--wide {
+      --image-space: calc(100dvh - var(--content-title-top) - var(--slide-heading-size) * 1.24 - 16px - 18px - var(--progress-height));
+      flex: none;
+      width: min(100%, calc(var(--image-space) * 16 / 9));
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+    .pain-canvas {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100cqw, calc(100cqh * 3024 / 1964));
+      aspect-ratio: 3024 / 1964;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .pain-view--bottom .pain-canvas {
+      top: auto;
+      bottom: 0;
+      transform: translateX(-50%);
+    }
+    .pain-canvas img { display: block; width: 100%; height: 100%; }
+    .pain-trigger {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      width: 100%;
+      border: 0;
+      border-radius: inherit;
+      background: transparent;
+      cursor: pointer;
+    }
+    .pain-trigger:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
+    .pain-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 9px;
+      z-index: 3;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(8, 8, 10, 0.82);
+      color: #fff;
+      pointer-events: none;
+      font-size: 11px;
+    }
+    .pain-pin, .pain-callout {
+      position: absolute;
+      top: var(--marker-y);
+      left: var(--marker-x);
+    }
+    .pain-pin {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      transform: translate(-50%, -50%);
+      border: 1.5px solid #fff;
+      border-radius: 50%;
+      background: #24252b;
+      color: #fff;
+      box-shadow: 0 2px 8px #17182150;
+      font: 650 11px/1 var(--mono);
+    }
+    .pain-callout {
+      width: min(348px, calc(100cqw - 24px));
+      padding: 13px 16px;
+      transform: translate(var(--callout-inline-offset, -50%), var(--callout-offset, calc(-100% - 22px)));
+      border: 1px solid #ffffff29;
+      border-radius: 14px;
+      background: #1c1e25f7;
+      color: #fff;
+      box-shadow: 0 12px 28px #12131b38;
+    }
+    .pain-callout::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      height: 11px;
+      border-left: 1px solid #1c1e25;
+    }
+    .pain-annotation[data-placement="below"] { --callout-offset: 22px; }
+    .pain-annotation[data-placement="below"] .pain-callout::after { top: auto; bottom: 100%; }
+    .pain-annotation[data-placement="right"] { --callout-inline-offset: 22px; --callout-offset: -50%; }
+    .pain-annotation[data-placement="right"] .pain-callout::after {
+      top: 50%;
+      right: 100%;
+      left: auto;
+      width: 11px;
+      height: 0;
+      border-left: 0;
+      border-top: 1px solid #1c1e25;
+    }
+    .pain-callout strong { display: block; font-size: 16px; line-height: 1.4; }
+    .pain-callout p { margin-top: 5px; color: #dfe1eb; font-size: 13px; line-height: 1.55; }
+    .pain-summary {
+      position: absolute;
+      z-index: 1;
+      inset: 0 0 0 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(12px, 2cqh, 20px);
+      padding: 24px clamp(16px, 3cqw, 38px) 30px clamp(42px, 10cqw, 120px);
+      background: linear-gradient(90deg,
+        rgba(52, 55, 63, 0) 0%,
+        rgba(52, 55, 63, 0.12) 8%,
+        rgba(52, 55, 63, 0.34) 15%,
+        rgba(52, 55, 63, 0.60) 26%,
+        rgba(52, 55, 63, 0.72) 45%,
+        rgba(52, 55, 63, 0.80) 100%);
+      color: #fff;
+      text-shadow: 0 1px 2px #151821db, 0 1px 8px #1518219c;
+      pointer-events: none;
+      animation: pain-reveal 0.22s ease-out;
+    }
+    .pain-summary[hidden] { display: none; }
+    .pain-summary h3 { font-size: clamp(20px, 2.3cqw, 30px); line-height: 1.15; }
+    .pain-summary ol { list-style: none; counter-reset: pain-item; }
+    .pain-summary li {
+      counter-increment: pain-item;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0 12px;
+      border-top: 1px solid #ffffff26;
+      padding: clamp(8px, 1.7cqh, 17px) 0;
+    }
+    .pain-summary li::before {
+      content: counter(pain-item, decimal-leading-zero);
+      align-self: start;
+      margin-top: 3px;
+      color: #d6d9e5;
+      font: 650 12px/1.5 var(--mono);
+    }
+    .pain-summary strong { font-size: clamp(15px, 1.55cqw, 20px); line-height: 1.35; }
+    .pain-summary p { grid-column: 2; margin-top: 4px; font-size: clamp(12px, 1.27cqw, 16px); line-height: 1.55; color: #e5e6eb; }
+    @keyframes pain-reveal { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pain-summary { animation: none; } }
+    .pain-status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    /* Strict 16:9 (1920x1080) full-bleed viewport with zero wasted margins */
+    .large-img-box {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0d1220;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 215px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .large-img-box img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .large-img-box.contain-fit {
+      background: #ffffff;
+    }
+    .large-img-box.contain-fit img {
+      object-fit: contain;
+    }
+    .mateview-display .demo-gallery {
+      align-self: stretch;
+      min-width: 0;
+      min-height: 0;
+    }
+    .mateview-display .demo-gallery .large-img-box {
+      height: 100%;
+      aspect-ratio: auto;
+    }
+    .mateview-display .demo-gallery img,
+    .mateview-display .demo-gallery video {
+      display: block;
+      flex: none;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+    .mateview-display .gallery-capture :is(img, video) {
+      /* Trim the black strip at the top of the captured desktop. */
+      height: calc(100% / 0.966);
+      align-self: flex-end;
+    }
+    .demo-gallery .large-img-box[hidden] { display: none; }
+
+    .superbar-box {
+      border-radius: 11px;
+      background: rgba(140, 130, 255, 0.08);
+      border: 1px solid rgba(140, 130, 255, 0.28);
+      padding: 9px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .superbar-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--ink-secondary); }
+    .superbar-track { position: relative; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.1); }
+    .superbar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, var(--video), var(--board), var(--ide)); }
+    .snode {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      border: 2px solid #090d17;
+      cursor: pointer;
+    }
+    .snode.video { background: var(--video); }
+    .snode.board { background: var(--board); }
+    .snode.ide { background: var(--ide); }
+    .snode.warn { background: var(--warn); }
+
+    .mini-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: rgba(255,255,255,0.07);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .mini-btn:hover { background: rgba(255,255,255,0.14); }
+    .mini-btn.primary { background: var(--accent-soft); border-color: rgba(140,130,255,0.48); color: #e0dcff; }
+
+    /* Slide 7: Apple Keynote Vibrant Gradient Cards on Pure Black */
+    .slide-apple, body:has(#deck > .slide-apple.active) { background: #030408; }
+    body:has(#deck > .slide-apple.active)::before { display: none; }
+    .business-value-lead {
+      max-width: none;
+      font-size: clamp(10px, 1.35vw, 17px);
+      white-space: nowrap;
+    }
+    .apple-bento {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(10px, 1.5vw, 20px);
+    }
+    .apple-card {
+      position: relative;
+      border-radius: 22px;
+      padding: clamp(16px, 2vw, 28px) clamp(12px, 1.8vw, 26px);
+      color: #ffffff;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      transition: transform 0.25s ease;
+    }
+    .apple-card:hover { transform: translateY(-4px); }
+    .apple-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 82% 16%, rgba(255, 255, 255, 0.36), transparent 46%),
+        radial-gradient(circle at 14% 88%, rgba(255, 255, 255, 0.16), transparent 45%);
+      pointer-events: none;
+    }
+    .apple-card::after {
+      content: "";
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      filter: blur(28px);
+      pointer-events: none;
+    }
+    .apple-card.c1 { background: linear-gradient(142deg, #185886 0%, #4145a9 52%, #5223a1 100%); }
+    .apple-card.c2 { background: linear-gradient(142deg, #136955 0%, #13618c 48%, #3730a3 100%); }
+    .apple-card.c3 { background: linear-gradient(142deg, #4a46a7 0%, #7135aa 52%, #972457 100%); }
+    .apple-card.c4 { background: linear-gradient(142deg, #9a572f 0%, #914334 51%, #703560 100%); }
+    .apple-card > * { position: relative; z-index: 1; }
+    .apple-eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+    }
+    .apple-card .bullet-icon { width: 44px; height: 44px; margin-bottom: 16px; }
+    .apple-card .bullet-icon svg { width: 26px; height: 26px; }
+    .apple-big-title {
+      font-size: clamp(22px, 2.65vw, 38px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.16);
+    }
+    .apple-desc {
+      font-size: clamp(13px, 1.25vw, 16px);
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.93);
+      margin-top: 12px;
+    }
+    .slide-thanks { top: 0; text-align: center; }
+    .slide-thanks .slide-inner { align-items: center; gap: 14px; }
+    .slide-thanks h1 {
+      font-size: clamp(50px, 9vw, 132px);
+      font-weight: 650;
+      line-height: 1;
+    }
+    .slide-thanks p {
+      color: var(--ink-secondary);
+      font-size: clamp(20px, 2.3vw, 32px);
+      letter-spacing: 0.13em;
+    }
+    .apple-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 13px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--ink);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.34), rgba(56, 189, 248, 0.24));
+      border: 1px solid rgba(165, 180, 252, 0.45);
+    }
+
+    .progress-rail {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      z-index: 60;
+      height: var(--progress-height);
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+      pointer-events: none;
+      transition: width 0.26s ease;
+    }
+    .deck-controls {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      z-index: 61;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(79, 85, 97, 0.68);
+      backdrop-filter: blur(12px) saturate(1.15);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .deck-controls.is-visible,
+    .deck-controls:has(:focus-visible) {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .deck-controls button,
+    .overview-close {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .deck-controls button:hover:not(:disabled),
+    .overview-close:hover { background: rgba(255, 255, 255, 0.16); }
+    .deck-controls button:disabled { opacity: 0.38; cursor: default; }
+    .deck-controls button:focus-visible,
+    .overview-close:focus-visible,
+    .overview-slide-link:focus-visible { outline: 2px solid #c4b5fd; outline-offset: -2px; }
+    .deck-controls svg, .overview-close svg { width: 17px; height: 17px; }
+    .deck-controls .fullscreen-exit,
+    .deck-controls [aria-pressed="true"] .fullscreen-enter { display: none; }
+    .deck-controls [aria-pressed="true"] .fullscreen-exit { display: block; }
+    .deck-count {
+      min-width: 64px;
+      color: var(--ink);
+      font: 12px/1 var(--mono);
+      letter-spacing: 0.05em;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .deck-control-separator { height: 16px; width: 1px; background: var(--border-strong); margin-inline: 3px; }
+
+    .deck-overview {
+      inset: 0;
+      width: min(1160px, calc(100% - 32px));
+      max-height: calc(100dvh - 32px);
+      margin: auto;
+      padding: clamp(14px, 3vw, 28px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: #131622;
+      color: var(--ink);
+      overflow-y: auto;
+    }
+    .deck-overview::backdrop { background: rgba(3, 4, 8, 0.76); backdrop-filter: blur(7px); }
+    .overview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .overview-head h2 { font-size: 20px; }
+    .overview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .overview-tile {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .overview-tile:hover, .overview-tile:has([aria-current="page"]) { border-color: var(--accent); }
+    .overview-preview {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: var(--preview-width) / var(--preview-height);
+      background: radial-gradient(ellipse at top left, #1a2039, var(--bg) 70%);
+    }
+    .overview-preview .slide {
+      inset: 0 auto auto 0;
+      width: calc(var(--preview-width) * 1px);
+      height: calc(var(--preview-height) * 1px);
+      transform: scale(var(--preview-scale, 0));
+      transform-origin: top left;
+      overflow: hidden;
+      transition: none;
+    }
+    .overview-slide-link {
+      display: block;
+      width: 100%;
+      min-height: 40px;
+      border: 0;
+      background: var(--bg-card);
+      color: var(--ink);
+      font: 500 13px/1.4 var(--font);
+      text-align: left;
+      padding: 9px 12px;
+      cursor: pointer;
+    }
+    .overview-slide-link::before { content: ""; position: absolute; inset: 0; }
+    .overview-page-number { color: var(--muted); margin-right: 8px; font-family: var(--mono); }
+
+    @media (max-width: 680px) {
+      .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (any-pointer: coarse) {
+      .deck-controls button, .overview-close { width: 44px; height: 44px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .progress-rail, .deck-controls { transition: none; }
+    }
+
+    @media (max-width: 1020px) {
+      :root { --slide-gutter: 18px; }
+      .slide { padding-block: 16px; }
+      .cover-grid, .split-hero-media {
+        grid-template-columns: 1fr;
+      }
+      .large-img-box { height: auto; }
+      .slide-inner.innovation-layout {
+        grid-template-areas: "title" "copy" "image";
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+      }
+      .innovation-layout .media-stage { width: calc(100% + 16px); margin-inline-end: -8px; }
+      .pain-view { height: auto; aspect-ratio: 16 / 9; }
+    }
+    @media (max-width: 760px) {
+      .business-value-lead { white-space: normal; font-size: 14px; }
+      .apple-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .apple-bento { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 680px) {
+      :root { --content-title-top: calc(var(--topbar-h) + 12px); }
+      .slide[data-group] .slide-head h2 { min-height: 2.48em; }
+      .nav-pills { gap: 16px; }
+      .nav-pill { font-size: 14px; }
+      .pain-view { aspect-ratio: 3024 / 1964; }
+      .pain-view.pain-view--wide { width: 100%; }
+      .pain-callout {
+        top: auto;
+        left: 50%;
+        bottom: 29px;
+        transform: translateX(-50%);
+        padding: 7px 9px;
+      }
+      .pain-callout::after { display: none; }
+      .pain-callout strong { font-size: 13px; }
+      .pain-callout p { font-size: 11px; }
+      .pain-summary {
+        padding: 10px 8px 26px 14px;
+        gap: 6px;
+        background: linear-gradient(90deg,
+          rgba(52, 55, 63, 0) 0%,
+          rgba(52, 55, 63, 0.28) 8%,
+          rgba(52, 55, 63, 0.58) 20%,
+          rgba(52, 55, 63, 0.76) 42%,
+          rgba(52, 55, 63, 0.80) 100%);
+      }
+      .pain-summary h3 { font-size: 16px; }
+      .pain-summary li { gap: 5px; padding-block: 5px; }
+      .pain-summary li::before { margin-top: 0; }
+      .pain-summary strong { font-size: 12px; }
+      .pain-summary p { display: none; }
+      .subnav-pill { font-size: 12px; padding-inline: 8px; }
+      .learning-evidence .slide-inner { gap: 14px; }
+      .evidence-columns { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .evidence-panel { gap: 12px; }
+      .evidence-demand { min-height: 48px; }
+    }
+    @media (max-width: 360px) {
+      .slide[data-group] .slide-head h2 { min-height: 3.72em; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation: Hidden on Cover, shown from Slide 2 onward -->
+  <header class="topbar" id="topbar" hidden>
+    <div class="topbar-inner">
+      <nav class="nav-pills" aria-label="汇报章节">
+        <button class="nav-pill" data-group="bg">首页</button>
+        <button class="nav-pill" data-group="innov">创新性</button>
+        <button class="nav-pill" data-group="value">商业价值</button>
+      </nav>
+      <nav class="subnav-bar" id="subnavBar" aria-label="章内导航" hidden></nav>
+    </div>
+  </header>
+
+  <!-- Slides Deck -->
+  <main class="deck" id="deck">
+    <!-- SLIDE 1: COVER -->
+    <section class="slide slide-cover active" data-title="封面 · 核心主张">
+      <canvas class="cover-matrix" aria-hidden="true"></canvas>
+      <div class="slide-inner">
+        <div class="cover-grid">
+          <div>
+            <h1><span class="gradient-text">学练验 一线贯通</span></h1>
+            <p class="subtitle" style="margin-top: 16px; max-width: 460px;">
+              一种基于<strong>共享进度条</strong>的三态学习联动交互和呈现方式
+            </p>
+          </div>
+
+          <div class="cover-visual" aria-label="视频讲解、讲解白板与实验 IDE 共享超级进度条示意图">
+            <svg class="cover-svg" viewBox="0 0 660 430" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Rich Apple-Keynote Luminous Card Gradients -->
+                <linearGradient id="cardVideo" x1="20" y1="24" x2="210" y2="218" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#818CF8"/>
+                  <stop offset="55%" stop-color="#6366F1"/>
+                  <stop offset="100%" stop-color="#4F46E5"/>
+                </linearGradient>
+                <linearGradient id="cardBoard" x1="238" y1="24" x2="426" y2="218" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#34D399"/>
+                  <stop offset="55%" stop-color="#10B981"/>
+                  <stop offset="100%" stop-color="#0D9488"/>
+                </linearGradient>
+                <linearGradient id="cardIde" x1="454" y1="24" x2="642" y2="218" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8"/>
+                  <stop offset="55%" stop-color="#0284C7"/>
+                  <stop offset="100%" stop-color="#1D4ED8"/>
+                </linearGradient>
+                <linearGradient id="cardSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+                  <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="barGrad" x1="60" y1="336" x2="600" y2="336" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#818CF8" stop-opacity="0.35"/>
+                  <stop offset="28%" stop-color="#818CF8"/>
+                  <stop offset="50%" stop-color="#34D399"/>
+                  <stop offset="72%" stop-color="#38BDF8"/>
+                  <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.35"/>
+                </linearGradient>
+                <filter id="cardGlowV" x="-25%" y="-25%" width="150%" height="150%">
+                  <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#6366F1" flood-opacity="0.32"/>
+                </filter>
+                <filter id="cardGlowB" x="-25%" y="-25%" width="150%" height="150%">
+                  <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#10B981" flood-opacity="0.30"/>
+                </filter>
+                <filter id="cardGlowI" x="-25%" y="-25%" width="150%" height="150%">
+                  <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0EA5E9" flood-opacity="0.32"/>
+                </filter>
+                <filter id="nodeGlow" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="6" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+
+              <!-- 3 Smooth Curved Connecting Stems -->
+              <path d="M114 218 C114 276, 178 282, 178 336" stroke="#818CF8" stroke-width="3" stroke-opacity="0.65"/>
+              <path class="stem-pulse" d="M114 218 C114 276, 178 282, 178 336" stroke="#E0E7FF" stroke-width="3.2"/>
+
+              <path d="M330 218 L330 336" stroke="#34D399" stroke-width="3" stroke-opacity="0.7"/>
+              <path class="stem-pulse" style="animation-delay:-1.1s;" d="M330 218 L330 336" stroke="#D1FAE5" stroke-width="3.2"/>
+
+              <path d="M546 218 C546 276, 482 282, 482 336" stroke="#38BDF8" stroke-width="3" stroke-opacity="0.65"/>
+              <path class="stem-pulse" style="animation-delay:-2.2s;" d="M546 218 C546 276, 482 282, 482 336" stroke="#E0F2FE" stroke-width="3.2"/>
+
+              <!-- Bidirectional Arrows between Cards -->
+              <g stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
+                <path d="M214 122 H230 M218 117 L213 122 L218 127 M226 117 L231 122 L226 127"/>
+                <path d="M430 122 H446 M434 117 L429 122 L434 127 M442 117 L447 122 L442 127"/>
+              </g>
+
+              <!-- Card 1: 视频讲解 -->
+              <g filter="url(#cardGlowV)">
+                <rect x="20" y="24" width="188" height="194" rx="26" fill="url(#cardVideo)"/>
+                <rect x="20" y="24" width="188" height="194" rx="26" fill="url(#cardSheen)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
+                <text class="cover-card-title" x="42" y="60" fill="#FFFFFF">视频讲解</text>
+                <!-- Frosted Play Button -->
+                <circle cx="114" cy="124" r="30" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.34)" stroke-width="1.4"/>
+                <path d="M106 109 L131 124 L106 139 Z" fill="#FFFFFF"/>
+                <!-- Video Mini Progress Bar -->
+                <rect x="42" y="182" width="144" height="8" rx="4" fill="rgba(255,255,255,0.26)"/>
+                <rect x="42" y="182" width="84" height="8" rx="4" fill="#FFFFFF"/>
+              </g>
+
+              <!-- Card 2: 讲解白板 -->
+              <g filter="url(#cardGlowB)">
+                <rect x="236" y="24" width="188" height="194" rx="26" fill="url(#cardBoard)"/>
+                <rect x="236" y="24" width="188" height="194" rx="26" fill="url(#cardSheen)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
+                <text class="cover-card-title" x="258" y="60" fill="#FFFFFF">讲解白板</text>
+                <!-- Clean Flowchart Diagram -->
+                <rect x="262" y="88" width="52" height="26" rx="8" fill="#FFFFFF" fill-opacity="0.95"/>
+                <line x1="314" y1="101" x2="346" y2="101" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                <rect x="346" y="88" width="52" height="26" rx="8" fill="#FFFFFF" fill-opacity="0.95"/>
+                <!-- Text lines -->
+                <rect x="262" y="130" width="136" height="6" rx="3" fill="rgba(255,255,255,0.82)"/>
+                <rect x="262" y="146" width="104" height="6" rx="3" fill="rgba(255,255,255,0.62)"/>
+                <!-- Note Pill -->
+                <rect x="256" y="168" width="148" height="30" rx="10" fill="rgba(6, 78, 59, 0.34)" stroke="rgba(255,255,255,0.24)"/>
+                <text x="330" y="188" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="600">✎ 课件研读 · 记笔记</text>
+              </g>
+
+              <!-- Card 3: 实验 IDE -->
+              <g filter="url(#cardGlowI)">
+                <rect x="452" y="24" width="188" height="194" rx="26" fill="url(#cardIde)"/>
+                <rect x="452" y="24" width="188" height="194" rx="26" fill="url(#cardSheen)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
+                <text class="cover-card-title" x="474" y="60" fill="#FFFFFF">实验 IDE</text>
+                <!-- Dark Glass Code Editor -->
+                <rect x="470" y="80" width="152" height="116" rx="14" fill="#0A1022" fill-opacity="0.92" stroke="rgba(255,255,255,0.16)"/>
+                <rect x="486" y="98" width="102" height="8" rx="4" fill="#7DD3FC"/>
+                <rect x="486" y="116" width="84" height="8" rx="4" fill="#C084FC"/>
+                <rect x="486" y="134" width="114" height="8" rx="4" fill="#34D399"/>
+                <text x="486" y="176" fill="#6EE7B7" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="700">✓ Run Passed</text>
+              </g>
+
+              <!-- Shared Super Progress Bar Track -->
+              <rect x="60" y="331" width="540" height="10" rx="5" fill="rgba(255,255,255,0.12)"/>
+              <rect x="60" y="331" width="540" height="10" rx="5" fill="url(#barGrad)"/>
+
+              <!-- 3 Glowing Semantic Nodes -->
+              <g filter="url(#nodeGlow)">
+                <circle cx="178" cy="336" r="13" fill="#818CF8" stroke="#05070C" stroke-width="3.5"/>
+                <circle cx="330" cy="336" r="13" fill="#34D399" stroke="#05070C" stroke-width="3.5"/>
+                <circle cx="482" cy="336" r="13" fill="#38BDF8" stroke="#05070C" stroke-width="3.5"/>
+              </g>
+
+              <!-- Node Labels -->
+              <text x="178" y="376" text-anchor="middle" fill="#E2E8F0" font-size="16" font-weight="600">知识节点</text>
+              <text x="330" y="376" text-anchor="middle" fill="#E2E8F0" font-size="16" font-weight="600">笔记标注</text>
+              <text x="482" y="376" text-anchor="middle" fill="#E2E8F0" font-size="16" font-weight="600">实践引导</text>
+
+              <!-- Bottom Title -->
+              <text x="330" y="414" text-anchor="middle" fill="#94A3B8" font-size="15" font-weight="600" letter-spacing="2">共享超级进度条</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: SURVEY EXPECTATIONS AND INTERVIEW EVIDENCE -->
+    <section class="slide learning-evidence" data-group="bg">
+      <div class="slide-inner">
+        <div class="slide-head">
+          <h2>在AI coding的背景下，<span class="gradient-text">学习仍是开发者强烈的诉求和获取知识的必经之路</span></h2>
+        </div>
+        <div class="evidence-columns">
+          <section class="card evidence-panel" aria-labelledby="surveyExpectations">
+            <header class="evidence-panel-head">
+              <h3 id="surveyExpectations">满意度问卷中的用户期望</h3>
+              <p>319 份满意度问卷</p>
+            </header>
+            <ul class="evidence-list">
+              <li class="evidence-demand">
+                <div class="evidence-demand-head">
+                  <h4>期望有体系化的学习内容</h4>
+                  <span class="demand-badge">89<small>条</small></span>
+                </div>
+                <div class="evidence-voice">
+                  <div class="voice-avatar"><img src="pitch-assets/voc-system.webp" alt="" /></div>
+                  <blockquote>“昇腾资料分散”</blockquote>
+                </div>
+              </li>
+              <li class="evidence-demand">
+                <div class="evidence-demand-head">
+                  <h4>期望理论和实践结合</h4>
+                  <span class="demand-badge">58<small>条</small></span>
+                </div>
+                <div class="evidence-voice">
+                  <div class="voice-avatar"><img src="pitch-assets/voc-practice.webp" alt="" /></div>
+                  <blockquote>“内容太浅，只有理论没有实操”</blockquote>
+                </div>
+              </li>
+              <li class="evidence-demand">
+                <div class="evidence-demand-head">
+                  <h4>期望看到详细的知识引导逻辑</h4>
+                  <span class="demand-badge">39<small>条</small></span>
+                </div>
+                <div class="evidence-voice">
+                  <div class="voice-avatar"><img src="pitch-assets/voc-logic.webp" alt="" /></div>
+                  <blockquote>“只讲怎么做，不讲为什么”</blockquote>
+                </div>
+              </li>
+            </ul>
+          </section>
+          <section class="card evidence-panel" aria-labelledby="interviewQuotes">
+            <header class="evidence-panel-head">
+              <h3 id="interviewQuotes">原型评估访谈中的用户原声</h3>
+            </header>
+            <ul class="evidence-list">
+              <li class="evidence-demand">
+                <div class="evidence-demand-head">
+                  <h4>期望通过视频演示理解操作</h4>
+                </div>
+                <div class="evidence-voice">
+                  <div class="voice-avatar"><img src="pitch-assets/avatar-xu.jpg" alt="" /></div>
+                  <blockquote>“因为教程里边可能会有一些演示，演示还是比较好用。”</blockquote>
+                </div>
+              </li>
+              <li class="evidence-demand">
+                <div class="evidence-demand-head">
+                  <h4>期望入门视频配合上机实验</h4>
+                </div>
+                <div class="evidence-voice">
+                  <div class="voice-avatar"><img src="pitch-assets/avatar-wang.jpg" alt="" /></div>
+                  <blockquote>“主要是实验，因为实验用的是 310，就是昇腾自己的 310 的开发板……看过一个入门的视频之类的。”</blockquote>
+                </div>
+              </li>
+              <li class="evidence-demand">
+                <div class="evidence-demand-head">
+                  <h4>期望自己在 AI 辅助下写代码完成复现</h4>
+                </div>
+                <div class="evidence-voice">
+                  <div class="voice-avatar"><img src="pitch-assets/avatar-wang-new.webp" alt="" /></div>
+                  <blockquote>“我会和他对话，让他指导，但是代码就是我会自己写。”</blockquote>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
+        <div class="evidence-sources">
+          <span>数据来源</span>
+          <cite>《客户体验部HC大会问卷分析》</cite>
+          <cite>《昇腾社区学习场景原型评估调研》</cite>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: PAIN POINT 1 (INTERACTIVE SCREENSHOT) -->
+    <section class="slide" data-group="bg">
+      <div class="slide-inner">
+        <div class="slide-head">
+          <h2>痛点1 · <span class="gradient-text">课件内嵌视频，知识点难回查</span></h2>
+        </div>
+
+        <figure class="pain-view pain-view--wide">
+          <div class="pain-canvas">
+            <img src="pitch-assets/pain-course-video.png" alt="昇腾社区在线课程页面，左侧为课程目录，右侧为 Ascend C 教学视频" width="3024" height="1964" />
+            <div class="pain-annotation" style="--marker-x: 62%; --marker-y: 57%;" hidden aria-hidden="true">
+              <span class="pain-pin">01</span>
+              <div class="pain-callout">
+                <strong>课件固化在视频内，只能盲拖进度条</strong>
+                <p>仅有纯时间轴，想细看图表或公式只能反复拖动、暂停、截屏。</p>
+              </div>
+            </div>
+            <div class="pain-annotation" style="--marker-x: 45%; --marker-y: 45%;" hidden aria-hidden="true">
+              <span class="pain-pin">02</span>
+              <div class="pain-callout">
+                <strong>无法独立研读与随手记笔记</strong>
+                <p>疑问和笔记只能记在外部工具中，彻底脱离课程上下文。</p>
+              </div>
+            </div>
+            <div class="pain-annotation" style="--marker-x: 24%; --marker-y: 49%;" hidden aria-hidden="true">
+              <span class="pain-pin">03</span>
+              <div class="pain-callout">
+                <strong>回查知识点成本极高</strong>
+                <p>进度条缺少知识锚点，复习或写代码遇阻时回找关键定义如同大海捞针。</p>
+              </div>
+            </div>
+          </div>
+          <div class="pain-summary" role="group" aria-label="痛点汇总" hidden>
+            <h3>痛点汇总</h3>
+            <ol></ol>
+          </div>
+          <button type="button" class="pain-trigger" aria-label="显示下一条痛点标注"></button>
+          <figcaption class="pain-hint">点击图片逐条查看痛点</figcaption>
+          <div class="pain-status" role="status"></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: PAIN POINT 2 (INTERACTIVE SCREENSHOT) -->
+    <section class="slide" data-group="bg">
+      <div class="slide-inner">
+        <div class="slide-head">
+          <h2>痛点2 · <span class="gradient-text">实验与理论学习割裂</span></h2>
+        </div>
+
+        <figure class="pain-view pain-view--wide pain-view--bottom">
+          <div class="pain-canvas">
+            <img src="pitch-assets/pain-course-lab.png" alt="昇腾社区课程实验页面，配套实验以外部链接提供" width="3024" height="1964" />
+            <div class="pain-annotation" data-placement="below" style="--marker-x: 55%; --marker-y: 35%;" hidden aria-hidden="true">
+              <span class="pain-pin">01</span>
+              <div class="pain-callout">
+                <strong>实验仅是一条外链，跳出即断流</strong>
+                <p>实验环节只是一段静态文字加外部 URL，点开即离开原课程界面，上下文瞬间丢失。</p>
+              </div>
+            </div>
+            <div class="pain-annotation" data-placement="right" style="--marker-x: 20.5%; --marker-y: 49%;" hidden aria-hidden="true">
+              <span class="pain-pin">02</span>
+              <div class="pain-callout">
+                <strong>理论与实验在目录中纵向分隔</strong>
+                <p>实验集中在目录下方，与理论章节分开。学完一个知识点后，无法就地用测验或小实验验证掌握程度。</p>
+              </div>
+            </div>
+            <div class="pain-annotation" style="--marker-x: 46%; --marker-y: 51%;" hidden aria-hidden="true">
+              <span class="pain-pin">03</span>
+              <div class="pain-callout">
+                <strong>难以趁热打铁复现所学代码</strong>
+                <p>主流学习网站普遍未打通在线 IDE，开发者在反复切换与配环境中流失动手意愿。</p>
+              </div>
+            </div>
+          </div>
+          <div class="pain-summary" role="group" aria-label="痛点汇总" hidden>
+            <h3>痛点汇总</h3>
+            <ol></ol>
+          </div>
+          <button type="button" class="pain-trigger" aria-label="显示下一条痛点标注"></button>
+          <figcaption class="pain-hint">点击图片逐条查看痛点</figcaption>
+          <div class="pain-status" role="status"></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: INNOVATION 1 (LEFT TEXT + RIGHT LARGE 16:9 DESIGN SHOWCASE) -->
+    <section class="slide" data-group="innov">
+      <div class="slide-inner innovation-layout">
+        <div class="slide-head">
+          <h2>创新点一 · <span class="gradient-text">三态融合，一屏贯通</span></h2>
+        </div>
+
+        <div class="left-narrative">
+          <p class="narrative-lead">
+            将原本分散在多入口的<strong>视频讲解、独立讲解白板与在线实验 IDE</strong>融合进同一个沉浸式学习界面，告别多页面跳转。
+          </p>
+          <div class="bullet-stack">
+            <div class="bullet-item">
+              <span class="bullet-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3H5Zm-1 5h16V6H4v2Zm8 2h2v9h-2v-9Z"/></svg>
+              </span>
+              <div>
+                <strong>一个界面承接完整“学 · 研 · 练”</strong>
+                <p>把视频播放器、独立白板画布和 HiDevLab 在线 IDE 统一收口到同一工作台，无缝切换不离场。</p>
+              </div>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 3a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h6v2H7v2h10v-2h-4v-2h6a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3H5Zm1 4h8v2H6V7Zm0 4h12v2H6v-2Zm0 4h7v2H6v-2Z"/></svg>
+              </span>
+              <div>
+                <strong>独立讲解白板，解放锁死在视频里的课件</strong>
+                <p>随时切入白板形态精读架构图、公式并随手记录笔记，彻底告别盲拖视频进度条。</p>
+              </div>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3H5Zm1 6 3 3-3 3 1.4 1.4L12 12 7.4 7.6 6 9Zm7 7h5v-2h-5v2Z"/></svg>
+              </span>
+              <div>
+                <strong>在线实验 IDE 承接动手复现</strong>
+                <p>在课程内打开 HiDevLab 在线 IDE，按讲解复现示例、运行代码并检查输出。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="media-stage mateview-stage">
+          <div class="mateview-hardware">
+            <img class="mateview-product" src="pitch-assets/huawei-mateview-front.png" width="1310" height="1166" alt="华为 MateView 银色显示器" />
+            <div class="mateview-display">
+              <div class="demo-gallery" id="demoGallery" role="group" aria-label="三态融合设计示意">
+                <div class="large-img-box gallery-capture">
+                  <img src="pitch-assets/innovation-video-view.png" width="3024" height="1964" alt="视频学习态界面，含共享进度条和学习助手" />
+                </div>
+                <div class="large-img-box gallery-capture" hidden>
+                  <video src="pitch-assets/innovation-whiteboard.mp4" poster="pitch-assets/innovation-whiteboard-poster.png" width="1920" height="1248" controls playsinline preload="metadata" aria-label="讲解白板视角录屏"></video>
+                </div>
+                <div class="large-img-box gallery-capture" hidden>
+                  <img src="pitch-assets/innovation-lab-view.png" width="3024" height="1964" alt="HiDevLab 实验态界面及学习助手的实验引导" />
+                </div>
+                <div class="large-img-box" hidden>
+                  <img src="pitch-assets/learn-pip.png" alt="画中画悬浮进 IDE 设计方案" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="gallery-controls" role="group" aria-label="示意图切换">
+            <button class="gallery-arrow" data-step="-1" aria-controls="demoGallery" aria-label="上一张示意图">‹</button>
+            <button class="gallery-arrow" data-step="1" aria-controls="demoGallery" aria-label="下一张示意图">›</button>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: INNOVATION 2 (LEFT TEXT + RIGHT LARGE 16:9 DESIGN SHOWCASE) -->
+    <section class="slide" data-group="innov">
+      <div class="slide-inner innovation-layout">
+        <div class="slide-head">
+          <h2>创新点二 · <span class="gradient-text">共享进度，双向联动</span></h2>
+        </div>
+
+        <div class="left-narrative">
+          <p class="narrative-lead">
+            视频、讲解白板与实验 IDE 共享同一条超级进度条上的<strong>知识点标注、笔记标注与实践引导</strong>，三者之间双向精准联动。
+          </p>
+          <div class="bullet-stack">
+            <div class="bullet-item">
+              <span class="bullet-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20.5 7 16 2.5 14.5 4l2 2H4a1 1 0 0 0 0 2h12.5l-2 2 1.5 1.5L20.5 7ZM3.5 17 8 21.5 9.5 20l-2-2H20a1 1 0 0 0 0-2H7.5l2-2L8 12.5 3.5 17Z"/></svg>
+              </span>
+              <div>
+                <strong>视频知识点 ⇄ 讲解白板知识点</strong>
+                <p>既可主动从视频的某个知识点直接切到讲解白板的对应知识点，继续精读并记录个人笔记。</p>
+              </div>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 3a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2h2a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2Zm1 11-2-2-1.4 1.4L9 17l8-8-1.4-1.4L9 14Z"/></svg>
+              </span>
+              <div>
+                <strong>白板笔记节点 ⇄ 实践引导 &amp; 随堂测验</strong>
+                <p>也可从讲解白板记录了笔记的知识点直接跳转到对应 IDE 实践节点与学习助手随堂选择题，当场验证是否学会。</p>
+              </div>
+            </div>
+            <div class="bullet-item">
+              <span class="bullet-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8.4 2 2 8.4l6.4 6.4 2-2L7.4 10H15a4.5 4.5 0 0 1 0 9h-4v3h4a7.5 7.5 0 0 0 0-15H7.4l3-3-2-2Z"/></svg>
+              </span>
+              <div>
+                <strong>实践遇阻 ⇄ 一键逆向回溯讲解与笔记</strong>
+                <p>测验答错或实验报错时，沿同一条共享进度条一键回到相关讲解与个人笔记，核对后继续复验。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="media-stage mateview-stage">
+          <div class="mateview-hardware">
+            <img class="mateview-product" src="pitch-assets/huawei-mateview-front.png" width="1310" height="1166" alt="华为 MateView 银色显示器" />
+            <div class="mateview-display">
+              <div class="demo-gallery" id="linkageGallery" role="group" aria-label="共享进度与双向联动设计示意">
+                <div class="large-img-box gallery-capture">
+                  <img src="pitch-assets/innovation-timeline-preview.png" width="3024" height="1964" alt="视频态的共享进度条及知识点预览" />
+                </div>
+                <div class="large-img-box gallery-capture" hidden>
+                  <img src="pitch-assets/innovation-board-quiz.png" width="3024" height="1964" alt="讲解白板中的随堂测验，可回看讲解或进入 IDE 验证" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="gallery-controls" role="group" aria-label="示意图切换">
+            <button class="gallery-arrow" data-step="-1" aria-controls="linkageGallery" aria-label="上一张示意图">‹</button>
+            <button class="gallery-arrow" data-step="1" aria-controls="linkageGallery" aria-label="下一张示意图">›</button>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: BUSINESS VALUE (APPLE KEYNOTE VIBRANT CARDS ON PURE BLACK) -->
+    <section class="slide slide-apple" data-group="value">
+      <div class="slide-inner">
+        <div class="slide-head">
+          <h2>商业价值</h2>
+        </div>
+        <p class="subtitle business-value-lead">通过学练验一体的体验，将理论学习、练习和实践无缝衔接，让学习过程更连贯、学习成果可验证，营造边学边做、学以致用的学习氛围。</p>
+
+        <div class="apple-bento">
+          <article class="apple-card c1">
+            <div>
+              <span class="bullet-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 16h4v6H3zm7-4h4v10h-4zm7-5h4v15h-4zM3 12l5-5 3 2 6-6h-3V1h7v7h-2V5l-8 7-3-2-3 4z"/></svg></span>
+              <h3 class="apple-big-title">提升课程<br/>实践转化</h3>
+              <p class="apple-desc">
+                将随堂测验与练习入口直接关联到对应知识点，消除从观看讲解到动手操作之间的查找与切换阻力，带动更多开发者进入并完成实战验证。
+              </p>
+            </div>
+          </article>
+
+          <article class="apple-card c2">
+            <div>
+              <span class="bullet-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 3h14a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm6 4v6H8l4 4 4-4h-3V7h-2Z"/></svg></span>
+              <h3 class="apple-big-title">降低存量课程<br/>升级成本</h3>
+              <p class="apple-desc">
+                课程团队无需推倒重拍，可充分复用已有录播视频与课件，按知识点渐进补充节点标注、随堂选择题与实践任务，平滑升级为交互课程。
+              </p>
+            </div>
+          </article>
+
+          <article class="apple-card c3">
+            <div>
+              <span class="bullet-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm-1 4h2v5h5v2h-7V6Z"/></svg></span>
+              <h3 class="apple-big-title">提高课程<br/>优化效率</h3>
+              <p class="apple-desc">
+                以知识节点为单位分析学习与实践漏斗，精准定位“听完讲解却未进入练习”或“开始练习但未完成”的具体环节，定向调整讲解、课件或任务难度。
+              </p>
+            </div>
+          </article>
+
+          <article class="apple-card c4">
+            <div>
+              <span class="bullet-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 2a3 3 0 0 0-3 3v3a3 3 0 0 0 3 3h3a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3H5Zm11 0a3 3 0 0 0-3 3v3a3 3 0 0 0 3 3h3a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3h-3ZM5 13a3 3 0 0 0-3 3v3a3 3 0 0 0 3 3h3a3 3 0 0 0 3-3v-3a3 3 0 0 0-3-3H5Zm12.5 0 1.35 3.15L22 17.5l-3.15 1.35L17.5 22l-1.35-3.15L13 17.5l3.15-1.35L17.5 13Z"/></svg></span>
+              <h3 class="apple-big-title">打造差异化<br/>学习场景</h3>
+              <p class="apple-desc">
+                补足开发者社区学、练、验分散的缺口，让开发者在同一界面理解理论、动手复现并验证结果，形成连贯、沉浸的学习体验。
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: THANK YOU -->
+    <section class="slide slide-thanks" data-title="Thank You · 感谢">
+      <div class="slide-inner">
+        <h1 lang="en" class="gradient-text">Thank You</h1>
+        <p>感谢</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="progress-rail" id="progressRail" style="width:12.5%;" role="progressbar" aria-label="汇报进度" aria-valuemin="0" aria-valuenow="1" aria-valuemax="8"></div>
+  <nav class="deck-controls" id="deckControls" aria-label="演示控制">
+    <button type="button" id="prevBtn" aria-label="上一页" title="上一页" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+    <span class="deck-count" id="slideCounter">01 / 08</span>
+    <button type="button" id="nextBtn" aria-label="下一页" title="下一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <span class="deck-control-separator" aria-hidden="true"></span>
+    <button type="button" id="overviewBtn" aria-label="页面概览" aria-haspopup="dialog" aria-controls="deckOverview" title="页面概览（O）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg></button>
+    <button type="button" id="fullscreenBtn" aria-label="全屏" aria-pressed="false" title="全屏（F）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fullscreen-enter" d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3"/><path class="fullscreen-exit" d="M3 8h3a2 2 0 0 0 2-2V3m13 5h-3a2 2 0 0 1-2-2V3m5 13h-3a2 2 0 0 0-2 2v3M3 16h3a2 2 0 0 1 2 2v3"/></svg></button>
+  </nav>
+  <dialog class="deck-overview" id="deckOverview" aria-labelledby="overviewTitle">
+    <div class="overview-head">
+      <h2 id="overviewTitle">页面概览</h2>
+      <button type="button" class="overview-close" id="overviewClose" aria-label="关闭概览"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </dialog>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const topbar = document.getElementById('topbar');
+    const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+    const subnavBar = document.getElementById('subnavBar');
+    const slideCounter = document.getElementById('slideCounter');
+    const deckControls = document.getElementById('deckControls');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const overviewBtn = document.getElementById('overviewBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const deckOverview = document.getElementById('deckOverview');
+    const overviewGrid = document.getElementById('overviewGrid');
+    const progressRail = document.getElementById('progressRail');
+
+    const slideTitles = slides.map(slide =>
+      slide.querySelector('h2')?.textContent.trim() ?? slide.dataset.title
+    );
+    const chapters = new Map(navPills.map(button => [button.dataset.group, []]));
+    slides.forEach((slide, index) => chapters.get(slide.dataset.group)?.push(index));
+
+    const subnavButtons = new Map();
+    for (const indices of chapters.values()) {
+      if (indices.length < 2) continue;
+      for (const index of indices) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'subnav-pill';
+        button.textContent = slideTitles[index];
+        button.title = slideTitles[index];
+        button.addEventListener('click', () => goToSlide(index));
+        subnavButtons.set(index, button);
+      }
+    }
+
+    progressRail.setAttribute('aria-valuemax', slides.length);
+    const formatPage = number => String(number).padStart(2, '0');
+    let current = 0;
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      if (index !== current) slides[current].querySelector('video')?.pause();
+      slides[current].classList.remove('active');
+      current = index;
+      slides[current].classList.add('active');
+      slides[current].scrollTop = 0;
+
+      const isCover = current === 0;
+      coverParticles?.sync();
+      topbar.hidden = isCover || slides[current].classList.contains('slide-thanks');
+      document.body.classList.toggle('is-cover', isCover);
+
+      const activeGroup = slides[current].dataset.group;
+      navPills.forEach(button => {
+        const active = button.dataset.group === activeGroup;
+        button.classList.toggle('active', active);
+        if (active) button.setAttribute('aria-current', activeGroup === 'value' ? 'page' : 'true');
+        else button.removeAttribute('aria-current');
+      });
+
+      const activeSubnav = subnavButtons.get(current);
+      subnavBar.hidden = !activeSubnav;
+      if (activeSubnav) {
+        const buttons = chapters.get(activeGroup).map(index => subnavButtons.get(index));
+        if (subnavBar.firstElementChild !== buttons[0]) subnavBar.replaceChildren(...buttons);
+        for (const button of buttons) {
+          if (button === activeSubnav) button.setAttribute('aria-current', 'page');
+          else button.removeAttribute('aria-current');
+        }
+        const bar = subnavBar.getBoundingClientRect();
+        const pill = activeSubnav.getBoundingClientRect();
+        if (pill.left < bar.left) subnavBar.scrollLeft += pill.left - bar.left;
+        if (pill.right > bar.right) subnavBar.scrollLeft += pill.right - bar.right;
+      } else {
+        subnavBar.replaceChildren();
+      }
+
+      slideCounter.textContent = `${formatPage(current + 1)} / ${formatPage(slides.length)}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+      progressRail.setAttribute('aria-valuenow', current + 1);
+      progressRail.style.width = `${((current + 1) / slides.length) * 100}%`;
+    }
+
+    function nextSlide() { goToSlide(Math.min(current + 1, slides.length - 1)); }
+    function prevSlide() { goToSlide(Math.max(current - 1, 0)); }
+
+    navPills.forEach(button => button.addEventListener('click', () => {
+      goToSlide(chapters.get(button.dataset.group)[0]);
+    }));
+
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+    overviewBtn.addEventListener('click', openOverview);
+    fullscreenBtn.addEventListener('click', toggleFullscreen);
+    document.getElementById('overviewClose').addEventListener('click', () => deckOverview.close());
+
+    const coverMatrix = document.querySelector('.cover-matrix');
+    const coverParticles = (() => {
+      // Reuse the homepage hero's fixed square grid, breathing cadence, and pointer lighting.
+      const canvas = coverMatrix;
+      const hero = canvas.closest('.slide-cover');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return null;
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const pointer = { x: 0, y: 0, active: false };
+      let width = 0, height = 0, points = [], frame = 0, visible = false;
+      let glow = 0;
+      let lastDraw = 0;
+
+      function roundedSquare(x, y, size, radius) {
+        const left = x - size / 2;
+        const top = y - size / 2;
+        ctx.beginPath();
+        if (typeof ctx.roundRect === 'function') {
+          ctx.roundRect(left, top, size, size, radius);
+          return;
+        }
+        const r = Math.min(radius, size / 2);
+        ctx.moveTo(left + r, top);
+        ctx.lineTo(left + size - r, top);
+        ctx.quadraticCurveTo(left + size, top, left + size, top + r);
+        ctx.lineTo(left + size, top + size - r);
+        ctx.quadraticCurveTo(left + size, top + size, left + size - r, top + size);
+        ctx.lineTo(left + r, top + size);
+        ctx.quadraticCurveTo(left, top + size, left, top + size - r);
+        ctx.lineTo(left, top + r);
+        ctx.quadraticCurveTo(left, top, left + r, top);
+        ctx.closePath();
+      }
+
+      function draw(now) {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of points) {
+          const distance = Math.hypot(p.x - pointer.x, p.y - pointer.y);
+          const lit = Math.max(0, 1 - distance / 200) * glow;
+          const pulse = p.sparkles && !motion.matches
+            ? (Math.sin(now * p.twinkleSpeed + p.twinklePhase) + 1) * .5
+            : 0;
+          const twinkle = p.sparkles ? Math.pow(pulse, 20) * p.twinkleStrength : 0;
+          const lightStrength = Math.max(lit, twinkle);
+          const size = 4;
+          const cornerRadius = 1;
+          const fillAlpha = .3 + (.8 - .3) * lightStrength;
+
+          ctx.save();
+          ctx.shadowColor = `rgba(255,255,255,${lightStrength})`;
+          ctx.shadowBlur = 6 * lightStrength;
+          ctx.fillStyle = `rgba(255,255,255,${fillAlpha})`;
+          roundedSquare(p.x, p.y, size, cornerRadius);
+          ctx.fill();
+          if (lit > .005) {
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = `rgba(255,255,255,${lit})`;
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      }
+
+      function animate(now) {
+        frame = 0;
+        if (!visible || document.hidden) return;
+        if (motion.matches) {
+          glow = pointer.active ? 1 : 0;
+          draw(now);
+          return;
+        }
+        if (now - lastDraw < 33) {
+          frame = requestAnimationFrame(animate);
+          return;
+        }
+        lastDraw = now;
+        const targetGlow = pointer.active ? 1 : 0;
+        glow += (targetGlow - glow) * .09;
+        draw(now);
+        frame = requestAnimationFrame(animate);
+      }
+      function wake() { if (!frame && visible && !document.hidden) frame = requestAnimationFrame(animate); }
+      function localRect(element, heroBox) {
+        if (!element) return null;
+        const rect = element.getBoundingClientRect();
+        return {
+          left: rect.left - heroBox.left,
+          right: rect.right - heroBox.left,
+          top: rect.top - heroBox.top,
+          bottom: rect.bottom - heroBox.top,
+        };
+      }
+      function distanceToRect(x, y, rect) {
+        if (!rect) return Infinity;
+        const dx = Math.max(rect.left - x, 0, x - rect.right);
+        const dy = Math.max(rect.top - y, 0, y - rect.bottom);
+        return Math.hypot(dx, dy);
+      }
+      function reset() {
+        const box = canvas.getBoundingClientRect();
+        width = box.width; height = box.height;
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const titleRect = localRect(hero.querySelector('h1'), box);
+        const subtitleRect = localRect(hero.querySelector('.subtitle'), box);
+        points = [];
+        const gridSpacing = 28;
+        for (let y = gridSpacing / 2; y < height; y += gridSpacing) {
+          for (let x = gridSpacing / 2; x < width; x += gridSpacing) {
+            const titleDistance = distanceToRect(x, y, titleRect);
+            const subtitleDistance = distanceToRect(x, y, subtitleRect);
+            const focusWeight = .1
+              + Math.exp(-titleDistance / 90) * 2.6
+              + Math.exp(-subtitleDistance / 110) * 3.2;
+            points.push({
+              x,
+              y,
+              sparkles: false,
+              twinkleRank: Math.pow(Math.random(), 1 / focusWeight),
+              twinklePhase: Math.random() * Math.PI * 2,
+              twinkleSpeed: .0005 + Math.random() * .00055,
+              twinkleStrength: .72 + Math.random() * .28,
+            });
+          }
+        }
+        const sparkleCount = Math.round(points.length * .2);
+        [...points]
+          .sort((a, b) => b.twinkleRank - a.twinkleRank)
+          .slice(0, sparkleCount)
+          .forEach(point => { point.sparkles = true; });
+        glow = 0;
+        draw(performance.now());
+        wake();
+      }
+
+      function stop() {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        pointer.active = false;
+        glow = 0;
+      }
+
+      function sync() {
+        visible = hero.classList.contains('active') && !deckOverview.open;
+        if (visible) {
+          wake();
+        } else {
+          stop();
+          draw(performance.now());
+        }
+      }
+
+      function move(event) {
+        const box = canvas.getBoundingClientRect();
+        pointer.x = event.clientX - box.left;
+        pointer.y = event.clientY - box.top;
+        pointer.active = pointer.x >= 0 && pointer.y >= 0 && pointer.x < width && pointer.y < height;
+        wake();
+      }
+
+      function leave() {
+        pointer.active = false;
+        wake();
+      }
+
+      hero.addEventListener('pointermove', move, { passive: true });
+      hero.addEventListener('pointerdown', move, { passive: true });
+      hero.addEventListener('pointerleave', leave);
+      hero.addEventListener('pointercancel', leave);
+      hero.addEventListener('pointerup', event => {
+        if (event.pointerType === 'touch') leave();
+      }, { passive: true });
+      motion.addEventListener('change', reset);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop();
+        else sync();
+      });
+      new ResizeObserver(reset).observe(canvas);
+
+      return {
+        sync,
+        idlePreview() {
+          pointer.active = false;
+          glow = 0;
+          draw(performance.now());
+        },
+      };
+    })();
+
+    function revealControlsAt(pointer) {
+      deckControls.classList.toggle('is-visible', pointer.clientY > window.innerHeight - 90);
+    }
+    document.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'touch') revealControlsAt(event);
+    }, { passive: true });
+    document.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'touch') revealControlsAt(event);
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'touch') deckControls.classList.remove('is-visible');
+    });
+
+    document.addEventListener('keydown', event => {
+      if (deckOverview.open || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (document.activeElement?.matches('video') && ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', ' '].includes(event.key)) return;
+      if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(event.key) ||
+          (event.key === ' ' && !document.activeElement?.closest('button, a'))) {
+        event.preventDefault();
+        nextSlide();
+      } else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)) {
+        event.preventDefault();
+        prevSlide();
+      } else if (event.key.toLowerCase() === 'o') {
+        openOverview();
+      } else if (event.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      }
+    });
+
+    function openOverview() {
+      slides[current].querySelector('video')?.pause();
+      coverParticles?.idlePreview();
+      const previews = slides.map((slide, index) => {
+        const tile = document.createElement('div');
+        tile.className = 'overview-tile';
+        const preview = document.createElement('div');
+        preview.className = 'overview-preview';
+        preview.inert = true;
+        preview.setAttribute('aria-hidden', 'true');
+        const clone = slide.cloneNode(true);
+        clone.classList.add('active');
+        const videoPreview = clone.querySelector('video[poster]');
+        if (videoPreview) {
+          const poster = document.createElement('img');
+          poster.src = videoPreview.poster;
+          poster.alt = '';
+          videoPreview.replaceWith(poster);
+        }
+        const matrixPreview = clone.querySelector('.cover-matrix');
+        if (matrixPreview && coverMatrix.width > 0 && coverMatrix.height > 0) {
+          matrixPreview.getContext('2d')?.drawImage(coverMatrix, 0, 0);
+        }
+        // Give the cover's SVG paint servers separate IDs in the preview.
+        clone.querySelectorAll('[id]').forEach(element => { element.id = `preview-${element.id}`; });
+        clone.querySelectorAll('[fill], [stroke], [filter]').forEach(element => {
+          for (const attribute of ['fill', 'stroke', 'filter']) {
+            const value = element.getAttribute(attribute);
+            if (value?.startsWith('url(#')) element.setAttribute(attribute, value.replace('url(#', 'url(#preview-'));
+          }
+        });
+        preview.append(clone);
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'overview-slide-link';
+        const number = document.createElement('span');
+        number.className = 'overview-page-number';
+        number.textContent = formatPage(index + 1);
+        button.append(number, slideTitles[index]);
+        if (index === current) button.setAttribute('aria-current', 'page');
+        button.addEventListener('click', () => {
+          goToSlide(index);
+          deckOverview.close();
+        });
+        tile.append(preview, button);
+        return tile;
+      });
+      overviewGrid.replaceChildren(...previews);
+      deckOverview.showModal();
+      coverParticles?.sync();
+      resizeOverview();
+      overviewGrid.querySelector('[aria-current="page"]').focus();
+    }
+
+    function resizeOverview() {
+      if (!deckOverview.open) return;
+      const { innerWidth, innerHeight } = window;
+      overviewGrid.style.setProperty('--preview-width', innerWidth);
+      overviewGrid.style.setProperty('--preview-height', innerHeight);
+      for (const preview of overviewGrid.querySelectorAll('.overview-preview')) {
+        preview.style.setProperty('--preview-scale', preview.clientWidth / innerWidth);
+      }
+    }
+    window.addEventListener('resize', resizeOverview);
+    deckOverview.addEventListener('close', () => {
+      overviewGrid.replaceChildren();
+      coverParticles?.sync();
+    });
+
+    async function toggleFullscreen() {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen?.();
+      } catch {
+        // Some embedded browsers restrict the Fullscreen API.
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const fullscreen = Boolean(document.fullscreenElement);
+      const label = fullscreen ? '退出全屏' : '全屏';
+      fullscreenBtn.setAttribute('aria-pressed', fullscreen);
+      fullscreenBtn.setAttribute('aria-label', label);
+      fullscreenBtn.title = `${label}（F）`;
+    });
+
+    document.querySelectorAll('.pain-view').forEach(view => {
+      const trigger = view.querySelector('.pain-trigger');
+      const annotations = Array.from(view.querySelectorAll('.pain-annotation'));
+      const summary = view.querySelector('.pain-summary');
+      const summaryList = summary.querySelector('ol');
+      const hint = view.querySelector('.pain-hint');
+      const status = view.querySelector('.pain-status');
+      const points = annotations.map(annotation => {
+        const title = annotation.querySelector('strong');
+        const detail = annotation.querySelector('p');
+        const item = document.createElement('li');
+        item.append(title.cloneNode(true), detail.cloneNode(true));
+        summaryList.append(item);
+        return { title: title.textContent, detail: detail.textContent };
+      });
+      const summaryStep = points.length;
+      const finalAnnotation = summaryStep - 1;
+      const summaryDelay = 1600;
+      let step = -1;
+
+      function showStep(nextStep) {
+        if (annotations[step]) annotations[step].hidden = true;
+        step = nextStep;
+        summary.hidden = step !== summaryStep;
+        trigger.removeAttribute('aria-disabled');
+
+        if (step === summaryStep) {
+          hint.textContent = '点击重看';
+          trigger.setAttribute('aria-label', '重看痛点演示');
+          status.textContent = '痛点汇总。' + points.map(point => point.title).join('。');
+        } else if (step >= 0) {
+          annotations[step].hidden = false;
+          const isFinal = step === finalAnnotation;
+          hint.textContent = `${step + 1} / ${points.length} · ${isFinal ? '即将自动汇总' : '点击继续'}`;
+          trigger.setAttribute('aria-label', isFinal ? '即将自动显示痛点汇总' : '查看下一条痛点');
+          status.textContent = points[step].title + '。' + points[step].detail;
+          if (isFinal) {
+            trigger.setAttribute('aria-disabled', 'true');
+            setTimeout(() => showStep(summaryStep), summaryDelay);
+          }
+        } else {
+          hint.textContent = '点击图片逐条查看痛点';
+          trigger.setAttribute('aria-label', '显示下一条痛点标注');
+          status.textContent = '';
+        }
+      }
+
+      trigger.addEventListener('click', () => {
+        if (step === finalAnnotation) return;
+        showStep(step === summaryStep ? -1 : step + 1);
+      });
+    });
+
+    document.querySelectorAll('#deck .mateview-stage').forEach(stage => {
+      const gallery = stage.querySelector('.demo-gallery');
+      const galleryPanels = Array.from(gallery.querySelectorAll('.large-img-box'));
+      let galleryIndex = 0;
+      stage.querySelectorAll('.gallery-arrow').forEach(button => {
+        button.addEventListener('click', () => {
+          const previousPanel = galleryPanels[galleryIndex];
+          previousPanel.querySelector('video')?.pause();
+          previousPanel.hidden = true;
+          galleryIndex = (galleryIndex + Number(button.dataset.step) + galleryPanels.length) % galleryPanels.length;
+          galleryPanels[galleryIndex].hidden = false;
+        });
+      });
+    });
+
+    // Innovation 2: Bidirectional traceback toggle
+    let simState = 'idle';
+    function toggleSimError() {
+      const btn = document.getElementById('simVerifyBtn');
+      const badge = document.getElementById('ncIdeBadge');
+      const hint = document.getElementById('mappingHint');
+      const dot = document.getElementById('mapIdeNode');
+      if (simState !== 'error') {
+        simState = 'error';
+        btn.textContent = '模拟修正后复验';
+        badge.style.color = 'var(--warn)';
+        badge.textContent = '⚠ 遇阻回溯';
+        hint.style.color = 'var(--warn)';
+        hint.textContent = '逆向：实践遇阻 → 一键回到关联视频讲解 & 白板个人笔记';
+        dot.classList.remove('ide'); dot.classList.add('warn');
+      } else {
+        simState = 'verified';
+        btn.textContent = '重新演示回溯';
+        badge.style.color = 'var(--board)';
+        badge.textContent = '✓ 复验通过';
+        hint.style.color = 'var(--board)';
+        hint.textContent = '闭环完成：视频知识点 ⇄ 白板笔记 ⇄ 随堂测验与 IDE 实践';
+        dot.classList.remove('warn'); dot.classList.add('ide');
+      }
+    }
+
+    goToSlide(0);
+  </script>
+</body>
+</html>
