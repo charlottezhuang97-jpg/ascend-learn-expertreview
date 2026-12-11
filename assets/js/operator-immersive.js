@@ -105,7 +105,7 @@ document.querySelectorAll('[data-expert-time]').forEach(el=>el.textContent=`${fo
   const ivPart=document.querySelector('.iv-part-title');if(ivPart){ivPart.innerHTML=`<span>${esc(selectedLesson)}</span>`;document.querySelector('.iv-course-header')?.append(ivPart);}
   document.querySelector('.iv-video-frame')?.setAttribute('aria-label',activeCourseTitle+'知识视频');
   document.querySelector('.iv-board-viewport')?.setAttribute('aria-label',training?training.title+'讲解白板':'算子任务与编程基础白板');
-  const detailCourse=training?.courseKey==='mindie'?'inference':training?.courseKey||'operator';
+  const detailCourse=training?.courseKey==='mindie'?'inference':(training?training.courseKey||'training':'operator');
   const ivBack=document.querySelector('.iv-course-back');if(ivBack)ivBack.href='course-preview.html?course='+encodeURIComponent(detailCourse);
   const experimentTitle=document.querySelector('.ex-course [data-ex-directory]');
   if(experimentTitle)experimentTitle.innerHTML=activeCourseTitle+' <span class="ex-icon ex-chevron" aria-hidden="true"></span>';
