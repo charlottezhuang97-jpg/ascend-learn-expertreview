@@ -17,16 +17,41 @@ __aicore__ inline void ComputeTile(AscendC::LocalTensor<float> z,
     'verify_add.py':'# 浏览器学习预览的参考数据\nx = [1, 2, 3, 4]\ny = [5, 6, 7, 8]\nexpected = [a + b for a, b in zip(x, y)]\nprint(expected)\n# NPU 实验中需读取 Kernel 实际输出并与参考值比较。',
     'README.md':'# Add 算子实验\n\n目标：理解 Kernel 的 CopyIn、Compute、CopyOut 流水。\n先明确规格，再完成 Tiling 与数据搬运，最后运行正确性验证。\n当前页面提供可编辑的学习片段与浏览器计算预览；完整工程需在 CANN 环境编译运行。'
   };
-  let selected='add_custom.cpp';
-  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const surface=document.createElement('main');surface.className='ex-surface operator-experiment';surface.hidden=true;
-  surface.innerHTML=`<header class="ex-course"><a href="course-preview.html?course=operator" aria-label="返回课程详情">←</a><button type="button" data-operator-directory>Ascend C 算子开发</button></header><section class="ex-workbench"><header class="ex-menu"><span class="ex-brand" aria-label="HiDevLab"></span><strong>在线环境</strong><span class="operator-preview-label">浏览器学习预览</span><button type="button" data-operator-run>▷ 运行预览</button></header><nav class="ex-rail" aria-label="工作区">▤</nav><aside class="ex-explorer"><header>Project · AddCustom</header><div class="ex-tree">${Object.keys(files).map(name=>`<button type="button" class="ex-tree-file" data-operator-file="${name}">${esc(name)}</button>`).join('')}</div></aside><section class="ex-editor"><nav class="ex-tabs"><span data-operator-filename></span></nav><div class="ex-breadcrumb">AddCustom / Kernel</div><div class="operator-editor-area"><textarea spellcheck="false" aria-label="编辑算子实验代码"></textarea></div><section class="operator-terminal"><header>Terminal · 输出</header><pre tabindex="0" aria-live="polite">打开文件并编辑，点击“运行预览”检查 Add 参考结果。</pre></section></section><footer class="operator-lab-status">Ascend C · Add Kernel　｜　片段仅用于学习，NPU 编译与性能验证需连接 CANN 实验环境。</footer></section>`;
-  floor.append(surface);
-  const input=surface.querySelector('textarea');
-  function open(name){selected=name;input.value=files[name];surface.querySelector('[data-operator-filename]').textContent=name;surface.querySelectorAll('[data-operator-file]').forEach(b=>b.classList.toggle('active',b.dataset.operatorFile===name));}
-  input.addEventListener('input',()=>files[selected]=input.value);
-  surface.addEventListener('click',event=>{const b=event.target.closest('button');if(!b)return;if(b.dataset.operatorFile)open(b.dataset.operatorFile);if(b.hasAttribute('data-operator-directory'))document.querySelector('.lesson-directory-trigger')?.click();if(b.hasAttribute('data-operator-run'))surface.querySelector('.operator-terminal pre').textContent='[浏览器参考计算]\nx = [1, 2, 3, 4]\ny = [5, 6, 7, 8]\nx + y = [6, 8, 10, 12]\n\n已展示参考输出，尚未执行 C++ Kernel。\n下一步：在 CANN 环境编译完整工程，并对照实际输出验证。';});
-  const sync=()=>surface.hidden=document.body.dataset.fixedView!=='ide';new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['data-fixed-view']});sync();open(selected);
+  const surface=document.querySelector('.ex-surface'),W=window.MindIEExperimentWorkspace,A=window.AscendCompanion;
+  if(!surface||!W||!A)return;
+  const welcome=surface.querySelector('.ex-start-page');
+  surface.setAttribute('aria-label','HiDevLab 算子开发实验');
+  surface.querySelector('[data-ex-directory]').innerHTML='Ascend C 算子开发 <span class="ex-icon ex-chevron" aria-hidden="true"></span>';
+  surface.querySelector('[data-ex-directory]').setAttribute('aria-label','打开算子开发课程目录');
+  surface.querySelector('[data-ex-mode="board"]').textContent='讲解白板';
+  welcome.querySelector('.ex-lab-intro strong').textContent='Ascend C Add 算子实验';
+  welcome.querySelector('.ex-lab-intro p').textContent='完成 Add 算子开发，核对逐元素相加的结果。';
+  const preview=welcome.querySelector('.ex-inference-preview');
+  preview.setAttribute('aria-label','算子结果预览');
+  preview.querySelector('h3').innerHTML='<img src="assets/images/ide-welcome/preview-eye.svg" alt="">算子结果预览';
+  const values=preview.querySelectorAll('dd');values[0].textContent='x: [1, 2, 3, 4]，y: [5, 6, 7, 8]';values[1].textContent='z: [6, 8, 10, 12]';
+  const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href='assets/css/mindie-prompt-lab.css?v=check-icon1211';document.head.append(sheet);
+  const steps=['准备实验工作区','载入 Add 算子项目','检查输入与验证配置','打开算子实验'];
+  let ready=false,busy=false,version=0;
+  const check='<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m6 16 7 7L27 8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function preparation(phase){return '<section class="mindie-prompt-lab" data-operator-preparation><h3>Ascend C Add 算子实验</h3><div class="mindie-prompt-lab-card"><div class="mindie-prompt-lab-heading"><b>自动准备实验工作区</b></div><ol>'+steps.map((name,i)=>'<li class="'+(i<phase?'done':'waiting')+'"><span class="mindie-prompt-lab-status">'+(i<phase?check:'<span aria-hidden="true">'+(i+1)+'</span>')+'</span><span class="mindie-prompt-lab-label">'+name+'</span></li>').join('')+'</ol><p class="lab-step-body">'+(phase===4?'工作区已就绪。编辑 Kernel、阅读 Tiling 说明，并检查参考输出。':'正在载入本课的项目与验证材料。')+'</p><p class="lab-step-body">浏览器提供学习预览；C++ Kernel 编译与 NPU 执行需要连接 CANN 实验环境。</p></div></section>';}
+  async function start(){
+    if(busy)return;if(ready){W.openFile('add_custom.cpp');return;}
+    busy=true;const token=++version,message=A.beginIsolatedTool('请准备 Ascend C Add 算子实验工作区。',preparation(0)),session=A.getSessionId();
+    for(let phase=1;phase<=4;phase++){
+      await new Promise(resolve=>setTimeout(resolve,300));if(token!==version)return;
+      if(phase===2){W.resetFiles();W.loadFiles(files);}
+      if(A.getSessionId()===session)A.updateToolMessage(message,preparation(phase));
+    }
+    ready=true;busy=false;W.openFile('add_custom.cpp');W.writeOutput('工作区已就绪。打开文件并编辑，点击运行按钮检查 Add 参考结果。\nC++ Kernel 尚未执行，需在 CANN 实验环境编译与验证。');
+  }
+  function run(){if(!ready){start();return;}W.writeOutput('[浏览器参考计算]\nx = [1, 2, 3, 4]\ny = [5, 6, 7, 8]\nx + y = [6, 8, 10, 12]\n\n已展示参考输出，尚未执行 C++ Kernel。\n下一步：在 CANN 环境编译完整工程，并对照实际输出验证。');}
+  function reset(){version++;busy=false;ready=false;W.progress(-1);A.showHome();}
+  window.OperatorExperiment={start,run,reset};
+  window.MindIEPromptLab={start,preview:reset};
+  surface.addEventListener('click',event=>{if(event.target.closest('[data-ex-reset]')){event.preventDefault();event.stopImmediatePropagation();reset();}},true);
+  document.addEventListener('submit',event=>{if(event.target.id!=='uacForm')return;const input=event.target.querySelector('#uacQuestion');if(/开始实验|自动.*(准备|环境)|准备.*算子.*实验/.test(input?.value||'')){event.preventDefault();event.stopImmediatePropagation();input.value='';start();}},true);
+  addEventListener('pagehide',()=>version++);
   window.AscendStudyData={course:'Ascend C 算子开发',chapter:'算子任务与编程基础',outline:window.AscendCourseCatalog.operator.stages.map(s=>[s.title,s.reason]),points:[['规格定义','明确输入输出、形状与数据类型。'],['Kernel 流水','CopyIn、Compute、CopyOut 与队列依赖。'],['Tiling 与验证','分核分块、尾块处理、正确性与 Profiling。']],cards:[['Host 和 Device 各负责什么？','Host 准备调度和 Tiling 参数；Device Kernel 负责 AI Core 上的数据处理。'],['Add 算子的验证顺序是什么？','先对照参考值检查正确性，再在目标设备上分析性能。']]};
   document.documentElement.classList.remove('immersive-booting');
 })();

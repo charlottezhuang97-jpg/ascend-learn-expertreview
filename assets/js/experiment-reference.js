@@ -1,6 +1,7 @@
 /* The four experiment-mode frames, implemented as one editable exercise. */
 (() => {
-  if(!location.pathname.endsWith('/learn.html')||new URLSearchParams(location.search).get('course')==='operator')return;
+  if(!location.pathname.endsWith('/learn.html'))return;
+  const operator=new URLSearchParams(location.search).get('course')==='operator';
   const floor=document.querySelector('.fixed1030-floor-learning'),assistant=window.AscendCompanion,panel=document.getElementById('unifiedCompanion');
   if(!floor||!assistant||!panel)return;
   const root=new URL('../../',document.currentScript.src),asset=p=>new URL(p,root).href;
@@ -37,8 +38,9 @@
   }
   const buildOutput='<p>Downloading org.apache.maven.plugins:maven-j　 <span>21 sec,60 ms</span></p><p>Downloading org.apache.maven.plugins:maven-re　 <span>21 sec,121 ms</span></p><p><code>chunk {0} <em>runtime.38f7659sdbsoyt7980svjsbhcdskb.js</em> (runtime) 2.25 KB [entry] <em>[rendered]</em></code></p><p><code>chunk {1} <em>common.jsdtfha687adftadjgsf5557.js</em> (common) 1.79 KB <em>[rendered]</em></code></p><p>Downloading org.apache.maven.plugins:maven-j　 <span>21 sec,60 ms</span></p>';
   let diagnostic='';
-  function paintConsole(){surface.querySelectorAll('[data-ex-console]').forEach(b=>{const selected=b.dataset.exConsole===consoleTab;b.classList.toggle('active',selected);b.setAttribute('aria-selected',String(selected));});if(window.ActiveCoursePractice){consoleContent.textContent=consoleTab==='Problem'?(surface._practiceProblem||'没有待处理的问题。'):consoleTab==='Event'?'本地实践工作区；NPU 未连接。':(surface._practiceOutput||'');return;}consoleContent.innerHTML=consoleTab==='Problem'?(stage==='error'||stage==='suggestion'?`<p class="ex-console-error">${icon('error')} ${filename}:${pathLine(code)}　${esc(diagnostic||'modelWeightPath 使用了主机路径，请改为容器可见路径。')}</p>`:'<p>没有待处理的问题。</p>'):consoleTab==='Event'?'<p>本地实验交互示例，未连接真实 NPU 或容器。</p>':consoleTab==='Terminal'&&(new URLSearchParams(location.search).get('course')==='mindie'||window.ActiveCoursePractice)?'':buildOutput;}
+  function paintConsole(){surface.querySelectorAll('[data-ex-console]').forEach(b=>{const selected=b.dataset.exConsole===consoleTab;b.classList.toggle('active',selected);b.setAttribute('aria-selected',String(selected));});if(window.ActiveCoursePractice||operator){consoleContent.textContent=consoleTab==='Problem'?(surface._practiceProblem||'没有待处理的问题。'):consoleTab==='Event'?'本地实践工作区；NPU 未连接。':(surface._practiceOutput||'');return;}consoleContent.innerHTML=consoleTab==='Problem'?(stage==='error'||stage==='suggestion'?`<p class="ex-console-error">${icon('error')} ${filename}:${pathLine(code)}　${esc(diagnostic||'modelWeightPath 使用了主机路径，请改为容器可见路径。')}</p>`:'<p>没有待处理的问题。</p>'):consoleTab==='Event'?'<p>本地实验交互示例，未连接真实 NPU 或容器。</p>':consoleTab==='Terminal'&&(new URLSearchParams(location.search).get('course')==='mindie'||window.ActiveCoursePractice)?'':buildOutput;}
   function run(){
+    if(operator){window.OperatorExperiment?.run();return;}
     if(window.ActiveCoursePractice){window.CoursePracticeSession?.run();return;}
     if(runTimer||generationTimer)return;
     const id=++runId;stage='running';paint();status('正在检查配置');
@@ -104,7 +106,7 @@
   surface.querySelector('[data-ex-run]').title='运行和调试 · 本地配置检查示例';
   surface.querySelector('.ex-editor-actions>[data-ex-run]').innerHTML='<img src="assets/images/experiment-reference/debug.svg" alt="" width="20" height="20">';
   paint();sync();
-  if(new URLSearchParams(location.search).get('course')==='mindie'||window.ActiveCoursePractice){
+  if(new URLSearchParams(location.search).get('course')==='mindie'||window.ActiveCoursePractice||operator){
     const editor=surface.querySelector('.ex-editor'),tree=surface.querySelector('.ex-tree'),tabs=surface.querySelector('.ex-tabs'),crumb=surface.querySelector('.ex-breadcrumb');
     const welcomeIcon=name=>`<img src="assets/images/ide-welcome/${name}.svg" alt="" aria-hidden="true">`;
     const actionIcons={file:'new-file',open:'open-folder',clone:'git-branch',connect:'connect',workspace:'workspace'};
@@ -112,7 +114,7 @@
     const files=new Map();let selected='';
     surface.querySelector('.ex-explorer>header').innerHTML=`Project <button type="button" data-start-action="folder" aria-label="新建文件夹" title="新建文件夹">${welcomeIcon('folder-plus')}</button>`;
     function showWelcome(){welcome.hidden=false;surface.classList.add('ex-start-empty');if(!tabs.querySelector('[data-welcome-tab]')){const tab=document.createElement('button');tab.type='button';tab.className='active ex-welcome-tab';tab.dataset.welcomeTab='';tab.setAttribute('role','tab');tab.setAttribute('aria-selected','true');tab.innerHTML=welcomeIcon('workspace')+'欢迎';tabs.prepend(tab);}tabs.querySelector('.ex-editor-actions').style.visibility='visible';}
-    function openFile(name){if(!files.has(name))return;selected=name;tabs.querySelector('[data-welcome-tab]')?.remove();welcome.hidden=true;surface.classList.remove('ex-start-empty');code=files.get(name);input.value=code;stage='idle';proposal='';showRepair=false;paint();tabs.querySelectorAll('[data-ex-tab]').forEach(x=>x.remove());const tab=document.createElement('button');tab.type='button';tab.className='active';tab.textContent=name;tab.setAttribute('role','tab');tab.setAttribute('aria-selected','true');tab.dataset.exTab=name;tabs.prepend(tab);crumb.textContent=(window.ActiveCoursePractice?window.ActiveCoursePractice.courseTitle+' / ':name==='model-config.json'?'MindIE / Qwen2-7B / ':'MindIE / ')+name;surface.querySelector('.ex-code-caption').textContent=name;input.setAttribute('aria-label',name+' 代码编辑器');paintTree();}
+    function openFile(name){if(!files.has(name))return;selected=name;tabs.querySelector('[data-welcome-tab]')?.remove();welcome.hidden=true;surface.classList.remove('ex-start-empty');code=files.get(name);input.value=code;stage='idle';proposal='';showRepair=false;paint();tabs.querySelectorAll('[data-ex-tab]').forEach(x=>x.remove());const tab=document.createElement('button');tab.type='button';tab.className='active';tab.textContent=name;tab.setAttribute('role','tab');tab.setAttribute('aria-selected','true');tab.dataset.exTab=name;tabs.prepend(tab);crumb.textContent=(operator?'AddCustom / ':window.ActiveCoursePractice?window.ActiveCoursePractice.courseTitle+' / ':name==='model-config.json'?'MindIE / Qwen2-7B / ':'MindIE / ')+name;surface.querySelector('.ex-code-caption').textContent=name;input.setAttribute('aria-label',name+' 代码编辑器');paintTree();}
     let folders=[];
     function paintTree(){
       const fileButton=n=>`<button type="button" class="ex-tree-file ${n===selected?'active':''}" data-lab-file="${esc(n)}">${icon(n.endsWith('.json')?'json':'file')}<span>${esc(n)}</span></button>`;

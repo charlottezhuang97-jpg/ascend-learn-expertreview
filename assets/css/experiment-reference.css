@@ -31,7 +31,7 @@
 .ex-course>a{width:32px;height:32px;border-radius:50%;box-shadow:0 1px 5px #00000014}
 .ex-course>button{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;line-height:24px}
 .ex-course .ex-assistant-entry{margin-left:auto;font-size:14px;color:#675be8}
-.ex-workbench{position:absolute;left:8px;right:-8px;top:56px;bottom:8px;display:grid;grid-template-columns:40px 260px minmax(0,1fr);grid-template-rows:48px minmax(0,1fr) 88px;overflow:hidden;border:1px solid #e9e9e9;border-radius:16px;background:#fff;box-shadow:0 1px 5px #0000000a}
+.ex-workbench{position:absolute;left:8px;right:-8px;top:var(--iv-pane-top,72px);bottom:var(--iv-pane-bottom,16px);display:grid;grid-template-columns:40px 260px minmax(0,1fr);grid-template-rows:48px minmax(0,1fr) 88px;overflow:hidden;border:1px solid #e9e9e9;border-radius:16px;background:#fff;box-shadow:0 1px 5px #0000000a}
 .ex-menu{grid-column:1/-1;display:flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-bottom:1px solid #eee;white-space:nowrap}
 .ex-brand{display:inline-block;width:109px;height:24px;background:url('../images/experiment-reference/reference.png') -32px -67px/1920px 1080px no-repeat;flex:none}
 .ex-menu>strong{font-weight:600;font-size:14px;line-height:22px}
@@ -157,7 +157,7 @@ body.reference-immersive[data-fixed-view=ide] .uac-body.ex-assistant-repair{padd
 
 /* IDE welcome uses the editor surface, with a visible Welcome tab. */
 .ex-editor{position:relative}
-.ex-start-page{position:absolute;z-index:3;inset:40px 0 0;overflow:auto;padding:clamp(24px,5vw,64px);background:#fff;color:#545860}
+.ex-start-page{container-type:inline-size;position:absolute;z-index:3;inset:40px 0 0;overflow:auto;padding:clamp(24px,5vw,64px);background:#fff;color:#545860}
 .ex-start-page[hidden]{display:none}
 .ex-welcome-title h1{font-size:clamp(26px,2.4vw,32px);font-weight:600;color:#333;margin:0 0 4px}
 .ex-welcome-title>p{font-size:14px;color:#8b8e94;margin:0 0 34px}
@@ -230,3 +230,18 @@ body.reference-immersive[data-fixed-view=ide] .uac-body.ex-assistant-repair{padd
 @media(prefers-reduced-motion:reduce){.ex-lab-decoration{animation:none;transform:scale(var(--ornament-scale));will-change:auto}}
 
 .ex-lab-intro>div,.ex-lab-intro,.ex-inference-preview{min-width:0}
+/* Adapt the welcome content to the actual editor width beside the assistant. */
+@container (max-width:900px){
+ .ex-recommended-lab{grid-template-columns:1fr;padding:22px}
+ .ex-lab-intro{grid-template-columns:70px minmax(0,1fr);gap:14px}
+ .ex-lab-motion{width:70px;height:64px}
+ .ex-start-page .ex-lab-intro button{grid-column:2;white-space:nowrap}
+}
+@container (max-width:640px){
+ .ex-welcome-columns{grid-template-columns:1fr;gap:24px}
+}
+@container (max-width:320px){
+ .ex-recommended-lab{padding:14px}
+ .ex-lab-intro{grid-template-columns:1fr}
+ .ex-start-page .ex-lab-intro button{grid-column:1}
+}
