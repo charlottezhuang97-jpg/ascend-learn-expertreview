@@ -76,7 +76,7 @@
   // Keep the note action in the free interval after the final knowledge marker.
   const noteAt=Math.max(84,(nodeAt(knowledge.length-1)+97)/2);
   const nearestNode=percent=>knowledgeTimes.reduce((best,_,i)=>Math.abs(nodeAt(i)-percent)<Math.abs(nodeAt(best)-percent)?i:best,0);
-  let playbackSeconds=0,playbackRunning=false;
+  let playbackSeconds=0,playbackRunning=true;
   const formatTime=seconds=>`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(Math.floor(seconds%60)).padStart(2,'0')}`;
   function updatePlayback(){
     const timeline=document.querySelector('.iv-timeline'),track=timeline?.querySelector('.expert-timeline-track'),background=timeline?.querySelector('.iv-timeline-background');
@@ -133,7 +133,7 @@ document.querySelectorAll('[data-expert-time]').forEach(el=>el.textContent=`${fo
   }
   const ivTimeline=document.querySelector('.iv-timeline');
   if(ivTimeline){
-    ivTimeline.innerHTML=`<div class="iv-timeline-background"></div><span class="iv-timeline-duration"><button type="button" data-expert-play aria-label="播放"></button><time data-expert-time></time></span>${knowledge.map((item,i)=>`<button type="button" class="iv-node iv-node-knowledge" style="--at:${nodeAt(i)}%" data-expert-iv-node="${i}" aria-label="知识节点 ${i+1}：${esc(item[0])}"><span class="iv-node-label" ${i?'hidden':''}>知识</span><i></i><span class="iv-source iv-knowledge" aria-hidden="true"></span></button>`).join('')}<button type="button" class="iv-node iv-node-note" style="--at:84%" data-expert-iv-note aria-label="笔记：记录本节知识"><span class="iv-node-label">笔记</span><i></i><span class="iv-source iv-note" aria-hidden="true"></span></button><button type="button" class="iv-node iv-node-practice" style="--at:97%" data-expert-iv-practice aria-label="${training?'实践：回顾本课知识':'实践：进入Add 算子实验'}"><span class="iv-node-label">实践</span><i></i><span class="iv-source iv-practice" aria-hidden="true"></span></button><span class="iv-timeline-cursor" style="left:5%"><i></i><small>${esc(knowledge[0][0])}</small></span>`;
+    ivTimeline.innerHTML=`<div class="iv-timeline-background"></div><span class="iv-timeline-duration"><button type="button" data-expert-play aria-label="暂停"><svg viewBox="0 0 20 20"><path d="M6 4v12M14 4v12"/></svg></button><time data-expert-time></time></span>${knowledge.map((item,i)=>`<button type="button" class="iv-node iv-node-knowledge" style="--at:${nodeAt(i)}%" data-expert-iv-node="${i}" aria-label="知识节点 ${i+1}：${esc(item[0])}"><span class="iv-node-label" ${i?'hidden':''}>知识</span><i></i><span class="iv-source iv-knowledge" aria-hidden="true"></span></button>`).join('')}<button type="button" class="iv-node iv-node-note" style="--at:84%" data-expert-iv-note aria-label="笔记：记录本节知识"><span class="iv-node-label">笔记</span><i></i><span class="iv-source iv-note" aria-hidden="true"></span></button><button type="button" class="iv-node iv-node-practice" style="--at:97%" data-expert-iv-practice aria-label="${training?'实践：回顾本课知识':'实践：进入Add 算子实验'}"><span class="iv-node-label">实践</span><i></i><span class="iv-source iv-practice" aria-hidden="true"></span></button><span class="iv-timeline-cursor" style="left:5%"><i></i><small>${esc(knowledge[0][0])}</small></span>`;
     const nodeScroll=document.createElement('div');nodeScroll.className='expert-timeline-scroll';
     const nodeTrack=document.createElement('div');nodeTrack.className='expert-timeline-track';nodeScroll.append(nodeTrack);ivTimeline.append(nodeScroll);ivTimeline.querySelectorAll('.iv-node,.iv-timeline-cursor').forEach(node=>nodeTrack.append(node));
     nodeTrack.querySelector('[data-expert-iv-note]').style.setProperty('--at',noteAt+'%');
@@ -164,6 +164,7 @@ document.querySelectorAll('[data-expert-time]').forEach(el=>el.textContent=`${fo
     ivTimeline.addEventListener('pointercancel',()=>{dragStart=null});
   }
   document.querySelector('.iv-surface')?.addEventListener('click',event=>{const button=event.target.closest('[data-expert-play],[data-iv-play]');if(!button)return;event.preventDefault();event.stopImmediatePropagation();if(playbackSeconds>=playbackDuration)playbackSeconds=0;playbackRunning=!playbackRunning;updatePlayback();if(playbackRunning)document.dispatchEvent(new Event('learning:video-play'));},true);
+  document.addEventListener('learning:playback-state',event=>{playbackRunning=event.detail?.running===true;if(playbackRunning&&playbackSeconds>=playbackDuration)playbackSeconds=0;updatePlayback();});
   window.AscendPlaybackSeek=true;
   document.addEventListener('learning:seek-seconds',event=>{const seconds=Math.max(0,Math.min(playbackDuration,Number(event.detail?.seconds)||0));const index=Number.isFinite(event.detail?.node)?event.detail.node:knowledgeTimes.reduce((found,t,i)=>seconds>=t?i:found,0);playbackRunning=false;showKnowledge(index);playbackSeconds=seconds;updatePlayback();});
   if(training)document.addEventListener('learning:locate-video',event=>{const seconds=String(event.detail?.time||'00:00').split(':').reduce((sum,v)=>sum*60+Number(v),0);document.dispatchEvent(new CustomEvent('learning:seek-seconds',{detail:{seconds}}));});
