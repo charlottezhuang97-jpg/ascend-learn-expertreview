@@ -16,3 +16,24 @@
 .lesson-directory-footer{display:flex;justify-content:space-between;gap:12px;padding:10px 18px;border-top:1px solid #e5ebf4;background:#fafbfd;color:var(--directory-ink);font-size:10px}.lesson-directory-footer>span{color:var(--directory-ink)}.lesson-directory button:focus-visible,.lesson-directory summary:focus-visible,.directory-lesson:focus-visible{outline:2px solid #618fda;outline-offset:-2px}
 @media(max-width:920px){.video-workspace .ide-body,.video-workspace.ide-mode .ide-body{grid-template-columns:270px minmax(0,1fr)}}
 @media(max-width:620px){.video-workspace .ide-body,.video-workspace.ide-mode .ide-body{grid-template-columns:minmax(0,1fr)}.ide-mini-video{left:10px}.board-header .lesson-title.lesson-directory-trigger{max-width:calc(100% - 50px)}.lesson-directory-columns,.directory-stage>summary,.directory-unit>summary,.directory-lesson{grid-template-columns:minmax(0,1fr) 35px 48px 39px;gap:5px}.lesson-directory-head{padding:12px}.lesson-directory-location{padding:8px 12px;font-size:10px}.lesson-directory-columns{padding-right:14px;padding-left:26px}.lesson-directory-scroll{padding-right:6px;padding-left:6px}.directory-stage-content{margin-left:3px;padding-left:4px}.directory-unit>ol{margin-left:2px}.directory-lesson-title{font-size:11px}.directory-lesson-title b{display:none}.directory-practice,.directory-progress,.directory-lesson time{font-size:10px}.lesson-directory-footer{padding:10px 12px}.lesson-directory-footer>span{display:none}}
+
+.directory-tree{border-color:#dddaf0;box-shadow:0 14px 48px #30225c24}
+.directory-tree .lesson-directory-head{border:0;padding-bottom:4px}
+.directory-tree .lesson-directory-head>div>span{color:#6651a5}
+.directory-tree .lesson-directory-location{background:transparent;border-bottom:1px solid #edeaf5;padding-block:10px 14px}
+.directory-tree .lesson-directory-location>span,.directory-tree .directory-name{display:flex;align-items:center;gap:6px}
+.directory-tree .directory-pin,.directory-tree .directory-lab-icon{width:16px;height:16px;flex:none;fill:none;stroke:#6857c9;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.directory-tree .lesson-directory-location button{color:#58469c;border-color:#e0d9f3;background:transparent;border-radius:7px}
+.directory-tree :is(.directory-stage>summary,.directory-unit>summary,.directory-lesson){grid-template-columns:minmax(0,1fr) 24px 6ch;column-gap:14px}
+.directory-tree .directory-ring{width:21px;height:21px;justify-self:center;display:block}
+.directory-ring svg{display:block;width:100%;height:100%;fill:#a59acb}
+.directory-ring circle{fill:none;stroke-width:1.8;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center}
+.directory-ring .ring-track{stroke:#dcd8e8;stroke-dasharray:16.3 2.55}
+.directory-ring .ring-fill{stroke:#7462ce}
+.directory-ring[aria-valuenow="0"] .ring-fill{visibility:hidden}
+.directory-tree .directory-lesson.is-current{background:linear-gradient(100deg,#f1edff,#f1f4ff);border-color:#d8cff8}
+.directory-tree .directory-lesson-title b{background:#e2dafb;color:#54408d}
+.directory-tree .is-current .directory-state{background:#7261c9;border-color:#7261c9}
+.directory-tree summary:hover,.directory-tree .directory-lesson:hover{background:#f6f4fc}
+.directory-tree .lesson-directory-footer{background:#fbfaff}
+@media(max-width:620px){.directory-tree :is(.directory-stage>summary,.directory-unit>summary,.directory-lesson){column-gap:6px}}

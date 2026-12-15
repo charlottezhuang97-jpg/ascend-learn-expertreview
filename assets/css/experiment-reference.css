@@ -245,3 +245,13 @@ body.reference-immersive[data-fixed-view=ide] .uac-body.ex-assistant-repair{padd
  .ex-lab-intro{grid-template-columns:1fr}
  .ex-start-page .ex-lab-intro button{grid-column:1}
 }
+
+.ex-start-page .ex-recommended-lab:has(.operator-lab-picker){position:relative;padding-top:46px}
+.operator-lab-picker{position:absolute;top:10px;right:14px;z-index:3}
+.operator-lab-picker summary{display:flex;align-items:center;gap:6px;padding:4px 6px;color:#49425d;font-size:12px;cursor:pointer;list-style:none}
+.operator-lab-picker summary::-webkit-details-marker{display:none}
+.operator-lab-picker summary::after{content:'';width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.operator-lab-picker[open] summary::after{transform:rotate(225deg)}
+.operator-lab-picker>div{position:absolute;right:0;top:100%;width:max-content;max-width:70vw;padding:4px;border:1px solid #e6e4ec;border-radius:9px;background:white;box-shadow:0 5px 20px #251b4820}
+.ex-start-page .operator-lab-picker button{display:block;width:100%;margin:0;padding:8px 11px;text-align:left;border:0;border-radius:5px;background:white;color:#26232d;font:inherit;font-size:13px}
+.ex-start-page .operator-lab-picker button:is(:hover,[aria-pressed=true]){background:#f1eff9;color:#50428a}

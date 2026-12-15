@@ -55,17 +55,40 @@
   const root = 'https://gitcode.com/cann/cann-learning-hub/tree/40ec5050ee8da1e77bc6e3a460abe57c3f382961/tutorials/ascendc_operator_development_light/';
   const sheet = document.createElement('link');
   sheet.rel='stylesheet'; sheet.href='assets/css/mindie-prompt-lab.css?v=check-icon1211'; document.head.append(sheet);
-  const picker = document.createElement('select');
-  picker.setAttribute('aria-label','选择算子实验');
-  labs.forEach((item,i)=>picker.add(new Option(item.title,i)));
-  picker.style.cssText='max-width:100%;padding:5px 8px;border:1px solid #ccc;border-radius:6px;background:white;color:#191919;font:inherit';
-  welcome.querySelector('.ex-lab-intro p').replaceChildren(picker);
+  const labCard = welcome.querySelector('.ex-recommended-lab');
+  const picker = document.createElement('details');
+  picker.className = 'operator-lab-picker';
+  picker.innerHTML = '<summary>换一个实验</summary><div></div>';
+  const options = labs.map((lab,i)=>{
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = lab.title;
+    button.onclick = ()=>{
+      if(i!==index && phase>=0) reset();
+      configure(i);
+      picker.open = false;
+      picker.firstElementChild.focus();
+    };
+    picker.lastElementChild.append(button);
+    return button;
+  });
+  labCard.prepend(picker);
+  welcome.querySelector('.ex-lab-intro p').remove();
+  document.addEventListener('pointerdown',event=>{
+    if(picker.open && !picker.contains(event.target)) picker.open=false;
+  });
+  picker.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){
+      picker.open=false;
+      picker.firstElementChild.focus();
+    }
+  });
   const parameter = new URLSearchParams(location.search).get('lab');
   let index = Math.max(0,labs.findIndex(item=>item.key===parameter));
   let phase=-1, generation=0, message, session, feedback='';
   const drafts = new Map();
   function configure(i) {
-    index=i; picker.value=String(i);
+    index=i; options.forEach((button,n)=>button.setAttribute('aria-pressed',String(n===i)));
     const lab=labs[i];
     welcome.querySelector('.ex-lab-intro strong').textContent=lab.title;
     const preview=welcome.querySelector('.ex-inference-preview');
@@ -74,7 +97,6 @@
     preview.querySelectorAll('dd')[1].textContent=lab.output;
   }
   configure(index);
-  picker.onchange=()=>configure(Number(picker.value));
   function marker(i) {return '/* TODO '+(i+1)+' */';}
   function skeleton(lab) {
     return lab.slots.reduce((code,[,line],i)=>code.replace(line,marker(i)),materials[lab.key]);

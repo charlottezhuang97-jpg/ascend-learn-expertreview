@@ -38,11 +38,23 @@
   const hasPractice=lesson=>lesson.kind==='实践'||['数据并行与梯度同步','昇腾处理器的逻辑结构拆解'].includes(lesson.title);
   const aggregate=list=>Math.round(list.reduce((sum,lesson)=>sum+getProgress(lesson),0)/list.length);
   const panel=document.createElement('section');panel.id='lessonDirectory';panel.className='lesson-directory';panel.hidden=true;panel.setAttribute('aria-label','课程模块和课节目录');
-  panel.innerHTML=`<header class="lesson-directory-head"><div><span>课程目录</span><h2>${escape(course.title)}</h2></div><button type="button" data-directory-close aria-label="关闭课程目录">×</button></header><div class="lesson-directory-location">当前位置：模块 ${current.stage+1} / 单元 ${current.unit} / 课节 ${current.number}<button type="button" data-directory-current>定位当前课节</button></div><div class="lesson-directory-columns"><span>模块 / 单元 / 课节</span><span>进度</span><span>实践</span><span>时长</span></div><div class="lesson-directory-scroll">${stages.map(stage=>{
+  panel.classList.add('directory-tree');
+  const pin='<svg class="directory-pin" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg>';
+  const labIcon='<svg class="directory-lab-icon" role="img" aria-label="实践" viewBox="0 0 24 24"><title>实践</title><rect x="2.5" y="4" width="19" height="15" rx="3"/><path d="m9 9-3 2.5 3 2.5m6-5 3 2.5-3 2.5"/></svg>';
+  function ring(list){
+    const value=aggregate(list);
+    return `<span class="directory-ring" role="progressbar" aria-label="学习进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${value}" title="学习进度 ${value}%" data-directory-progress="${list.map(l=>l.id).join(',')}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle class="ring-track" cx="12" cy="12" r="9"/><circle class="ring-fill" cx="12" cy="12" r="9" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100-value}"/><path d="m12 8 4 4-4 4-4-4z"/></svg></span>`;
+  }
+  const duration=list=>`<time>${Math.round(list.reduce((sum,l)=>sum+l.seconds,0)/60)}分钟</time>`;
+  function summary(label,list){
+    return `<summary><span class="directory-name">${list.some(hasPractice)?labIcon:''}<span>${label}</span></span>${ring(list)}${duration(list)}</summary>`;
+  }
+  panel.innerHTML=`<header class="lesson-directory-head"><div><span>课程目录</span><h2>${escape(course.title)}</h2></div><button type="button" data-directory-close aria-label="关闭课程目录">×</button></header><div class="lesson-directory-location"><span>${pin}当前位置：模块 ${current.stage+1} / 单元 ${current.unit} / 课节 ${current.number}</span><button type="button" data-directory-current>定位当前课节</button></div><div class="lesson-directory-scroll">${stages.map(stage=>{
     const all=stage.units.flatMap(unit=>unit.lessons);
-    return `<details class="directory-stage" ${stage.index===current.stage?'open':''}><summary><span class="directory-name">模块 ${stage.index+1} · ${escape(stage.title)}</span><span class="directory-progress" data-directory-progress="${all.map(l=>l.id).join(',')}">${aggregate(all)}%</span><span class="directory-practice">${all.filter(hasPractice).length} 项</span><time>${Math.round(all.reduce((n,l)=>n+l.seconds,0)/60)} 分</time></summary><div class="directory-stage-content">${stage.units.map(unit=>`<details class="directory-unit" ${unit.number===current.unit?'open':''}><summary><span class="directory-name">单元 ${unit.number} · ${escape(unit.title)}</span><span class="directory-progress" data-directory-progress="${unit.lessons.map(l=>l.id).join(',')}">${aggregate(unit.lessons)}%</span><span class="directory-practice">${unit.lessons.filter(hasPractice).length} 项</span><time>${Math.round(unit.lessons.reduce((n,l)=>n+l.seconds,0)/60)} 分</time></summary><ol>${unit.lessons.map(lesson=>{
+    return `<details class="directory-stage" ${stage.index===current.stage?'open':''}>${summary('模块 '+(stage.index+1)+' · '+escape(stage.title),all)}<div class="directory-stage-content">${stage.units.map(unit=>`<details class="directory-unit" ${unit.number===current.unit?'open':''}>${summary('单元 '+unit.number+' · '+escape(unit.title),unit.lessons)}<ol>${unit.lessons.map(lesson=>{
       const url=new URL(location.href);url.searchParams.set('unit',lesson.id);url.searchParams.delete('v');url.searchParams.set('view',room.hidden?'board':'video');
-      return `<li><a href="${escape(url.pathname+url.search)}" class="directory-lesson ${lesson.id===current.id?'is-current':''}" ${lesson.id===current.id?'aria-current="page"':''} data-directory-lesson="${lesson.id}"><span class="directory-lesson-title"><span class="directory-state" aria-hidden="true">${lesson.id===current.id?'▶':getProgress(lesson)===100?'✓':'○'}</span><span>课节 ${lesson.number} · ${escape(lesson.title)}${lesson.id===current.id?'<b>当前</b>':''}</span></span><span class="directory-progress" data-directory-progress="${lesson.id}">${getProgress(lesson)}%</span><span class="directory-practice ${hasPractice(lesson)?'has-practice':''}">${hasPractice(lesson)?'含实践':'无实践'}</span><time>${formatTime(lesson.seconds)}</time></a></li>`;
+      const active=lesson.id===current.id;
+      return `<li><a href="${escape(url.pathname+url.search)}" class="directory-lesson ${active?'is-current':''}" ${active?'aria-current="page"':''} data-directory-lesson="${lesson.id}"><span class="directory-lesson-title">${hasPractice(lesson)?labIcon:'<span class="directory-state" aria-hidden="true">▷</span>'}<span>课节 ${lesson.number} · ${escape(lesson.title)}${active?'<b>当前</b>':''}</span></span>${ring([lesson])}${duration([lesson])}</a></li>`;
     }).join('')}</ol></details>`).join('')}</div></details>`;
   }).join('')}</div><footer class="lesson-directory-footer">${stages.length} 个模块 · ${unitCounter} 个单元 · ${lessons.length} 个课节<span>进度按本机学习位置记录</span></footer>`;
   document.body.append(panel);
@@ -63,7 +75,7 @@
   window.addEventListener('resize',()=>{if(!panel.hidden)placePanel();});
   document.addEventListener('learning:time-update',event=>{
     progress[current.id]=Math.max(getProgress(current),Math.round(event.detail.seconds/current.seconds*100));try{localStorage.setItem(storageKey,JSON.stringify(progress));}catch{}
-    panel.querySelectorAll('[data-directory-progress]').forEach(node=>{const ids=node.dataset.directoryProgress.split(',');node.textContent=`${aggregate(lessons.filter(l=>ids.includes(l.id)))}%`;});
+    panel.querySelectorAll('[data-directory-progress]').forEach(node=>{const ids=node.dataset.directoryProgress.split(',');const value=aggregate(lessons.filter(l=>ids.includes(l.id)));node.setAttribute("aria-valuenow",value);node.title=`学习进度 ${value}%`;node.querySelector(".ring-fill").setAttribute("stroke-dashoffset",100-value);});
   });
   if(params.get('view')){const overlay=document.getElementById('modeOverlay');if(overlay)overlay.hidden=true;document.querySelector(`.learning-mode-tabs [data-view="${params.get('view')==='board'?'board':'video'}"]`)?.click();}
 })();
