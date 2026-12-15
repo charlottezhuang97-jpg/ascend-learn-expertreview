@@ -1,0 +1,19 @@
+{
+  "viewports": { "desktop": [1440, 900], "compact": [709, 758] },
+  "common": {
+    "layout": "对照确认稿核对左对齐、间距、字号、裁切和阅读顺序",
+    "appearance": "对照确认稿核对颜色、图标、圆角与状态",
+    "interaction": "从正常入口操作，验证状态切换、键盘焦点及返回"
+  },
+  "scenes": {
+    "home": { "name": "首页", "entry": "index.html", "checks": { "discovery": "核对首屏、搜索、课程卡和测验入口" } },
+    "course-detail": { "name": "课程详情", "entry": "course-preview.html?course=operator", "checks": { "course-flow": "核对课程摘要、前置学习、章节、次要按钮及进入后返回" } },
+    "directory": { "name": "课程目录", "entry": "learn.html?course=operator&unit=3-1&mode=ide", "checks": { "directory-open": "展开目录核对定位、当前课节、进度环、实践图标和时长" } },
+    "video": { "name": "沉浸式视频", "entry": "learn.html?course=mindie&unit=1-1&mode=video", "checks": { "timeline": "核对播放器、缩略图及节点在助手开合前后的位置" } },
+    "whiteboard": { "name": "讲解白板", "entry": "learn.html?course=mindie&unit=1-1&mode=board", "checks": { "board-content": "核对文字、表格、示意图和视频知识点对应关系" } },
+    "lab-welcome": { "name": "实验欢迎页", "entry": "learn.html?course=operator&unit=3-1&mode=ide", "checks": { "project": "默认收起 Project，左侧入口可开合", "preview": "灰框标题行与代码左对齐，核对间距、同款灰、切换实验和底部点阵", "quota": "核对资源卡、状态色和用量文字" } },
+    "lab-run": { "name": "实验执行", "entry": "learn.html?course=operator&unit=3-1&mode=ide", "checks": { "lab-workflow": "开始、自动准备、文件树、补码、终端失败及重跑通过" } },
+    "assistant": { "name": "学习助手", "entry": "learn.html?course=operator&unit=3-1&mode=ide", "checks": { "assistant-docking": "核对开合、面板高度、输入框、与主任务区联动" } },
+    "certification": { "name": "认证路径", "entry": "certification-path.html", "checks": { "certification-flow": "核对路径节点、选中详情及学习考试入口" } }
+  }
+}

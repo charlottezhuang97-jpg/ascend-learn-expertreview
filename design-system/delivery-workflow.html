@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设计工程交付手册</title>
+<style>
+:root{color-scheme:light;font:16px/1.65 Inter,"PingFang SC","Microsoft YaHei",sans-serif;color:#202236;background:#f5f6fc}
+*{box-sizing:border-box}body{margin:0}main{width:min(1050px,100% - 40px);margin:auto;padding:48px 0 72px}
+header{padding:36px clamp(20px,5vw,54px);border-radius:22px;background:linear-gradient(115deg,#e7efff,#eee6ff)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,6vw,52px);letter-spacing:-.04em}h2{margin-bottom:10px}h3{margin:16px 0 6px}
+header p{max-width:43em;color:#48506b}nav{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px}
+a{color:#45328c;text-underline-offset:3px}section{scroll-margin-top:24px;margin-top:24px;padding:clamp(16px,4vw,32px);background:#fff;border:1px solid #e7e7f1;border-radius:16px}
+ol,ul{padding-left:24px}li+li{margin-top:8px}code{font-size:.875em;background:#f3f2f9;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+details{padding:12px 0;border-bottom:1px solid #ececf4}summary{font-weight:650;cursor:pointer}details p{margin:7px 0 0;max-width:60em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid>div{padding:16px;background:#f7f8fe;border-radius:12px}.grid h3{margin-top:0}
+@media(max-width:640px){main{width:calc(100% - 24px);padding-top:14px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>设计工程交付手册</h1>
+  <p>用算子实验欢迎页作为贯穿案例，记录一个场景从需求、隔离预览、视觉验收到线上复验，再到用户调研的交付顺序。</p>
+  <nav aria-label="手册章节"><a href="#delivery">工程交付</a><a href="#gate">视觉门禁</a><a href="#research">用户调研</a><a href="#recruit">寻找用户</a><a href="#guide">访谈提纲</a></nav>
+</header>
+
+<section id="delivery">
+  <h2>从场景需求到上线</h2>
+  <details open><summary>1. 明确场景与验收目标</summary>
+    <p>从正常入口走一遍，写清用户是谁、要完成什么、从哪里进入、什么时候算成功。保存参考稿、对应路由和用户确认的状态。算子实验的起点是课程详情页，结束于进入正确的代码练习。</p>
+    <p><b>交付件</b> 场景卡、参考稿和入口、验收项。已有界面和明确反馈时用 <code>prototype-review-loop</code>。需求模糊且需要系统分析时用 <code>phase1-requirement-analysis</code>。</p>
+  </details>
+  <details open><summary>2. 定规范并制作隔离预览</summary>
+    <p>先核对现行组件和交互，再在隔离工作区做可点击版本。实验欢迎页复用 HiDevLab 外框和工具条，验证 Project 收起、标题换行、资源信息和实验切换。涉及视频、缩略图和白板时，从同一个知识点蓝图生成与核对。</p>
+    <p><b>交付件</b> 隔离预览链接、场景状态清单、组件差异和补丁。用 <code>ascend-learning-visual</code> 对齐现行样式，参考图转原型用 <code>reference-to-demo</code>，课程多媒体同步用 <code>ascend-course-media</code>。</p>
+  </details>
+  <details open><summary>3. 视觉与交互验收</summary>
+    <p>对照用户参考逐项比对桌面和紧凑窗口，测量对齐和溢出，沿正常入口实际点击。算子欢迎页首轮发现桌面按钮贴近底栏、窄屏被学习助手遮住，修正后重拍两种尺寸。</p>
+    <p><b>交付件</b> 截图、逐项对照记录、失败项修正记录、补丁指纹。用 <code>ascend-learning-visual</code> 和场景视觉门禁。用户确认本版后，门禁通过才将补丁合入日常本地工作区。</p>
+  </details>
+  <details open><summary>4. 本地集成与回归</summary>
+    <p>从课程详情进入学习页，验证场景首屏、关键交互、退出返回和共享组件。算子实验补查三项切换、自动准备、代码停点及 Terminal 失败重跑。涉及原型工程化或后端接入时，再明确接口和执行边界。</p>
+    <p><b>交付件</b> 合入补丁、回归记录和技术边界说明。用 <code>prototype-review-loop</code> 做任务回归，工程化交付用 <code>phase2-demo-to-data</code>。</p>
+  </details>
+  <details open><summary>5. 发布与线上复验</summary>
+    <p>在获得发布授权后提交本次改动，推到现有 Pages 分支。部署生效后从线上真实入口走一遍，核对资源版本、直达链接和返回路径。最终给出可打开的线上链接、提交版本和验证结果。</p>
+    <p><b>交付件</b> 提交、部署结果、线上链接、线上回归记录。使用 <code>commit-and-publish</code>。</p>
+  </details>
+</section>
+
+<section id="gate">
+  <h2>场景视觉门禁</h2>
+  <p>首页、课程详情、课程目录、视频、白板、实验欢迎页、实验执行、学习助手及认证路径，共九个场景。共享组件修改需要覆盖所有受影响的场景。</p>
+  <ol>
+    <li>建立已确认的参考稿，截图同一路由、同一状态。默认验证桌面 1440 × 900 和紧凑窗口 709 × 758。用户给出其他参考尺寸时加验。</li>
+    <li>核对布局、字体、颜色、状态和交互。失败项在隔离预览中修正并重测。确认缺失、检查失败或补丁变化时，合入保持拦截。</li>
+    <li>将截图、具体观察和明确确认写入评审记录，绑定补丁和证据文件的 SHA-256。门禁脚本检查一致性和补丁可应用性。视觉是否满足预期由参考稿与评审决定。</li>
+  </ol>
+  <p><a href="visual-gate.md">查看规则与执行命令</a> · <a href="visual-gate.json">查看场景及检查项</a> · <a href="https://github.com/charlottezhuang97-jpg/ascend-learn-expertreview/blob/main/scripts/visual-gate.mjs">查看门禁脚本</a></p>
+</section>
+
+<section id="research">
+  <h2>上线后怎样做用户调研</h2>
+  <p>以「视频、讲解白板和实验连在一起，是否帮助学习者独立完成第一次算子练习」为例。要据此决定的是优先调整模式入口、知识提示、实验步骤，还是故障反馈。</p>
+  <div class="grid">
+    <div><h3>先做任务观察与半结构访谈</h3><p>用户自行操作已固定版本的原型，研究员记录路径、完成情况、卡点和求助。访谈再问当时如何判断、是否能迁移到真实工作。用 <code>user-research-cookiy</code> 准备研究计划、筛选和访谈提纲。需要 AI 主持或平台招募时，走它的 Cookiy 执行分支。</p></div>
+    <div><h3>再用简短问卷确认范围</h3><p>先从观察得到候选问题，再问任务难度、三种模式各自贡献和迁移信心。保留题目、选项、有效样本及分母。小样本结果写实测人数和条件。</p></div>
+    <div><h3>把观点和行为合成结论</h3><p>用 <code>research-insights-to-report</code> 建立可追溯证据表，把原声、观察、解释和建议分别记录。核对反例及问卷分母，再提出优先级。</p></div>
+    <div><h3>把改动带回下个交付循环</h3><p>用 <code>research-to-design-story</code> 将证据转成评审判断。每条待改项写明用户任务、依据、拟修改状态和复测标准，进入下一轮场景验收。</p></div>
+  </div>
+</section>
+
+<section id="recruit">
+  <h2>寻找和筛选用户</h2>
+  <p>试点优先覆盖近期准备学习 CANN 的新手，以及近期动手写过或调试过算子的人。每组先约 3–5 人做一轮可用性试跑，按招募难度与新问题出现情况补样。此配额用于发现问题和对照行为。</p>
+  <ul>
+    <li><b>站内定向邀请</b> 请课程运营从同意联系的学员中招募，覆盖开始后中断与完成练习的学员。</li>
+    <li><b>社区和培训渠道</b> 由运营在昇腾开发者社区、CANN 课程群、训练营或高校实验课合作渠道发布自愿报名表。</li>
+    <li><b>开发者与专家补样</b> 通过维护者、导师或技术社群转介有近期实践的人，用于检查进阶任务和工具链问题。记录招募来源，减少单一渠道偏差。</li>
+  </ul>
+  <h3>报名筛选四问</h3>
+  <ol>
+    <li>过去三个月你实际做过哪些事？从观看课程、运行样例、修改 Kernel、调试和部署中选择。</li>
+    <li>上一次相关学习或开发在什么时候，用了什么平台或工具？</li>
+    <li>接下来最想完成什么任务？例如完成首个算子、优化已有算子或接入模型。</li>
+    <li>请用一两句话描述最近一次卡住的地方，以及当时怎么处理。</li>
+  </ol>
+  <p><b>交付件</b> 招募文案、筛选表、分组名额、排期与同意说明。联系方式独立管理，公开手册和研究汇总只呈现必要的匿名信息。</p>
+</section>
+
+<section id="guide">
+  <h2>访谈与任务测试提纲</h2>
+  <ol>
+    <li><b>开场 · 5 分钟</b> 说明研究目的与记录方式，确认同意。请参与者讲最近一次学习或开发类似内容的经历。</li>
+    <li><b>回顾 · 5 分钟</b> 问目标、常用资料、遇到问题时的求助路径和真实工作约束。</li>
+    <li><b>任务 · 20 分钟</b> 给出「完成一次指定算子练习，并判断结果是否正确」。从课程详情进入，请参与者边做边说。先记录自然选择，再请其分别使用视频、白板和实验，观察能否定位知识点、补代码、理解 Output 与 Golden，并在失败后重试。</li>
+    <li><b>追问 · 10 分钟</b> 哪一步需要猜？哪段内容能直接用于实验？哪一步想返回视频或白板？若要在自己的环境复做，还缺什么？请指出具体页面和时刻。</li>
+    <li><b>收尾 · 5 分钟</b> 记录任务完成情况和是否需要协助。请参与者用一句话复述判断成功的依据，并说最希望改变哪一步。</li>
+  </ol>
+  <p><b>记录字段</b> 匿名编号 · 分组 · 原型版本 · 任务成败 · 首次求助 · 操作路径 · 时间戳 · 原声 · 复测建议。</p>
+  <p><b>交付件</b> 研究计划、访谈提纲、匿名记录和证据表、关键问题排序、改版建议及复测任务。</p>
+</section>
+</main>
+</body>
+</html>

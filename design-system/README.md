@@ -47,3 +47,8 @@ Token → 组件 → 场景模式 → 状态 → 验收
 - `../design.md`：标题字体和历史设计背景入口，详细规则已拆到本目录。
 - `tokens/design-tokens.json`：旧页面使用的 Figma 导出兼容文件；新页面以本目录的三层 Token 为准。
 - `../docs/前端还原规范.md`：前端实现与交付入口，负责引用本目录并记录页面级例外。
+
+## 工程交付与场景验收
+
+- [设计工程交付手册](delivery-workflow.html)
+- [场景视觉还原门禁](visual-gate.md)
