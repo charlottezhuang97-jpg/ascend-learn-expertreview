@@ -29,7 +29,13 @@
   miniToggle.addEventListener('click',()=>{miniClosed=!miniVideo.hidden;sync();if(!miniVideo.hidden)document.getElementById('miniVideoDragHandle').focus();});
   document.getElementById('closeMiniVideo').addEventListener('click',()=>{miniClosed=true;sync();miniToggle.focus();});
   // A fixed companion cannot be dismissed by legacy floating-panel triggers.
-  companion.close=()=>companion.open();
+  const closeCompanion = companion.close;
+  companion.close = () => {
+    const compactOperatorLab = new URLSearchParams(location.search).get('course') === 'operator'
+      && document.body.dataset.fixedView === 'ide'
+      && matchMedia('(max-width: 800px)').matches;
+    return compactOperatorLab ? closeCompanion() : companion.open();
+  };
   const originalView=learning.setView,originalPerspective=learning.setVideoPerspective;
   function sync(){
     const mode=!document.getElementById('learningRoom').hidden?'board':document.getElementById('videoWorkspace').classList.contains('ide-mode')?'ide':'video';

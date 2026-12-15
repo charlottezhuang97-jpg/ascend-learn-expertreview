@@ -22,7 +22,7 @@
   const status = surface.querySelector('[data-ex-status]');
   const labs = [
     {
-      key:'sub', title:'参考 Add，实现向量减法', file:'sub_custom.asc', section:'02.03', load:'载入 Add 工程',
+      key:'sub', title:'实现两个向量的逐元素减法', file:'sub_custom.asc', section:'02.03', load:'载入 Add 工程',
       task:'检查分块与队列', goal:'为每核 2,048 项数据启用双缓冲，搬入两个输入并逐元素相减。',
       input:'x = 1.2，y = 2.3（各 16,384 项）', output:'z ≈ -1.1',
       slots:[
@@ -32,7 +32,7 @@
       ]
     },
     {
-      key:'sigmoid', title:'实现 Sigmoid 激活函数', file:'sigmoid_custom.asc', section:'02.07', load:'载入 Sigmoid 工程',
+      key:'sigmoid', title:'对向量逐元素计算 Sigmoid', file:'sigmoid_custom.asc', section:'02.07', load:'载入 Sigmoid 工程',
       task:'补全计算与入队', goal:'计算每个输入的 Sigmoid，将输出送入队列供 CopyOut 写回。',
       input:'x = [-2, -1, 0, 1, 2]', output:'中点为 0.5，输出随输入递增',
       slots:[
@@ -41,7 +41,7 @@
       ]
     },
     {
-      key:'matmul', title:'完成带偏置的矩阵乘法', file:'matmul_custom.asc', section:'03.03', load:'载入 Matmul 工程',
+      key:'matmul', title:'计算矩阵乘积并加上偏置', file:'matmul_custom.asc', section:'03.03', load:'载入 Matmul 工程',
       task:'绑定矩阵并执行', goal:'绑定输入矩阵与列偏置，将矩阵乘结果写回 C。使用 2 × 2 矩阵检查调用顺序。',
       input:'A = [[1,2],[3,4]]，B = [[2,0],[1,3]]，bias = [1,-1]', output:'C = [[5,5],[11,11]]',
       slots:[
@@ -56,47 +56,98 @@
   const sheet = document.createElement('link');
   sheet.rel='stylesheet'; sheet.href='assets/css/mindie-prompt-lab.css?v=check-icon1211'; document.head.append(sheet);
   const labCard = welcome.querySelector('.ex-recommended-lab');
-  const picker = document.createElement('details');
-  picker.className = 'operator-lab-picker';
-  picker.innerHTML = '<summary>换一个实验</summary><div></div>';
-  const options = labs.map((lab,i)=>{
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = lab.title;
-    button.onclick = ()=>{
-      if(i!==index && phase>=0) reset();
-      configure(i);
-      picker.open = false;
-      picker.firstElementChild.focus();
-    };
-    picker.lastElementChild.append(button);
-    return button;
+  const switchLab = document.createElement('button');
+  switchLab.type = 'button';
+  switchLab.className = 'operator-lab-switch';
+  switchLab.innerHTML = '<svg aria-hidden="true" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h13l-3-3M17 14H4l3 3"/></svg>换一个实验';
+  switchLab.onclick = ()=>{
+    if(phase>=0) reset();
+    configure((index+1)%labs.length);
+  };
+  const startButton = labCard.querySelector('[data-welcome-guide]');
+  const preview = labCard.querySelector('.ex-inference-preview');
+  const illustration = labCard.querySelector('.ex-lab-motion');
+  welcome.classList.add('operator-lab-welcome');
+  const available = 480;
+  const capacity = 720;
+  const requestedHours = 100;
+  const enoughCapacity = available >= requestedHours;
+  const segmentCount = 24;
+  const segments = Array.from({length:segmentCount}, (_, i) =>
+    `<i class="${i < Math.round(available / capacity * segmentCount) ? 'is-available' : ''}"></i>`
+  ).join('');
+  welcome.innerHTML = `
+    <div class="operator-welcome-content">
+      <header class="operator-welcome-heading"><h1>开始你的<span>实验</span>吧</h1></header>
+      <div class="operator-welcome-sections">
+        <section class="operator-welcome-section">
+          <h2><span aria-hidden="true">1</span> 实验场景介绍</h2>
+          <div class="operator-welcome-scenario"><strong aria-live="polite"></strong></div>
+        </section>
+        <section class="operator-welcome-section">
+          <h2><span aria-hidden="true">2</span> 实验目的</h2>
+          <p class="operator-welcome-goal"></p>
+        </section>
+        <section class="operator-welcome-section">
+          <h2><span aria-hidden="true">3</span> 实验资源申请</h2>
+          <p>将为您自动申请${requestedHours}卡时的实验环境</p>
+          <div class="operator-quota">
+            <div class="operator-quota-header"><b>CPU 算力</b><span class="operator-quota-status" data-sufficient="${enoughCapacity}"><i aria-hidden="true">${enoughCapacity ? '✓' : '!'}</i>${enoughCapacity ? '充足' : '不足'}</span></div>
+            <div class="operator-quota-numbers"><span><strong>${available}</strong> / ${capacity} 核时可用</span><span>已使用 ${capacity - available} 核时</span></div>
+            <div class="operator-quota-bar" role="meter" aria-label="CPU 可用核时" aria-valuemin="0" aria-valuemax="${capacity}" aria-valuenow="${available}">${segments}</div>
+          </div>
+        </section>
+      </div>
+      <div class="operator-welcome-actions"></div>
+    </div>`;
+  welcome.querySelector('.operator-welcome-heading').append(switchLab);
+  const scenario = welcome.querySelector('.operator-welcome-scenario');
+  scenario.prepend(illustration);
+  scenario.after(preview);
+  welcome.querySelector('.operator-welcome-actions').append(startButton);
+  preview.setAttribute('aria-label','算子结果预览');
+  preview.querySelector('h3').innerHTML='<span class="operator-preview-eye" aria-hidden="true"></span>算子结果预览';
+  const outputBlock = document.createElement('pre');
+  outputBlock.className = 'operator-output-preview';
+  const outputCode = document.createElement('code');
+  outputBlock.append(outputCode);
+  preview.querySelector('dl').replaceWith(outputBlock);
+  const projectToggle = surface.querySelector('[data-ex-rail="project"]');
+  const projectPanel = surface.querySelector('.ex-explorer');
+  projectPanel.id = 'operator-project-panel';
+  projectToggle.setAttribute('aria-controls',projectPanel.id);
+  function syncProjectEntry() {
+    const expanded = welcome.hidden || surface.classList.contains('operator-project-expanded');
+    projectToggle.setAttribute('aria-expanded',String(expanded));
+    projectToggle.title = welcome.hidden ? '资源管理器' : expanded ? '收起 Project' : '展开 Project';
+  }
+  projectToggle.addEventListener('click',()=>{
+    if(welcome.hidden)return;
+    surface.classList.toggle('operator-project-expanded');
+    syncProjectEntry();
   });
-  labCard.prepend(picker);
-  welcome.querySelector('.ex-lab-intro p').remove();
-  document.addEventListener('pointerdown',event=>{
-    if(picker.open && !picker.contains(event.target)) picker.open=false;
-  });
-  picker.addEventListener('keydown',event=>{
-    if(event.key==='Escape'){
-      picker.open=false;
-      picker.firstElementChild.focus();
-    }
-  });
+  new MutationObserver(()=>{
+    if(!welcome.hidden)surface.classList.remove('operator-project-expanded');
+    syncProjectEntry();
+  }).observe(welcome,{attributes:true,attributeFilter:['hidden']});
+  syncProjectEntry();
   const parameter = new URLSearchParams(location.search).get('lab');
   let index = Math.max(0,labs.findIndex(item=>item.key===parameter));
   let phase=-1, generation=0, message, session, feedback='';
   const drafts = new Map();
   function configure(i) {
-    index=i; options.forEach((button,n)=>button.setAttribute('aria-pressed',String(n===i)));
+    index=i;
     const lab=labs[i];
-    welcome.querySelector('.ex-lab-intro strong').textContent=lab.title;
-    const preview=welcome.querySelector('.ex-inference-preview');
-    preview.querySelector('h3').innerHTML='<img src="assets/images/ide-welcome/preview-eye.svg" alt="">算子结果预览';
-    preview.querySelectorAll('dd')[0].textContent=lab.input;
-    preview.querySelectorAll('dd')[1].textContent=lab.output;
+    scenario.querySelector('strong').textContent=lab.title;
+    welcome.querySelector('.operator-welcome-goal').textContent=lab.goal;
+    outputCode.textContent = 'Input   '+lab.input+'\nOutput  '+lab.output;
   }
   configure(index);
+  // On compact screens the assistant is a full overlay. Leave the welcome page visible on entry.
+  const entry = new URLSearchParams(location.search);
+  if (entry.get('mode') === 'ide' && entry.get('companion') !== 'open' && matchMedia('(max-width: 800px)').matches) {
+    document.addEventListener('DOMContentLoaded', () => A.close(), {once:true});
+  }
   function marker(i) {return '/* TODO '+(i+1)+' */';}
   function skeleton(lab) {
     return lab.slots.reduce((code,[,line],i)=>code.replace(line,marker(i)),materials[lab.key]);

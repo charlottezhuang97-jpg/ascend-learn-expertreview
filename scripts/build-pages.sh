@@ -59,3 +59,5 @@ write_redirect "knowledge-community-lowfi.html" "prototypes/lowfi/knowledge-comm
 write_redirect "companion-wireframes.html" "prototypes/lowfi/whiteboard-ide-companion.html"
 
 echo "GitHub Pages artifact built at $dist"
+
+node "$repo_root/scripts/check-operator-release.mjs" "$dist"

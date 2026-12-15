@@ -1,0 +1,31 @@
+{
+  "decision": "approved",
+  "approval": "2026-12-15 桌面与窄屏欢迎页已确认发布",
+  "patchSha256": "26ca62ff15164ae899ea8c592361fa4ca52e20e06be4c7b06d1b942008306e58",
+  "screens": [
+    "630f6a024da7d37f290c195be47230e6e56cd236de8cb8483114f8508bdaa711",
+    "8619fc558fc03b55e7b373aa5c71475d7402afd2b599cc92afb92123be39d521",
+    "0ecec9a29415f0468497d1ec4555f1ae467253081bc9bd16bd41061ee868cd8f"
+  ],
+  "files": {
+    "assets/css/experiment-reference.css": {
+      "sha256": "43b526d4316d0b19a9cf4233411258daf7d3591f3638850e02e39eda237920d3",
+      "url": "assets/css/experiment-reference.css?v=operator-welcome-review-2"
+    },
+    "assets/js/operator-experiment.js": {
+      "sha256": "6a030272f45a6784e5759085a558803c6817f743e232f67a275cae5a8729f2d0",
+      "url": "assets/js/operator-experiment.js?v=operator-welcome-review-2"
+    },
+    "assets/js/learning-fixed-1030.js": {
+      "sha256": "c50f35ab813351cb997d00998274c91f526f05813d91f1142fb20a0337088947",
+      "url": "assets/js/learning-fixed-1030.js?v=operator-compact-review-1"
+    },
+    "assets/js/experiment-reference.js": {
+      "sha256": "12e0b8ee879d8b9e793bea60b00c6508f51f475d006743b05c899f0110d8f237",
+      "url": "assets/js/experiment-reference.js?v=welcome-outline-1"
+    },
+    "assets/images/ide-welcome/welcome-outline.svg": {
+      "sha256": "51d34a06b1436bef7e706b6630ef4e8fad59de23332f9ca014db5feb2a02e2e1"
+    }
+  }
+}
