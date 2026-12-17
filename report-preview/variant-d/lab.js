@@ -17,11 +17,10 @@
  <div class="operator-welcome-scenario"><strong>MindIE 文本生成实验</strong></div>
  <section class="ex-inference-preview"><h3><span class="operator-preview-eye"></span>推理结果预览</h3><pre class="operator-output-preview" aria-live="polite"></pre></section></section>
  <section class="operator-welcome-section"><h2><span>2</span>实验目的</h2><p>使用 MindIE 运行一次文本推理，检查模型生成的内容是否符合输入要求。</p></section>
- <section class="operator-welcome-section"><h2><span>3</span>实验资源申请</h2><p>学习助手将协助准备推理环境，以下为示例额度。</p>
- <div class="operator-quota"><div class="operator-quota-header"><b>NPU 算力</b><span class="operator-quota-status" data-sufficient="true"><i>✓</i>充足</span></div>
- <div class="operator-quota-numbers"><span><strong>480</strong> / 720 卡时可用</span><span>已使用 240 卡时</span></div>
- <div class="operator-quota-bar" role="meter" aria-label="NPU 可用卡时" aria-valuemin="0" aria-valuemax="720" aria-valuenow="480">${'<i class="is-available"></i>'.repeat(16)+'<i></i>'.repeat(8)}</div></div></section>
+ <section class="operator-welcome-section"><h2><span>3</span>实验资源申请</h2><p>学习助手将协助准备推理环境。</p>
+ <div data-npu-quota></div></section>
  </div><div class="operator-welcome-actions"></div></div>`;
+ mountNpuQuota(welcome.querySelector('[data-npu-quota]'));
  welcome.querySelector('.operator-welcome-scenario').prepend(art);
  welcome.querySelector('.operator-welcome-actions').append(start);
  let index=0;
@@ -35,23 +34,4 @@
  project?.addEventListener('click',()=>{
    if(!welcome.hidden)project.setAttribute('aria-expanded',surface.classList.toggle('operator-project-expanded'));
  });
-})();
-
-(()=>{
- const quota=document.querySelector('.mindie-full-start .operator-quota-header b');
- if(!quota)return;
- const name=document.querySelector('.ex-environment b');
- quota.innerHTML='<span>NPU 算力</span>';
- for(const model of ['A2','A3']){
-   const chip=document.createElement('button');
-   chip.type='button';
-   chip.setAttribute('aria-label','选择 NPU '+model);
-   chip.innerHTML=`<svg viewBox="0 0 26 20" aria-hidden="true"><path d="M2 2v16m0-14h21v11H2m5 0v3h9v-3"/><rect x="6" y="7" width="5" height="5" rx="1"/><path d="M14 8h6m-6 3h${model==='A2'?3:6}"/></svg>${model}`;
-   chip.setAttribute('aria-pressed',model==='A3');
-   chip.onclick=()=>{
-     quota.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===chip));
-     name.textContent='NPU '+model;
-   };
-   quota.append(chip);
- }
 })();

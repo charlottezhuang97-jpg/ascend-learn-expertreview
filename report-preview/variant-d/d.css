@@ -48,8 +48,6 @@ body.reference-immersive .iv-surface .iv-fixed-topbar .expert-canvas-controls{di
  .mindie-full-start .operator-welcome-section h2{margin-bottom:4px;font-size:14px}
  .mindie-full-start .operator-welcome-scenario{margin-bottom:3px}
  .mindie-full-start .operator-welcome-scenario :is(.ex-lab-motion,img.ex-lab-3d-icon){width:30px;height:31px}
- .mindie-full-start .operator-quota{padding:7px 10px;margin-top:5px}
- .mindie-full-start .operator-quota-numbers{margin:2px 0 5px}
  .mindie-full-start .ex-inference-preview{padding:6px 10px}
 }
 .mindie-full-start .operator-welcome-heading{align-items:center}
@@ -65,10 +63,6 @@ body.operator-course .iv-surface:has(.d-caption:not([hidden])) .iv-board-viewpor
 .study-report .recap-outcome{background:transparent}
 .study-report .channels:after{content:"";display:block;width:16px;height:16px;background:url(assets/images/player-line/chevron-right.svg) center/contain no-repeat;transform:rotate(90deg)}
 .study-report:has(.channel-picker[open]) .channels:after{transform:rotate(-90deg)}
-.mindie-full-start .operator-quota-header b{display:flex;align-items:center;gap:8px}
-.mindie-full-start .operator-quota-header button{display:inline-flex;align-items:center;gap:5px;margin:0;padding:4px 9px;border-radius:7px;border:1px solid #d7dfeb;color:#49556c;background:white;font-size:13px}
-.mindie-full-start .operator-quota-header button[aria-pressed=true]{background:#ecf2ff;color:#235adc;border-color:#7297fa}
-.operator-quota-header svg{width:23px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 body.reference-immersive .iv-surface .iv-footer button.b-enter{display:none!important}
 .iv-surface .expert-timeline-track button.iv-node-practice{width:34px;z-index:4}
 .iv-surface .expert-timeline-track .iv-node-practice .iv-node-label{color:white;background:#6441d9;font-weight:600}

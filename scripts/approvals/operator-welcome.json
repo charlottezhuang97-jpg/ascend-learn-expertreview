@@ -1,11 +1,13 @@
 {
   "decision": "approved",
-  "approval": "2026-12-15 桌面与窄屏欢迎页已确认发布",
-  "patchSha256": "26ca62ff15164ae899ea8c592361fa4ca52e20e06be4c7b06d1b942008306e58",
+  "approval": "2026-12-17 用户要求删除示例额度说明并发布开始实验页。已检查桌面、紧凑窗口和 D 方案的卡时显示、切换与启动。",
+  "patchSha256": "071782befb42de2fd1db0aeea294fcfdf9df08be33b48173f7297dd8f942e431",
   "screens": [
-    "630f6a024da7d37f290c195be47230e6e56cd236de8cb8483114f8508bdaa711",
-    "8619fc558fc03b55e7b373aa5c71475d7402afd2b599cc92afb92123be39d521",
-    "0ecec9a29415f0468497d1ec4555f1ae467253081bc9bd16bd41061ee868cd8f"
+    "17e2fb34c1954f65b5b4058306c5fc37d77929abc8d0c36893cd73e578ee3ffb",
+    "99997792b8e920eb33557336afeeae6c3beb44889dac1d71ca56c319dde705b5",
+    "57973a1b8e98af6c382c46389fdb35c6522aa4e6e307ddb0edc58867bec46e95",
+    "f5c64b3a5d7eb00fd5107818874440890bb0908eadbc4593d77266d4b181eb0d",
+    "5705bf098cec9e2685e04b8a66eef8ddf99107584a62ed9e5534668fa0455afe"
   ],
   "files": {
     "assets/css/experiment-reference.css": {
@@ -13,8 +15,8 @@
       "url": "assets/css/experiment-reference.css?v=operator-welcome-review-2"
     },
     "assets/js/operator-experiment.js": {
-      "sha256": "6a030272f45a6784e5759085a558803c6817f743e232f67a275cae5a8729f2d0",
-      "url": "assets/js/operator-experiment.js?v=operator-welcome-review-2"
+      "sha256": "e0db5e9154124e980f3257c77645db2170926d8eb5950325a8a5ff37cf2ffeda",
+      "url": "assets/js/operator-experiment.js?v=npu1217"
     },
     "assets/js/learning-fixed-1030.js": {
       "sha256": "c50f35ab813351cb997d00998274c91f526f05813d91f1142fb20a0337088947",
@@ -26,6 +28,14 @@
     },
     "assets/images/ide-welcome/welcome-outline.svg": {
       "sha256": "51d34a06b1436bef7e706b6630ef4e8fad59de23332f9ca014db5feb2a02e2e1"
+    },
+    "assets/js/npu-quota.js": {
+      "sha256": "7a46171a3e1b77fa5594d7c55c71f79f4fa2f4a10b14824a4af0524d1cbfda23",
+      "url": "assets/js/npu-quota.js"
+    },
+    "assets/css/npu-quota.css": {
+      "sha256": "3cf49f8eae5855148d25fcabbe9add73dfefc5b22bf66ef64c3f4e376fe5a29a",
+      "url": "assets/css/npu-quota.css"
     }
   }
 }

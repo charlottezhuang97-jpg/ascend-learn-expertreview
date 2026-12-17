@@ -1,0 +1,12 @@
+.ex-start-page .npu-quota{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:10px}
+.ex-start-page .npu-quota button{display:grid;gap:7px;margin:0;padding:11px 14px;border:1px solid #dbe1ed;border-radius:12px;background:#ffffffdf;color:#20232b;font:inherit;text-align:left;height:auto;width:100%;cursor:pointer}
+.ex-start-page .npu-quota button:hover{border-color:#92adff}
+.ex-start-page .npu-quota button[aria-pressed=true]{border-color:#507aff;background:#f7faff}
+.npu-quota .npu-head,.npu-quota .npu-values{display:flex;align-items:center;gap:7px;font:600 14px/1.4 system-ui,sans-serif}
+.npu-quota .npu-head svg{width:21px;height:21px;color:#686e78}
+.npu-radio{margin-left:auto;width:14px;height:14px;border-radius:50%;box-sizing:border-box;border:1px solid #bdc5d3}
+[aria-pressed=true] .npu-radio{border:4px solid #376aff}
+.npu-quota .npu-values{justify-content:space-between;flex-wrap:wrap;font-size:12px;font-weight:400;color:#526078;font-variant-numeric:tabular-nums}
+.npu-values b{font-size:18px;color:#151b28}
+.npu-meter{display:block;background:#e5e9f0;border-radius:3px;overflow:hidden;mask:repeating-linear-gradient(to right,black 0 calc(100% / 24 - 2px),transparent 0 calc(100% / 24))}
+.npu-meter span{display:block;height:7px;background:#80b75b}

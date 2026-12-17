@@ -68,14 +68,6 @@
   const preview = labCard.querySelector('.ex-inference-preview');
   const illustration = labCard.querySelector('.ex-lab-motion');
   welcome.classList.add('operator-lab-welcome');
-  const available = 480;
-  const capacity = 720;
-  const requestedHours = 100;
-  const enoughCapacity = available >= requestedHours;
-  const segmentCount = 24;
-  const segments = Array.from({length:segmentCount}, (_, i) =>
-    `<i class="${i < Math.round(available / capacity * segmentCount) ? 'is-available' : ''}"></i>`
-  ).join('');
   welcome.innerHTML = `
     <div class="operator-welcome-content">
       <header class="operator-welcome-heading"><h1>开始你的<span>实验</span>吧</h1></header>
@@ -90,16 +82,13 @@
         </section>
         <section class="operator-welcome-section">
           <h2><span aria-hidden="true">3</span> 实验资源申请</h2>
-          <p>将为您自动申请${requestedHours}卡时的实验环境</p>
-          <div class="operator-quota">
-            <div class="operator-quota-header"><b>CPU 算力</b><span class="operator-quota-status" data-sufficient="${enoughCapacity}"><i aria-hidden="true">${enoughCapacity ? '✓' : '!'}</i>${enoughCapacity ? '充足' : '不足'}</span></div>
-            <div class="operator-quota-numbers"><span><strong>${available}</strong> / ${capacity} 核时可用</span><span>已使用 ${capacity - available} 核时</span></div>
-            <div class="operator-quota-bar" role="meter" aria-label="CPU 可用核时" aria-valuemin="0" aria-valuemax="${capacity}" aria-valuenow="${available}">${segments}</div>
-          </div>
+          <p>选择算力卡，开始实验后将申请 100 卡时。</p>
+          <div data-npu-quota></div>
         </section>
       </div>
       <div class="operator-welcome-actions"></div>
     </div>`;
+  mountNpuQuota(welcome.querySelector('[data-npu-quota]'));
   welcome.querySelector('.operator-welcome-heading').append(switchLab);
   const scenario = welcome.querySelector('.operator-welcome-scenario');
   scenario.prepend(illustration);
