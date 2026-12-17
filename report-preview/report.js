@@ -1,0 +1,232 @@
+(()=>{
+ const params=new URLSearchParams(location.search);
+ const surface=document.querySelector('.iv-surface');
+ if(!surface||!['mindie','inference'].includes(params.get('course')))return;
+ const demo=params.has('report'), key='mindie-recap-'+params.get('unit')+(demo?'-demo':'');
+ const read=()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}};
+ const data=read();
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(data));return true}catch{return false}};
+ const footer=surface.querySelector('.iv-footer');
+ const trigger=document.createElement('button');
+ trigger.className='report-entry';trigger.textContent='生成学习心得';
+ footer.append(trigger);
+ const page=document.createElement('section');
+ page.className='study-report';page.hidden=true;
+ const labels=['我想记住的知识点','测验回顾','实践纠错'];
+ page.innerHTML=`<div class="report-paper">
+ <div class="report-bar">
+ <div class="report-title">我的学习报告</div>
+ <button class="send-report">确认发布</button></div>
+ <div class="report-items">${labels.map((label,i)=>`<div class="record-card"><div class="record-heading">${label}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${['M6 3h12v18l-6-4-6 4z','M8 4H4v17h16V4h-4M8 2h8v5H8zM8 14l3 3 5-6','M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18'][i]}"/></svg></div>
+ <span class="record-art">${[
+ '<span class="flow-note"><b>任务</b>→<b>模型</b>→<b>回答</b></span><span>上下文会影响生成结果</span>',
+ '<strong>MindIE 应从哪里读取模型权重？</strong><span class="bad">×　主机目录</span><span class="ok">✓　容器内挂载路径</span>',
+ '<span class="code-note">Qwen2-7B</span><span class="ok">✓ 参数　 ✓ 功能特点</span>'
+ ][i]}</span>
+ <textarea rows="3" aria-label="${label}" placeholder="写下你的收获"></textarea></div>`).join('')}</div>
+ <div class="reflection"><div><label for="reflectionText">我的心得</label><button class="attach" type="button">＋ 添加图片</button><input hidden type="file" accept="image/jpeg,image/png,image/webp" multiple></div>
+ <textarea id="reflectionText" rows="2" placeholder="写下自己的理解、解决问题的过程，或下次想尝试的做法…"></textarea>
+ <div class="gallery"></div></div>
+ <div class="share-title">分享到</div>
+ <div class="report-share">${['昇腾开发者社区博客','GitCode 社区','小红书','抖音'].map((n,i)=>`<label><input type="checkbox" ${i?'':'checked'}><img width="22" height="22" alt="" src="${['assets/images/ascend-favicon.png','marks/gitcode.ico','marks/www.xiaohongshu.ico','marks/www.douyin.ico'][i]}">${n}</label>`).join('')}<button class="select-all">全选</button></div>
+ <div role="status"></div></div>`;
+ surface.insertBefore(page,footer);
+ const fields=[...page.querySelectorAll('textarea')],status=page.querySelector('[role=status]');
+ const targets=[...page.querySelectorAll('.report-share input')],send=page.querySelector('.send-report'),all=page.querySelector('.select-all');
+ function update(){
+   send.disabled=!targets.some(t=>t.checked)||!fields.some(f=>f.value.trim());
+   all.textContent=targets.every(t=>t.checked)?'清空':'全选';
+   status.textContent='';
+ }
+ all.onclick=()=>{const value=!targets.every(t=>t.checked);targets.forEach(t=>t.checked=value);update()};
+ targets.forEach(t=>t.onchange=update);
+ function fitField(f){
+   f.style.height='auto';f.style.height=(f.scrollHeight+3)+'px';
+ }
+ const observer=new ResizeObserver(()=>{if(!page.hidden)fields.forEach(fitField)});
+ observer.observe(page);
+ const upload=page.querySelector('[type=file]'),gallery=page.querySelector('.gallery');
+ const pictures=(data.images??=[]);
+ function renderGallery(){
+   gallery.replaceChildren();
+   pictures.forEach((src,i)=>{
+     const item=document.createElement('div'),img=new Image(),remove=document.createElement('button');
+     img.src=src;img.alt='心得配图 '+(i+1);remove.textContent='×';remove.setAttribute('aria-label','移除'+img.alt);
+     remove.onclick=()=>{pictures.splice(i,1);save();renderGallery()};
+     item.append(img,remove);gallery.append(item)
+   })
+ }
+ renderGallery();
+ page.querySelector('.attach').onclick=()=>upload.click();
+ upload.onchange=async()=>{
+   for(const file of upload.files){
+     try{
+       const bitmap=await createImageBitmap(file),canvas=document.createElement('canvas');
+       const factor=Math.min(1,1440/Math.max(bitmap.width,bitmap.height));
+       canvas.width=bitmap.width*factor;canvas.height=bitmap.height*factor;
+       canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+       pictures.push(canvas.toDataURL('image/webp',.87));
+       if(!save()){pictures.pop();status.textContent='本机空间不足，请移除部分图片后重试';break}
+       renderGallery();status.textContent='图片已保存在本机';
+     }catch{status.textContent='无法读取图片，请重新选择'}
+   }
+   upload.value='';
+ };
+ fields.forEach((f,i)=>f.oninput=()=>{fitField(f);data[f.dataset.draft||'draft3']=f.value;update();status.textContent=save()?'修改已保存在本机':'本机存储不可用，修改仅本次有效'});
+ const highlights=data.highlights??=(data.highlight?[data.highlight]:[]);
+ const timeline=data.attempts??=[[],[]];
+ const overview=document.createElement('details');
+ overview.className='report-index';
+ overview.innerHTML='<summary></summary><div></div>';
+ page.querySelector('.report-items').before(overview);
+ const groups=[...page.querySelectorAll('.record-card')].map((stack,i)=>{
+   const wrap=document.createElement('div');
+   wrap.className='record-stack';
+   stack.before(wrap);wrap.append(stack);
+   const art=stack.querySelector('.record-art'), original=art.innerHTML;
+   const pager=document.createElement('div');
+   pager.className='point-pager';
+   const name=['知识点','测验','实践记录'][i];
+   pager.innerHTML='<button aria-label="上一个'+name+'">‹</button><span aria-live="polite"></span><button aria-label="下一个'+name+'">›</button>';
+   stack.append(pager);
+   let points=[],current=0;
+   function showPoint(index){
+     current=(index+points.length)%points.length;
+     const point=points[current];
+     if(point.quote)art.textContent=point.quote;
+     else art.innerHTML=point.html||original;
+     fields[i].dataset.draft=point.id;
+     fields[i].value=data[point.id]??point.text;
+     pager.hidden=points.length===1;
+     stack.classList.toggle('stacked',!pager.hidden);
+     wrap.classList.toggle('multiple',!pager.hidden);
+     wrap.classList.toggle('triple',points.length>2);
+     pager.querySelector('span').textContent=(current+1)+' / '+points.length;
+     fitField(fields[i]);update();
+   }
+   function turn(step){
+     if(points.length<2)return;
+     if(matchMedia('(prefers-reduced-motion:reduce)').matches){showPoint(current+step);return}
+     wrap.querySelector('.outgoing')?.remove();
+     const old=stack.cloneNode(true);
+     old.classList.add('outgoing');old.inert=true;old.setAttribute('aria-hidden','true');
+     old.querySelector('textarea').value=fields[i].value;
+     wrap.append(old);
+     showPoint(current+step);
+     const timing={duration:360,easing:'cubic-bezier(.22,.68,.3,1)'};
+     old.animate([{transform:'none'},{transform:'translateX('+(-step*37)+'%) rotate('+(-step*7)+'deg)',opacity:.8,offset:.55},{transform:'translateY(-12px) scale(.92)',opacity:0}],timing).onfinish=()=>old.remove();
+     stack.animate([{transform:'translateY(-11px) scale(.93) rotate('+step*2+'deg)'},{transform:'none'}],timing);
+   }
+ pager.firstElementChild.onclick=()=>turn(-1);
+ pager.lastElementChild.onclick=()=>turn(1);
+ let start,lock=0;
+ stack.onpointerdown=e=>{
+   if(e.target.closest('button')||e.target===fields[i]&&e.pointerType==='mouse')return;
+   start=e;if(e.target!==fields[i])stack.setPointerCapture(e.pointerId);
+ };
+ stack.onpointercancel=()=>start=null;
+ stack.onpointerup=e=>{
+   if(!start)return;
+   const dx=e.clientX-start.clientX,dy=e.clientY-start.clientY;start=null;
+   if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.4)turn(dx<0?1:-1);
+ };
+ stack.addEventListener('wheel',e=>{
+   if(points.length<2||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
+   e.preventDefault();if(Date.now()>lock&&Math.abs(e.deltaX)>4)turn(Math.sign(e.deltaX));lock=Date.now()+260;
+ },{passive:false});
+
+   return {set(items){points=items;showPoint(Math.min(current,items.length-1))},get items(){return points},jump(j){showPoint(j);overview.open=false;fields[i].focus({preventScroll:true});stack.scrollIntoView({block:'center'})}};
+ });
+ function loadPoints(texts){
+   const first=texts[0],original=groups[0].items[0]?.html||'<span class="flow-note"><b>任务</b>→<b>模型</b>→<b>回答</b></span><span>上下文会影响生成结果</span>';
+   let points=demo?[
+    {id:'draft0',html:original,text:first},
+    {id:'sample-format',html:'<span class="flow-note"><b>长文</b>→<b>提炼</b>→<b>摘要</b></span><span>先明确输出形式</span>',text:'同一段材料可以整理成摘要，也可以提炼成提纲。先想好要给谁看，再说明需要的形式。'},
+    {id:'sample-check',html:'<span class="flow-note"><b>生成</b>→<b>核对</b>→<b>使用</b></span><span>检查信息来源</span>',text:'回答读起来很通顺，也可能出现事实错误。引用前要回到原文核对数据和来源。'}
+   ]:[];
+   highlights.forEach((quote,index)=>points.push({id:!demo&&!index?'draft0':'highlight-'+index,quote,text:'我标记了“'+quote+'”'}));
+   if(!points.length)points.push({id:'draft0',html:original,text:first});
+
+   groups[0].set(points);
+   const quiz=[{id:'draft1',text:texts[1]}],lab=[{id:'draft2',text:texts[2]}];
+   if(demo){
+     quiz.push({id:'quiz-infer',html:'<strong>用已有模型生成摘要属于哪一步？</strong><span class="bad">×　训练</span><span class="ok">✓　推理</span>',text:'生成摘要时，模型根据输入给出回答。训练才会根据样本更新模型参数。'},
+       {id:'quiz-context',html:'<strong>让模型总结会议，应该提供什么？</strong><span class="bad">×　只给会议标题</span><span class="ok">✓　会议记录和总结要求</span>',text:'标题只能说明主题。把会议记录附在提问里，才能让模型根据原文提取结论。'});
+     lab.push({id:'lab-output',html:'<strong>回答在句中中断</strong><span class="bad">输出长度受限</span><span class="ok">调高上限后重新运行</span>',text:'先核对停止原因，再调整生成长度上限。重新运行后，检查最后一段是否完整。'});
+   }
+   for(const [i,list] of [quiz,lab].entries()){
+     const records=timeline[i].map((entry,j)=>({...entry,id:'attempt-'+i+'-'+j}));
+     groups[i+1].set(records.length?[...records.reverse(),...(demo?list:[])]:list);
+   }
+   overview.querySelector('summary').textContent='查看全部记录　'+groups.map((g,i)=>['知识点','测验','实践'][i]+' '+g.items.length+' 条').join('　·　');
+   renderIndex();
+ }
+ function renderIndex(){
+   const body=overview.querySelector('div');body.replaceChildren();
+   groups.forEach((g,i)=>g.items.forEach((point,j)=>{
+     const row=document.createElement('button');
+     row.textContent=['知识点','测验','实践'][i]+'　'+(data[point.id]??point.text);
+     row.onclick=()=>g.jump(j);body.append(row);
+   }));
+ }
+ overview.ontoggle=()=>{if(overview.open)renderIndex()};
+ let pending='';
+ function capture(){
+   const sel=getSelection();
+   if(sel?.anchorNode?.parentElement?.closest('.iv-board-viewport')&&sel.toString().trim())pending=sel.toString().trim().slice(0,180);
+ }
+ function remember(){
+   capture();
+   if(pending&&!highlights.includes(pending)){highlights.push(pending);save()}
+   pending='';
+ }
+ document.addEventListener('selectionchange',capture);
+ document.addEventListener('pointerup',remember);
+ document.addEventListener('keyup',remember);
+ document.addEventListener('click',e=>{
+  const answer=e.target.closest('[data-resource-answer]');
+  if(answer){
+    data.correct=answer.dataset.resourceAnswer==='0';
+    const question=answer.closest('.study-tool-body')?.querySelector('h3')?.textContent||'测验回顾';
+    timeline[0].push({quote:question,text:(data.correct?'答对了。':'这道题需要复习。')+'我的选择是 '+answer.textContent.trim()});save()
+  }
+  if(e.target.closest('[data-iv-mode], [data-fixed-view]:is(button)'))close();
+ },true);
+ function close(){
+   if(growth.sharing())growth.back();page.hidden=true;surface.classList.remove('reading-report');trigger.textContent='生成学习心得';
+ 
+ }
+ const helper=document.createElement('button');
+ helper.className='report-assist-toggle';helper.textContent='学习助手';
+ page.querySelector('.report-bar').insertBefore(helper,send);
+ helper.onclick=()=>{surface.classList.add('show-report-helper');window.AscendCompanion?.open()};
+ document.querySelector('#unifiedCompanion')?.addEventListener('click',e=>{
+   if(e.target.closest('button[aria-label*="关闭"],button[class*="close"],[data-uac-close]'))surface.classList.remove('show-report-helper')
+ },true);
+ const compact=matchMedia('(max-width:900px)');
+ function fitReport(){surface.classList.remove('show-report-helper')}
+ compact.addEventListener('change',fitReport);
+ function open(){
+  if(surface.hidden)document.querySelector('button[data-fixed-view=video]')?.click();
+  const texts=[
+   demo?'生成式 AI 可以根据输入的上下文生成新内容。提问时写清任务和背景，更容易得到需要的回答。':'暂无划词记录，可以补充本节值得记住的知识点。',
+   data.correct===true?'答对了权重路径题。MindIE 服务读取容器内已挂载的模型权重。':data.correct===false||demo?'模型权重路径这题答错了。服务在容器内运行，应该填写容器内的挂载路径，不能直接填主机目录。':'暂无测验记录。',
+   data.failed?'实验未通过检测。检查返回结果是否完整包含模型的参数与功能特点。':demo?'第一次检测时，返回内容缺少模型的功能特点。重新检查请求后，确认回答同时包含参数和功能介绍。':data.passed?'实验检测通过，返回内容包含模型参数和功能特点。':'还没有记录到实验错误。'
+  ];
+  texts.push(demo?'以前看到模型有回复，我就以为实验成功了。这次才发现，还要对照任务检查回答里有没有漏掉关键信息。下次我会先写好检查清单，再运行实验。':'');
+  fields.forEach((f,i)=>f.value=data['draft'+i]??texts[i]);
+  surface.classList.add('reading-report');page.hidden=false;trigger.textContent='返回学习';update();
+  remember();loadPoints(texts);growth.refresh();fields.forEach(fitField);page.scrollTop=0;fitReport();
+ }
+ trigger.onclick=()=>page.hidden?open():growth.sharing()?growth.back():close();
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!page.hidden&&!growth.picking())growth.sharing()?growth.back():close()});
+ new MutationObserver(changes=>{
+  for(const {target} of changes){
+   if(!target.matches('.mindie-prompt-acceptance'))continue;
+   if(target.dataset.result==='fail'){data.failed=true;timeline[1].push({quote:'文本生成实验 · 检测未通过',text:target.querySelector('.mindie-result-feedback')?.textContent||'请检查模型返回的内容。'});save()}
+   if(target.dataset.result==='pass'&&!data.passed){data.passed=true;save();open()}
+  }
+ }).observe(document.body,{subtree:true,attributes:true,attributeFilter:['data-result']});
+ const growth=setupGrowth({page,groups,fields,data,save,demo,targets,send,pictures,trigger,close});
+ if(demo){document.querySelector('dialog.learning-welcome[open]')?.close();open()}
+})();

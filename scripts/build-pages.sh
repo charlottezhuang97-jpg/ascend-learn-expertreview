@@ -37,6 +37,7 @@ if [[ -d "$repo_root/explorations" ]]; then
   cp -R "$repo_root/explorations" "$dist/explorations"
 fi
 
+node "$repo_root/scripts/build-immersive-options.mjs"
 touch "$dist/.nojekyll"
 
 write_redirect() {

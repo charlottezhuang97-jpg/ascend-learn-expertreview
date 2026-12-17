@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>沉浸式学习 · 方案对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;font:14px -apple-system,"PingFang SC",sans-serif;overflow:hidden}
+header{display:flex;align-items:center;gap:14px;padding:0 20px;height:54px;border-bottom:1px solid #e5e7ee}
+nav{display:flex;background:#f1f2f6;border-radius:22px;padding:3px;gap:4px}
+button{border:0;background:none;color:#55596a;padding:7px 20px;border-radius:20px;font:inherit;cursor:pointer}
+[aria-pressed=true]{color:white;background:#19191d}
+span{color:#676c78;font-size:13px}iframe{width:100%;height:calc(100dvh - 54px);border:none}
+a{margin-left:auto;color:#32374c;text-decoration:none}
+@media(max-width:1130px){span{display:none}header{padding:0 10px;gap:8px}button{padding-inline:11px}}
+@media(max-width:700px){b{display:none}}
+@media(max-width:600px){header a{display:none}button{font-size:12px;padding:6px}}
+</style>
+<header><b>沉浸式学习</b><nav><button>A　原方案</button><button>B　双视角</button><button>C　悬浮讲解</button><button>D　白板听讲</button></nav><span></span><a target="_blank" rel="noopener">单独打开 ↗</a></header>
+<iframe title="A 原方案" hidden></iframe><iframe title="B 新方案" hidden></iframe>
+<iframe title="C 悬浮讲解" hidden></iframe><iframe title="D 白板听讲" hidden></iframe><script>
+const frames=document.querySelectorAll('iframe'),buttons=document.querySelectorAll('button');
+function show(i){
+ if(i!==2)frames[2].contentWindow?.postMessage('pause-C','*');
+ if(i!==3)frames[3].contentWindow?.postMessage('pause-D','*');
+ const url=i===3?'variant-d/learn.html?course=mindie&unit=1-1&mode=board':i===2?'variant-c/learn.html?course=mindie&unit=1-1&mode=board':(i?'variant-b/':'')+'learn.html?course=mindie&unit=1-1&mode=video';
+ frames.forEach((f,j)=>{f.hidden=i!==j;buttons[j].setAttribute('aria-pressed',String(i===j))});
+ if(!frames[i].src)frames[i].src=url;
+ document.querySelector('a').href=url;
+ document.querySelector('span').textContent=i===3?'自由翻页、记笔记，讲解不中断':i===2?'白板上拖动小窗，或收起画面只听讲解':i?'视频与白板随时切换，按需打开助手，独立进入实验':'视频、白板和实验并列，学习助手常驻';
+ location.hash='ABCD'[i];
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));function route(){show(location.hash==='#D'?3:location.hash==='#C'?2:location.hash==='#A'?0:1)} route();window.onhashchange=route;
+</script></html>

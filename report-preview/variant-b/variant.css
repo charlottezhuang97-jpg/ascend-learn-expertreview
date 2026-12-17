@@ -1,0 +1,35 @@
+body.reference-immersive:not(.b-expanded) #unifiedCompanion,
+body.reference-immersive .uac-fab,
+body.reference-immersive [data-iv-open],
+body.reference-immersive .ex-assistant-entry,
+body.reference-immersive .iv-footer [data-iv-mode=ide],
+body.reference-immersive .ex-footer nav,
+body.reference-immersive .reading-report .b-enter{display:none!important}
+body.reference-immersive:not(.b-expanded){--iv-aside:0px!important;--fixed1030-aside:0px!important}
+body.reference-immersive:not(.b-expanded) :is(.iv-surface,.ex-surface){right:0!important;left:0!important}
+body.reference-immersive .iv-footer{justify-content:flex-start!important;gap:18px}
+body.reference-immersive .iv-footer button.report-entry{margin-left:auto}
+body.reference-immersive .iv-footer .b-enter,body.reference-immersive .ex-footer .b-return,body.reference-immersive .b-helper{
+ display:inline-flex!important;align-items:center;justify-content:center;gap:9px;cursor:pointer;border:0;border-radius:24px;padding:0 20px;height:40px;white-space:nowrap;font:600 15px IVHarmony,sans-serif;background:#19191c;color:white;
+}
+body.reference-immersive .b-helper{position:absolute;z-index:215;top:16px;right:24px;background:#fff;border:1px solid #e1e3ee;box-shadow:0 2px 6px #23356b08;color:#222535;font-size:14px;padding:0 14px;height:36px}
+.b-helper img{width:21px;height:21px}
+body.reference-immersive .iv-canvas-tools{right:168px!important}
+body.reference-immersive .b-enter:after{content:'→';font-size:19px}
+body.reference-immersive .b-return:before{content:'←';font-size:19px}
+body.reference-immersive .b-helper:hover{background:#f2f5ff}
+body.reference-immersive .iv-footer .b-enter:hover,body.reference-immersive .ex-footer .b-return:hover{background:#284de0}
+body.reference-immersive .ex-footer{display:flex!important;align-items:center;justify-content:flex-start}
+@media(max-width:900px){
+ body.reference-immersive .iv-canvas-tools{display:none!important}
+ body.reference-immersive .iv-footer{gap:6px}
+ body.reference-immersive .iv-footer :is(.b-enter,button.report-entry),body.reference-immersive .b-helper{font-size:13px;padding-inline:10px}
+ body.reference-immersive .b-helper{right:12px}
+ body.reference-immersive .iv-course-header{max-width:calc(100% - 156px)}
+ body.reference-immersive .report-assist-toggle{display:none!important}
+ body.b-expanded:has(.reading-report) #unifiedCompanion:not([hidden]){display:flex!important}
+}
+body.reference-immersive .iv-surface .expert-canvas-controls{right:24px!important}
+@media(max-width:900px){body.reference-immersive .iv-surface .expert-canvas-controls{display:none!important}}
+body.reference-immersive .iv-surface.reading-report .b-enter{display:none!important}
+@media(max-width:900px){body.reference-immersive .iv-fixed-topbar .expert-canvas-controls{visibility:hidden!important}}

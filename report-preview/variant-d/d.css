@@ -1,0 +1,83 @@
+.c-player[hidden],.reading-report .d-tools,.iv-surface:not(.iv-board-mode) .d-tools,.reading-report .c-board{display:none!important}
+.iv-footer .d-tools{display:flex;align-items:center;gap:6px;order:-3;min-width:0}
+body.reference-immersive .iv-surface .iv-footer{gap:10px}
+.d-tools button{border:1px solid #dfe4ed;border-radius:24px;background:#ffffffde;color:#263148;display:flex;align-items:center;gap:7px;height:38px;white-space:nowrap;padding:0 14px;font:500 14px IVHarmony,sans-serif;cursor:pointer}
+.d-tools button:hover,.d-tools button[aria-pressed=true],body[data-browsing] .d-tools .d-follow{color:#1754d9;border-color:#b2caff;background:#edf4ff}
+.d-tools .d-follow{background:none;border-color:transparent;color:#5b6980;font-size:13px}
+.d-tools .d-follow:disabled{cursor:default}
+.d-tools svg{width:17px;height:17px}
+body.reference-immersive .iv-footer .b-enter{order:3;font-size:14px;height:38px;padding:0 15px}
+.iv-surface{container-type:inline-size}
+@container (max-width:850px){
+.d-tools button{padding:0 9px;font-size:13px;gap:4px}
+.d-tools{gap:4px}
+body.reference-immersive .iv-footer .b-enter{font-size:13px;padding:0 10px}
+}
+@container (max-width:730px){
+.d-tools .d-follow{position:absolute;bottom:136px;left:50%;transform:translateX(-50%);background:white}
+.d-tools .d-follow:disabled{display:none}
+body.reference-immersive .iv-footer .b-enter:after{display:none}
+}
+@container (max-width:510px){
+.d-tools button:not(.d-follow) span{display:none}
+body.reference-immersive .iv-surface .iv-footer{gap:4px}
+}
+@media(max-width:900px){
+body.reference-immersive .iv-surface .iv-fixed-topbar .expert-canvas-controls{display:flex!important;visibility:visible!important;translate:-120px 0!important}
+.iv-fixed-topbar .expert-canvas-controls .iv-canvas-tools{display:none!important}
+.iv-fixed-topbar .iv-course-header{max-width:calc(100% - 248px)!important}
+}
+.d-tools button svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.iv-footer .d-tools button{width:auto!important;min-width:max-content;box-sizing:border-box;padding-inline:12px!important}
+@container (max-width:850px){.iv-footer .d-tools button{padding-inline:8px!important}}
+@container (max-width:730px){
+ .iv-footer .d-tools .d-follow{position:static;transform:none}
+ .iv-footer .d-tools button:not(.d-follow) span{display:none}
+ .iv-footer .d-tools button:not(.d-follow){padding-inline:10px!important}
+}
+@container (max-width:560px){
+ .iv-footer .d-tools .d-follow{position:absolute;bottom:130px;left:50%;transform:translateX(-50%)}
+ .iv-surface .iv-footer{z-index:160!important}
+}
+@media(max-height:920px){
+ .mindie-full-start .operator-welcome-content{padding-block:12px}
+ .mindie-full-start .operator-welcome-heading{margin-bottom:8px}
+ .mindie-full-start .operator-welcome-heading h1{font-size:26px}
+ .mindie-full-start .operator-welcome-sections{gap:7px}
+ .mindie-full-start .operator-welcome-section{padding:7px 14px}
+ .mindie-full-start .operator-welcome-section h2{margin-bottom:4px;font-size:14px}
+ .mindie-full-start .operator-welcome-scenario{margin-bottom:3px}
+ .mindie-full-start .operator-welcome-scenario :is(.ex-lab-motion,img.ex-lab-3d-icon){width:30px;height:31px}
+ .mindie-full-start .operator-quota{padding:7px 10px;margin-top:5px}
+ .mindie-full-start .operator-quota-numbers{margin:2px 0 5px}
+ .mindie-full-start .ex-inference-preview{padding:6px 10px}
+}
+.mindie-full-start .operator-welcome-heading{align-items:center}
+.mindie-full-start .operator-welcome-heading h1{font-size:23px;line-height:32px;font-weight:600}
+.d-caption{position:absolute;bottom:166px;left:50%;transform:translateX(-50%);max-width:90%;width:max-content;padding:7px 19px;border-radius:19px;text-align:center;color:#252e40;font:500 15px/22px IVHarmony,sans-serif;pointer-events:none;border:none;box-shadow:none;z-index:55}
+body.operator-course .iv-timeline-background,.iv-surface .d-caption{background:#f3f4f8}
+.reading-report .d-caption,.d-caption[hidden]{display:none!important}
+body.operator-course .iv-surface:has(.d-caption:not([hidden])) .iv-board-viewport{bottom:211px}
+.iv-surface [data-iv-transcript][aria-pressed=false]{opacity:.52}
+.board-three-column p[data-type-text]::after{content:attr(data-remaining);visibility:hidden}
+.study-report .report-paper{background:linear-gradient(to bottom,transparent 55px,#fff 245px),linear-gradient(105deg,#eef6ff,#eeefff)}
+.study-report .report-paper .report-bar{background:linear-gradient(105deg,#eef6ff,#eeefff)}
+.study-report .recap-outcome{background:transparent}
+.study-report .channels:after{content:"";display:block;width:16px;height:16px;background:url(assets/images/player-line/chevron-right.svg) center/contain no-repeat;transform:rotate(90deg)}
+.study-report:has(.channel-picker[open]) .channels:after{transform:rotate(-90deg)}
+.mindie-full-start .operator-quota-header b{display:flex;align-items:center;gap:8px}
+.mindie-full-start .operator-quota-header button{display:inline-flex;align-items:center;gap:5px;margin:0;padding:4px 9px;border-radius:7px;border:1px solid #d7dfeb;color:#49556c;background:white;font-size:13px}
+.mindie-full-start .operator-quota-header button[aria-pressed=true]{background:#ecf2ff;color:#235adc;border-color:#7297fa}
+.operator-quota-header svg{width:23px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+body.reference-immersive .iv-surface .iv-footer button.b-enter{display:none!important}
+.iv-surface .expert-timeline-track button.iv-node-practice{width:34px;z-index:4}
+.iv-surface .expert-timeline-track .iv-node-practice .iv-node-label{color:white;background:#6441d9;font-weight:600}
+.iv-surface .expert-timeline-track .iv-node-practice .iv-node-label:after{border-top-color:#6441d9}
+.iv-surface .iv-node-practice svg{width:20px;height:20px;padding:2px;box-sizing:border-box;position:relative;stroke:white;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;background:#6441d9;border-radius:9px;box-shadow:0 2px 5px #5135af36}
+.iv-surface .iv-node-practice:hover svg{background:#4c2ebb;transform:scale(1.08)}
+
+.iv-surface .expert-timeline-track .iv-node-practice>i{background:#6441d9}
+@media(prefers-reduced-motion:no-preference){
+ .iv-surface .iv-node-practice.approaching svg{animation:lab-float 1.7s ease-in-out infinite}
+ @keyframes lab-float{0%,100%{translate:0 0}50%{translate:0 -3px}}
+}

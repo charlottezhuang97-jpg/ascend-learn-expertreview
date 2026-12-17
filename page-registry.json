@@ -243,6 +243,14 @@
       "description": "首页发现、结构化验证、指定环境复现、可比结果、贡献发布、透明积分与开发榜的完整低保真"
     },
     {
+      "id": "immersive-learning-options",
+      "title": "沉浸式学习的四个备选方案",
+      "status": "exploration",
+      "source": "report-preview/compare.html",
+      "publicPath": "report-preview/compare.html#D",
+      "description": "切换体验 A 原方案、B 双视角、C 悬浮讲解和 D 白板听讲，比较听课、记笔记与进入实验的方式。"
+    },
+    {
       "id": "competitive-analysis",
       "title": "竞品模式库",
       "collection": "competitive",

@@ -1,0 +1,26 @@
+body.reference-immersive .iv-surface .iv-footer nav,.reading-report .c-player,.reading-report .c-board,.iv-board-mode .c-board,.iv-surface:not(.iv-board-mode) .c-player{display:none!important}
+.iv-footer .b-enter{order:-2}
+.iv-footer .c-board{order:-1;background:white;border:1px solid #dae1eb;border-radius:24px;padding:10px 16px;color:#222839;font-size:14px;cursor:pointer}
+.c-player{position:absolute;z-index:205;top:90px;left:48px;width:min(270px,80%);border:1px solid #fff;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 10px 36px #1c315426,0 1px 5px #20345c14;font:13px -apple-system,"PingFang SC",sans-serif;color:#171d30;user-select:none;touch-action:none;cursor:grab}
+.c-player:active{cursor:grabbing}
+.c-player button{display:flex;align-items:center;gap:4px;background:none;cursor:pointer;font:inherit;color:inherit;border:0;border-radius:20px;padding:6px}
+.c-player button:hover{background:#e9efff;color:#274acd}
+.c-player svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65}
+.c-row{display:flex;gap:5px;align-items:center;padding:6px 9px;white-space:nowrap}
+.c-row b{margin-right:auto;font-weight:600}
+.c-row>svg{color:#8993a8}
+.c-player img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:linear-gradient(145deg,#f1f8ff,white 50%,#e0edff);pointer-events:none}
+.c-player .c-play{background:#265bdf;color:white;padding:8px}
+.c-row time{margin-right:auto;font-size:12px;font-variant-numeric:tabular-nums}
+.c-player.compact{width:245px;border-radius:28px}
+.c-player.compact :is(img,.c-row:first-child){display:none}
+.c-player:not(.compact) .c-restore{display:none}
+.c-player.compact time{font-size:0}
+.c-player.compact time:before{content:'听讲解';font-size:13px}
+.c-player.compact .c-row:before{content:'⠿';color:#8592ac;font-size:18px}
+.c-player .c-restore{color:#264fd3}
+
+/* 同一工具栏的页码和缩放读数共用数字样式 */
+.iv-fixed-topbar .expert-canvas-controls :is([data-expert-board-page],.iv-canvas-tools>span){
+ font-size:12px!important;font-weight:500!important;font-variant-numeric:tabular-nums;line-height:18px;
+}
