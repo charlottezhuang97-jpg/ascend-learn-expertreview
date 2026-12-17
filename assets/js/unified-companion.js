@@ -4,7 +4,7 @@
   if(params.get('embedded')==='1'||window.AscendCompanion)return;
   const root=new URL('../../',document.currentScript.src),url=p=>new URL(p,root).href;
   const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=url('assets/css/unified-companion.css?v=tool-icons1207');document.head.append(sheet);
-  const identitySheet=document.createElement('link');identitySheet.rel='stylesheet';identitySheet.href=url('assets/css/learning-assistant-identity.css?v=orb29');document.head.append(identitySheet);
+  const identitySheet=document.createElement('link');identitySheet.rel='stylesheet';identitySheet.href=url('assets/css/learning-assistant-identity.css?v=orb1217');document.head.append(identitySheet);
   const immersiveSurface=location.pathname.endsWith('/learn.html')||location.pathname.endsWith('/learn-1030.html')||location.pathname.includes('/previews/1030/');
   if(immersiveSurface){const immersiveSheet=document.createElement('link');immersiveSheet.rel='stylesheet';immersiveSheet.href=url('assets/css/immersive-learning-v2.css?v=4');document.head.append(immersiveSheet);}
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

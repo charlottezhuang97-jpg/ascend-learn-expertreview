@@ -110,7 +110,7 @@ html[data-course-layout=reference] .detail-header.is-glass{top:12px;left:24px;ri
 @media(prefers-reduced-motion:reduce){html[data-course-layout=reference] .detail-header{transition:none}}
 /* Header assistant matches the exit link's quiet typography. */
 html[data-course-layout=reference] .detail-header .detail-ai-button{font-size:13px;font-weight:500;line-height:20px;color:#4e535c;gap:7px}
-html[data-course-layout=reference] .detail-header .detail-ai-button .iv-logo{width:24px;height:24px;background:url('../images/assistant-reference-orb.svg') center/contain no-repeat}
+html[data-course-layout=reference] .detail-header .detail-ai-button .iv-logo{width:24px;height:24px;background:url('../images/assistant-orb-1217.svg') center/contain no-repeat}
 @media(max-width:520px){html[data-course-layout=reference] .detail-header .detail-ai-button{font-size:12px}}
 
 html[data-course-layout=reference] .detail-hero-copy{width:min(1120px,calc(100% - 48px));max-width:1120px}html[data-course-layout=reference] #detailTitle{overflow-wrap:break-word;text-wrap:balance}

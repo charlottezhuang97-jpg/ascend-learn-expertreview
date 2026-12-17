@@ -28,7 +28,7 @@
 .nav-learning-assistant img{width:24px;height:24px;display:block;flex:none}
 .nav-learning-assistant:hover span{text-decoration:underline;text-underline-offset:3px}
 body.homepage-latest .uac-fab{display:none}
-body.homepage-latest .uac-logo{background:url('../images/assistant-reference-orb.svg') center/contain no-repeat;box-shadow:none;border:0}
+body.homepage-latest .uac-logo{background:url('../images/assistant-orb-1217.svg') center/contain no-repeat;box-shadow:none;border:0}
 body.homepage-latest .uac-logo>svg{visibility:hidden}
 @media(max-width:600px){.nav-learning-assistant span{display:none}}
 

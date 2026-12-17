@@ -98,7 +98,8 @@
 .ha-agent-status.done{background:#a9afb9}
 @media(max-width:400px){.ha-agent-rail{max-width:68px}.ha-header{padding-left:12px;padding-right:10px}.ha-header .ha-drag-handle{min-width:118px}.ha-actions button{width:28px}}
 .home-assistant-window:focus{outline:none}
-.home-assistant-window .ha-logo{width:32px;height:32px;background:url('../images/assistant-reference-orb.svg') center/contain no-repeat!important}
+.home-assistant-window .ha-logo{width:32px;height:32px}
+.ha-source.ha-logo{background:url('../images/assistant-orb-1217.svg') center/contain no-repeat!important}
 
 .ha-query-form{position:relative;z-index:1;display:flex;flex:none;align-items:center;gap:8px;margin:0;padding:12px 20px 16px;border-top:1px solid #ececf2;background:#fff}
 .ha-query-form input{flex:1;min-width:0;height:42px;padding:0 14px;border:1px solid #dddff0;border-radius:22px;background:#fff;color:#292f3c;font:14px var(--font);outline:none}

@@ -11,7 +11,7 @@
  const toggle=button('b-helper','学习助手');
  toggle.setAttribute('aria-controls',panel.id);
  $('.fixed1030-floor-learning').append(toggle);
- const logo=document.createElement('img');logo.src='assets/images/assistant-five-color-stone.svg';logo.alt='';toggle.prepend(logo);
+ const logo=document.createElement('img');logo.src='assets/images/assistant-orb-1217.svg';logo.alt='';toggle.prepend(logo);
  const narrow=matchMedia('(max-width:900px)');
  function setPanel(on){
    opened=on;
