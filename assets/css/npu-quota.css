@@ -10,3 +10,25 @@
 .npu-values b{font-size:18px;color:#151b28}
 .npu-meter{display:block;background:#e5e9f0;border-radius:3px;overflow:hidden;mask:repeating-linear-gradient(to right,black 0 calc(100% / 24 - 2px),transparent 0 calc(100% / 24))}
 .npu-meter span{display:block;height:7px;background:#80b75b}
+
+@media(max-height:920px){
+ .mindie-full-start .operator-welcome-content{padding-block:12px}
+ .mindie-full-start .operator-welcome-heading{margin-bottom:8px}
+ .mindie-full-start .operator-welcome-sections{gap:7px}
+ .mindie-full-start .operator-welcome-section{padding:7px 14px}
+ .mindie-full-start .operator-welcome-section h2{margin-bottom:4px;font-size:14px}
+ .mindie-full-start .operator-welcome-scenario{margin-bottom:3px}
+ .mindie-full-start .operator-welcome-scenario :is(.ex-lab-motion,img.ex-lab-3d-icon){width:30px;height:31px}
+ .mindie-full-start .ex-inference-preview{padding:6px 10px}
+}
+.mindie-full-start .operator-welcome-heading{align-items:center}
+.mindie-full-start .operator-welcome-heading h1{font-size:23px;line-height:32px;font-weight:600}
+
+/* Give the welcome screen the workspace until the first file opens. */
+body.reference-immersive[data-fixed-view=ide]:has(.ex-start-empty .mindie-full-start:not([hidden])):not(.b-expanded){
+  --iv-aside:0px!important;
+  --fixed1030-aside:0px!important;
+}
+body.reference-immersive[data-fixed-view=ide]:has(.ex-start-empty .mindie-full-start:not([hidden])):not(.b-expanded) #unifiedCompanion{display:none!important}
+body.reference-immersive[data-fixed-view=ide]:not(.b-expanded) .ex-surface.ex-start-empty:has(.mindie-full-start:not([hidden])){right:0!important;left:0!important}
+.ex-surface.ex-start-empty:not(.operator-project-expanded):has(.mindie-full-start:not([hidden])) .ex-workbench{right:8px}

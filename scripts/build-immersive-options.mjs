@@ -10,7 +10,7 @@ const groups={
   '':['growth.js','report.js','report.css'],
   'variant-b/':['variant.js','variant.css'],
   'variant-c/':['c.js','c.css'],
-  'variant-d/':['d.js','d.css','lecture.js','notes.js','lab.js','captions.js','growth-d.js','report-d.js']
+  'variant-d/':['d.js','d.css','lecture.js','notes.js','captions.js','growth-d.js','report-d.js']
 };
 for(const [dir,files] of Object.entries(groups)){
   const base=dir?'../../':'../';

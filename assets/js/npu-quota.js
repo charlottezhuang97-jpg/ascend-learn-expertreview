@@ -27,13 +27,3 @@ function mountNpuQuota(host) {
     host.append(card);
   }
 }
-
-if (new URLSearchParams(location.search).get('course') === 'mindie') {
-  const lab = document.querySelector('.ex-start-page .ex-recommended-lab');
-  if (lab && !document.currentScript.hasAttribute('data-full-start')) {
-    const resources = document.createElement('section');
-    resources.innerHTML = '<h3>实验资源申请</h3><div data-npu-quota></div>';
-    lab.append(resources);
-    mountNpuQuota(resources.lastElementChild);
-  }
-}

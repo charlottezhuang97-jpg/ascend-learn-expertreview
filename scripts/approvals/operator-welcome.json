@@ -30,12 +30,12 @@
       "sha256": "51d34a06b1436bef7e706b6630ef4e8fad59de23332f9ca014db5feb2a02e2e1"
     },
     "assets/js/npu-quota.js": {
-      "sha256": "7a46171a3e1b77fa5594d7c55c71f79f4fa2f4a10b14824a4af0524d1cbfda23",
-      "url": "assets/js/npu-quota.js"
+      "sha256": "a390f81f0ed2a009fe45573b1d0e42ef4cc3295928867dcf9e3eaf58e0456be4",
+      "url": "assets/js/npu-quota.js?v=full1217"
     },
     "assets/css/npu-quota.css": {
-      "sha256": "3cf49f8eae5855148d25fcabbe9add73dfefc5b22bf66ef64c3f4e376fe5a29a",
-      "url": "assets/css/npu-quota.css"
+      "sha256": "139de6b40377da11a850d9ffdf8ce738049a89909d97d58af66e74e83ce01a30",
+      "url": "assets/css/npu-quota.css?v=full1217"
     }
   }
 }

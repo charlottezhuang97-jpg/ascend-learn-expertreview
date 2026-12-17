@@ -39,19 +39,6 @@ body.reference-immersive .iv-surface .iv-fixed-topbar .expert-canvas-controls{di
  .iv-footer .d-tools .d-follow{position:absolute;bottom:130px;left:50%;transform:translateX(-50%)}
  .iv-surface .iv-footer{z-index:160!important}
 }
-@media(max-height:920px){
- .mindie-full-start .operator-welcome-content{padding-block:12px}
- .mindie-full-start .operator-welcome-heading{margin-bottom:8px}
- .mindie-full-start .operator-welcome-heading h1{font-size:26px}
- .mindie-full-start .operator-welcome-sections{gap:7px}
- .mindie-full-start .operator-welcome-section{padding:7px 14px}
- .mindie-full-start .operator-welcome-section h2{margin-bottom:4px;font-size:14px}
- .mindie-full-start .operator-welcome-scenario{margin-bottom:3px}
- .mindie-full-start .operator-welcome-scenario :is(.ex-lab-motion,img.ex-lab-3d-icon){width:30px;height:31px}
- .mindie-full-start .ex-inference-preview{padding:6px 10px}
-}
-.mindie-full-start .operator-welcome-heading{align-items:center}
-.mindie-full-start .operator-welcome-heading h1{font-size:23px;line-height:32px;font-weight:600}
 .d-caption{position:absolute;bottom:166px;left:50%;transform:translateX(-50%);max-width:90%;width:max-content;padding:7px 19px;border-radius:19px;text-align:center;color:#252e40;font:500 15px/22px IVHarmony,sans-serif;pointer-events:none;border:none;box-shadow:none;z-index:55}
 body.operator-course .iv-timeline-background,.iv-surface .d-caption{background:#f3f4f8}
 .reading-report .d-caption,.d-caption[hidden]{display:none!important}
