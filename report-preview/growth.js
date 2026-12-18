@@ -4,7 +4,7 @@ function setupGrowth({page,groups,fields,data,save,demo,targets,send,pictures,tr
  const selected=()=>targets.flatMap((t,i)=>t.checked?[i]:[]);
  const names=targets.map(t=>t.parentElement.textContent.trim());
  const logos=targets.map(t=>t.parentElement.querySelector('img').outerHTML);
- const formats=['技术博客','实践手记','图文笔记','短视频脚本'];
+ const formats=['昇腾社区博客','GitCode 博客','小红书笔记'];
  const choose=make('button','channels','');
  const view=make('button','view-posts','预览');
  bar.insertBefore(choose,send);bar.insertBefore(view,send);
@@ -14,10 +14,10 @@ function setupGrowth({page,groups,fields,data,save,demo,targets,send,pictures,tr
  const done=one('.select-done');
  function sync(){
    const ids=selected();
-   choose.innerHTML=ids.map(i=>logos[i]).join('')+'<span>'+(ids.length?'已选 '+ids.length+' 个平台':'选择平台')+' ﹀</span>';
+   choose.innerHTML=ids.map(i=>logos[i]).join('')+'<span>'+(ids.length?'已选 '+ids.length+' 个平台':'选择平台')+'</span>';
    done.disabled=!ids.length;
    view.disabled=send.disabled=!ids.length;
-   one('.select-all').textContent=ids.length===4?'清空':'全选';
+   one('.select-all').textContent=ids.length===targets.length?'清空':'全选';
  }
  choose.onclick=()=>modal.showModal();
  done.onclick=()=>modal.close();
@@ -81,10 +81,9 @@ function setupGrowth({page,groups,fields,data,save,demo,targets,send,pictures,tr
  function generate(){
   const note=fields[3].value.trim(),key=text(0),quiz=text(1),lab=text(2);
   const sections=[
-    ['用 MindIE 做文本生成，怎样判断结果是否完整？',['实验目标','用 Qwen2-7B 生成模型介绍，核对参数和功能两个部分。','原理与准备',key,quiz,'实验复盘',lab,'我的心得',note]],
+    ['用 MindIE 做文本生成，怎样判断结果是否完整？',['用 Qwen2-7B 生成模型介绍时，我想确认回答是否涵盖了参数和功能两个部分。','## 一、原理与准备',key,quiz,'## 二、实验复盘',lab,...(note?['## 三、我的心得',note]:[])]],
     ['MindIE 文本生成实验检查清单',['## 验证目标','检查 Qwen2-7B 返回的文本是否包含参数和功能特点。','## 运行前',quiz,'## 复现步骤','1. 在推理服务中加载模型。\n2. 发送请求「介绍下 Qwen2-7B 的参数和功能特点」。\n3. 逐项对照输出，记录遗漏的内容。','## 排查记录',lab,note]],
     ['第一次跑通大模型，我漏看了什么？',['有回答，就算成功了吗？',lab,'这次记住了两件事','✦ '+key+'\n✦ '+quiz,note,'#昇腾开发者 #大模型推理 #学习笔记']],
-    ['模型回复了，为什么实验还没通过？',['镜头一　展示模型回答','口播　模型给了回复，先别急着关掉窗口。看一下它有没有漏掉你问的内容。','镜头二　圈出参数和功能','口播　'+lab,'镜头三　展示核对方法','口播　'+(note||key),'字幕　发出请求 → 检查输出 → 补齐遗漏']]
   ];
   selected().forEach(i=>{
     if(drafts[i]?.edited){
@@ -96,14 +95,44 @@ function setupGrowth({page,groups,fields,data,save,demo,targets,send,pictures,tr
   });
  }
  function paint(){
+
    const d=drafts[current];
    preview.replaceChildren();preview.dataset.channel=current;
-   const h=document.createElement('h2');h.textContent=d.heading;preview.append(h);
-   d.copy.split('\n\n').forEach(line=>{
-     const strong=/^(## |镜头.|实验目标$|原理与准备$|实验复盘$|我的心得$)/.test(line);
-     const part=document.createElement(strong?'h4':'p');part.textContent=line.replace(/^## /,'');preview.append(part)
+   const add=(parent,tag,cl,text)=>{
+     const el=make(tag,cl,'');el.textContent=text;parent.append(el);return el;
+   };
+   if(current===2){renderSocialPost(preview,d,[text(0),text(1),text(2)]);return}
+   const article=add(preview,'div','post-page','');
+   add(article,'h2','',d.heading);
+   const chapters=[];
+   if(current<2){
+     const ascend=current===0;
+     const tags=make('div','post-tags',ascend?'<span>原创</span><i></i><span>大模型推理</span>':'文章标签：<span>MindIE</span><span>大模型</span><span>推理</span>');
+     const author=make('div','post-author',ascend?'<img src="assets/design/activity-avatar-female.png" alt="">我 <span>待发布</span>':'<em>原创</em> 待发布');
+     const stats='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+     if(ascend)author.insertAdjacentHTML('beforeend','<i></i>'+stats+' —');
+     article.append(...(ascend?[tags,author]:[author,tags]));
+   }else if(current===2){
+     article.prepend(make('div','post-author','<img src="assets/design/activity-avatar-female.png" alt="">我 <span>图文笔记</span>'));
+   }
+   const copy=add(article,'div','post-copy','');
+   d.copy.split(/\n{2,}/).forEach(line=>{
+     const strong=/^(## |实验目标$|原理与准备$|实验复盘$|我的心得$)/.test(line);
+     const part=add(copy,strong?'h4':'p','',line.replace(/^## /,''));
+     if(strong)chapters.push(part);
+     if(current===2&&line.startsWith('#'))part.className='topics';
    });
-   d.images.forEach(src=>{const img=new Image();img.src=src;img.alt='分享配图';preview.append(img)});
+   d.images.forEach(src=>{const img=new Image();img.src=src;img.alt='分享配图';copy.append(img)});
+   if(current<2&&chapters.length){
+     const aside=add(preview,'aside','post-side','');
+     if(current===0)aside.append(make('div','post-profile','<img src="assets/design/activity-avatar-female.png" alt=""><div><b>我</b><small>昇腾开发者社区</small></div>'));
+     const toc=add(aside,'nav','post-toc','');
+     add(toc,'b','','文章目录');
+     for(const part of chapters){
+       const link=add(toc,'button','',part.textContent);
+       link.onclick=()=>part.scrollIntoView({block:'start',behavior:'smooth'});
+     }
+   }
  }
  function mode(on){
    editing=on;editor.hidden=!on;preview.hidden=on;edit.textContent=on?'完成编辑':'编辑';
@@ -162,3 +191,82 @@ function setupGrowth({page,groups,fields,data,save,demo,targets,send,pictures,tr
  sync();
  return {refresh,back,sharing:()=>!share.hidden,picking:()=>modal.open||confirm.open};
 }
+
+// Only local preview controls are interactive. No actions are sent to a platform.
+function renderSocialPost(root, draft, notes){
+ const el=(parent,tag,cls,text)=>{
+   const n=document.createElement(tag);n.className=cls;
+   if(text!==undefined)n.textContent=text;
+   parent.append(n);return n;
+ };
+ const paths={
+   heart:'M12 21 3 12C-3 4 7 -1 12 6 17 -1 27 4 21 12Z',
+   star:'M12 2 15 9 22 10 17 15 18 22 12 18 6 22 7 15 2 10 9 9Z',
+   comment:'M21 11A9 9 0 1 1 5 6Q10 0 17 4Q21 6 21 11ZM5 17 3 22 10 20',
+   share:'M3 19Q3 9 14 8V3L22 11 14 19V14Q8 14 3 19Z',
+   right:'M9 5 16 12 9 19',left:'M15 5 8 12 15 19',
+ };
+ const icon=name=>'<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="'+paths[name]+'"/></svg>';
+ const action=(at,cls,label,fn,glyph)=>{
+   const n=el(at,'button',cls);n.type='button';n.ariaLabel=label;
+   if(glyph)n.innerHTML=icon(glyph);else n.textContent=label;
+   n.onclick=fn;return n;
+ };
+ const shell=el(root,'div','sp red');
+ function profile(at){
+   const row=el(at,'div','sp-person'),pic=el(row,'img','');
+   pic.src='assets/design/activity-avatar-female.png';pic.alt='';
+   el(row,'span','','我');el(row,'b','','关注');
+ }
+ function social(at){
+   const line=el(at,'div','sp-reactions');
+   el(line,'span','sp-input','说点什么…');
+   for(const name of ['heart','star','comment','share']){
+     const item=el(line,'span','');item.innerHTML=icon(name);
+   }
+ }
+ const lines=draft.copy.split(/\n+/).filter(Boolean);
+ const frame=el(shell,'div','sp-frame');
+ const stage=el(frame,'div','sp-stage');
+ const image=(parent,src)=>{const img=el(parent,'img','sp-pic');img.src=src;img.alt='学习心得配图';img.draggable=false};
+ const art='assets/images/ide-welcome/lab-soft-blue.png';
+   const right=el(shell,'div','red-right');profile(right);
+   const info=el(right,'div','red-scroll');
+   el(info,'div','red-title',draft.heading);
+   for(const line of lines)el(info,'div',line.startsWith('#')?'red-tag':'red-text',line);
+   el(info,'div','red-date','待发布');
+   social(right);
+   const slides=draft.images.length?draft.images:[null,...notes];
+   let page=0;
+   const count=el(frame,'span','red-count');
+   const dots=el(frame,'div','red-dots');
+   function flip(delta){
+     page=(page+delta+slides.length)%slides.length;
+     stage.replaceChildren();
+     if(draft.images.length)image(stage,slides[page]);
+     else{
+       const poster=el(stage,'div','red-poster');
+       el(poster,'div','red-kicker','MindIE   /   实验笔记');
+       el(poster,'div','red-headline',page?['','我想记住的知识点','测验回顾','实验纠错'][page]:draft.heading.replace('第一次跑通大模型，我漏看了什么？','第一次跑通\n大模型，\n我漏看了什么？'));
+       if(page)el(poster,'div','red-note',slides[page]);
+       else{
+         const img=el(poster,'img','red-lab');img.src=art;img.alt='';
+         el(poster,'div','red-stamp','Qwen2-7B');
+       }
+     }
+     count.textContent=(page+1)+'/'+slides.length;
+     dots.replaceChildren();
+     slides.forEach((_,i)=>action(dots,i===page?'on':'','第'+(i+1)+'张',()=>flip(i-page),'').textContent='');
+   }
+   if(slides.length>1){
+     action(frame,'red-prev','上一张',()=>flip(-1),'left');
+     action(frame,'red-next','下一张',()=>flip(1),'right');
+     let a;
+     stage.onpointerdown=e=>{a=e.clientX;stage.setPointerCapture(e.pointerId)};
+     stage.onpointerup=e=>{if(Math.abs(e.clientX-a)>30)flip(a>e.clientX?1:-1)};
+     stage.onpointercancel=()=>{a=undefined};
+     frame.tabIndex=0;
+     frame.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.stopPropagation();e.preventDefault();flip(e.key==='ArrowLeft'?-1:1)}};
+   }else count.hidden=dots.hidden=true;
+   flip(0);
+ }

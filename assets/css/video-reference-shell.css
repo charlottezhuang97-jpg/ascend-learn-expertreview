@@ -272,3 +272,25 @@ body.mindie-course[data-fixed-view=video] .iv-part-title{position:static;display
 .iv-chapter-number{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#edf1fa;color:#35446b;font-size:18px;font-weight:600}
 body.mindie-course[data-fixed-view=video] .iv-video-frame{top:80px}
 @media(max-width:1100px){body.mindie-course[data-fixed-view=video] .iv-part-title{font-size:14px;gap:8px;margin-left:6px}.iv-chapter-number{width:32px;height:32px;font-size:16px}body.mindie-course[data-fixed-view=video] .iv-course-header{gap:9px}.iv-course-name{max-width:210px}}
+
+iv-card-deck{display:block;padding-bottom:21px}
+iv-card-deck .iv-knowledge-heading{display:flex;gap:4px;align-items:center;margin:20px 0 14px}
+iv-card-deck .iv-knowledge-heading h4{margin:0 auto 0 0;font:inherit}
+iv-card-deck .iv-knowledge-heading span{font:500 13px/20px system-ui;color:#606878;font-variant-numeric:tabular-nums}
+iv-card-deck .iv-knowledge-heading button{display:grid;place-items:center;width:30px;height:30px;padding:0;border:none;border-radius:50%;background:transparent;color:#414958;cursor:pointer}
+iv-card-deck .iv-knowledge-heading button:hover{background:#eaf0fa}
+iv-card-deck button:last-child svg{transform:rotate(180deg)}
+iv-card-deck .iv-knowledge-stack{display:grid;touch-action:pan-y pinch-zoom;cursor:pointer}
+iv-card-deck .iv-knowledge-stack:before,iv-card-deck .iv-knowledge-stack:after{content:none}
+iv-card-deck .iv-knowledge-card{grid-area:1/1;min-width:0;z-index:calc(3 - var(--depth));transform-origin:bottom center;transform:translateY(calc(var(--depth)*10px)) scale(calc(1 - var(--depth)*.06))}
+iv-card-deck .iv-knowledge-card[inert]{background:#f3f5fa;pointer-events:none}
+
+/* Keep the knowledge hierarchy below the assistant's 16px header. */
+.iv-cards-body .iv-feature-title{font-size:14px;line-height:22px}
+.iv-cards-body .iv-feature-intro{margin-top:8px;font-size:13px;line-height:21px}
+iv-card-deck .iv-knowledge-heading{font-size:15px;line-height:22px;margin:14px 0 10px}
+iv-card-deck .iv-knowledge-heading span{font-size:12px}
+iv-card-deck .iv-knowledge-card h5{font-size:14px;line-height:20px}
+iv-card-deck .iv-knowledge-copy,iv-card-deck .iv-knowledge-copy p{font-size:13px;line-height:21px}
+iv-card-deck .iv-knowledge-copy{padding-top:12px}
+iv-card-deck .iv-knowledge-card{min-height:0}

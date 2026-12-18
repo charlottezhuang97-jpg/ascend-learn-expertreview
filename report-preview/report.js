@@ -12,7 +12,8 @@
  footer.append(trigger);
  const page=document.createElement('section');
  page.className='study-report';page.hidden=true;
- const labels=['我想记住的知识点','测验回顾','实践纠错'];
+ const marks = new URL('marks/',document.currentScript.src).href;
+ const labels=['我想记住的知识点','测验回顾','实验纠错'];
  page.innerHTML=`<div class="report-paper">
  <div class="report-bar">
  <div class="report-title">我的学习报告</div>
@@ -28,7 +29,7 @@
  <textarea id="reflectionText" rows="2" placeholder="写下自己的理解、解决问题的过程，或下次想尝试的做法…"></textarea>
  <div class="gallery"></div></div>
  <div class="share-title">分享到</div>
- <div class="report-share">${['昇腾开发者社区博客','GitCode 社区','小红书','抖音'].map((n,i)=>`<label><input type="checkbox" ${i?'':'checked'}><img width="22" height="22" alt="" src="${['assets/images/ascend-favicon.png','marks/gitcode.ico','marks/www.xiaohongshu.ico','marks/www.douyin.ico'][i]}">${n}</label>`).join('')}<button class="select-all">全选</button></div>
+ <div class="report-share">${['昇腾开发者社区博客','GitCode 社区','小红书'].map((n,i)=>`<label><input type="checkbox" ${i?'':'checked'}><img width="22" height="22" alt="" src="${['assets/images/ascend-favicon.png',marks+'gitcode.ico',marks+'www.xiaohongshu.ico'][i]}">${n}</label>`).join('')}<button class="select-all">全选</button></div>
  <div role="status"></div></div>`;
  surface.insertBefore(page,footer);
  const fields=[...page.querySelectorAll('textarea')],status=page.querySelector('[role=status]');
@@ -86,7 +87,7 @@
    const art=stack.querySelector('.record-art'), original=art.innerHTML;
    const pager=document.createElement('div');
    pager.className='point-pager';
-   const name=['知识点','测验','实践记录'][i];
+   const name=['知识点','测验','实验记录'][i];
    pager.innerHTML='<button aria-label="上一个'+name+'">‹</button><span aria-live="polite"></span><button aria-label="下一个'+name+'">›</button>';
    stack.append(pager);
    let points=[],current=0;
@@ -104,37 +105,75 @@
      pager.querySelector('span').textContent=(current+1)+' / '+points.length;
      fitField(fields[i]);update();
    }
+   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+   const motion={duration:360,easing:'cubic-bezier(.22,.7,.26,1)'};
+   let start,dx=0,swiped=false,quietUntil=0;
+   function resetDrag(){
+     start=null;dx=0;
+     stack.style.transform='';
+     wrap.classList.remove('dragging');
+   }
    function turn(step){
      if(points.length<2)return;
-     if(matchMedia('(prefers-reduced-motion:reduce)').matches){showPoint(current+step);return}
+     const from=stack.style.transform||'none';
+     resetDrag();
      wrap.querySelector('.outgoing')?.remove();
+     stack.getAnimations().forEach(animation=>animation.cancel());
+     if(reduced.matches){showPoint(current+step);return}
      const old=stack.cloneNode(true);
      old.classList.add('outgoing');old.inert=true;old.setAttribute('aria-hidden','true');
      old.querySelector('textarea').value=fields[i].value;
+     old.style.height=stack.offsetHeight+'px';
      wrap.append(old);
      showPoint(current+step);
-     const timing={duration:360,easing:'cubic-bezier(.22,.68,.3,1)'};
-     old.animate([{transform:'none'},{transform:'translateX('+(-step*37)+'%) rotate('+(-step*7)+'deg)',opacity:.8,offset:.55},{transform:'translateY(-12px) scale(.92)',opacity:0}],timing).onfinish=()=>old.remove();
-     stack.animate([{transform:'translateY(-11px) scale(.93) rotate('+step*2+'deg)'},{transform:'none'}],timing);
+     old.animate([{transform:from,opacity:1},{transform:'translateX('+(-step*43)+'%) rotate('+(-step*6)+'deg)',opacity:0}],motion).onfinish=()=>old.remove();
+     stack.animate([{transform:'translate('+step*6+'%,10px) scale(.94)',opacity:.55},{transform:'none',opacity:1}],motion);
    }
- pager.firstElementChild.onclick=()=>turn(-1);
- pager.lastElementChild.onclick=()=>turn(1);
- let start,lock=0;
- stack.onpointerdown=e=>{
-   if(e.target.closest('button')||e.target===fields[i]&&e.pointerType==='mouse')return;
-   start=e;if(e.target!==fields[i])stack.setPointerCapture(e.pointerId);
- };
- stack.onpointercancel=()=>start=null;
- stack.onpointerup=e=>{
-   if(!start)return;
-   const dx=e.clientX-start.clientX,dy=e.clientY-start.clientY;start=null;
-   if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.4)turn(dx<0?1:-1);
- };
- stack.addEventListener('wheel',e=>{
-   if(points.length<2||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
-   e.preventDefault();if(Date.now()>lock&&Math.abs(e.deltaX)>4)turn(Math.sign(e.deltaX));lock=Date.now()+260;
- },{passive:false});
-
+   pager.firstElementChild.onclick=()=>turn(-1);
+   pager.lastElementChild.onclick=()=>turn(1);
+   stack.onkeydown=e=>{
+     if(e.target===fields[i]||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+     e.stopPropagation();e.preventDefault();turn(e.key==='ArrowLeft'?-1:1);
+   };
+   stack.onpointerdown=e=>{
+     swiped=false;
+     if(points.length<2||!e.isPrimary||e.button||e.target.closest('button')||
+        (e.target===fields[i]&&(e.pointerType==='mouse'||document.activeElement===fields[i])))return;
+     start=e;dx=0;
+   };
+   stack.onpointermove=e=>{
+     if(!start||start.pointerId!==e.pointerId)return;
+     const x=e.clientX-start.clientX,y=e.clientY-start.clientY;
+     if(!swiped){
+       if(Math.hypot(x,y)<7)return;
+       if(Math.abs(x)<Math.abs(y)*1.3){start=null;return}
+       swiped=true;stack.setPointerCapture(e.pointerId);wrap.classList.add('dragging');
+     }
+     dx=x;
+     if(!reduced.matches){
+       const offset=Math.max(-.32,Math.min(.32,dx/stack.offsetWidth));
+       stack.style.transform='translateX('+offset*100+'%) rotate('+offset*11+'deg)';
+     }
+   };
+   stack.onpointercancel=resetDrag;
+   stack.onpointerup=e=>{
+     if(!start||start.pointerId!==e.pointerId)return;
+     const from=stack.style.transform;
+     if(Math.abs(dx)>32)turn(dx<0?1:-1);
+     else{
+       resetDrag();
+       if(from)stack.animate([{transform:from},{transform:'none'}],{...motion,duration:180});
+     }
+   };
+   stack.onclick=e=>{
+     if(!swiped&&!e.target.closest('button,textarea,.point-pager'))turn(1);
+   };
+   stack.addEventListener('wheel',e=>{
+     if(points.length<2||e.ctrlKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
+     e.preventDefault();
+     if(e.timeStamp>quietUntil&&Math.abs(e.deltaX)>3)turn(Math.sign(e.deltaX));
+     quietUntil=e.timeStamp+180;
+   },{passive:false});
    return {set(items){points=items;showPoint(Math.min(current,items.length-1))},get items(){return points},jump(j){showPoint(j);overview.open=false;fields[i].focus({preventScroll:true});stack.scrollIntoView({block:'center'})}};
  });
  function loadPoints(texts){
@@ -158,14 +197,14 @@
      const records=timeline[i].map((entry,j)=>({...entry,id:'attempt-'+i+'-'+j}));
      groups[i+1].set(records.length?[...records.reverse(),...(demo?list:[])]:list);
    }
-   overview.querySelector('summary').textContent='查看全部记录　'+groups.map((g,i)=>['知识点','测验','实践'][i]+' '+g.items.length+' 条').join('　·　');
+   overview.querySelector('summary').textContent='查看全部记录　'+groups.map((g,i)=>['知识点','测验','实验'][i]+' '+g.items.length+' 条').join('　·　');
    renderIndex();
  }
  function renderIndex(){
    const body=overview.querySelector('div');body.replaceChildren();
    groups.forEach((g,i)=>g.items.forEach((point,j)=>{
      const row=document.createElement('button');
-     row.textContent=['知识点','测验','实践'][i]+'　'+(data[point.id]??point.text);
+     row.textContent=['知识点','测验','实验'][i]+'　'+(data[point.id]??point.text);
      row.onclick=()=>g.jump(j);body.append(row);
    }));
  }
@@ -194,7 +233,7 @@
  },true);
  function close(){
    if(growth.sharing())growth.back();page.hidden=true;surface.classList.remove('reading-report');trigger.textContent='生成学习心得';
- 
+
  }
  const helper=document.createElement('button');
  helper.className='report-assist-toggle';helper.textContent='学习助手';

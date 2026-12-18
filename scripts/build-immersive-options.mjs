@@ -10,7 +10,7 @@ const groups={
   '':['growth.js','report.js','report.css'],
   'variant-b/':['variant.js','variant.css'],
   'variant-c/':['c.js','c.css'],
-  'variant-d/':['d.js','d.css','lecture.js','notes.js','captions.js','growth-d.js','report-d.js']
+  'variant-d/':['d.js','d.css','lecture.js','notes.js','captions.js']
 };
 for(const [dir,files] of Object.entries(groups)){
   const base=dir?'../../':'../';
@@ -21,7 +21,6 @@ for(const [dir,files] of Object.entries(groups)){
   await writeFile(new URL(dir+'learn.html',dest),html);
   for(const file of files){
     const content=(await readFile(new URL(dir+file,src),'utf8'))
-      .replaceAll("'marks/","'report-preview/marks/")
       .replaceAll("'lesson.wav'","'report-preview/lesson.wav'");
     await writeFile(new URL(file,dest),file.endsWith('.css')?content.replaceAll('assets/','../assets/'):content);
   }
