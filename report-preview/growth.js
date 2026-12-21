@@ -143,7 +143,7 @@ function setupGrowth({page,groups,fields,data,save,demo,targets,send,pictures,tr
    current=i;
    one('.draft-tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.id===i)));
    one('.draft-tools b').textContent=formats[i]+'预览';
-   status.textContent=drafts[i].edited?'已保留本次编辑，个人报告保持不变。':'模拟生成 · 仅修改当前平台的草稿，个人报告保持不变。';
+   status.textContent=drafts[i].edited?'已保留本次编辑，个人报告保持不变。':'';
    const gallery=one('.image-options');gallery.replaceChildren();
    if(pictures.length)gallery.append('选择配图');
    pictures.forEach(src=>{
