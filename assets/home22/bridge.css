@@ -1,0 +1,24 @@
+.pl2-hero .dlc-search-shell{padding:0;height:auto;background:transparent}
+.pl2-hero .dlc-search-results{pointer-events:auto;text-align:left}
+.pl2-hero:has(.dlc-search-results:not([hidden])) .hero-inner{z-index:8}
+.opening-frame:has(.dlc-search-results:not([hidden])) .pl2-hero{isolation:auto}
+.pl2-hero .hero-search-wrap:has(.dlc-search-results:not([hidden]),.quick-menu:not([hidden])){z-index:10}
+.pl2-hero .quick-menu{max-height:min(320px,39vh);overflow:auto}
+.pl2-hero .quick-menu [aria-selected=true]{background:#eef3ff}
+.pl2-hero .dlc-selected-prompt{grid-area:2/1;justify-self:start}
+.pl2-hero .has-selection .hero-composer-topics{display:none}
+#searchFeedback{position:absolute;color:#913017;font-size:14px}
+#learningQuiz,#courseFlow{z-index:1200}
+#courseFlow{position:fixed;inset:0;overflow:auto;background:white}
+.flow-header,.flow-brand{display:flex;align-items:center;gap:12px}
+.flow-header{justify-content:space-between;padding:14px 4%;border-bottom:1px solid #eee}
+.flow-brand img{width:96px}
+.flow-close{background:#f4f5f7;border:0;border-radius:20px;padding:8px 14px;cursor:pointer}
+[hidden]{display:none!important}
+.flow-main{margin-inline:auto}
+body:has(#heroSearchResults:not([hidden]),#quickMenu:not([hidden]),#learningQuiz:not([hidden]),#courseFlow:not([hidden])) .uac-fab{display:none}
+body:has(#learningQuiz:not([hidden])){overflow:hidden}
+#learningQuiz .quiz-dialog{max-height:calc(100dvh - 24px);overflow:auto}
+.pl2-hero .quick-menu .quick-menu-mark{flex:none}
+.pl2-hero .dlc-selected-prompt{position:static;width:auto;height:28px;padding:0 8px;background:#edf3ff;border-radius:6px}
+.pl2-hero .dlc-selected-prompt button{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:none;border:none;font-size:18px}

@@ -1,0 +1,34 @@
+.footer-dlc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(116px, 30vw, 490px);
+  margin: clamp(18px, 3vw, 48px) 0 0;
+  overflow: hidden;
+  user-select: none;
+}
+
+.footer-dlc-fallback {
+  color: #2b2e36;
+  font: 900 clamp(92px, 29vw, 490px) / .8 "Arial Black", system-ui, sans-serif;
+  letter-spacing: -.065em;
+}
+
+.footer-dlc-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.footer-dlc[data-ready] .footer-dlc-fallback {
+  visibility: hidden;
+}
+
+/* Match the original viewport-sized artwork inside the scaled 2.2 footer. */
+.integrated-floor-frame[data-scaled] .footer-dlc {
+  height: calc(clamp(116px, 30vw, 490px) / var(--integrated-floor-scale));
+  margin-top: calc(clamp(18px, 3vw, 48px) / var(--integrated-floor-scale));
+}

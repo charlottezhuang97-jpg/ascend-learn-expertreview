@@ -1,0 +1,30 @@
+.integrated-floors {
+  position: relative;
+  isolation: isolate;
+}
+
+.plan3-floor-particles {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.integrated-floors .pl3-section-head,
+.integrated-floors .pl3-tabs {
+  position: relative;
+  z-index: 2;
+}
+
+.pl3-growth-surface.floor-pattern-surface { isolation: auto; }
+.pl3-growth-surface.floor-pattern-surface::before {
+  z-index: 0;
+  opacity: calc(var(--floor-pattern-opacity, 1) * var(--scroll-pattern-opacity, 1));
+}
+
+.pl3-events-illustration {
+  opacity: calc(var(--floor-pattern-opacity, 1) * var(--scroll-pattern-opacity, 1));
+}

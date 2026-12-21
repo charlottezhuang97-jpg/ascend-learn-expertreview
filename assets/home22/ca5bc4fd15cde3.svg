@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="22 24.5 68 68" width="68" height="68" fill="none">
+  <defs>
+    <clipPath id="clipPath_9">
+      <rect width="64.000000" height="64.000000" x="23.029297" y="22.988281" fill="rgb(255,255,255)" />
+    </clipPath>
+  </defs>
+  <rect width="70.339355" height="70.337891" x="19.859863" y="19.818359" />
+  <g>
+    <g clip-path="url(#clipPath_9)">
+      <rect width="64.000000" height="64.000000" x="23.029297" y="22.988281" />
+      <rect width="64.000000" height="64.000000" x="23.029297" y="22.988281" fill="rgb(255,255,255)" fill-opacity="0" />
+      <g>
+        <path d="M55.0298 37.8759L55.0298 79.6536L49.455 76.4517C48.8488 76.1035 48.1619 75.9203 47.4628 75.9203L25.0298 75.9203L25.0298 34.3203L51.4742 34.3203C53.4379 34.3203 55.0298 35.9122 55.0298 37.8759Z" fill-rule="evenodd" stroke="rgb(25,25,25)" stroke-linejoin="round" stroke-width="1.000000" />
+        <path d="M0 29.4667L0 0L26 0C28.2091 0 30 1.79086 30 4L30 45.3333L24.4252 42.1314C23.819 41.7832 23.1321 41.6 22.433 41.6L19.0833 41.6" fill-rule="nonzero" stroke="rgb(25,25,25)" stroke-linejoin="round" stroke-width="1.000000" transform="matrix(-1,2.35882e-09,2.35882e-09,1,85.0298,34.3203)" />
+        <path d="M78.0298 33.9883L78.0298 42.9883L74.5298 41.1133L71.0298 42.9883L71.0298 33.9883" fill-rule="nonzero" stroke="rgb(25,25,25)" stroke-linejoin="round" stroke-width="1.000000" />
+        <path d="M31.0298 43.2109L45.252 43.2109" stroke="rgb(33,140,203)" stroke-linejoin="round" stroke-width="1.000000" />
+        <path d="M31.0293 48.543L41.696 48.543" stroke="rgb(33,140,203)" stroke-linejoin="round" stroke-width="1.000000" />
+      </g>
+      <g>
+        <path d="M64.9323 56.9863L80.4602 56.9863C81.2177 56.9863 81.9102 57.4143 82.249 58.0919L86.4215 66.4368C86.7885 67.1708 86.6699 68.0545 86.1223 68.6657L74.1859 81.9901C73.391 82.8774 72.0015 82.8774 71.2066 81.9901L59.2701 68.6657C58.7226 68.0545 58.6039 67.1708 58.9709 66.4368L63.1434 58.0919C63.4822 57.4143 64.1747 56.9863 64.9323 56.9863Z" fill="rgb(118,196,255)" fill-rule="evenodd" />
+        <path d="M82.249 58.0919L86.4215 66.4368C86.7885 67.1708 86.6699 68.0545 86.1223 68.6657L74.1859 81.9901C73.391 82.8774 72.0015 82.8774 71.2066 81.9901L59.2701 68.6657C58.7226 68.0545 58.6039 67.1708 58.9709 66.4368L63.1434 58.0919C63.4822 57.4143 64.1747 56.9863 64.9323 56.9863L80.4602 56.9863C81.2177 56.9863 81.9102 57.4143 82.249 58.0919Z" fill-rule="evenodd" stroke="rgb(255,255,255)" stroke-linejoin="round" stroke-width="1.000000" />
+        <path d="M0 0L5 10.6667L10 0" fill-rule="nonzero" stroke="rgb(255,255,255)" stroke-linejoin="round" stroke-width="1.000000" transform="matrix(1,-2.35882e-09,-2.35882e-09,-1,67.6963,67.6543)" />
+        <path d="M59.0293 67.6543L86.3626 67.6543" stroke="rgb(255,255,255)" stroke-linejoin="round" stroke-width="1.000000" />
+        <path d="M64.3628 56.9863L72.6961 82.5418" stroke="rgb(255,255,255)" stroke-linejoin="round" stroke-width="1.000000" />
+        <path d="M0 0L8.33333 25.5555" stroke="rgb(255,255,255)" stroke-linejoin="round" stroke-width="1.000000" transform="matrix(-1,2.35882e-09,2.35882e-09,1,81.0293,56.9863)" />
+      </g>
+    </g>
+  </g>
+</svg>
