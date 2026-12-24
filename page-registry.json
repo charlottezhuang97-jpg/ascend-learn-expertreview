@@ -235,14 +235,6 @@
       "description": "早期积分与榜单结构，已合并到开发者贡献闭环"
     },
     {
-      "id": "developer-contribution-closed-loop-lowfi",
-      "title": "开发者贡献闭环（最新）",
-      "status": "lowfi",
-      "source": "prototypes/lowfi/developer-contribution-closed-loop.html",
-      "publicPath": "prototypes/lowfi/developer-contribution-closed-loop.html",
-      "description": "首页发现、结构化验证、指定环境复现、可比结果、贡献发布、透明积分与开发榜的完整低保真"
-    },
-    {
       "id": "immersive-learning-options",
       "title": "沉浸式学习的四个备选方案",
       "status": "exploration",

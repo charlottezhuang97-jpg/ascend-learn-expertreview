@@ -48,7 +48,7 @@
     { label: '训练开发', courses: [1] },
     { label: '推理与部署', courses: [2] },
     { label: '算子开发', courses: [0] },
-    { label: '调试与性能调优', courses: [0, 1] },
+    { label: '调试与性能调优', tuning: true, courses: [] },
     { label: 'AI应用与智能体', courses: [3] }
   ];
   const tabs = document.getElementById('pl3SceneTabs');
@@ -104,6 +104,18 @@
     tabs.innerHTML = categories.map((item, i) => `<button type="button" role="tab" id="pl3Category${i}" aria-controls="pl3SceneTrack" aria-selected="${i === index}" tabindex="${i === index ? 0 : -1}" data-pl3-category="${i}">${item.label}</button>`).join('');
     track.setAttribute('role', 'tabpanel');
     track.setAttribute('aria-labelledby', `pl3Category${index}`);
+    track.classList.toggle('tuning',!!category.tuning);
+    if(category.tuning){
+      const icon=d=>`<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="${d}"/></svg>`;
+      track.innerHTML=`<h3>算子开发调试调优</h3><div class="tuning-grid">${window.operatorTuning.map(c=>`
+        <a href="${c.url}"><strong>${c.title}</strong>
+        <div><small>自主学习课程</small>${c.certificate?'<small>有培训证书</small>':''}</div>
+        <p>${c.summary}</p><footer><span><b style="color:#c7000b">★</b>5.0</span>
+        <span>${icon('M12 2a7 7 0 1 0 .01 0M7 14l-4 5 4-.5 1 3 4-5 4 5 1-3 4 .5-4-5')}${c.level}</span>
+        <span>${icon('M12 2a10 10 0 1 0 .01 0M12 5v7l-4 3')}${c.hours}小时</span>
+        <span>${icon('M12 2a5 5 0 1 0 .01 0M3 22a9 9 0 0 1 18 0')}${c.people}</span></footer></a>`).join('')}</div>`;
+      return;
+    }
     track.innerHTML = category.courses.map(courseMarkup).join('');
     selectCourse(activeCourse);
   }

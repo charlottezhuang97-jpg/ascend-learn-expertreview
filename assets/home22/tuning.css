@@ -1,0 +1,14 @@
+#pl3SceneTrack.tuning{display:block;height:auto;background:white;border:0;border-radius:16px;padding:22px 24px;text-align:left;color:#15171a}
+.tuning h3{font-size:20px;margin:0 0 16px}
+.tuning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tuning-grid a{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid #dce1ff;border-radius:9px;color:inherit;text-decoration:none;transition:border-color .2s}
+.tuning-grid a:hover,.tuning-grid a:focus-visible{border-color:#4468ff}
+.tuning-grid strong{font-size:clamp(16px,1.35vw,21px);line-height:1.45}
+.tuning-grid small{display:inline-block;padding:2px 11px;border-radius:16px;background:#ebeeff;color:#3456fc;font-size:12px}
+.tuning-grid small+small{background:#edeff1;color:#353638;margin-left:8px}
+.tuning-grid p,.tuning-grid footer{font-size:14px;line-height:1.6;color:#666;margin:0}
+.tuning-grid footer{margin-top:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tuning-grid footer span{display:flex;align-items:center;gap:4px}
+.tuning-grid footer span:first-child{margin-right:auto}
+.tuning-grid svg{width:16px;height:16px}
+@media(max-width:990px){.tuning-grid{grid-template-columns:1fr}#pl3SceneTrack.tuning{padding:16px}}

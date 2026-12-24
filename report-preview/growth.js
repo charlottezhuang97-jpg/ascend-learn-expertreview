@@ -1,4 +1,4 @@
-function setupGrowth({page,groups,fields,data,save,demo,targets,send,pictures,trigger,close}){
+function setupGrowth({topic,page,groups,fields,data,save,demo,targets,send,pictures,trigger,close}){
  const one=s=>page.querySelector(s),paper=one('.report-paper'),bar=one('.report-bar');
  const make=(tag,cl,html)=>{const n=document.createElement(tag);n.className=cl;n.innerHTML=html;return n};
  const selected=()=>targets.flatMap((t,i)=>t.checked?[i]:[]);
@@ -31,7 +31,11 @@ function setupGrowth({page,groups,fields,data,save,demo,targets,send,pictures,tr
  process.append(one('.report-index'));
  const more=make('div','next-review','<div class="next-line"><div><b>后续成长</b><p></p></div><button>开始复练</button></div><div class="exercise" hidden><strong></strong><div></div><p role="status"></p></div>');
  one('.reflection').before(more);
- const tasks=[
+ const tasks=topic?[
+ ['核对 Add 算子的输出','两个同形状张量逐元素相加，输出形状如何变化？',['保持不变','元素数量翻倍'],0,'每对输入元素产生一个输出元素。'],
+ ['区分 Host 和 Device','核函数在哪一侧执行？',['Host','Device'],1,'Host 负责发起调用，Device 执行核函数。'],
+ ['检查尾块处理','数据量无法整除分块大小时，最后一块怎么办？',['直接忽略','按剩余有效长度处理'],1,'处理有效元素，避免漏算和越界。']
+ ]:[
  ['再辨认一次模型权重路径','模型目录从主机映射到容器内的 /weights，MindIE 在容器中应读取哪个路径？',['主机上的原始目录','容器内的 /weights'],1,'服务在容器中运行，所以使用容器可见的路径。'],
  ['检查生成结果是否完整','模型回答在半句话处结束，应该先检查什么？',['停止原因与生成长度上限','模型权重路径'],0,'先看停止原因。如果达到了长度上限，再调整参数重试。'],
  ['区分训练与推理','用已有模型生成一段摘要，属于哪种操作？',['重新训练','推理'],1,'使用现有参数生成内容属于推理。']];
@@ -39,8 +43,8 @@ function setupGrowth({page,groups,fields,data,save,demo,targets,send,pictures,tr
  const passed=data.practice??=[];
  function refresh(){
    const success=data.passed||demo&&!data.failed;
-   intro.querySelector('strong').textContent=success?'你已完成文本生成实验，能核对模型回答是否完整':data.failed?'已尝试文本生成，输出还需要再检查':'已整理本次学习的重点';
-   intro.querySelector('p').textContent=(success?'从发出请求到检查结果，你验证了回答中是否包含模型参数和功能特点。':data.failed?'请核对模型回答中是否同时包含参数和功能特点。':'回看标记的概念，再到实验中验证自己的理解。')+(passed.length?'　已完成 '+passed.length+' 项复练。':'');
+   intro.querySelector('strong').textContent=topic|| (success?'你已完成文本生成实验，能核对模型回答是否完整':data.failed?'已尝试文本生成，输出还需要再检查':'已整理本次学习的重点');
+   intro.querySelector('p').textContent=(topic?'回顾本节算子开发要点，补充自己的理解和实验记录。':success?'从发出请求到检查结果，你验证了回答中是否包含模型参数和功能特点。':data.failed?'请核对模型回答中是否同时包含参数和功能特点。':'回看标记的概念，再到实验中验证自己的理解。')+(passed.length?'　已完成 '+passed.length+' 项复练。':'');
    const index=(data.correct===true||data.failed?[1,0,2]:[0,1,2]).find(i=>!passed.includes(i));
    one('.next-line p').textContent=index===undefined?'三项复练已完成，可以回到实验，试着独立检查一次输出。':tasks[index][0]+'　·　1 道练习';
    start.textContent=index===undefined?'回到实验':'开始复练';
@@ -80,7 +84,11 @@ function setupGrowth({page,groups,fields,data,save,demo,targets,send,pictures,tr
  const text=(i,j=0)=>{const item=groups[i].items[j];return item?(data[item.id]??item.text).trim():''};
  function generate(){
   const note=fields[3].value.trim(),key=text(0),quiz=text(1),lab=text(2);
-  const sections=[
+  const sections=topic?[
+    ['Ascend C 学习笔记 · '+topic,[key&&'## 学习要点',key,quiz&&'## 测验回顾',quiz,lab&&'## 实验复盘',lab,note&&'## 我的心得',note]],
+    ['Ascend C · '+topic,[key,quiz&&'## 易错点',quiz,lab&&'## 实验记录',lab,note]],
+    [topic+'｜我的学习心得',[note,key,quiz,lab,'#昇腾开发者 #AscendC #算子开发']]
+  ]:[
     ['用 MindIE 做文本生成，怎样判断结果是否完整？',['用 Qwen2-7B 生成模型介绍时，我想确认回答是否涵盖了参数和功能两个部分。','## 一、原理与准备',key,quiz,'## 二、实验复盘',lab,...(note?['## 三、我的心得',note]:[])]],
     ['MindIE 文本生成实验检查清单',['## 验证目标','检查 Qwen2-7B 返回的文本是否包含参数和功能特点。','## 运行前',quiz,'## 复现步骤','1. 在推理服务中加载模型。\n2. 发送请求「介绍下 Qwen2-7B 的参数和功能特点」。\n3. 逐项对照输出，记录遗漏的内容。','## 排查记录',lab,note]],
     ['第一次跑通大模型，我漏看了什么？',['有回答，就算成功了吗？',lab,'这次记住了两件事','✦ '+key+'\n✦ '+quiz,note,'#昇腾开发者 #大模型推理 #学习笔记']],
@@ -91,7 +99,7 @@ function setupGrowth({page,groups,fields,data,save,demo,targets,send,pictures,tr
       return;
     }
     const [heading,paragraphs]=sections[i];
-    drafts[i]={heading,copy:paragraphs.filter(Boolean).join('\n\n'),images:[]};
+    drafts[i]={topic,heading,copy:paragraphs.filter(Boolean).join('\n\n'),images:[]};
   });
  }
  function paint(){
@@ -107,7 +115,7 @@ function setupGrowth({page,groups,fields,data,save,demo,targets,send,pictures,tr
    const chapters=[];
    if(current<2){
      const ascend=current===0;
-     const tags=make('div','post-tags',ascend?'<span>原创</span><i></i><span>大模型推理</span>':'文章标签：<span>MindIE</span><span>大模型</span><span>推理</span>');
+     const tags=make('div','post-tags',topic?'<span>Ascend C</span><span>算子开发</span>':ascend?'<span>原创</span><i></i><span>大模型推理</span>':'文章标签：<span>MindIE</span><span>大模型</span><span>推理</span>');
      const author=make('div','post-author',ascend?'<img src="assets/design/activity-avatar-female.png" alt="">我 <span>待发布</span>':'<em>原创</em> 待发布');
      const stats='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
      if(ascend)author.insertAdjacentHTML('beforeend','<i></i>'+stats+' —');
@@ -236,7 +244,8 @@ function renderSocialPost(root, draft, notes){
    for(const line of lines)el(info,'div',line.startsWith('#')?'red-tag':'red-text',line);
    el(info,'div','red-date','待发布');
    social(right);
-   const slides=draft.images.length?draft.images:[null,...notes];
+   const pages=[0,1,2].filter(i=>!draft.topic||notes[i]);
+   const slides=draft.images.length?draft.images:[null,...pages.map(i=>notes[i])];
    let page=0;
    const count=el(frame,'span','red-count');
    const dots=el(frame,'div','red-dots');
@@ -246,12 +255,12 @@ function renderSocialPost(root, draft, notes){
      if(draft.images.length)image(stage,slides[page]);
      else{
        const poster=el(stage,'div','red-poster');
-       el(poster,'div','red-kicker','MindIE   /   实验笔记');
-       el(poster,'div','red-headline',page?['','我想记住的知识点','测验回顾','实验纠错'][page]:draft.heading.replace('第一次跑通大模型，我漏看了什么？','第一次跑通\n大模型，\n我漏看了什么？'));
+       el(poster,'div','red-kicker',draft.topic?'Ascend C   /   学习笔记':'MindIE   /   实验笔记');
+       el(poster,'div','red-headline',page?['','我想记住的知识点','测验回顾','实验纠错'][pages[page-1]+1]:draft.heading.replace('第一次跑通大模型，我漏看了什么？','第一次跑通\n大模型，\n我漏看了什么？'));
        if(page)el(poster,'div','red-note',slides[page]);
        else{
          const img=el(poster,'img','red-lab');img.src=art;img.alt='';
-         el(poster,'div','red-stamp','Qwen2-7B');
+         el(poster,'div','red-stamp',draft.topic?'算子开发':'Qwen2-7B');
        }
      }
      count.textContent=(page+1)+'/'+slides.length;
