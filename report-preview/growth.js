@@ -25,11 +25,11 @@ function setupGrowth({topic,courseLabel,page,groups,fields,data,save,demo,target
  modal.onchange=sync;
  one('.select-all').addEventListener('click',sync);
 
- const intro=make('div','recap-outcome','<svg class="outcome-mark" aria-hidden="true" viewBox="0 0 48 48"><defs><linearGradient id="medalInk" x2=".85" y2="1"><stop stop-color="#75c8ff"/><stop offset="1" stop-color="#5e53e6"/></linearGradient></defs><path fill="#817eef" d="M14 26l-5 17 9-4 5 6 4-17z"/><path fill="#558def" d="M34 26l5 17-9-4-5 6-4-17z"/><circle cx="24" cy="19" r="17" fill="url(#medalInk)" stroke="#fff" stroke-width="2"/><circle cx="24" cy="19" r="12.5" fill="none" stroke="#ffffff90"/><path fill="white" d="M24 10q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9"/></svg><div><b>学习成果</b><strong></strong><p></p></div>');
- const process=make('div','process-heading','<b>学习过程</b>');
+ const intro=make('div','recap-outcome','<div class="medal-badge" aria-hidden="true">            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">              <circle cx="12" cy="9.5" r="5.5" stroke="currentColor" stroke-width="1.8"/>              <path d="M12 6.8L12.75 8.45L14.55 8.7L13.25 9.95L13.55 11.75L12 10.9L10.45 11.75L10.75 9.95L9.45 8.7L11.25 8.45L12 6.8Z" fill="currentColor"/>              <path d="M9.2 14.3L8 20.5L12 18.6L16 20.5L14.8 14.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>            </svg>          </div><div><b>学习成果</b><strong></strong><p></p></div>');
+ const process=make('div','process-heading','<b>学习过程</b><span class="pin-meta"></span>');
  bar.after(intro,process);
  process.append(one('.report-index'));
- const more=make('div','next-review','<div class="next-line"><div><b>后续成长</b><p></p></div><button>开始复练</button></div><div class="exercise" hidden><strong></strong><div></div><p role="status"></p></div>');
+ const more=make('div','next-review','<div class="next-line"><span class="growth-icon" aria-hidden="true">              <svg width="17" height="17" viewBox="0 0 20 20" fill="none">                <path d="M10 3.5V16.5M10 3.5L6 7.5M10 3.5L14 7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>              </svg>            </span><div><b>后续成长</b><p></p></div><button>开始复练</button></div><div class="exercise" hidden><strong></strong><div></div><p role="status"></p></div>');
  one('.reflection').before(more);
  const generic=topic && courseLabel!=='Ascend C';
  if(generic)more.hidden=true;

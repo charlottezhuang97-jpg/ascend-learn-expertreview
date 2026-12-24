@@ -20,30 +20,236 @@
  const page=document.createElement('section');
  page.className='study-report';page.hidden=true;
  const marks = new URL('marks/',document.currentScript.src).href;
+    const PIXEL_DIGITS = {
+      '0': ['01110', '10001', '10001', '10001', '01110'],
+      '1': ['00100', '01100', '00100', '00100', '01110'],
+      '2': ['11110', '00001', '01110', '10000', '11111'],
+      '4': ['10010','10010','11111','00010','00010'],
+      '5': ['11111','10000','11110','00001','11110'],
+      '6': ['01111','10000','11110','10001','01110'],
+      '7': ['11111','00001','00010','00100','00100'],
+      '8': ['01110','10001','01110','10001','01110'],
+      '9': ['01110','10001','01111','00001','11110'],
+      '3': ['11110', '00001', '01110', '00001', '11110']
+    };
+
+    function renderPixelNumber(str, color) {
+      const px = 4.6;
+      const gap = 4.6;
+      let rects = '';
+      let offsetX = 0;
+      for (const ch of str) {
+        const grid = PIXEL_DIGITS[ch] || PIXEL_DIGITS['0'];
+        grid.forEach((row, r) => {
+          [...row].forEach((cell, c) => {
+            if (cell === '1') {
+              rects += `<rect x="${offsetX + c * px}" y="${r * px}" width="${px}" height="${px}" fill="${color}"/>`;
+            }
+          });
+        });
+        offsetX += 5 * px + gap;
+      }
+      const totalW = offsetX - gap;
+      const totalH = 5 * px;
+      return `<svg width="${totalW}" height="${totalH}" viewBox="0 0 ${totalW} ${totalH}" fill="none" aria-label="${str}">${rects}</svg>`;
+    }
+
  const labels=['我想记住的知识点','测验回顾','实验纠错'];
  page.innerHTML=`<div class="report-paper">
  <div class="report-bar">
  <div class="report-title">我的学习报告</div>
  <button class="send-report">确认发布</button></div>
- <div class="report-items">${labels.map((label,i)=>`<div class="record-card"><div class="record-heading">${label}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${['M6 3h12v18l-6-4-6 4z','M8 4H4v17h16V4h-4M8 2h8v5H8zM8 14l3 3 5-6','M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18'][i]}"/></svg></div>
- <span class="record-art">${[
- '<span class="flow-note"><b>任务</b>→<b>模型</b>→<b>回答</b></span><span>上下文会影响生成结果</span>',
- '<strong>MindIE 应从哪里读取模型权重？</strong><span class="bad">×　主机目录</span><span class="ok">✓　容器内挂载路径</span>',
- '<span class="code-note">Qwen2-7B</span><span class="ok">✓ 参数　 ✓ 功能特点</span>'
- ][i]}</span>
- <textarea rows="3" aria-label="${label}" placeholder="写下你的收获"></textarea></div>`).join('')}</div>
- <div class="reflection"><div><label for="reflectionText">我的心得</label><button class="attach" type="button">＋ 添加图片</button><input hidden type="file" accept="image/jpeg,image/png,image/webp" multiple></div>
+<div class="pinboard-stage">
+            <div class="pin-grid">
+
+              <div class="pin-deck pin-deck--blue">
+              <article class="pin-card pin-card--blue" data-deck="knowledge">
+
+                <svg class="pushpin-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="pinCapBlue" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#80A5FF"/>
+                      <stop offset="48%" stop-color="#3563F6"/>
+                      <stop offset="100%" stop-color="#1D3EC4"/>
+                    </radialGradient>
+                    <linearGradient id="pinBodyBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#6088FF"/>
+                      <stop offset="100%" stop-color="#2144C8"/>
+                    </linearGradient>
+                  </defs>
+
+                  <path d="M22.5 31L19.5 39" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+
+                  <ellipse cx="23.5" cy="29.5" rx="8.5" ry="5" transform="rotate(14 23.5 29.5)" fill="url(#pinBodyBlue)"/>
+
+                  <path d="M23 19L21 28L26.5 29.2L28.5 20.5Z" fill="url(#pinBodyBlue)"/>
+
+                  <ellipse cx="27.5" cy="14.5" rx="10.5" ry="7.2" transform="rotate(16 27.5 14.5)" fill="url(#pinCapBlue)"/>
+
+                  <ellipse cx="25.5" cy="12" rx="4.2" ry="2.1" transform="rotate(14 25.5 12)" fill="rgba(255,255,255,0.45)"/>
+                </svg>
+
+                <div class="pin-inner">
+                  <div class="corner-sticker corner-sticker--blue" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M6 4.5C6 3.67 6.67 3 7.5 3H16.5C17.33 3 18 3.67 18 4.5V20.2C18 20.66 17.48 20.93 17.1 20.66L12 17L6.9 20.66C6.52 20.93 6 20.66 6 20.2V4.5Z" fill="#2D5BFF"/>
+                      <path d="M9.5 8.5H14.5M9.5 11.8H13" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+
+                  <div class="pixel-num-wrap" data-role="pixel-num"></div>
+                  <h3 class="pin-title">我想记住的知识点</h3>
+                  <div class="pin-digest pin-digest--blue" data-role="stage"></div>
+                  <textarea rows="3" class="pin-desc" placeholder="写下你的收获"></textarea>
+
+                  <div class="pin-footer">
+                    <span class="pin-tag" data-role="tag">概念摘录</span>
+                    <div class="pin-pager">
+                      <button class="pager-btn" type="button" data-action="prev" aria-label="上一条">
+                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                          <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </button>
+                      <span class="pin-count" data-role="count">1/3</span>
+                      <button class="pager-btn" type="button" data-action="next" aria-label="下一条">
+                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                          <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              </div>
+
+
+              <div class="pin-deck pin-deck--purple">
+              <article class="pin-card pin-card--purple" data-deck="quiz">
+                <svg class="pushpin-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="pinCapPurple" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#B49EFF"/>
+                      <stop offset="48%" stop-color="#7552FF"/>
+                      <stop offset="100%" stop-color="#4A28C7"/>
+                    </radialGradient>
+                    <linearGradient id="pinBodyPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#9B7EFF"/>
+                      <stop offset="100%" stop-color="#4E2CCC"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M22.5 31L19.5 39" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+                  <ellipse cx="23.5" cy="29.5" rx="8.5" ry="5" transform="rotate(14 23.5 29.5)" fill="url(#pinBodyPurple)"/>
+                  <path d="M23 19L21 28L26.5 29.2L28.5 20.5Z" fill="url(#pinBodyPurple)"/>
+                  <ellipse cx="27.5" cy="14.5" rx="10.5" ry="7.2" transform="rotate(16 27.5 14.5)" fill="url(#pinCapPurple)"/>
+                  <ellipse cx="25.5" cy="12" rx="4.2" ry="2.1" transform="rotate(14 25.5 12)" fill="rgba(255,255,255,0.45)"/>
+                </svg>
+
+                <div class="pin-inner">
+                  <div class="corner-sticker corner-sticker--purple" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <rect x="4.5" y="4" width="15" height="16.5" rx="3" stroke="#FFFFFF" stroke-width="2"/>
+                      <path d="M8.5 12.2L11 14.7L15.8 9.8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+
+                  <div class="pixel-num-wrap" data-role="pixel-num"></div>
+                  <h3 class="pin-title">测验回顾</h3>
+                  <div class="pin-digest pin-digest--purple" data-role="stage"></div>
+                  <textarea rows="3" class="pin-desc" placeholder="写下你的收获"></textarea>
+
+                  <div class="pin-footer">
+                    <span class="pin-tag" data-role="tag">错题订正</span>
+                    <div class="pin-pager">
+                      <button class="pager-btn" type="button" data-action="prev" aria-label="上一条">
+                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                          <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </button>
+                      <span class="pin-count" data-role="count">1/3</span>
+                      <button class="pager-btn" type="button" data-action="next" aria-label="下一条">
+                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                          <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              </div>
+
+
+              <div class="pin-deck pin-deck--green pin-deck--two">
+              <article class="pin-card pin-card--green" data-deck="experiment">
+                <svg class="pushpin-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="pinCapGreen" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#86E394"/>
+                      <stop offset="48%" stop-color="#30AA4D"/>
+                      <stop offset="100%" stop-color="#197331"/>
+                    </radialGradient>
+                    <linearGradient id="pinBodyGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#5FD074"/>
+                      <stop offset="100%" stop-color="#1E7D37"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M22.5 31L19.5 39" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+                  <ellipse cx="23.5" cy="29.5" rx="8.5" ry="5" transform="rotate(14 23.5 29.5)" fill="url(#pinBodyGreen)"/>
+                  <path d="M23 19L21 28L26.5 29.2L28.5 20.5Z" fill="url(#pinBodyGreen)"/>
+                  <ellipse cx="27.5" cy="14.5" rx="10.5" ry="7.2" transform="rotate(16 27.5 14.5)" fill="url(#pinCapGreen)"/>
+                  <ellipse cx="25.5" cy="12" rx="4.2" ry="2.1" transform="rotate(14 25.5 12)" fill="rgba(255,255,255,0.45)"/>
+                </svg>
+
+                <div class="pin-inner">
+                  <div class="corner-sticker corner-sticker--green" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M8.5 7.5L4 12L8.5 16.5" stroke="#112A18" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M15.5 7.5L20 12L15.5 16.5" stroke="#112A18" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M13.2 5.5L10.8 18.5" stroke="#112A18" stroke-width="2.1" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+
+                  <div class="pixel-num-wrap" data-role="pixel-num"></div>
+                  <h3 class="pin-title">实验纠错</h3>
+                  <div class="pin-digest pin-digest--green" data-role="stage"></div>
+                  <textarea rows="3" class="pin-desc" placeholder="写下你的收获"></textarea>
+
+                  <div class="pin-footer">
+                    <span class="pin-tag" data-role="tag">复测通过</span>
+                    <div class="pin-pager">
+                      <button class="pager-btn" type="button" data-action="prev" aria-label="上一条">
+                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                          <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </button>
+                      <span class="pin-count" data-role="count">1/2</span>
+                      <button class="pager-btn" type="button" data-action="next" aria-label="下一条">
+                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                          <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              </div>
+            </div>
+          </div>
+
+           <div class="reflection"><div><label for="reflectionText">我的心得</label><button class="attach" type="button">＋ 添加图片</button><input hidden type="file" accept="image/jpeg,image/png,image/webp" multiple></div>
  <textarea id="reflectionText" rows="2" placeholder="写下自己的理解、解决问题的过程，或下次想尝试的做法…"></textarea>
  <div class="gallery"></div></div>
  <div class="share-title">分享到</div>
  <div class="report-share">${['昇腾开发者社区博客','GitCode 社区','小红书'].map((n,i)=>`<label><input type="checkbox" ${i?'':'checked'}><img width="22" height="22" alt="" src="${['assets/images/ascend-favicon.png',marks+'gitcode.ico',marks+'www.xiaohongshu.ico'][i]}">${n}</label>`).join('')}<button class="select-all">全选</button></div>
  <div role="status"></div></div>`;
- if(topic){
-   page.querySelector('.report-title').textContent='我的学习报告 · '+courseLabel;
-   const hints=[topic,'回顾本节测验','记录实验中的问题与解决方法'];
-   page.querySelectorAll('.record-art').forEach((a,i)=>a.textContent=hints[i]);
-   page.querySelectorAll('.record-card textarea').forEach((a,i)=>a.placeholder=['写下本节的关键概念','记录易错点和正确思路','补充现象、原因和验证结果'][i]);
- }
+ const chip=document.createElement('span');
+ chip.className='report-course-chip';
+ chip.textContent=route?.lessons.find(item=>item.id===unit)?.title||topic||courseLabel;
+ page.querySelector('.report-title').after(chip);
+ const hints=[topic||chip.textContent,'回顾本节测验','记录实验中的问题与解决方法'];
+ page.querySelectorAll('.pin-desc').forEach((a,i)=>{
+   a.setAttribute('aria-label',labels[i]);
+   a.placeholder=['写下本节的关键概念','记录易错点和正确思路','补充现象、原因和验证结果'][i];
+ });
  surface.insertBefore(page,footer);
  const fields=[...page.querySelectorAll('textarea')],status=page.querySelector('[role=status]');
  const targets=[...page.querySelectorAll('.report-share input')],send=page.querySelector('.send-report'),all=page.querySelector('.select-all');
@@ -86,7 +292,7 @@
    }
    upload.value='';
  };
- fields.forEach((f,i)=>f.oninput=()=>{fitField(f);data[f.dataset.draft||'draft3']=f.value;update();if(topic)renderIndex();const saved=save();
+ fields.forEach((f,i)=>f.oninput=()=>{fitField(f);data[f.dataset.draft||'draft3']=f.value;update();renderIndex();const saved=save();
    if(saved&&!demo){try{localStorage.setItem(course+'-recap-last-unit',unit)}catch{}}
    status.textContent=saved?'修改已保存在本机':'本机存储不可用，修改仅本次有效'});
  const highlights=data.highlights??=(data.highlight?[data.highlight]:[]);
@@ -94,34 +300,29 @@
  const overview=document.createElement('details');
  overview.className='report-index';
  overview.innerHTML='<summary></summary><div></div>';
- page.querySelector('.report-items').before(overview);
- const groups=[...page.querySelectorAll('.record-card')].map((stack,i)=>{
-   const wrap=document.createElement('div');
-   wrap.className='record-stack';
-   stack.before(wrap);wrap.append(stack);
-   const art=stack.querySelector('.record-art'), original=art.innerHTML;
-   const pager=document.createElement('div');
-   pager.className='point-pager';
-   const name=['知识点','测验','实验记录'][i];
-   pager.innerHTML='<button aria-label="上一个'+name+'">‹</button><span aria-live="polite"></span><button aria-label="下一个'+name+'">›</button>';
-   stack.append(pager);
+ page.querySelector('.pinboard-stage').before(overview);
+ const groups=[...page.querySelectorAll('.pin-card')].map((stack,i)=>{
+   const wrap=stack.parentElement,art=stack.querySelector('.pin-digest');
+   const pager=stack.querySelector('.pin-pager');
+   pager.querySelector('.pin-count').setAttribute('aria-live','polite');
+   pager.firstElementChild.setAttribute('aria-label','上一条'+labels[i]);
+   pager.lastElementChild.setAttribute('aria-label','下一条'+labels[i]);
    let points=[],current=0;
    function showPoint(index){
      current=(index+points.length)%points.length;
      const point=points[current];
-     if(point.quote)art.textContent=point.quote;
-     else art.innerHTML=point.html||original;
+     stack.querySelector('.pixel-num-wrap').innerHTML=renderPixelNumber(String(current+1).padStart(2,'0'),'var(--accent)');
+     stack.querySelector('.pin-tag').textContent=point.tag||['概念摘录','测验回顾','实验记录'][i];
+     if(point.html&&!point.quote)art.innerHTML=point.html;
+     else art.textContent=point.quote||hints[i];
      fields[i].dataset.draft=point.id;
      fields[i].value=data[point.id]??point.text;
      pager.hidden=points.length===1;
-     stack.classList.toggle('stacked',!pager.hidden);
-     wrap.classList.toggle('multiple',!pager.hidden);
-     wrap.classList.toggle('triple',points.length>2);
-     pager.querySelector('span').textContent=(current+1)+' / '+points.length;
+     wrap.classList.toggle('pin-deck--two',points.length===2);
+     pager.querySelector('.pin-count').textContent=(current+1)+'/'+points.length;
      fitField(fields[i]);update();
    }
    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-   const motion={duration:360,easing:'cubic-bezier(.22,.7,.26,1)'};
    let start,dx=0,swiped=false,quietUntil=0;
    function resetDrag(){
      start=null;dx=0;
@@ -130,19 +331,12 @@
    }
    function turn(step){
      if(points.length<2)return;
-     const from=stack.style.transform||'none';
      resetDrag();
-     wrap.querySelector('.outgoing')?.remove();
-     stack.getAnimations().forEach(animation=>animation.cancel());
-     if(reduced.matches){showPoint(current+step);return}
-     const old=stack.cloneNode(true);
-     old.classList.add('outgoing');old.inert=true;old.setAttribute('aria-hidden','true');
-     old.querySelector('textarea').value=fields[i].value;
-     old.style.height=stack.offsetHeight+'px';
-     wrap.append(old);
      showPoint(current+step);
-     old.animate([{transform:from,opacity:1},{transform:'translateX('+(-step*43)+'%) rotate('+(-step*6)+'deg)',opacity:0}],motion).onfinish=()=>old.remove();
-     stack.animate([{transform:'translate('+step*6+'%,10px) scale(.94)',opacity:.55},{transform:'none',opacity:1}],motion);
+     stack.classList.remove('is-flipping-next','is-flipping-prev');
+     if(reduced.matches)return;
+     void stack.offsetWidth;
+     stack.classList.add(step<0?'is-flipping-prev':'is-flipping-next');
    }
    pager.firstElementChild.onclick=()=>turn(-1);
    pager.lastElementChild.onclick=()=>turn(1);
@@ -177,11 +371,11 @@
      if(Math.abs(dx)>32)turn(dx<0?1:-1);
      else{
        resetDrag();
-       if(from)stack.animate([{transform:from},{transform:'none'}],{...motion,duration:180});
+       if(from)stack.animate([{transform:from},{transform:'none'}],{duration:180});
      }
    };
    stack.onclick=e=>{
-     if(!swiped&&!e.target.closest('button,textarea,.point-pager'))turn(1);
+     if(!swiped&&!e.target.closest('button,textarea,.pin-pager'))turn(1);
    };
    stack.addEventListener('wheel',e=>{
      if(points.length<2||e.ctrlKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
@@ -192,23 +386,89 @@
    return {set(items){points=items;showPoint(Math.min(current,items.length-1))},get items(){return points},jump(j){showPoint(j);overview.open=false;fields[i].focus({preventScroll:true});stack.scrollIntoView({block:'center'})}};
  });
  function loadPoints(texts){
-   const first=texts[0],original=topic?topic:groups[0].items[0]?.html||'<span class="flow-note"><b>任务</b>→<b>模型</b>→<b>回答</b></span><span>上下文会影响生成结果</span>';
-   let points=demo?[
-    {id:'draft0',html:original,text:first},
-    {id:'sample-format',html:'<span class="flow-note"><b>长文</b>→<b>提炼</b>→<b>摘要</b></span><span>先明确输出形式</span>',text:'同一段材料可以整理成摘要，也可以提炼成提纲。先想好要给谁看，再说明需要的形式。'},
-    {id:'sample-check',html:'<span class="flow-note"><b>生成</b>→<b>核对</b>→<b>使用</b></span><span>检查信息来源</span>',text:'回答读起来很通顺，也可能出现事实错误。引用前要回到原文核对数据和来源。'}
+   const points=demo?[
+    {id:'draft0',tag:'概念摘录',text:'生成式 AI 可以根据输入的上下文生成新内容。提问时写清任务和背景，更容易得到需要的回答。',html:`<div class="mini-flow">
+                <span class="mini-node">任务</span>
+                <span class="mini-arrow">→</span>
+                <span class="mini-node mini-node--active">模型</span>
+                <span class="mini-arrow">→</span>
+                <span class="mini-node">回答</span>
+              </div>
+              <div class="mini-sub">上下文会影响生成结果</div>`},
+    {id:'pin-mechanism',tag:'推理机制',text:'大语言模型并不是直接检索整段答案，而是基于前文概率逐个预测下一个 Token，从而拼接出完整回复。',html:`<div class="mini-flow">
+                <span class="mini-node">Prompt</span>
+                <span class="mini-arrow">→</span>
+                <span class="mini-node mini-node--active">Token</span>
+                <span class="mini-arrow">→</span>
+                <span class="mini-node">文本</span>
+              </div>
+              <div class="mini-sub">自回归逐步预测下一个词</div>`},
+    {id:'pin-deploy',tag:'部署要点',text:'通过 MindIE 拉起推理服务后，业务端可直接以标准 HTTP 接口发送请求并校验返回字段。',html:`<div class="mini-flow">
+                <span class="mini-node">请求</span>
+                <span class="mini-arrow">→</span>
+                <span class="mini-node mini-node--active">MindIE</span>
+                <span class="mini-arrow">→</span>
+                <span class="mini-node">JSON</span>
+              </div>
+              <div class="mini-sub">昇腾 NPU 加速推理响应</div>`}
    ]:[];
-   if(topic&&data.draft0)points.push({id:"draft0",html:topic,text:first});
-   highlights.forEach((quote,index)=>points.push({id:!demo&&!index&&!topic?'draft0':'highlight-'+index,quote,text:'我标记了“'+quote+'”'}));
-   if(!points.length)points.push({id:'draft0',html:original,text:first});
-
+   if(!demo&&data.draft0)points.push({id:'draft0',text:texts[0]});
+   highlights.forEach((quote,index)=>points.push({id:'highlight-'+index,quote,text:'我标记了“'+quote+'”'}));
+   if(!points.length)points.push({id:'draft0',text:texts[0]});
    groups[0].set(points);
-   const quiz=[{id:'draft1',text:texts[1]}],lab=[{id:'draft2',text:texts[2]}];
-   if(demo){
-     quiz.push({id:'quiz-infer',html:'<strong>用已有模型生成摘要属于哪一步？</strong><span class="bad">×　训练</span><span class="ok">✓　推理</span>',text:'生成摘要时，模型根据输入给出回答。训练才会根据样本更新模型参数。'},
-       {id:'quiz-context',html:'<strong>让模型总结会议，应该提供什么？</strong><span class="bad">×　只给会议标题</span><span class="ok">✓　会议记录和总结要求</span>',text:'标题只能说明主题。把会议记录附在提问里，才能让模型根据原文提取结论。'});
-     lab.push({id:'lab-output',html:'<strong>回答在句中中断</strong><span class="bad">输出长度受限</span><span class="ok">调高上限后重新运行</span>',text:'先核对停止原因，再调整生成长度上限。重新运行后，检查最后一段是否完整。'});
-   }
+   const quiz=demo?[
+    {id:'draft1',tag:'错题订正',text:'模型权重路径这题答错了。服务在容器内运行，应该填写容器内的挂载路径，不能直接填主机目录。',html:`<div class="mini-quiz-q">MindIE 应从哪里读取模型权重？</div>
+              <div class="mini-quiz-pair">
+                <div class="mini-opt mini-opt--wrong">
+                  <span class="opt-label">✕ 主机目录</span>
+                  <span>原选</span>
+                </div>
+                <div class="mini-opt mini-opt--right">
+                  <span>✓ 容器内挂载路径</span>
+                  <span>正解</span>
+                </div>
+              </div>`},
+    {id:'pin-quiz2',tag:'概念辨析',text:'答对后进一步确认：max_tokens 限制的是单次生成的最大输出长度，不包含输入 Prompt 本身的长度。',html:`<div class="mini-quiz-q">max_tokens 主要控制哪一部分？</div>
+              <div class="mini-quiz-pair">
+                <div class="mini-opt mini-opt--wrong">
+                  <span class="opt-label">✕ 模型参数总规模</span>
+                  <span>误区</span>
+                </div>
+                <div class="mini-opt mini-opt--right">
+                  <span>✓ 单次最大输出 Token 数</span>
+                  <span>正解</span>
+                </div>
+              </div>`},
+    {id:'pin-quiz3',tag:'易错提醒',text:'需要稳定、可核对的客观回答时，应将 temperature 调低，减少无关发散。',html:`<div class="mini-quiz-q">希望回答更稳定，temperature 怎么设？</div>
+              <div class="mini-quiz-pair">
+                <div class="mini-opt mini-opt--wrong">
+                  <span class="opt-label">✕ 调高至 1.5 以上</span>
+                  <span>易错</span>
+                </div>
+                <div class="mini-opt mini-opt--right">
+                  <span>✓ 调低（如 0.1 ~ 0.3）</span>
+                  <span>正解</span>
+                </div>
+              </div>`}
+   ]:[{id:'draft1',text:texts[1]}];
+   const lab=demo?[
+    {id:'draft2',tag:'复测通过',text:'第一次检测时，返回内容缺少模型的功能特点。重新检查请求后，确认回答同时包含参数和功能介绍。',html:`<div class="mini-exp-top">
+                <span class="mini-exp-model">Qwen2-7B</span>
+                <span class="mini-exp-badge">第 2 次通过</span>
+              </div>
+              <div class="mini-exp-chips">
+                <span class="mini-chip">✓ 模型参数</span>
+                <span class="mini-chip">✓ 功能特点 <span class="mini-chip-tag">+补齐</span></span>
+              </div>`},
+    {id:'pin-lab2',tag:'路径修正',text:'初次发送 curl 请求返回 404，排查发现接口路径漏写 /v1/completions，修正路径后返回 200 OK。',html:`<div class="mini-exp-top">
+                <span class="mini-exp-model">/v1/completions</span>
+                <span class="mini-exp-badge">200 OK</span>
+              </div>
+              <div class="mini-exp-chips">
+                <span class="mini-chip">✓ 端口 1025</span>
+                <span class="mini-chip">✓ 接口路径 <span class="mini-chip-tag">已修正</span></span>
+              </div>`}
+   ]:[{id:'draft2',text:texts[2]}];
    for(const [i,list] of [quiz,lab].entries()){
      const records=timeline[i].map((entry,j)=>({...entry,id:'attempt-'+i+'-'+j}));
      groups[i+1].set(records.length?[...records.reverse(),...(demo?list:[])]:list);
@@ -217,18 +477,26 @@
  }
  function hasRecord(point){return !topic || (data[point.id]??point.text).trim().length>0}
  function renderIndex(){
-   overview.querySelector('summary').textContent='查看全部记录　'+groups.map((g,i)=>['知识点','测验','实验'][i]+' '+g.items.filter(hasRecord).length+' 条').join('　·　');
+   overview.querySelector('summary').textContent=overview.open?'收起全部记录':'查看全部记录';
+   page.querySelector('.pin-meta').textContent=groups.map((g,i)=>['知识点','测验','实验'][i]+' '+g.items.filter(hasRecord).length+' 条').join('　·　');
 
    const body=overview.querySelector('div');body.replaceChildren();
-   groups.forEach((g,i)=>g.items.forEach((point,j)=>{
-     if(!hasRecord(point))return;
-     const row=document.createElement('button');
-     row.textContent=['知识点','测验','实验'][i]+'　'+(data[point.id]??point.text);
-     row.onclick=()=>g.jump(j);body.append(row);
-   }));
+   groups.forEach((g,i)=>{
+     const column=document.createElement('section');
+     const heading=document.createElement('strong');
+     heading.textContent=labels[i]+'（'+g.items.filter(hasRecord).length+' 条）';
+     column.append(heading);
+     g.items.forEach((point,j)=>{
+       if(!hasRecord(point))return;
+       const row=document.createElement('button');
+       row.textContent=String(j+1).padStart(2,'0')+' · '+(data[point.id]??point.text);
+       row.onclick=()=>g.jump(j);column.append(row);
+     });
+     if(column.children.length>1)body.append(column);
+   });
    if(!body.children.length)body.textContent="暂无记录，可在下方卡片中补充。";
  }
- overview.ontoggle=()=>{if(overview.open)renderIndex()};
+ overview.ontoggle=()=>{renderIndex()};
  let pending='';
  function capture(){
    const sel=getSelection();
@@ -258,7 +526,9 @@
  const helper=document.createElement('button');
  helper.className='report-assist-toggle';helper.textContent='学习助手';
  page.querySelector('.report-bar').insertBefore(helper,send);
- helper.onclick=()=>{surface.classList.add('show-report-helper');window.AscendCompanion?.open()};
+ helper.onclick=()=>{
+   if(surface.classList.toggle('show-report-helper'))window.AscendCompanion?.open();
+ };
  document.querySelector('#unifiedCompanion')?.addEventListener('click',e=>{
    if(e.target.closest('button[aria-label*="关闭"],button[class*="close"],[data-uac-close]'))surface.classList.remove('show-report-helper')
  },true);
