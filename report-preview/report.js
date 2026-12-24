@@ -1,11 +1,15 @@
 (()=>{
  const params=new URLSearchParams(location.search);
  const surface=document.querySelector('.iv-surface');
- const operator=params.get('course')==='operator';
+ const course=params.get('course')==='inference'?'mindie':params.get('course');
+ const personal=params.get('report')==='personal';
+ const route=window.AscendLearningRoutes?.[course];
+ if(!surface||(!['operator','mindie'].includes(course)&&!(personal&&route?.lessons)))return;
  const unit=params.get('unit')||'1-1';
- const topic=operator?(window.AscendLearningRoutes?.operator.lessons.find(item=>item.id===unit)?.title||window.OperatorLectureUnits?.[unit]?.title||'Ascend C 算子开发'):'';
- if(!surface||!['operator','mindie','inference'].includes(params.get('course')))return;
- const demo=!operator&&params.has('report'), key=operator?'operator-recap-'+unit:'mindie-recap-'+params.get('unit')+(demo?'-demo':'');
+ const demo=course==='mindie'&&params.has('report')&&!personal;
+ const topic=course==='mindie'?'':route?.lessons.find(item=>item.id===unit)?.title||window.OperatorLectureUnits?.[unit]?.title||'Ascend C 算子开发';
+ const courseLabel=({training:'分布式训练',deployment:'推理部署',agent:'智能体应用',tuning:'性能调优',operator:'Ascend C'})[course]||'MindIE';
+ const key=course+'-recap-'+unit+(demo?'-demo':'');
  const read=()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}};
  const data=read();
  const save=()=>{try{localStorage.setItem(key,JSON.stringify(data));return true}catch{return false}};
@@ -34,8 +38,8 @@
  <div class="share-title">分享到</div>
  <div class="report-share">${['昇腾开发者社区博客','GitCode 社区','小红书'].map((n,i)=>`<label><input type="checkbox" ${i?'':'checked'}><img width="22" height="22" alt="" src="${['assets/images/ascend-favicon.png',marks+'gitcode.ico',marks+'www.xiaohongshu.ico'][i]}">${n}</label>`).join('')}<button class="select-all">全选</button></div>
  <div role="status"></div></div>`;
- if(operator){
-   page.querySelector('.report-title').textContent='我的学习报告 · Ascend C';
+ if(topic){
+   page.querySelector('.report-title').textContent='我的学习报告 · '+courseLabel;
    const hints=[topic,'回顾本节测验','记录实验中的问题与解决方法'];
    page.querySelectorAll('.record-art').forEach((a,i)=>a.textContent=hints[i]);
    page.querySelectorAll('.record-card textarea').forEach((a,i)=>a.placeholder=['写下本节的关键概念','记录易错点和正确思路','补充现象、原因和验证结果'][i]);
@@ -82,7 +86,9 @@
    }
    upload.value='';
  };
- fields.forEach((f,i)=>f.oninput=()=>{fitField(f);data[f.dataset.draft||'draft3']=f.value;update();if(operator)renderIndex();status.textContent=save()?'修改已保存在本机':'本机存储不可用，修改仅本次有效'});
+ fields.forEach((f,i)=>f.oninput=()=>{fitField(f);data[f.dataset.draft||'draft3']=f.value;update();if(topic)renderIndex();const saved=save();
+   if(saved&&!demo){try{localStorage.setItem(course+'-recap-last-unit',unit)}catch{}}
+   status.textContent=saved?'修改已保存在本机':'本机存储不可用，修改仅本次有效'});
  const highlights=data.highlights??=(data.highlight?[data.highlight]:[]);
  const timeline=data.attempts??=[[],[]];
  const overview=document.createElement('details');
@@ -186,14 +192,14 @@
    return {set(items){points=items;showPoint(Math.min(current,items.length-1))},get items(){return points},jump(j){showPoint(j);overview.open=false;fields[i].focus({preventScroll:true});stack.scrollIntoView({block:'center'})}};
  });
  function loadPoints(texts){
-   const first=texts[0],original=operator?topic:groups[0].items[0]?.html||'<span class="flow-note"><b>任务</b>→<b>模型</b>→<b>回答</b></span><span>上下文会影响生成结果</span>';
+   const first=texts[0],original=topic?topic:groups[0].items[0]?.html||'<span class="flow-note"><b>任务</b>→<b>模型</b>→<b>回答</b></span><span>上下文会影响生成结果</span>';
    let points=demo?[
     {id:'draft0',html:original,text:first},
     {id:'sample-format',html:'<span class="flow-note"><b>长文</b>→<b>提炼</b>→<b>摘要</b></span><span>先明确输出形式</span>',text:'同一段材料可以整理成摘要，也可以提炼成提纲。先想好要给谁看，再说明需要的形式。'},
     {id:'sample-check',html:'<span class="flow-note"><b>生成</b>→<b>核对</b>→<b>使用</b></span><span>检查信息来源</span>',text:'回答读起来很通顺，也可能出现事实错误。引用前要回到原文核对数据和来源。'}
    ]:[];
-   if(operator&&data.draft0)points.push({id:"draft0",html:topic,text:first});
-   highlights.forEach((quote,index)=>points.push({id:!demo&&!index&&!operator?'draft0':'highlight-'+index,quote,text:'我标记了“'+quote+'”'}));
+   if(topic&&data.draft0)points.push({id:"draft0",html:topic,text:first});
+   highlights.forEach((quote,index)=>points.push({id:!demo&&!index&&!topic?'draft0':'highlight-'+index,quote,text:'我标记了“'+quote+'”'}));
    if(!points.length)points.push({id:'draft0',html:original,text:first});
 
    groups[0].set(points);
@@ -209,7 +215,7 @@
    }
    renderIndex();
  }
- function hasRecord(point){return !operator || (data[point.id]??point.text).trim().length>0}
+ function hasRecord(point){return !topic || (data[point.id]??point.text).trim().length>0}
  function renderIndex(){
    overview.querySelector('summary').textContent='查看全部记录　'+groups.map((g,i)=>['知识点','测验','实验'][i]+' '+g.items.filter(hasRecord).length+' 条').join('　·　');
 
@@ -261,7 +267,7 @@
  compact.addEventListener('change',fitReport);
  function open(){
   if(surface.hidden)document.querySelector('button[data-fixed-view=video]')?.click();
-  const texts=operator?['','','']:[
+  const texts=topic?['','','']:[
    demo?'生成式 AI 可以根据输入的上下文生成新内容。提问时写清任务和背景，更容易得到需要的回答。':'暂无划词记录，可以补充本节值得记住的知识点。',
    data.correct===true?'答对了权重路径题。MindIE 服务读取容器内已挂载的模型权重。':data.correct===false||demo?'模型权重路径这题答错了。服务在容器内运行，应该填写容器内的挂载路径，不能直接填主机目录。':'暂无测验记录。',
    data.failed?'实验未通过检测。检查返回结果是否完整包含模型的参数与功能特点。':demo?'第一次检测时，返回内容缺少模型的功能特点。重新检查请求后，确认回答同时包含参数和功能介绍。':data.passed?'实验检测通过，返回内容包含模型参数和功能特点。':'还没有记录到实验错误。'
@@ -280,6 +286,6 @@
    if(target.dataset.result==='pass'&&!data.passed){data.passed=true;save();open()}
   }
  }).observe(document.body,{subtree:true,attributes:true,attributeFilter:['data-result']});
- const growth=setupGrowth({topic,page,groups,fields,data,save,demo,targets,send,pictures,trigger,close});
+ const growth=setupGrowth({topic,courseLabel,page,groups,fields,data,save,demo,targets,send,pictures,trigger,close});
  if(params.has("report")){document.querySelector('dialog.learning-welcome[open]')?.close();open()}
 })();

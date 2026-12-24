@@ -1,4 +1,4 @@
-function setupGrowth({topic,page,groups,fields,data,save,demo,targets,send,pictures,trigger,close}){
+function setupGrowth({topic,courseLabel,page,groups,fields,data,save,demo,targets,send,pictures,trigger,close}){
  const one=s=>page.querySelector(s),paper=one('.report-paper'),bar=one('.report-bar');
  const make=(tag,cl,html)=>{const n=document.createElement(tag);n.className=cl;n.innerHTML=html;return n};
  const selected=()=>targets.flatMap((t,i)=>t.checked?[i]:[]);
@@ -31,6 +31,8 @@ function setupGrowth({topic,page,groups,fields,data,save,demo,targets,send,pictu
  process.append(one('.report-index'));
  const more=make('div','next-review','<div class="next-line"><div><b>后续成长</b><p></p></div><button>开始复练</button></div><div class="exercise" hidden><strong></strong><div></div><p role="status"></p></div>');
  one('.reflection').before(more);
+ const generic=topic && courseLabel!=='Ascend C';
+ if(generic)more.hidden=true;
  const tasks=topic?[
  ['核对 Add 算子的输出','两个同形状张量逐元素相加，输出形状如何变化？',['保持不变','元素数量翻倍'],0,'每对输入元素产生一个输出元素。'],
  ['区分 Host 和 Device','核函数在哪一侧执行？',['Host','Device'],1,'Host 负责发起调用，Device 执行核函数。'],
@@ -44,7 +46,7 @@ function setupGrowth({topic,page,groups,fields,data,save,demo,targets,send,pictu
  function refresh(){
    const success=data.passed||demo&&!data.failed;
    intro.querySelector('strong').textContent=topic|| (success?'你已完成文本生成实验，能核对模型回答是否完整':data.failed?'已尝试文本生成，输出还需要再检查':'已整理本次学习的重点');
-   intro.querySelector('p').textContent=(topic?'回顾本节算子开发要点，补充自己的理解和实验记录。':success?'从发出请求到检查结果，你验证了回答中是否包含模型参数和功能特点。':data.failed?'请核对模型回答中是否同时包含参数和功能特点。':'回看标记的概念，再到实验中验证自己的理解。')+(passed.length?'　已完成 '+passed.length+' 项复练。':'');
+   intro.querySelector('p').textContent=(topic?'回顾本节学习要点，补充自己的理解和实验记录。':success?'从发出请求到检查结果，你验证了回答中是否包含模型参数和功能特点。':data.failed?'请核对模型回答中是否同时包含参数和功能特点。':'回看标记的概念，再到实验中验证自己的理解。')+(passed.length?'　已完成 '+passed.length+' 项复练。':'');
    const index=(data.correct===true||data.failed?[1,0,2]:[0,1,2]).find(i=>!passed.includes(i));
    one('.next-line p').textContent=index===undefined?'三项复练已完成，可以回到实验，试着独立检查一次输出。':tasks[index][0]+'　·　1 道练习';
    start.textContent=index===undefined?'回到实验':'开始复练';
@@ -85,9 +87,9 @@ function setupGrowth({topic,page,groups,fields,data,save,demo,targets,send,pictu
  function generate(){
   const note=fields[3].value.trim(),key=text(0),quiz=text(1),lab=text(2);
   const sections=topic?[
-    ['Ascend C 学习笔记 · '+topic,[key&&'## 学习要点',key,quiz&&'## 测验回顾',quiz,lab&&'## 实验复盘',lab,note&&'## 我的心得',note]],
-    ['Ascend C · '+topic,[key,quiz&&'## 易错点',quiz,lab&&'## 实验记录',lab,note]],
-    [topic+'｜我的学习心得',[note,key,quiz,lab,'#昇腾开发者 #AscendC #算子开发']]
+    [courseLabel+' 学习笔记 · '+topic,[key&&'## 学习要点',key,quiz&&'## 测验回顾',quiz,lab&&'## 实验复盘',lab,note&&'## 我的心得',note]],
+    [courseLabel+' · '+topic,[key,quiz&&'## 易错点',quiz,lab&&'## 实验记录',lab,note]],
+    [topic+'｜我的学习心得',[note,key,quiz,lab,generic?'#昇腾开发者 #'+courseLabel:'#昇腾开发者 #AscendC #算子开发']]
   ]:[
     ['用 MindIE 做文本生成，怎样判断结果是否完整？',['用 Qwen2-7B 生成模型介绍时，我想确认回答是否涵盖了参数和功能两个部分。','## 一、原理与准备',key,quiz,'## 二、实验复盘',lab,...(note?['## 三、我的心得',note]:[])]],
     ['MindIE 文本生成实验检查清单',['## 验证目标','检查 Qwen2-7B 返回的文本是否包含参数和功能特点。','## 运行前',quiz,'## 复现步骤','1. 在推理服务中加载模型。\n2. 发送请求「介绍下 Qwen2-7B 的参数和功能特点」。\n3. 逐项对照输出，记录遗漏的内容。','## 排查记录',lab,note]],
@@ -99,7 +101,7 @@ function setupGrowth({topic,page,groups,fields,data,save,demo,targets,send,pictu
       return;
     }
     const [heading,paragraphs]=sections[i];
-    drafts[i]={topic,heading,copy:paragraphs.filter(Boolean).join('\n\n'),images:[]};
+    drafts[i]={topic,courseLabel,heading,copy:paragraphs.filter(Boolean).join('\n\n'),images:[]};
   });
  }
  function paint(){
@@ -115,7 +117,7 @@ function setupGrowth({topic,page,groups,fields,data,save,demo,targets,send,pictu
    const chapters=[];
    if(current<2){
      const ascend=current===0;
-     const tags=make('div','post-tags',topic?'<span>Ascend C</span><span>算子开发</span>':ascend?'<span>原创</span><i></i><span>大模型推理</span>':'文章标签：<span>MindIE</span><span>大模型</span><span>推理</span>');
+     const tags=make('div','post-tags',generic?'<span>'+courseLabel+'</span>':topic?'<span>Ascend C</span><span>算子开发</span>':ascend?'<span>原创</span><i></i><span>大模型推理</span>':'文章标签：<span>MindIE</span><span>大模型</span><span>推理</span>');
      const author=make('div','post-author',ascend?'<img src="assets/design/activity-avatar-female.png" alt="">我 <span>待发布</span>':'<em>原创</em> 待发布');
      const stats='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
      if(ascend)author.insertAdjacentHTML('beforeend','<i></i>'+stats+' —');
@@ -255,12 +257,12 @@ function renderSocialPost(root, draft, notes){
      if(draft.images.length)image(stage,slides[page]);
      else{
        const poster=el(stage,'div','red-poster');
-       el(poster,'div','red-kicker',draft.topic?'Ascend C   /   学习笔记':'MindIE   /   实验笔记');
+       el(poster,'div','red-kicker',draft.topic?draft.courseLabel+'   /   学习笔记':'MindIE   /   实验笔记');
        el(poster,'div','red-headline',page?['','我想记住的知识点','测验回顾','实验纠错'][pages[page-1]+1]:draft.heading.replace('第一次跑通大模型，我漏看了什么？','第一次跑通\n大模型，\n我漏看了什么？'));
        if(page)el(poster,'div','red-note',slides[page]);
        else{
          const img=el(poster,'img','red-lab');img.src=art;img.alt='';
-         el(poster,'div','red-stamp',draft.topic?'算子开发':'Qwen2-7B');
+         el(poster,'div','red-stamp',draft.topic?(draft.courseLabel==='Ascend C'?'算子开发':draft.courseLabel):'Qwen2-7B');
        }
      }
      count.textContent=(page+1)+'/'+slides.length;

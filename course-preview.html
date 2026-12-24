@@ -76,13 +76,30 @@
 
 
         <section class="detail-side-card peer-card" aria-labelledby="peerTitle"><h2 id="peerTitle">推荐您下一步学</h2><p class="peer-summary">和你学习方向相似的同学也在学这个</p><a class="popular-course" href="course-preview.html?course=inference"><strong>大模型推理服务部署</strong><span>完成模型适配、服务部署与运行验证</span><span class="popular-metrics"><i>☆ <b>4.7分</b></i><i>◷ <b>10小时</b></i><i>♙ <b>1218人学习</b></i></span></a></section>
-        <a class="share-card" href="https://www.hiascend.com/developer/blog" aria-label="分享实践经验，有机会获得奖章。把学习心得与实践经验分享给更多同学。分享经验">
+        <a class="share-card" href="learn.html?course=operator&amp;unit=1-1&amp;mode=video&amp;report=personal" aria-label="分享实践经验，有机会获得奖章。把学习心得与实践经验分享给更多同学。分享经验">
           <img src="assets/images/course-detail/share-experience.png" alt="分享实践经验，有机会获得奖章；把学习心得与实践经验分享给更多同学。">
         </a>
       </aside>
     </div>
   </main>
 
+  <script>
+    (() => {
+      const course = window.CourseDetailRoute.key === 'inference' ? 'mindie' : window.CourseDetailRoute.key;
+      const card = document.querySelector('.share-card');
+      function linkReport() {
+        let unit = '1-1';
+        try {
+          const last = localStorage.getItem(course + '-recap-last-unit');
+          if (/^\d+-\d+$/.test(last) && localStorage.getItem(course + '-recap-' + last)) unit = last;
+        } catch {}
+        card.href = 'learn.html?' + new URLSearchParams({course, unit, mode:'video', report:'personal'});
+      }
+      linkReport();
+      window.addEventListener('pageshow', linkReport);
+      window.addEventListener('storage', linkReport);
+    })();
+  </script>
   <script src="assets/js/generated-course-training.js?v=content1204-final"></script>
   <script src="assets/js/generated-course-deployment.js?v=content1204-final"></script>
   <script src="assets/js/generated-course-tuning.js?v=content1204-final"></script>
