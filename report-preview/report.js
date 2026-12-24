@@ -385,6 +385,29 @@
    },{passive:false});
    return {set(items){points=items;showPoint(Math.min(current,items.length-1))},get items(){return points},jump(j){showPoint(j);overview.open=false;fields[i].focus({preventScroll:true});stack.scrollIntoView({block:'center'})}};
  });
+ // Illustrative records for the introductory Ascend C lesson.
+ function operatorExamples(){
+   const flow=(left,middle,right,caption)=>`<div class="mini-flow"><span class="mini-node">${left}</span><span class="mini-arrow">→</span><span class="mini-node mini-node--active">${middle}</span><span class="mini-arrow">→</span><span class="mini-node">${right}</span></div><div class="mini-sub">${caption}</div>`;
+   const question=(title,wrong,right)=>`<div class="mini-quiz-q">${title}</div><div class="mini-quiz-pair"><div class="mini-opt mini-opt--wrong"><span>✕ ${wrong}</span><span>原选</span></div><div class="mini-opt mini-opt--right"><span>✓ ${right}</span><span>正解</span></div></div>`;
+   const experiment=(title,before,after)=>`<div class="mini-exp-top"><span class="mini-exp-model">${title}</span><span class="mini-exp-badge">复测通过（示例）</span></div><div class="mini-exp-chips"><span class="mini-chip">${before}</span><span class="mini-chip">${after}</span></div>`;
+   const record=(id,tag,text,html)=>({id:'operator-example-'+id,tag:'示例 · '+tag,text,html});
+   return [
+    [
+      record('spec','规格定义','先明确输入和输出张量的形状、数据类型及计算规则。Add 算子的输出 z 与输入 x、y 同形状，每个元素满足 z[i] = x[i] + y[i]。',flow('输入 x、y','Add','输出 z','明确形状、类型和计算规则')),
+      record('host-device','架构理解','Host 侧负责发起算子调用和组织任务，Device 侧执行 Kernel。明确分工后，再安排数据搬运、计算与写回。',flow('Host','Device','结果','Host 调度 · Device 执行')),
+      record('tiling','分块计算','当数据无法一次放入片上缓冲区时，可分块处理。计算完成后，应确保尾块有效元素也参与计算，防止遗漏和越界。',flow('输入张量','Tiling','分块结果','按有效数据长度处理尾块'))
+    ],
+    [
+      record('shape','错题订正','原先把两个张量相加误解成拼接。逐元素 Add 不改变同形状输入的元素数量，输出形状应保持一致。',question('同形状张量逐元素相加，输出形状如何变化？','长度翻倍','形状不变')),
+      record('kernel','概念辨析','Host 负责发起调用，核函数在 Device 上执行。需要区分任务下发与实际计算发生的位置。',question('Ascend C Kernel 在哪一侧执行？','Host','Device')),
+      record('tail','易错提醒','数据量无法整除分块大小时，最后一块仍需处理剩余有效元素，不能直接忽略。',question('最后一个分块不足时应如何处理？','忽略尾块','按有效长度处理'))
+    ],
+    [
+      record('output','输出校验','以 x=[1,2]、y=[3,4] 作为最小验证用例。初次结果只输出第一个元素，补齐计算范围后再次校验，预期输出 [4,6]。',experiment('Add 输出校验','原结果 [4]','✓ 预期 [4,6]')),
+      record('bounds','尾块修正','用 10 个元素、块大小为 4 的示例检查边界。最后一块只处理剩余 2 个有效元素，避免遗漏或读取越界。',experiment('Tiling 边界检查','分块 4 + 4','✓ 尾块 2'))
+    ]
+   ];
+ }
  function loadPoints(texts){
    const points=demo?[
     {id:'draft0',tag:'概念摘录',text:'生成式 AI 可以根据输入的上下文生成新内容。提问时写清任务和背景，更容易得到需要的回答。',html:`<div class="mini-flow">
@@ -415,6 +438,11 @@
    if(!demo&&data.draft0)points.push({id:'draft0',text:texts[0]});
    highlights.forEach((quote,index)=>points.push({id:'highlight-'+index,quote,text:'我标记了“'+quote+'”'}));
    if(!points.length)points.push({id:'draft0',text:texts[0]});
+   const examples=course==='operator'&&unit==='1-1'?operatorExamples():null;
+   if(examples){
+     if(points.length===1&&points[0].id==='draft0'&&!data.draft0)points.length=0;
+     points.push(...examples[0]);
+   }
    groups[0].set(points);
    const quiz=demo?[
     {id:'draft1',tag:'错题订正',text:'模型权重路径这题答错了。服务在容器内运行，应该填写容器内的挂载路径，不能直接填主机目录。',html:`<div class="mini-quiz-q">MindIE 应从哪里读取模型权重？</div>
@@ -471,14 +499,17 @@
    ]:[{id:'draft2',text:texts[2]}];
    for(const [i,list] of [quiz,lab].entries()){
      const records=timeline[i].map((entry,j)=>({...entry,id:'attempt-'+i+'-'+j}));
-     groups[i+1].set(records.length?[...records.reverse(),...(demo?list:[])]:list);
+     if(examples){
+       const personalRecords=records.length?records.reverse():list.filter(point=>(data[point.id]??point.text).trim());
+       groups[i+1].set([...personalRecords,...examples[i+1]]);
+     }else groups[i+1].set(records.length?[...records.reverse(),...(demo?list:[])]:list);
    }
    renderIndex();
  }
  function hasRecord(point){return !topic || (data[point.id]??point.text).trim().length>0}
  function renderIndex(){
    overview.querySelector('summary').textContent=overview.open?'收起全部记录':'查看全部记录';
-   page.querySelector('.pin-meta').textContent=groups.map((g,i)=>['知识点','测验','实验'][i]+' '+g.items.filter(hasRecord).length+' 条').join('　·　');
+   page.querySelector('.pin-meta').textContent=groups.map((g,i)=>['知识点','测验','实验'][i]+' '+g.items.filter(hasRecord).length+' 条').join('　·　')+(course==='operator'&&unit==='1-1'?'　·　含课程示例':'');
 
    const body=overview.querySelector('div');body.replaceChildren();
    groups.forEach((g,i)=>{

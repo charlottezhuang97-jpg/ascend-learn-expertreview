@@ -83,7 +83,7 @@ function setupGrowth({topic,courseLabel,page,groups,fields,data,save,demo,target
  page.append(share);share.hidden=true;
  const editor=one('.post-editor'),preview=one('.post-preview'),title=editor.querySelector('input'),body=editor.querySelector('textarea'),edit=one('.edit-draft'),status=one('.draft-status'),confirm=one('.review-confirm'),submit=one('.confirm-share');
  let drafts={},current=0,offset=0,editing=false;
- const text=(i,j=0)=>{const item=groups[i].items[j];return item?(data[item.id]??item.text).trim():''};
+ const text=(i,j=0)=>{const item=groups[i].items[j];return item?(data[item.id]??(item.id.startsWith('operator-example-')?'课程示例：'+item.text:item.text)).trim():''};
  function generate(){
   const note=fields[3].value.trim(),key=text(0),quiz=text(1),lab=text(2);
   const sections=topic?[
