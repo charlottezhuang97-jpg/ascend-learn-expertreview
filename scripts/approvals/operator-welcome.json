@@ -1,6 +1,6 @@
 {
   "decision": "approved",
-  "approval": "2026-12-17 用户要求删除示例额度说明并发布开始实验页。已检查桌面、紧凑窗口和 D 方案的卡时显示、切换与启动。",
+  "approval": "2026-12-25 用户要求将算子结果预览代码框样式与心得报告统一并发布到线上（保留 2026-12-17 开始实验页与额度验收）。",
   "patchSha256": "071782befb42de2fd1db0aeea294fcfdf9df08be33b48173f7297dd8f942e431",
   "screens": [
     "17e2fb34c1954f65b5b4058306c5fc37d77929abc8d0c36893cd73e578ee3ffb",
@@ -11,12 +11,12 @@
   ],
   "files": {
     "assets/css/experiment-reference.css": {
-      "sha256": "43b526d4316d0b19a9cf4233411258daf7d3591f3638850e02e39eda237920d3",
-      "url": "assets/css/experiment-reference.css?v=operator-welcome-review-2"
+      "sha256": "62b82ef6b93c6c69575f752fff83669f1fcf7c8faad23789c9ddd7d9df2bbe47",
+      "url": "assets/css/experiment-reference.css?v=doc-code1224"
     },
     "assets/js/operator-experiment.js": {
-      "sha256": "e0db5e9154124e980f3257c77645db2170926d8eb5950325a8a5ff37cf2ffeda",
-      "url": "assets/js/operator-experiment.js?v=npu1217"
+      "sha256": "6e5c986ca144c3f34a019b0133be17d267d8cb94bb39dde62cb5ca0be455cc6a",
+      "url": "assets/js/operator-experiment.js?v=doc-code1224"
     },
     "assets/js/learning-fixed-1030.js": {
       "sha256": "c50f35ab813351cb997d00998274c91f526f05813d91f1142fb20a0337088947",

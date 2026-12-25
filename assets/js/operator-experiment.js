@@ -96,10 +96,15 @@
   welcome.querySelector('.operator-welcome-actions').append(startButton);
   preview.setAttribute('aria-label','算子结果预览');
   preview.querySelector('h3').innerHTML='<span class="operator-preview-eye" aria-hidden="true"></span>算子结果预览';
-  const outputBlock = document.createElement('pre');
-  outputBlock.className = 'operator-output-preview';
-  const outputCode = document.createElement('code');
-  outputBlock.append(outputCode);
+  const outputBlock = document.createElement('div');
+  outputBlock.className = 'operator-doc-code';
+  outputBlock.innerHTML = `<div class="operator-doc-code-head"><span class="operator-doc-code-left"><span aria-hidden="true">▾</span><span class="operator-doc-code-lang">preview ∨</span></span><button type="button" class="operator-doc-code-copy" aria-label="复制预览内容" title="复制"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M3 10.5V3.8C3 3.36 3.36 3 3.8 3H10.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button></div><div class="operator-doc-code-body"></div>`;
+  const outputBody = outputBlock.querySelector('.operator-doc-code-body');
+  outputBlock.querySelector('.operator-doc-code-copy').addEventListener('click', () => {
+    const lab = labs[index];
+    navigator.clipboard?.writeText(`Input   ${lab.input}\nOutput  ${lab.output}`).catch(()=>{});
+    window.AscendLearning?.showToast?.('预览内容已复制');
+  });
   preview.querySelector('dl').replaceWith(outputBlock);
   const projectToggle = surface.querySelector('[data-ex-rail="project"]');
   const projectPanel = surface.querySelector('.ex-explorer');
@@ -129,7 +134,10 @@
     const lab=labs[i];
     scenario.querySelector('strong').textContent=lab.title;
     welcome.querySelector('.operator-welcome-goal').textContent=lab.goal;
-    outputCode.textContent = 'Input   '+lab.input+'\nOutput  '+lab.output;
+    const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    outputBody.innerHTML =
+      `<div class="operator-doc-code-row"><span class="operator-doc-ln">1</span><span class="operator-doc-text"><span class="operator-tok-kw">Input</span>   ${esc(lab.input)}</span></div>` +
+      `<div class="operator-doc-code-row"><span class="operator-doc-ln">2</span><span class="operator-doc-text"><span class="operator-tok-kw">Output</span>  <span class="operator-tok-out">${esc(lab.output)}</span></span></div>`;
   }
   configure(index);
   // On compact screens the assistant is a full overlay. Leave the welcome page visible on entry.

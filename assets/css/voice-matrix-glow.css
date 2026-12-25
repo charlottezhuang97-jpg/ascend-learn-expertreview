@@ -1,0 +1,71 @@
+/* Subtle Ambient Bottom Dot-Matrix Glow for Active Lesson Audio */
+.voice-matrix-layer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 176px;
+  pointer-events: none;
+  z-index: 38;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.78) 32%, rgba(0, 0, 0, 0.24) 68%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.78) 32%, rgba(0, 0, 0, 0.24) 68%, rgba(0, 0, 0, 0) 100%);
+}
+
+.voice-matrix-layer.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Soft, Airy Blue-Lavender Ambient Tint Rising from Bottom */
+.voice-matrix-aurora {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(58% 96% at 50% 108%, rgba(58, 102, 255, 0.22) 0%, rgba(108, 142, 255, 0.11) 48%, transparent 80%),
+    radial-gradient(38% 82% at 20% 110%, rgba(124, 118, 245, 0.16) 0%, transparent 72%),
+    radial-gradient(38% 82% at 80% 110%, rgba(72, 178, 255, 0.15) 0%, transparent 72%);
+  animation: voiceAuroraBreathe 4.4s ease-in-out infinite;
+}
+
+.voice-matrix-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Active State Styling for the Speaker Icon Button */
+[data-iv-sound].is-voice-active,
+#toggleBoardSound.is-voice-active {
+  background: rgba(46, 83, 250, 0.12) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 0 0 1px rgba(46, 83, 250, 0.24), 0 2px 8px rgba(46, 83, 250, 0.14);
+  color: #2E53FA !important;
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+[data-iv-sound].is-voice-active img {
+  filter: invert(28%) sepia(92%) saturate(2600%) hue-rotate(222deg) brightness(98%) contrast(102%);
+}
+
+@keyframes voiceAuroraBreathe {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scaleX(1) translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.03) translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-matrix-aurora {
+    animation: none;
+  }
+}

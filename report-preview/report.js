@@ -54,7 +54,20 @@
       return `<svg width="${totalW}" height="${totalH}" viewBox="0 0 ${totalW} ${totalH}" fill="none" aria-label="${str}">${rects}</svg>`;
     }
 
- const labels=['我想记住的知识点','测验回顾','实验纠错'];
+ const labels=['我想记住的知识点','测一测','实验纠错'];
+ const copyCodeIcon='<svg width="13" height="13" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M3 10.5V3.8C3 3.36 3.36 3 3.8 3H10.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
+ const fullCodeIcon='<svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M2.5 6V2.5H6M10 2.5H13.5V6M13.5 10V13.5H10M6 13.5H2.5V10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ function renderDocCodeBlock({lang,lines,compact=false}){
+   return `<div class="doc-code ${compact?'doc-code--compact':''}"><div class="doc-code-head"><span class="doc-code-left"><span class="doc-code-caret" aria-hidden="true">▾</span><span class="doc-code-lang">${lang} <span style="opacity:.65">∨</span></span></span><span class="doc-code-right"><button class="doc-code-btn" type="button" data-copy-code="1" aria-label="复制代码" title="复制代码">${copyCodeIcon}</button>${compact?'':`<button class="doc-code-btn" type="button" aria-label="全屏查看" title="全屏">${fullCodeIcon}<span>全屏</span></button>`}</span></div><div class="doc-code-body">${lines.map((line,idx)=>`<div class="doc-code-row ${line.type?'doc-code-row--'+line.type:''}"><span class="doc-ln">${idx+1}</span><span class="doc-code-text">${line.html}</span></div>`).join('')}</div></div>`;
+ }
+ page.addEventListener('click',e=>{
+   const copyBtn=e.target.closest('[data-copy-code]');
+   if(!copyBtn)return;
+   const block=copyBtn.closest('.doc-code');
+   const text=[...(block?.querySelectorAll('.doc-code-text')||[])].map(el=>el.textContent).join('\n');
+   navigator.clipboard?.writeText(text).catch(()=>{});
+   window.AscendLearning?.showToast?.('代码已复制');
+ });
  page.innerHTML=`<div class="report-paper">
  <div class="report-bar">
  <div class="report-title">我的学习报告</div>
@@ -153,7 +166,7 @@
                   </div>
 
                   <div class="pixel-num-wrap" data-role="pixel-num"></div>
-                  <h3 class="pin-title">测验回顾</h3>
+                  <h3 class="pin-title">测一测</h3>
                   <div class="pin-digest pin-digest--purple" data-role="stage"></div>
                   <textarea rows="3" class="pin-desc" placeholder="写下你的收获"></textarea>
 
@@ -312,7 +325,7 @@
      current=(index+points.length)%points.length;
      const point=points[current];
      stack.querySelector('.pixel-num-wrap').innerHTML=renderPixelNumber(String(current+1).padStart(2,'0'),'var(--accent)');
-     stack.querySelector('.pin-tag').textContent=point.tag||['概念摘录','测验回顾','实验记录'][i];
+     stack.querySelector('.pin-tag').textContent=point.tag||['概念摘录','测一测','实验记录'][i];
      if(point.html&&!point.quote)art.innerHTML=point.html;
      else art.textContent=point.quote||hints[i];
      fields[i].dataset.draft=point.id;
@@ -383,59 +396,82 @@
      if(e.timeStamp>quietUntil&&Math.abs(e.deltaX)>3)turn(Math.sign(e.deltaX));
      quietUntil=e.timeStamp+180;
    },{passive:false});
-   return {set(items){points=items;showPoint(Math.min(current,items.length-1))},get items(){return points},jump(j){showPoint(j);overview.open=false;fields[i].focus({preventScroll:true});stack.scrollIntoView({block:'center'})}};
+   return {set(items){points=items;showPoint(Math.min(current,items.length-1))},get items(){return points},jump(j){showPoint(j);overview.open=false;page.querySelector('.pinboard-stage').hidden=false;fields[i].focus({preventScroll:true});stack.scrollIntoView({block:'center'})}};
  });
  // Illustrative records for the introductory Ascend C lesson.
  function operatorExamples(){
    const flow=(left,middle,right,caption)=>`<div class="mini-flow"><span class="mini-node">${left}</span><span class="mini-arrow">→</span><span class="mini-node mini-node--active">${middle}</span><span class="mini-arrow">→</span><span class="mini-node">${right}</span></div><div class="mini-sub">${caption}</div>`;
    const question=(title,wrong,right)=>`<div class="mini-quiz-q">${title}</div><div class="mini-quiz-pair"><div class="mini-opt mini-opt--wrong"><span>✕ ${wrong}</span><span>原选</span></div><div class="mini-opt mini-opt--right"><span>✓ ${right}</span><span>正解</span></div></div>`;
-   const experiment=(title,before,after)=>`<div class="mini-exp-top"><span class="mini-exp-model">${title}</span><span class="mini-exp-badge">复测通过（示例）</span></div><div class="mini-exp-chips"><span class="mini-chip">${before}</span><span class="mini-chip">${after}</span></div>`;
-   const record=(id,tag,text,html)=>({id:'operator-example-'+id,tag:'示例 · '+tag,text,html});
+   const record=(id,tag,text,html,summary,codeSpec)=>({id:'operator-example-'+id,tag:'示例 · '+tag,text,html,summary,codeSpec});
+   const addCode={lang:'cpp',lines:[
+     {html:`<span class="tok-cm">// Add 核函数：遍历完整分块元素</span>`},
+     {type:'del',html:`<span class="tok-del">Add(zLocal, xLocal, yLocal, 1);</span>`},
+     {type:'add',html:`<span class="tok-add">Add(zLocal, xLocal, yLocal, this->tileLength);</span>`}
+   ]};
+   const tailCode={lang:'cpp',lines:[
+     {html:`<span class="tok-cm">// 尾块仅处理剩余有效元素</span>`},
+     {type:'del',html:`<span class="tok-del">uint32_t processLen = tileLength;</span>`},
+     {type:'add',html:`<span class="tok-add">uint32_t processLen = (idx == last) ? tailLen : tileLength;</span>`}
+   ]};
    return [
     [
-      record('spec','规格定义','先明确输入和输出张量的形状、数据类型及计算规则。Add 算子的输出 z 与输入 x、y 同形状，每个元素满足 z[i] = x[i] + y[i]。',flow('输入 x、y','Add','输出 z','明确形状、类型和计算规则')),
-      record('host-device','架构理解','Host 侧负责发起算子调用和组织任务，Device 侧执行 Kernel。明确分工后，再安排数据搬运、计算与写回。',flow('Host','Device','结果','Host 调度 · Device 执行')),
-      record('tiling','分块计算','当数据无法一次放入片上缓冲区时，可分块处理。计算完成后，应确保尾块有效元素也参与计算，防止遗漏和越界。',flow('输入张量','Tiling','分块结果','按有效数据长度处理尾块'))
+      record('spec','规格定义','先明确输入和输出张量的形状、数据类型及计算规则。Add 算子的输出 z 与输入 x、y 同形状，每个元素满足 z[i] = x[i] + y[i]。',flow('输入 x、y','Add','输出 z','明确形状、类型和计算规则'),'Add 算子输入输出规格定义'),
+      record('host-device','架构理解','Host 侧负责发起算子调用和组织任务，Device 侧执行 Kernel。明确分工后，再安排数据搬运、计算与写回。',flow('Host','Device','结果','Host 调度 · Device 执行'),'Host 与 Device 职责分工'),
+      record('tiling','分块计算','当数据无法一次放入片上缓冲区时，可分块处理。计算完成后，应确保尾块有效元素也参与计算，防止遗漏和越界。',flow('输入张量','Tiling','分块结果','按有效数据长度处理尾块'),'Tiling 分块与尾块处理')
     ],
     [
-      record('shape','错题订正','原先把两个张量相加误解成拼接。逐元素 Add 不改变同形状输入的元素数量，输出形状应保持一致。',question('同形状张量逐元素相加，输出形状如何变化？','长度翻倍','形状不变')),
-      record('kernel','概念辨析','Host 负责发起调用，核函数在 Device 上执行。需要区分任务下发与实际计算发生的位置。',question('Ascend C Kernel 在哪一侧执行？','Host','Device')),
-      record('tail','易错提醒','数据量无法整除分块大小时，最后一块仍需处理剩余有效元素，不能直接忽略。',question('最后一个分块不足时应如何处理？','忽略尾块','按有效长度处理'))
+      record('shape','错题订正','原先把两个张量相加误解成拼接。逐元素 Add 不改变同形状输入的元素数量，输出形状应保持一致。',question('同形状张量逐元素相加，输出形状如何变化？','长度翻倍','形状不变'),'同形状张量逐元素相加，输出形状如何变化？'),
+      record('kernel','概念辨析','Host 负责发起调用，核函数在 Device 上执行。需要区分任务下发与实际计算发生的位置。',question('Ascend C Kernel 在哪一侧执行？','Host','Device'),'Ascend C Kernel 在哪一侧执行？'),
+      record('tail','易错提醒','数据量无法整除分块大小时，最后一块仍需处理剩余有效元素，不能直接忽略。',question('最后一个分块不足时应如何处理？','忽略尾块','按有效长度处理'),'最后一个分块不足时应如何处理？')
     ],
     [
-      record('output','输出校验','以 x=[1,2]、y=[3,4] 作为最小验证用例。初次结果只输出第一个元素，补齐计算范围后再次校验，预期输出 [4,6]。',experiment('Add 输出校验','原结果 [4]','✓ 预期 [4,6]')),
-      record('bounds','尾块修正','用 10 个元素、块大小为 4 的示例检查边界。最后一块只处理剩余 2 个有效元素，避免遗漏或读取越界。',experiment('Tiling 边界检查','分块 4 + 4','✓ 尾块 2'))
+      record('output','复测通过','以 x=[1,2]、y=[3,4] 作为最小验证用例。初次结果只输出第一个元素，补齐计算范围后再次校验，预期输出 [4,6]。',renderDocCodeBlock({...addCode,compact:true}),'Add 输出校验：补齐 tileLength 计算范围',addCode),
+      record('bounds','尾块修正','用 10 个元素、块大小为 4 的示例检查边界。最后一块只处理剩余 2 个有效元素，避免遗漏或读取越界。',renderDocCodeBlock({...tailCode,compact:true}),'Tiling 边界检查：修正尾块有效长度',tailCode)
     ]
    ];
  }
+ function mindieCourseItems(){
+   const flow=(left,middle,right,caption)=>`<div class="mini-flow"><span class="mini-node">${left}</span><span class="mini-arrow">→</span><span class="mini-node mini-node--active">${middle}</span><span class="mini-arrow">→</span><span class="mini-node">${right}</span></div><div class="mini-sub">${caption}</div>`;
+   const question=(title,wrong,right)=>`<div class="mini-quiz-q">${title}</div><div class="mini-quiz-pair"><div class="mini-opt mini-opt--wrong"><span>✕ ${wrong}</span><span>原选</span></div><div class="mini-opt mini-opt--right"><span>✓ ${right}</span><span>正解</span></div></div>`;
+   const promptCode={lang:'bash',lines:[
+     {html:`<span class="tok-cm">// 1. 修正 prompt，补齐参数与功能特点要求</span>`},
+     {html:`<span class="tok-kw">curl</span> -X POST http://127.0.0.1:1025/generate -d '{`},
+     {type:'del',html:`  <span class="tok-del">"prompt": "介绍下Qwen2-7B",</span>`},
+     {type:'add',html:`  <span class="tok-add">"prompt": "介绍下Qwen2-7B的参数和功能特点",</span>`},
+     {html:`  <span class="tok-kw">"max_tokens"</span>: <span class="tok-num">500</span>`},
+     {html:`}'`}
+   ]};
+   const configCode={lang:'json',lines:[
+     {html:`<span class="tok-cm">// 2. 容器内运行服务，必须指向挂载路径</span>`},
+     {html:`{`},
+     {html:`  <span class="tok-kw">"modelName"</span>: <span class="tok-str">"qwen2-7b"</span>,`},
+     {type:'del',html:`  <span class="tok-del">"modelWeightPath": "/home/lgy/Qwen2-7B/",</span>`},
+     {type:'add',html:`  <span class="tok-add">"modelWeightPath": "/home/weights/",</span>`},
+     {html:`  <span class="tok-kw">"worldSize"</span>: <span class="tok-num">1</span>`},
+     {html:`}`}
+   ]};
+   return {
+     knowledge:[
+       {id:'draft0',tag:'概念摘录',summary:'生成式 AI 与上下文（任务 → 模型 → 回答）',text:'生成式 AI 可以根据已学习的内容和输入上下文生成新内容。提问时写清任务和背景，更容易得到需要的回答。',html:flow('任务','模型','回答','上下文会影响生成结果')},
+       {id:'pin-mechanism',tag:'软硬件栈',summary:'昇腾基础软硬件平台职责划分',text:'Atlas 800I A2 提供算力，CANN / ATB 为基础软件，MindIE 负责推理服务调度，Qwen2-7B 为模型权重，不要混为一谈。',html:flow('800I A2','MindIE','Qwen2-7B','分清硬件、推理引擎与模型职责')},
+       {id:'pin-deploy',tag:'推理链路',summary:'文本生成推理服务调用链路',text:'准备权重并启动 MindIE 容器服务后，向本机 1025 端口的 /generate 发送 prompt，即可从返回 JSON 的 text 字段获取生成内容。',html:flow('Prompt',':1025','text','POST /generate 获取模型生成文本')}
+     ],
+     quiz:[
+       {id:'draft1',tag:'错题订正',summary:'MindIE 应从哪里读取模型权重？',wrong:'主机目录 /home/lgy/Qwen2-7B',right:'容器内挂载路径 /home/weights/',text:'模型权重路径这题答错了。服务在容器内运行，config.json 中应填写容器内挂载的 /home/weights/，不能直接填主机目录。',html:question('MindIE 应从哪里读取模型权重？','主机目录 /home/lgy/Qwen2-7B','容器内挂载路径 /home/weights/')},
+       {id:'pin-quiz2',tag:'就绪核对',summary:'如何确认 MindIE 服务已启动就绪？',wrong:'看到后台进程号即可发请求',right:'日志出现 Daemon start success!',text:'仅有后台进程号并不能证明模型加载成功，必须通过 tail -f ./output.log 看到 Daemon start success! 后再发请求。',html:question('如何确认 MindIE 推理服务已启动就绪？','看到后台进程号即可发请求','日志出现 Daemon start success!')},
+       {id:'pin-quiz3',tag:'接口辨析',summary:'文本生成推理实验应调用哪个接口？',wrong:'127.0.0.1:1025/v1/chat',right:'POST 127.0.0.1:1025/generate',text:'本实验向本机 1025 端口的 /generate 发送 POST 请求，并在请求体中指定 prompt 与 max_tokens: 500。',html:question('本实验发送文本生成请求应调用哪个接口？','127.0.0.1:1025/v1/chat','POST 127.0.0.1:1025/generate')}
+     ],
+     lab:[
+       {id:'draft2',tag:'复测通过',summary:'08_generate.sh · 补全 Prompt 要求后通过核验',caption:'补齐「参数和功能特点」要求后，复测返回完整通过。',text:'第一次检测时，返回内容缺少模型的功能特点。修改 prompt 明确要求输出参数和功能特点后，复测返回完整通过。',html:renderDocCodeBlock({lang:'bash',compact:true,lines:promptCode.lines.slice(2,5)}),codeSpec:promptCode},
+       {id:'pin-lab2',tag:'路径修正',summary:'config.json · 修正容器内模型权重挂载路径',caption:'改用容器内 /home/weights/ 后服务顺利拉起。',text:'初次启动服务加载权重失败，排查发现 config.json 误填了主机目录；改为容器挂载路径 /home/weights/ 后，日志输出 Daemon start success!。',html:renderDocCodeBlock({lang:'json',compact:true,lines:configCode.lines.slice(2,5)}),codeSpec:configCode}
+     ]
+   };
+ }
  function loadPoints(texts){
-   const points=demo?[
-    {id:'draft0',tag:'概念摘录',text:'生成式 AI 可以根据输入的上下文生成新内容。提问时写清任务和背景，更容易得到需要的回答。',html:`<div class="mini-flow">
-                <span class="mini-node">任务</span>
-                <span class="mini-arrow">→</span>
-                <span class="mini-node mini-node--active">模型</span>
-                <span class="mini-arrow">→</span>
-                <span class="mini-node">回答</span>
-              </div>
-              <div class="mini-sub">上下文会影响生成结果</div>`},
-    {id:'pin-mechanism',tag:'推理机制',text:'大语言模型并不是直接检索整段答案，而是基于前文概率逐个预测下一个 Token，从而拼接出完整回复。',html:`<div class="mini-flow">
-                <span class="mini-node">Prompt</span>
-                <span class="mini-arrow">→</span>
-                <span class="mini-node mini-node--active">Token</span>
-                <span class="mini-arrow">→</span>
-                <span class="mini-node">文本</span>
-              </div>
-              <div class="mini-sub">自回归逐步预测下一个词</div>`},
-    {id:'pin-deploy',tag:'部署要点',text:'通过 MindIE 拉起推理服务后，业务端可直接以标准 HTTP 接口发送请求并校验返回字段。',html:`<div class="mini-flow">
-                <span class="mini-node">请求</span>
-                <span class="mini-arrow">→</span>
-                <span class="mini-node mini-node--active">MindIE</span>
-                <span class="mini-arrow">→</span>
-                <span class="mini-node">JSON</span>
-              </div>
-              <div class="mini-sub">昇腾 NPU 加速推理响应</div>`}
-   ]:[];
-   if(!demo&&data.draft0)points.push({id:'draft0',text:texts[0]});
+   const useMindie=course==='mindie';
+   const mindie=useMindie?mindieCourseItems():null;
+   const points=mindie?[...mindie.knowledge]:[];
+   if(!useMindie&&data.draft0)points.push({id:'draft0',text:texts[0]});
    highlights.forEach((quote,index)=>points.push({id:'highlight-'+index,quote,text:'我标记了“'+quote+'”'}));
    if(!points.length)points.push({id:'draft0',text:texts[0]});
    const examples=course==='operator'&&unit==='1-1'?operatorExamples():null;
@@ -444,72 +480,21 @@
      points.push(...examples[0]);
    }
    groups[0].set(points);
-   const quiz=demo?[
-    {id:'draft1',tag:'错题订正',text:'模型权重路径这题答错了。服务在容器内运行，应该填写容器内的挂载路径，不能直接填主机目录。',html:`<div class="mini-quiz-q">MindIE 应从哪里读取模型权重？</div>
-              <div class="mini-quiz-pair">
-                <div class="mini-opt mini-opt--wrong">
-                  <span class="opt-label">✕ 主机目录</span>
-                  <span>原选</span>
-                </div>
-                <div class="mini-opt mini-opt--right">
-                  <span>✓ 容器内挂载路径</span>
-                  <span>正解</span>
-                </div>
-              </div>`},
-    {id:'pin-quiz2',tag:'概念辨析',text:'答对后进一步确认：max_tokens 限制的是单次生成的最大输出长度，不包含输入 Prompt 本身的长度。',html:`<div class="mini-quiz-q">max_tokens 主要控制哪一部分？</div>
-              <div class="mini-quiz-pair">
-                <div class="mini-opt mini-opt--wrong">
-                  <span class="opt-label">✕ 模型参数总规模</span>
-                  <span>误区</span>
-                </div>
-                <div class="mini-opt mini-opt--right">
-                  <span>✓ 单次最大输出 Token 数</span>
-                  <span>正解</span>
-                </div>
-              </div>`},
-    {id:'pin-quiz3',tag:'易错提醒',text:'需要稳定、可核对的客观回答时，应将 temperature 调低，减少无关发散。',html:`<div class="mini-quiz-q">希望回答更稳定，temperature 怎么设？</div>
-              <div class="mini-quiz-pair">
-                <div class="mini-opt mini-opt--wrong">
-                  <span class="opt-label">✕ 调高至 1.5 以上</span>
-                  <span>易错</span>
-                </div>
-                <div class="mini-opt mini-opt--right">
-                  <span>✓ 调低（如 0.1 ~ 0.3）</span>
-                  <span>正解</span>
-                </div>
-              </div>`}
-   ]:[{id:'draft1',text:texts[1]}];
-   const lab=demo?[
-    {id:'draft2',tag:'复测通过',text:'第一次检测时，返回内容缺少模型的功能特点。重新检查请求后，确认回答同时包含参数和功能介绍。',html:`<div class="mini-exp-top">
-                <span class="mini-exp-model">Qwen2-7B</span>
-                <span class="mini-exp-badge">第 2 次通过</span>
-              </div>
-              <div class="mini-exp-chips">
-                <span class="mini-chip">✓ 模型参数</span>
-                <span class="mini-chip">✓ 功能特点 <span class="mini-chip-tag">+补齐</span></span>
-              </div>`},
-    {id:'pin-lab2',tag:'路径修正',text:'初次发送 curl 请求返回 404，排查发现接口路径漏写 /v1/completions，修正路径后返回 200 OK。',html:`<div class="mini-exp-top">
-                <span class="mini-exp-model">/v1/completions</span>
-                <span class="mini-exp-badge">200 OK</span>
-              </div>
-              <div class="mini-exp-chips">
-                <span class="mini-chip">✓ 端口 1025</span>
-                <span class="mini-chip">✓ 接口路径 <span class="mini-chip-tag">已修正</span></span>
-              </div>`}
-   ]:[{id:'draft2',text:texts[2]}];
+   const quiz=mindie?mindie.quiz:[{id:'draft1',text:texts[1]}];
+   const lab=mindie?mindie.lab:[{id:'draft2',text:texts[2]}];
    for(const [i,list] of [quiz,lab].entries()){
      const records=timeline[i].map((entry,j)=>({...entry,id:'attempt-'+i+'-'+j}));
      if(examples){
        const personalRecords=records.length?records.reverse():list.filter(point=>(data[point.id]??point.text).trim());
        groups[i+1].set([...personalRecords,...examples[i+1]]);
-     }else groups[i+1].set(records.length?[...records.reverse(),...(demo?list:[])]:list);
+     }else groups[i+1].set(records.length?[...records.reverse(),...(useMindie?list:[])]:list);
    }
    renderIndex();
  }
  function hasRecord(point){return !topic || (data[point.id]??point.text).trim().length>0}
  function renderIndex(){
-   overview.querySelector('summary').textContent=overview.open?'收起全部记录':'查看全部记录';
-   page.querySelector('.pin-meta').textContent=groups.map((g,i)=>['知识点','测验','实验'][i]+' '+g.items.filter(hasRecord).length+' 条').join('　·　')+(course==='operator'&&unit==='1-1'?'　·　含课程示例':'');
+   overview.querySelector('summary').textContent=overview.open?'返回卡片视图':'查看全部记录';
+   page.querySelector('.pin-meta').textContent=groups.map((g,i)=>['知识点','测一测','实验纠错'][i]+' '+g.items.filter(hasRecord).length+' 条').join('　·　')+(course==='operator'&&unit==='1-1'?'　·　含课程示例':'');
 
    const body=overview.querySelector('div');body.replaceChildren();
    groups.forEach((g,i)=>{
@@ -520,14 +505,17 @@
      g.items.forEach((point,j)=>{
        if(!hasRecord(point))return;
        const row=document.createElement('button');
-       row.textContent=String(j+1).padStart(2,'0')+' · '+(data[point.id]??point.text);
+       row.textContent=String(j+1).padStart(2,'0')+' · '+(point.summary||(data[point.id]??point.text));
        row.onclick=()=>g.jump(j);column.append(row);
      });
      if(column.children.length>1)body.append(column);
    });
    if(!body.children.length)body.textContent="暂无记录，可在下方卡片中补充。";
  }
- overview.ontoggle=()=>{renderIndex()};
+ overview.ontoggle=()=>{
+   page.querySelector('.pinboard-stage').hidden=overview.open;
+   renderIndex();
+ };
  let pending='';
  function capture(){
    const sel=getSelection();
@@ -569,11 +557,11 @@
  function open(){
   if(surface.hidden)document.querySelector('button[data-fixed-view=video]')?.click();
   const texts=topic?['','','']:[
-   demo?'生成式 AI 可以根据输入的上下文生成新内容。提问时写清任务和背景，更容易得到需要的回答。':'暂无划词记录，可以补充本节值得记住的知识点。',
-   data.correct===true?'答对了权重路径题。MindIE 服务读取容器内已挂载的模型权重。':data.correct===false||demo?'模型权重路径这题答错了。服务在容器内运行，应该填写容器内的挂载路径，不能直接填主机目录。':'暂无测验记录。',
-   data.failed?'实验未通过检测。检查返回结果是否完整包含模型的参数与功能特点。':demo?'第一次检测时，返回内容缺少模型的功能特点。重新检查请求后，确认回答同时包含参数和功能介绍。':data.passed?'实验检测通过，返回内容包含模型参数和功能特点。':'还没有记录到实验错误。'
+   '生成式 AI 可以根据已学习的内容和输入上下文生成新内容。提问时写清任务和背景，更容易得到需要的回答。',
+   data.correct===true?'答对了权重路径题。MindIE 服务读取容器内已挂载的模型权重。':'模型权重路径这题答错了。服务在容器内运行，config.json 中应填写容器内挂载的 /home/weights/，不能直接填主机目录。',
+   data.failed?'实验未通过检测。检查返回结果是否完整包含模型的参数与功能特点。':'第一次检测时，返回内容缺少模型的功能特点。修改 prompt 明确要求输出参数和功能特点后，复测返回完整通过。'
   ];
-  texts.push(demo?'以前看到模型有回复，我就以为实验成功了。这次才发现，还要对照任务检查回答里有没有漏掉关键信息。下次我会先写好检查清单，再运行实验。':'');
+  texts.push((demo||course==='mindie')?'以前看到模型有回复，我就以为实验成功了。这次才发现，还要对照任务检查回答里有没有漏掉关键信息。下次我会先写好检查清单，再运行实验。':'');
   fields.forEach((f,i)=>f.value=data['draft'+i]??texts[i]);
   surface.classList.add('reading-report');page.hidden=false;trigger.textContent='返回学习';update();
   remember();loadPoints(texts);growth.refresh();fields.forEach(fitField);page.scrollTop=0;fitReport();
@@ -587,6 +575,6 @@
    if(target.dataset.result==='pass'&&!data.passed){data.passed=true;save();open()}
   }
  }).observe(document.body,{subtree:true,attributes:true,attributeFilter:['data-result']});
- const growth=setupGrowth({topic,courseLabel,page,groups,fields,data,save,demo,targets,send,pictures,trigger,close});
+ const growth=setupGrowth({topic,courseLabel,page,groups,fields,data,save,demo,targets,send,pictures,trigger,close,renderDocCodeBlock});
  if(params.has("report")){document.querySelector('dialog.learning-welcome[open]')?.close();open()}
 })();
