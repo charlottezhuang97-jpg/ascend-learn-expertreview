@@ -101,7 +101,7 @@ const TAGS = {
   weak: { text: '严重短板', cls: 'tag-blue' },
   steady: { text: '稳步提升', cls: 'tag-blue' },
   good: { text: '掌握良好', cls: 'tag-green' },
-  next: { text: '进阶拓展', cls: 'tag-green' },
+  next: { text: '进阶拓展', cls: 'tag-purple' },
   start: { text: '尚未开始', cls: 'tag-gray' },
   first: { text: '优先学习', cls: 'tag-blue' }
 };

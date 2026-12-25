@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
+  <defs>
+    <filter id="br_todo_sh" x="-24%" y="-18%" width="148%" height="152%">
+      <feDropShadow dx="0" dy="2.8" stdDeviation="2.8" flood-color="#748AB0" flood-opacity="0.22"/>
+    </filter>
+    <clipPath id="br_todo_clip">
+      <path d="M21.8 6.2 Q24 5 26.2 6.2 L39.8 13.8 Q42 15 42 17.5 L42 30.5 Q42 33 39.8 34.2 L26.2 41.8 Q24 43 21.8 41.8 L8.2 34.2 Q6 33 6 30.5 L6 17.5 Q6 15 8.2 13.8 Z"/>
+    </clipPath>
+    <linearGradient id="br_todo_top" x1="12" y1="6" x2="36" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFF4FC"/>
+    </linearGradient>
+    <linearGradient id="br_todo_left" x1="6" y1="15" x2="24" y2="43" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2EAF8"/>
+      <stop offset="100%" stop-color="#C8D5EC"/>
+    </linearGradient>
+    <linearGradient id="br_todo_right" x1="24" y1="15" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B4C4E0"/>
+      <stop offset="100%" stop-color="#99ADCE"/>
+    </linearGradient>
+    <linearGradient id="br_todo_band_l" x1="6" y1="24" x2="24" y2="33" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.28)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.06)"/>
+    </linearGradient>
+    <linearGradient id="br_todo_band_r" x1="24" y1="33" x2="42" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.16)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.02)"/>
+    </linearGradient>
+    <linearGradient id="br_todo_y_ridge" x1="24" y1="24" x2="24" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.92)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.28)"/>
+    </linearGradient>
+    <linearGradient id="br_todo_rim" x1="8" y1="7" x2="40" y2="41" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.94)"/>
+      <stop offset="55%" stop-color="rgba(255,255,255,0.94)"/>
+      <stop offset="100%" stop-color="rgba(130,152,190,0.36)"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#br_todo_sh)">
+    <g clip-path="url(#br_todo_clip)">
+      <!-- Top diamond face -->
+      <path d="M24 4 L43 15 L24 25 L5 15 Z" fill="url(#br_todo_top)"/>
+      <!-- Left sunlit face -->
+      <path d="M5 15 L24 25 L24 44 L5 33 Z" fill="url(#br_todo_left)"/>
+      <!-- Right depth face -->
+      <path d="M24 25 L43 15 L43 33 L24 44 Z" fill="url(#br_todo_right)"/>
+      <!-- Subtle translucent mid-band crystal refraction -->
+      <path d="M5 15 L24 25 L24 31.5 L5 21.5 Z" fill="url(#br_todo_band_l)"/>
+      <path d="M24 25 L43 15 L43 21.5 L24 31.5 Z" fill="url(#br_todo_band_r)"/>
+      <!-- Crisp soft white Y-ridge highlight -->
+      <path d="M7.5 16 L24 25 L40.5 16" stroke="rgba(255,255,255,0.82)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24 25 L24 42" stroke="url(#br_todo_y_ridge)" stroke-width="1.15" stroke-linecap="round"/>
+      <!-- Soft top-face inner sheen -->
+      <ellipse cx="22" cy="12.5" rx="7.5" ry="3.2" fill="rgba(255,255,255,0.34)"/>
+    </g>
+    <path d="M21.8 6.2 Q24 5 26.2 6.2 L39.8 13.8 Q42 15 42 17.5 L42 30.5 Q42 33 39.8 34.2 L26.2 41.8 Q24 43 21.8 41.8 L8.2 34.2 Q6 33 6 30.5 L6 17.5 Q6 15 8.2 13.8 Z" stroke="url(#br_todo_rim)" stroke-width="1.15" stroke-linejoin="round"/>
+  </g>
+</svg>

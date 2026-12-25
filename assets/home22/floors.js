@@ -67,11 +67,17 @@
     const metrics = ['课程评分', '学习人数', '学习时长'];
     const units = ['分', '人', 'min'];
     const illustration = `<img src="assets/scene-map/${course.course}.svg" alt="查看${title}知识图谱">`;
+    const mapHref = {
+      operator: 'previews/course-knowledge-orbit/index.html',
+      training: 'previews/course-knowledge-orbit/index.html?domain=dl',
+      inference: 'previews/course-knowledge-orbit/index.html?domain=genai',
+      agent: 'previews/course-knowledge-orbit/index.html?domain=agent'
+    }[course.course] || 'previews/course-knowledge-orbit/index.html';
     return `<article class="pl3-scene-card${index === activeCourse ? ' is-active' : ''}" data-pl3-course="${index}">
       <button type="button" class="pl3-scene-toggle" data-pl3-select="${index}" aria-expanded="${index === activeCourse}" aria-controls="pl3Course${index}" aria-label="展开${title}"><span>0${position + 1}</span><strong>${title}</strong></button>
       <i class="pl3-scene-wire" aria-hidden="true"></i>
       <div class="pl3-scene-detail" id="pl3Course${index}">
-        <a href="scene-map.html?course=${course.course}" class="pl3-scene-visual" data-tone="${index}">${illustration}<span class="pl3-scene-index">0${position + 1}</span></a>
+        <a href="${mapHref}" class="pl3-scene-visual" data-tone="${index}">${illustration}<span class="pl3-scene-index">0${position + 1}</span></a>
         <div class="pl3-scene-body"><div class="pl3-scene-description">
           <div class="pl3-scene-eyebrow"><span class="pl3-scene-badge">微认证</span><span>${course.meta}</span></div>
           <h3>${title}</h3><div class="pl3-scene-meta">▤ &nbsp;${course.chapters}</div>

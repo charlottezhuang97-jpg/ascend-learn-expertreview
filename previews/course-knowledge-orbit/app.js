@@ -1,114 +1,1159 @@
 (() => {
-const domains=[
-{id:'cann',name:'CANN 算子',route:'operator',desc:'CANN 核心算子开发体系：从硬件架构与并行编程，到算子实现、性能调优和工程验证。',skills:['Vector / Cube 编程范式','Host 与 Device 协同','核函数调度与性能验证'],recommend:'Ascend C 高级 · Cube 算子开发',reason:'从向量计算继续走向矩阵计算，理解数据搬运、多核流水与双缓冲。',groups:[
-['Ascend C 算子开发','从原生算子语言入手，完成 Tiling、Kernel 实现、编译与验证。',['Ascend C 入门\n简单 Vector 算子开发','Ascend C 进阶\n泛化 Vector 算子开发','Ascend C 高级\nCube 算子开发','Ascend C 高级\nCV 融合算子']],
-['CATLASS 算子开发','通过模板化组件与参数化设计，组合矩阵计算和数据搬运能力。',['CATLASS\n算子开发入门','CATLASS\n算子开发进阶','CATLASS\n算子开发高级']],
-['950 系列算子开发','沿技术架构、工程链路与性能验证理解新平台的算子开发。',['CANN 技术架构的\n变与不变','CANN 算子开发\n全链路体验升级','算子编程必修课\nAscend C','面向 Ascend 950\n性能调优必修课']],
-['Triton 算子开发','以并行划分和内存访问为主线，完成 Triton Kernel 的迁移与验证。',['面向昇腾 Triton\n算子开发入门','面向昇腾 Triton\n算子开发进阶','面向昇腾 Triton\n算子开发高级']],
-['算子开发调试调优','通过工具定位精度与性能瓶颈，用前后指标验证优化收益。',['MindStudio 实战精讲\n算子调试工具','MindStudio 实战精讲\n算子调优工具','GEMM 类\n算子调优']]]},
-{id:'genai',name:'生成式 AI 与模型',route:'inference',desc:'从生成式 AI 的基础概念出发，理解模型训练、推理部署与结果评估，建立完整的大模型工程视角。',skills:['理解 Token 与文本生成','区分预训练、微调和推理','完成一次文本生成请求'],recommend:'文本生成推理课程',reason:'先理解提示词与推理参数，再用 MindIE 实验完成从环境到结果核验的闭环。',groups:[
-['生成式 AI 基础','理解生成内容的方式、适用场景与能力边界。',['什么是生成式 AI','Prompt 与模型交互','传统 AI 与生成式 AI','从 PGC、UGC 到 AIGC']],
-['大模型原理','认识模型如何学习、如何生成内容，以及输出如何受到参数影响。',['Token 与逐词预测','预训练与微调','Transformer 与注意力','文本生成参数']],
-['模型训练','围绕数据、训练配置和评估组织模型开发。',['大语言模型训练','多模态大模型训练','数据处理与模型评估']],
-['模型推理部署','把模型权重与环境配置连接成可调用、可验证的服务。',['MindIE 文本生成实验','推理服务部署','模型量化与压缩','推理性能调优']]]},
-{id:'agent',name:'AI 应用与智能体',route:'agent',desc:'以真实任务为中心，将模型服务、知识检索、工具调用与应用评测组织成可运行的 AI 应用。',skills:['构建检索与生成链路','编排工具调用流程','建立可追溯的评测依据'],recommend:'RAG 应用开发',reason:'把知识切分、向量检索、上下文组织与回答验证连接起来，形成可评估的应用。',groups:[
-['AscendCL 应用开发','理解应用与计算平台的连接方式，完成基础推理应用。',['运行时与资源管理','模型加载与执行','输入输出数据处理']],
-['RAG 应用开发','让生成结果建立在可检索、可回溯的知识之上。',['知识切分与向量化','检索与重排序','上下文构造','回答评估与引用']],
-['智能体工作流','组合模型决策、工具和状态，实现可控的任务执行。',['工具调用与参数','任务规划与编排','记忆与会话状态']],
-['应用交付与评估','从效果、可靠性和部署体验检验应用是否完成目标。',['应用部署与接口','任务集与效果评估','可观测性与异常处理']]]},
-{id:'deep',name:'深度学习',route:'training',desc:'以数据、网络结构、训练与评估为主线，建立面向昇腾平台的深度学习工程基础。',skills:['构建数据与训练流程','理解网络结构与优化','复现实验并分析指标'],recommend:'MindSpore 训练入门',reason:'从完整的小规模训练任务开始，依次认识数据、网络、损失函数与评估。',groups:[
-['基础概念','为模型训练建立数学、优化与神经网络基础。',['张量与自动微分','损失函数与梯度下降','训练、验证与泛化']],
-['MindSpore 框架','理解数据、网络与执行机制，完成基础训练流程。',['数据管道与预处理','网络构建与优化器','动态图与静态图']],
-['典型网络','通过代表性结构认识不同任务的建模方式。',['卷积神经网络','序列建模','Transformer 基础']],
-['训练与评估','将可复现的训练流程延伸到分布式、调优和交付。',['分布式训练','精度与性能分析','模型保存与部署']]]}
-];
-const source=window.CourseGraphUpdate;
-if(source){const cann=domains.find(d=>d.id==='cann');cann.groups=source.MIDS.map(mid=>[mid.name,source.MID_DETAIL[mid.id].desc,mid.order.map(id=>source.LEAVES.find(n=>n.id===id).label.join('\n')),mid]);}
-const sourceStatus=status=>status==='doing'?'learning':status;
-const $=s=>document.querySelector(s),stage=$('#stage'),nodeLayer=$('#nodes'),edgeLayer=$('#edges'),ringLayer=$('#rings');
-let domain=domains[0],nodes=[],selected=null,angle=0,pan={x:0,y:0},zoom=1,baseScale=1,animation=0,home=true;
-const iconStyles=['original','glass','chip','knowledge','geometry','prism','luminous'];
-let savedIconStyle='original';try{savedIconStyle=localStorage.getItem('ascend-graph-icon-style')||'original';}catch{}
-let iconStyle=new URLSearchParams(location.search).get('iconStyle')||savedIconStyle;if(!iconStyles.includes(iconStyle))iconStyle='original';
-const nodeIcon=node=>iconStyle==='original'?`assets/${node.type==='root'?'domain':node.type==='branch'?'branch':'course'}.svg`:`assets/node-styles/${iconStyle}/${node.type}-${node.status}.svg?v=gem7`;
-function refreshIcons(){nodes.forEach(n=>{const button=nodeLayer.querySelector(`[data-node="${n.id}"]`);button.classList.toggle('custom-icon',iconStyle!=='original');button.querySelector('.node-symbol img').src=nodeIcon(n);});$('#domainShortcuts').querySelectorAll('img').forEach(image=>image.src=nodeIcon({type:'root',status:'todo'}));}
-window.addEventListener('storage',event=>{if(event.key==='ascend-graph-icon-style'&&iconStyles.includes(event.newValue)){iconStyle=event.newValue;refreshIcons();}});
-const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
-const route=()=>`../../course-preview.html?course=${domain.route}`;
-function coordinates(n,a=angle){return {x:n.x*Math.cos(a)-n.y*Math.sin(a),y:n.x*Math.sin(a)+n.y*Math.cos(a)};}
-function dimensions(){return {cx:stage.clientWidth/2,cy:stage.clientHeight*.5,scale:baseScale*zoom};}
-function setDomain(id,all=false){cancelAnimationFrame(animation);domain=domains.find(d=>d.id===id)||domains[0];nodes=[{id:domain.id,title:domain.name,type:'root',status:'learning',x:0,y:0,parent:null,desc:domain.desc}];const courseTotal=domain.groups.reduce((sum,g)=>sum+g[2].length,0),step=Math.PI*2/courseTotal,start=-Math.PI/2-(domain.groups[0][2].length-1)/2*step;let courseOffset=0;domain.groups.forEach((g,i)=>{const a=start+(courseOffset+(g[2].length-1)/2)*step;const branch={id:g[3]?.id||`${domain.id}-${i}`,title:g[0],desc:g[1],type:'branch',status:g[3]?sourceStatus(g[3].status):['learning','learning','learning','done','todo'][i],x:140*Math.cos(a),y:140*Math.sin(a),parent:domain.id,group:i};nodes.push(branch);g[2].forEach((title,j)=>{const b=start+(courseOffset+j)*step;nodes.push({id:g[3]?.order[j]||`${branch.id}-${j}`,title,type:'course',status:g[3]?sourceStatus(source.LEAVES.find(n=>n.id===g[3].order[j]).status):['done','learning','todo'][(i+j)%3],x:332*Math.cos(b),y:332*Math.sin(b),parent:branch.id,desc:`${g[1]} 本课聚焦${title.replace(/\n/g,'，')}，结合概念理解与动手练习完成学习。`,group:i,order:j});});courseOffset+=g[2].length;});
-if(domain.id==='cann'&&source)nodes.forEach(n=>{const course=source.COURSE[n.id];n.keywords=[n.title,source.MIDS.find(m=>m.id===n.id)?.keywords||'',course?.title||'',...(course?.chapters||[]).flatMap(c=>[c[1],...c[2].map(l=>l[1])])].join(' ');});
-selected=nodes[0];angle=0;pan={x:0,y:0};zoom=1;home=true;
-$('#modules').innerHTML=[{id:'all',name:'全部模块'},...domains].map(d=>`<button data-domain="${d.id}" aria-pressed="${all?d.id==='all':d.id===domain.id}">${d.name}</button>`).join('');
-$('#domainShortcuts').innerHTML=domains.filter(d=>d.id!==domain.id).map(d=>`<button data-domain="${d.id}"><img src="assets/domain.svg" alt="">${d.name}</button>`).join('');
-nodeLayer.innerHTML=nodes.map(n=>`<button class="graph-node ${n.type} ${n.status} ${iconStyle!=='original'?'custom-icon':''}" data-node="${n.id}" aria-label="${esc(n.title.replace(/\n/g,' '))}" aria-pressed="false"><span class="node-symbol"><i class="node-ripple" aria-hidden="true"></i><i class="node-ripple" aria-hidden="true"></i><i class="node-ripple" aria-hidden="true"></i><img src="${nodeIcon(n)}" alt=""></span><span class="node-label">${esc(n.title)}</span></button>`).join('');
-edgeLayer.innerHTML=nodes.filter(n=>n.parent).map(n=>`<path data-edge="${n.id}"/>`).join('');
-ringLayer.innerHTML='<circle data-radius="140"/><circle data-radius="332"/>';
-refreshIcons();resize();updateSelection();renderDetail();$('#breadcrumb').textContent=`全部模块 / ${domain.name}`;
-}
-function resize(){baseScale=Math.max(.45,Math.min(stage.clientWidth/840,stage.clientHeight/870,1.15));if(!home){const c=coordinates(selected);pan={x:-c.x*baseScale*zoom,y:-c.y*baseScale*zoom};}draw();}
-function draw(){const {cx,cy,scale}=dimensions();const points=new Map();nodes.forEach(n=>{const p=coordinates(n),x=cx+pan.x+p.x*scale,y=cy+pan.y+p.y*scale;points.set(n.id,{x,y});const el=nodeLayer.querySelector(`[data-node="${n.id}"]`);const r=n.type==='root'?46:n.type==='branch'?33:28;el.style.transform=`translate(${x-72}px,${y-r}px)`;});nodes.filter(n=>n.parent).forEach(n=>{const p=points.get(n.parent),q=points.get(n.id);const path=edgeLayer.querySelector(`[data-edge="${n.id}"]`);path.setAttribute('d',`M${p.x},${p.y} Q${(p.x+q.x)/2+12},${(p.y+q.y)/2-8} ${q.x},${q.y}`);});ringLayer.querySelectorAll('circle').forEach(c=>{c.setAttribute('cx',cx+pan.x);c.setAttribute('cy',cy+pan.y);c.setAttribute('r',Number(c.dataset.radius)*scale);});$('#zoom').textContent=`${Math.round(zoom*100)}%`;}
-function updateSelection(){const related=new Set([selected.id,...nodes.filter(n=>n.parent===selected.id).map(n=>n.id)]);let cursor=selected;while(cursor?.parent){related.add(cursor.parent);cursor=nodes.find(n=>n.id===cursor.parent);}nodes.forEach(n=>{const e=nodeLayer.querySelector(`[data-node="${n.id}"]`);e.classList.toggle('selected',!home&&n.id===selected.id);e.classList.toggle('is-breathing',n.id===selected.id);e.classList.toggle('dimmed',!home&&!related.has(n.id));e.setAttribute('aria-pressed',String(n.id===selected.id));});nodes.filter(n=>n.parent).forEach(n=>{const active=!home&&related.has(n.id)&&related.has(n.parent);const e=edgeLayer.querySelector(`[data-edge="${n.id}"]`);e.classList.toggle('active',active);e.style.opacity=home||active?'1':'.25';});}
+  const source = window.CourseGraphUpdate;
+  if (!source) return;
 
-function move(targetAngle,targetPan){cancelAnimationFrame(animation);const start=performance.now(),fromAngle=angle,fromPan={...pan};const duration=reduced()?0:950;function frame(now){const t=duration?Math.min(1,(now-start)/duration):1,e=1-Math.pow(1-t,4);angle=fromAngle+(targetAngle-fromAngle)*e;pan={x:fromPan.x+(targetPan.x-fromPan.x)*e,y:fromPan.y+(targetPan.y-fromPan.y)*e};draw();if(t<1)animation=requestAnimationFrame(frame);else $('#instruction').textContent=home?'点击节点，旋转至画面中央':'已聚焦 · 可继续点击关联节点';}animation=requestAnimationFrame(frame);}
-function turnNodeIcon(node){
-  if(reduced()||!['root','branch'].includes(node.type))return;
-  const image=nodeLayer.querySelector(`[data-node="${node.id}"] .node-symbol img`);
-  if(!image)return;
-  image.getAnimations().forEach(animation=>animation.cancel());
-  image.animate([
-    {transform:'perspective(240px) rotateY(0deg) scale(1)'},
-    {transform:'perspective(240px) rotateY(180deg) scale(1.08)',offset:.5},
-    {transform:'perspective(240px) rotateY(360deg) scale(1)'}
-  ],{duration:850,easing:'cubic-bezier(.22,.7,.22,1)'});
-}
-function select(id){const n=nodes.find(n=>n.id===id);if(!n)return;turnNodeIcon(n);selected=n;home=false;const targetAngle=n.type==='root'?angle:angle+wrap(-Math.PI/2-Math.atan2(n.y,n.x)-angle);const p=coordinates(n,targetAngle),scale=dimensions().scale;updateSelection();renderDetail();move(targetAngle,{x:-p.x*scale,y:-p.y*scale});$('#announcement').textContent=`已选择${n.title.replace(/\n/g,' ')}，正在旋转聚焦`;$('#breadcrumb').textContent=`${domain.name} / ${n.title.replace(/\n/g,' ')}`;}
-function reset(){selected=nodes[0];home=true;updateSelection();renderDetail();move(angle+wrap(-angle),{x:0,y:0});$('#breadcrumb').textContent=`全部模块 / ${domain.name}`;}
-function renderDetail(){if(domain.id==='cann'&&source){renderSourceDetail();renderEvidence();return;}const courseNodes=nodes.filter(n=>n.type==='course'),counts=['done','learning','todo'].map(s=>courseNodes.filter(n=>n.status===s).length),progress=Math.round((counts[0]+counts[1]*.5)/courseNodes.length*100);const a=progress/100*Math.PI,arc=`M8 70 A58 58 0 0 1 ${66-58*Math.cos(a)} ${70-58*Math.sin(a)}`;
-const overview=`<div class="progress-overview"><div class="gauge"><svg viewBox="0 0 132 80"><path d="M8 70 A58 58 0 0 1 124 70" stroke="#f0f1f4"/><path d="${arc}" stroke="#2776f9"/></svg><strong>${progress}<small style="position:static;font-size:13px;color:inherit">%</small></strong><small>总体进度</small></div><div class="counts">${counts.map((n,i)=>`<div><span>${['已掌握','进行中','未学习'][i]}</span><b>${n}<span> 门</span></b></div>`).join('')}</div></div>`;
-$('#panelTitle').textContent=selected.type==='course'?selected.title.replace(/\n/g,' '):'课程掌握状态图谱';$('#learn').href=route();$('#learn').innerHTML=selected.type==='course'?'查看课程详情 <span>↗</span>':'开始课程学习 <span>↗</span>';
-if(selected.type!=='course'){const group=selected.type==='branch'?domain.groups[selected.group]:null;const skills=group?group[2].slice(0,3).map(x=>x.replace(/\n/g,' ')):domain.skills;$('#detail').innerHTML=overview+`<div class="recommend"><div><b>✦ 智能推荐学习</b><small>下一步</small></div><h4>${esc(group?group[2][0].replace(/\n/g,' '):domain.recommend)}</h4><p>${esc(group?group[1]:domain.reason)}</p></div><h3>${esc(group?group[0]:domain.name)}</h3><p>${esc(selected.desc)}</p><span class="section-label">关键能力与学习重点</span><ul class="skills">${skills.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="section-label">推荐关联课程 / 实践</span>${(group?group[2].slice(0,2):[domain.recommend]).map(x=>`<a class="resource" href="${route()}"><span>${esc(x.replace(/\n/g,' '))}</span><span>›</span></a>`).join('')}`;}else{const cann=domain.id==='cann'&&selected.group===0&&selected.order===0;const theory=cann?['材料：从人工智能到算子','昇腾硬件架构介绍','算子开发的问题与挑战','Host 与 Device','核函数','完整核函数泛讲']:domain.id==='genai'?['核心概念与任务目标','关键流程与参数理解','典型应用及能力边界']:['任务目标与基础概念','核心机制与开发流程','示例解析与验证方法'];const practice=cann?['环境部署概述','在 CPU 上部署开发','在香橙派上部署开发','在华为云 ModelArts 上部署开发']:['准备实验环境与数据','完成核心开发步骤','运行并检查结果'];$('#detail').innerHTML=`<div class="node-meta"><span>课程节点</span><b>${{'done':'已掌握','learning':'进行中','todo':'未学习'}[selected.status]}</b></div><p>${esc(selected.desc)}</p><span class="section-label">课程内容结构</span>${[["理论篇",cann?'什么是 Ascend C 算子':'理解核心原理',theory],["实践篇",cann?'算子开发环境搭建':'从准备到实践验证',practice],["能力验证",'检验所学，完成结果核验',['检查输出与预期结果','保存本次学习成果']]].map(([label,title,items])=>`<section class="chapter"><small>${label}</small><h4>${title}</h4><ol>${items.map(x=>`<li>${x}</li>`).join('')}</ol></section>`).join('')}`;}
-$('#detail').scrollTop=0;}
-function renderSourceDetail(){
-  const isCourse=selected.type==='course',isBranch=selected.type==='branch';
-  const detail=isBranch?source.MID_DETAIL[selected.id]:source.OVERVIEW;
-  $('#panelTitle').textContent=isCourse?source.COURSE[selected.id].title:'课程掌握状态图谱';
-  const learn=$('#learn');learn.href=route();learn.onclick=null;learn.removeAttribute('data-target-node');
-  const resource=item=>`<button class="resource" data-target-node="${esc(item.target)}"><span>${esc(item.name)}</span><span>›</span></button>`;
-  const tag=key=>{const t=source.TAGS[key];return t?`<small class="source-tag ${esc(t.cls)}">${esc(t.text)}</small>`:'';};
-  const miniIcon=type=>type==='video'?'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="m6.5 5.5 4 2.5-4 2.5Z"/></svg>':type==='cert'?'<svg viewBox="0 0 16 16"><path d="M5 2h6M6 2v4l-4 7h12l-4-7V2M4 10h8"/></svg>':'<svg viewBox="0 0 16 16"><path d="M4 1.5h6l3 3v10H3v-13ZM10 1.5v3h3M5 8h6M5 11h4"/></svg>';
-  if(isCourse){
-    const course=source.COURSE[selected.id];const lessonCount=course.chapters.reduce((sum,c)=>sum+c[2].length,0);const complete=course.lessons?.[0]??Math.round(lessonCount*course.progress/100),total=course.lessons?.[1]??lessonCount;
-    const chapters=course.chapters.map(([label,title,lessons])=>`<section class="chapter"><small>${esc(label)}</small><h4>${esc(title)}</h4><ol class="source-lessons">${lessons.map(([type,text],i)=>`<li><span class="lesson-type">${miniIcon(type)}</span><span>${i+1}. ${esc(text)}</span></li>`).join('')}</ol></section>`).join('');
-    $('#detail').innerHTML=`<div class="source-metrics">${[['课程评分',course.rating,'分'],['学习人数',course.learners,'人'],['学习时长',course.minutes,'min'],['难度等级',course.level,'']].map(([label,value,unit])=>`<div><small>${label}</small><strong>${esc(value)} <span>${unit}</span></strong></div>`).join('')}</div><div class="source-progress-heading"><span>学习进度 ${course.progress}%</span><small>已学 ${complete} / ${total} 课时</small></div><div class="source-progress" role="progressbar" aria-label="课程学习进度" aria-valuenow="${course.progress}" aria-valuemin="0" aria-valuemax="100"><i style="width:${course.progress}%"></i></div>${chapters}`;
-    learn.innerHTML=course.progress>=90?'查看课程认证 <span>↗</span>':'继续课程学习 <span>↗</span>';
-  }else{
-    const group=source.MIDS.find(n=>n.id===selected.id);const mid=group?source.MID_DETAIL[group.id]:null;const focus=mid?{title:group.name,tag:mid.tag,desc:mid.desc,checks:mid.checks,related:mid.related}:source.OVERVIEW.focus;
-    const counts=group?group.order.reduce((acc,id)=>{acc[['done','doing','todo'].indexOf(source.LEAVES.find(n=>n.id===id).status)]++;return acc;},[0,0,0]):source.OVERVIEW.counts;
-    const progress=detail.percent;const a=progress/100*Math.PI,arc=`M8 70 A58 58 0 0 1 ${66-58*Math.cos(a)} ${70-58*Math.sin(a)}`;const rec=detail.rec;
-    $('#detail').innerHTML=`<div class="progress-overview"><div class="gauge"><svg viewBox="0 0 132 80"><path d="M8 70 A58 58 0 0 1 124 70" stroke="#f0f1f4"/><path d="${arc}" stroke="#2776f9"/></svg><strong>${progress}<small style="position:static;font-size:13px;color:inherit">%</small></strong><small>${group?'方向进度':'总体进度'}</small></div><div class="counts">${counts.map((n,i)=>`<div><span>${['已掌握','进行中','未学习'][i]}</span><b>${n}<span> 门</span></b></div>`).join('')}</div></div><button class="recommend source-recommend" data-target-node="${esc(rec.target)}"><div><b>✦ 智能推荐学习</b>${tag(rec.tag)}</div><h4>${esc(rec.title)}</h4><p>${esc(rec.desc)}</p></button><div class="source-focus-heading"><h3>${esc(focus.title)}</h3>${tag(focus.tag)}</div><p>${esc(focus.desc)}</p><span class="section-label">常见考查能力 / 考核点</span><ul class="skills">${focus.checks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="section-label">推荐关联课程 / 实践项目</span>${focus.related.map(resource).join('')}`;
-    learn.innerHTML='开始课程学习 <span>↗</span>';learn.href='#';learn.dataset.targetNode=group?(group.order.find(id=>source.LEAVES.find(n=>n.id===id).status!=='done')||group.order[0]):rec.target;learn.onclick=e=>e.preventDefault();
-  }
-  $('.demo-note').textContent='评分、进度与章节内容沿用最新原型示例';$('#detail').scrollTop=0;
-}
-function renderEvidence(){
-  if(!['asc','acIntro'].includes(selected.id))return;
-  const requested=new URLSearchParams(location.search).get('evidence');
-  const records=[
-    {id:'quiz',type:'测验',title:'入门测验 · 核函数执行位置',status:'第 4 题答错',fact:'题目询问核函数在哪一侧执行。示例作答选择 Host，参考答案为 Device。',meaning:'该次作答反映 Host / Device 职责理解有误，建议先复习主机侧调度与设备侧计算的分工。',action:'复习课程概念',href:'../../course-preview.html?course=operator'},
-    {id:'lab',type:'IDE 实验',title:'Vector Add · 核函数调用',status:'第 2 次提交编译失败',fact:'示例编译记录提示核函数调用参数类型不匹配：调用处传入的参数类型与函数声明不一致。',meaning:'接口声明与调用参数核对存在遗漏，需练习按声明逐项检查参数类型、顺序及含义。',action:'进入 IDE 修正参数',href:'../../learn.html?course=operator&mode=ide'},
-    {id:'example',type:'代码示例',title:'Add 示例改写 · 尾块处理',status:'输出对比失败',fact:'示例将输入长度改为 1000，程序运行结束，但末尾元素与参考结果不一致；示例代码仍按完整分块处理尾块。',meaning:'该次改写遗漏尾块有效长度检查，需补练非整块输入的边界处理，并重新比对全部输出。',action:'进入 IDE 复验尾块',href:'../../learn.html?course=operator&mode=ide'}
+  const $ = s => document.querySelector(s);
+  const stage = $('#stage');
+  const nodeLayer = $('#nodes');
+  const edgeLayer = $('#edges');
+  const ringLayer = $('#rings');
+  const seqArrowLayer = $('#seqArrows');
+
+  /* =========================================================
+   * Domain definitions (4 modules)
+   * CANN uses exact Pixso 1920x1080 coordinates & curves.
+   * Other 3 domains use the exact same 3-ring geometry.
+   * ========================================================= */
+  const DOMAINS = [
+    {
+      id: 'cann',
+      name: 'CANN 算子',
+      status: 'doing',
+      route: 'operator',
+      usePixsoExact: true
+    },
+    {
+      id: 'genai',
+      name: '生成式 AI与模型',
+      status: 'doing',
+      route: 'inference',
+      percent: 48,
+      counts: [5, 5, 5],
+      rec: {
+        tag: 'weak',
+        title: 'MindIE 文本生成推理实战',
+        desc: '建议优先完成 MindIE 推理服务部署与参数调优，打通从模型权重到在线推理的闭环。',
+        target: 'genai-3-0'
+      },
+      focus: {
+        title: '生成式 AI 与模型',
+        tag: 'urgent',
+        desc: '从生成式 AI 基础原理出发，系统掌握大模型训练、推理部署与性能优化全链路。',
+        checks: ['Transformer 与注意力机制', '大语言模型训练与微调', 'MindIE 推理服务部署'],
+        related: [{ name: '大语言模型训练与推理全系列课程', target: 'genai-3-0' }]
+      },
+      groups: [
+        {
+          id: 'genai-0', name: '生成式 AI 基础', status: 'done',
+          desc: '理解生成式 AI 的核心范式、提示工程与典型应用场景。',
+          checks: ['生成式 AI 演进路线', 'Prompt 设计技巧', 'AIGC 应用边界'],
+          courses: [
+            ['什么是生成式 AI', 'done'],
+            ['Prompt 与模型交互', 'done'],
+            ['传统 AI 与生成式 AI', 'done'],
+            ['从 PGC、UGC 到 AIGC', 'done']
+          ]
+        },
+        {
+          id: 'genai-1', name: '大模型原理', status: 'doing',
+          desc: '深入理解 Token 预测、Transformer 架构与预训练/微调机制。',
+          checks: ['Token 与逐词预测', 'Transformer 注意力', '预训练与指令微调'],
+          courses: [
+            ['Token 与逐词预测', 'done'],
+            ['预训练与微调', 'doing'],
+            ['Transformer 与注意力', 'doing'],
+            ['文本生成参数', 'todo']
+          ]
+        },
+        {
+          id: 'genai-2', name: '模型训练', status: 'doing',
+          desc: '围绕数据处理、分布式并行策略与训练评估构建大模型训练能力。',
+          checks: ['数据工程与清洗', '分布式并行训练', '模型评测指标'],
+          courses: [
+            ['大语言模型训练', 'doing'],
+            ['多模态大模型训练', 'todo'],
+            ['数据处理与模型评估', 'todo']
+          ]
+        },
+        {
+          id: 'genai-3', name: '模型推理部署', status: 'doing',
+          desc: '借助 MindIE 与量化压缩技术，将大模型高效部署为高吞吐服务。',
+          checks: ['MindIE 服务部署', '模型量化与压缩', '推理性能调优'],
+          courses: [
+            ['MindIE 文本生成实验', 'doing'],
+            ['推理服务部署', 'doing'],
+            ['模型量化与压缩', 'todo'],
+            ['推理性能调优', 'todo']
+          ]
+        }
+      ]
+    },
+    {
+      id: 'agent',
+      name: 'AI 应用与智能体',
+      status: 'todo',
+      route: 'agent',
+      percent: 18,
+      counts: [2, 2, 9],
+      rec: {
+        tag: 'first',
+        title: 'RAG 应用开发与向量检索实战',
+        desc: '建议从知识切分与向量检索入手，构建可追溯、可评测的企业级 RAG 应用。',
+        target: 'agent-1-0'
+      },
+      focus: {
+        title: 'AI 应用与智能体',
+        tag: 'start',
+        desc: '以真实业务场景为中心，整合 AscendCL、RAG 检索增强与 Agent 工具编排能力。',
+        checks: ['AscendCL 推理应用接口', 'RAG 检索增强链路', 'Agent 工具调用与规划'],
+        related: [{ name: 'RAG 与智能体应用开发全系列', target: 'agent-1-0' }]
+      },
+      groups: [
+        {
+          id: 'agent-0', name: 'AscendCL 应用开发', status: 'doing',
+          desc: '掌握 AscendCL 运行时管理、模型加载与推理执行基础流程。',
+          checks: ['运行时与资源管理', '模型加载与执行', '前后处理流水线'],
+          courses: [
+            ['运行时与资源管理', 'done'],
+            ['模型加载与执行', 'doing'],
+            ['输入输出数据处理', 'todo']
+          ]
+        },
+        {
+          id: 'agent-1', name: 'RAG 应用开发', status: 'doing',
+          desc: '构建高质量知识库切分、向量检索重排与引用溯源评估系统。',
+          checks: ['文档切分与向量化', '检索重排序策略', '回答评估与引用'],
+          courses: [
+            ['知识切分与向量化', 'done'],
+            ['检索与重排序', 'doing'],
+            ['上下文构造', 'todo'],
+            ['回答评估与引用', 'todo']
+          ]
+        },
+        {
+          id: 'agent-2', name: '智能体工作流', status: 'todo',
+          desc: '编排模型规划、外部工具调用与长短期记忆状态。',
+          checks: ['Function Calling', '任务规划与反思', '记忆与状态管理'],
+          courses: [
+            ['工具调用与参数', 'todo'],
+            ['任务规划与编排', 'todo'],
+            ['记忆与会话状态', 'todo']
+          ]
+        },
+        {
+          id: 'agent-3', name: '应用交付与评估', status: 'todo',
+          desc: '从服务部署、自动化评测集到可观测性保障生产级交付。',
+          checks: ['服务部署与网关', '任务集效果评测', '可观测性与防护'],
+          courses: [
+            ['应用部署与接口', 'todo'],
+            ['任务集与效果评估', 'todo'],
+            ['可观测性与异常处理', 'todo']
+          ]
+        }
+      ]
+    },
+    {
+      id: 'dl',
+      name: '深度学习',
+      status: 'todo',
+      route: 'training',
+      percent: 25,
+      counts: [3, 2, 7],
+      rec: {
+        tag: 'first',
+        title: 'MindSpore 框架核心与自动微分',
+        desc: '建议从张量与自动微分基础出发，掌握 MindSpore 动态图与静态图执行机制。',
+        target: 'dl-1-0'
+      },
+      focus: {
+        title: '深度学习',
+        tag: 'start',
+        desc: '系统构建面向昇腾平台的深度学习理论与 MindSpore 工程实践能力。',
+        checks: ['张量与自动微分', 'MindSpore 网络构建', '分布式训练与调优'],
+        related: [{ name: 'MindSpore 深度学习入门到实战', target: 'dl-1-0' }]
+      },
+      groups: [
+        {
+          id: 'dl-0', name: '基础概念', status: 'done',
+          desc: '夯实张量运算、损失函数与梯度下降优化基础。',
+          checks: ['张量与自动微分', '损失函数设计', '泛化与正则化'],
+          courses: [
+            ['张量与自动微分', 'done'],
+            ['损失函数与梯度下降', 'done'],
+            ['训练、验证与泛化', 'done']
+          ]
+        },
+        {
+          id: 'dl-1', name: 'MindSpore 框架', status: 'doing',
+          desc: '掌握 MindSpore 数据管道、网络定义与动静统一执行机制。',
+          checks: ['Dataset 数据管道', 'Cell 网络与优化器', '动静统一加速'],
+          courses: [
+            ['数据管道与预处理', 'doing'],
+            ['网络构建与优化器', 'doing'],
+            ['动态图与静态图', 'todo']
+          ]
+        },
+        {
+          id: 'dl-2', name: '典型网络', status: 'todo',
+          desc: '通过 CNN、序列模型与 Transformer 掌握核心网络建模。',
+          checks: ['卷积神经网络', '序列建模架构', 'Transformer 基础'],
+          courses: [
+            ['卷积神经网络', 'todo'],
+            ['序列建模', 'todo'],
+            ['Transformer 基础', 'todo']
+          ]
+        },
+        {
+          id: 'dl-3', name: '训练与评估', status: 'todo',
+          desc: '面向多卡分布式训练、精度性能分析与模型部署交付。',
+          checks: ['分布式并行训练', '精度与性能 Profiling', '模型导出与部署'],
+          courses: [
+            ['分布式训练', 'todo'],
+            ['精度与性能分析', 'todo'],
+            ['模型保存与部署', 'todo']
+          ]
+        }
+      ]
+    }
   ];
-  const section=document.createElement('section');section.className='ability-evidence';
-  section.innerHTML=`<a class="evidence-back" href="../../?companion=open">← 返回学习助手</a><div class="evidence-title"><h3>能力判断依据</h3><small>示例数据</small></div><div class="evidence-conclusion"><b>待补强 · 算子独立开发</b><p>3 条演示错误记录关联概念理解、接口调用和边界处理。</p></div>${records.map(r=>`<details id="evidence-${r.id}" ${requested==='all'||requested===r.id?'open':''}><summary><img class="evidence-category-icon" src="../../assets/images/ability-evidence-${r.id}.svg" alt=""><span><small>${r.type} · ${r.status}</small><strong>${r.title}</strong></span></summary><dl><dt>记录事实</dt><dd>${r.fact}</dd><dt>判断依据</dt><dd>${r.meaning}</dd></dl><a href="${r.href}">${r.action} →</a></details>`).join('')}<p class="evidence-footnote">以上题目、提交与运行结果均为演示编造，用于说明判断过程。单次错误仅提示补练方向，需复验后更新能力判断。</p>`;
-  $('#detail').prepend(section);
-  $('.demo-note').textContent='能力依据为交互示例，尚未接入真实学习记录';
-}
-function zoomBy(factor){zoom=Math.max(.55,Math.min(1.8,zoom*factor));if(!home){const p=coordinates(selected);pan={x:-p.x*baseScale*zoom,y:-p.y*baseScale*zoom};}draw();}
-document.addEventListener('click',e=>{const node=e.target.closest('[data-node],[data-target-node]');if(node){if(node.hasAttribute('data-target-node'))e.preventDefault();select(node.dataset.node||node.dataset.targetNode);return;}const module=e.target.closest('[data-domain]');if(module){setDomain(module.dataset.domain==='all'?'cann':module.dataset.domain,module.dataset.domain==='all');$('#search').value='';$('#results').hidden=true;return;}const action=e.target.closest('[data-action]')?.dataset.action;if(action==='in')zoomBy(1.12);if(action==='out')zoomBy(1/1.12);if(action==='reset')reset();if(action==='collapse'){document.body.classList.toggle('panel-collapsed');$('#expand').hidden=!document.body.classList.contains('panel-collapsed');requestAnimationFrame(resize);}});
-$('#search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase(),results=$('#results');results.hidden=!q;if(!q)return;const matches=nodes.filter(n=>(n.keywords||n.title).toLowerCase().replace(/\n/g,' ').includes(q));results.innerHTML=matches.length?matches.slice(0,8).map(n=>`<button data-node="${n.id}">${esc(n.title.replace(/\n/g,' '))}<small>${n.type==='course'?'课程':n.type==='branch'?'知识分区':'领域'}</small></button>`).join(''):'<p>当前领域没有匹配节点</p>';});$('#results').addEventListener('click',()=>$('#results').hidden=true);$('#search').addEventListener('keydown',e=>{if(e.key==='Escape')$('#results').hidden=true;if(e.key==='Enter')$('#results button')?.click();});document.addEventListener('pointerdown',e=>{if(!e.target.closest('.search'))$('#results').hidden=true;});
-let drag=null;stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;cancelAnimationFrame(animation);drag={x:e.clientX,y:e.clientY,px:pan.x,py:pan.y};stage.setPointerCapture(e.pointerId);});stage.addEventListener('pointermove',e=>{if(!drag)return;pan={x:drag.px+e.clientX-drag.x,y:drag.py+e.clientY-drag.y};draw();});stage.addEventListener('pointerup',()=>drag=null);stage.addEventListener('pointercancel',()=>drag=null);stage.addEventListener('wheel',e=>{e.preventDefault();zoomBy(e.deltaY<0?1.05:1/1.05);},{passive:false});stage.addEventListener('dblclick',e=>{if(!e.target.closest('button'))reset();});stage.addEventListener('keydown',e=>{if(e.target!==stage)return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const index=nodes.indexOf(selected);select(nodes[(index+(e.key==='ArrowRight'?1:-1)+nodes.length)%nodes.length].id);}if(e.key==='Escape')reset();});new ResizeObserver(resize).observe(stage);setDomain('cann',true);const initial=new URLSearchParams(location.search).get('select');if(initial&&nodes.some(n=>n.id===initial))select(initial);
+
+  const PIXSO_CENTER = { x: 1162, y: 556 };
+  const RING_MID = 128;
+  const RING_OUTER = 320;
+
+  let currentDomain = DOMAINS[0];
+  let activeTab = 'all'; // Default tab is 全部模块 (课程知识图谱0)
+  let graphNodes = [];
+  let selectedId = null; // null = default state (课程知识图谱0)
+  let hoveredRoot = false; // hover on center node => 课程知识图谱1
+  let pan = { x: 0, y: 0 };
+  let zoom = 1;
+  let baseScale = 1;
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+
+  function iconPath(type, status) {
+    const st = status === 'done' ? 'done' : status === 'doing' ? 'doing' : 'todo';
+    return `assets/pixso/${type}-${st}.svg?v=crystal1224`;
+  }
+
+  /* =========================================================
+   * Build Graph Data (world coords relative to center 0,0)
+   * ========================================================= */
+  function buildGraph(domain) {
+    const nodes = [];
+    if (domain.usePixsoExact) {
+      nodes.push({
+        id: source.ROOT.id,
+        type: 'root',
+        title: source.ROOT.name,
+        status: source.ROOT.status,
+        x: 0,
+        y: 0,
+        parent: null,
+        keywords: source.ROOT.keywords
+      });
+
+      source.MIDS.forEach(m => {
+        const cx = m.disc.x + 36 - PIXSO_CENTER.x;
+        const cy = m.disc.y + 36 - PIXSO_CENTER.y;
+        nodes.push({
+          id: m.id,
+          type: 'branch',
+          title: m.name,
+          status: m.status,
+          x: cx,
+          y: cy,
+          parent: source.ROOT.id,
+          order: m.order.slice(),
+          keywords: `${m.name} ${m.keywords}`
+        });
+      });
+
+      source.LEAVES.forEach(l => {
+        // Icon center in Pixso: box[0] + 19.5 + 16, box[1] + 16
+        const lx = l.box[0] + 35.5 - PIXSO_CENTER.x;
+        const ly = l.box[1] + 16 - PIXSO_CENTER.y;
+        const course = source.COURSE[l.id];
+        const kw = [
+          l.label.join(' '),
+          course?.title || '',
+          ...(course?.chapters || []).flatMap(c => [c[1], ...c[2].map(it => it[1])])
+        ].join(' ');
+        nodes.push({
+          id: l.id,
+          type: 'course',
+          title: l.label.join('\n'),
+          status: l.status,
+          x: lx,
+          y: ly,
+          parent: l.parent,
+          pixsoCurve: l.curve,
+          pixsoFull: l.full,
+          keywords: kw
+        });
+      });
+      return nodes;
+    }
+
+    // Generic 3-ring radial layout for GenAI / Agent / DL
+    nodes.push({
+      id: domain.id,
+      type: 'root',
+      title: domain.name,
+      status: domain.status,
+      x: 0,
+      y: 0,
+      parent: null,
+      keywords: domain.name
+    });
+
+    const totalCourses = domain.groups.reduce((s, g) => s + g.courses.length, 0);
+    const step = (Math.PI * 2) / totalCourses;
+    const startAngle = -Math.PI / 2 - ((domain.groups[0].courses.length - 1) / 2) * step;
+    let offset = 0;
+
+    domain.groups.forEach(g => {
+      const midAngle = startAngle + (offset + (g.courses.length - 1) / 2) * step;
+      const mx = Math.cos(midAngle) * RING_MID;
+      const my = Math.sin(midAngle) * RING_MID;
+      const order = [];
+      g.courses.forEach(([cname, cstatus], j) => {
+        const cid = `${g.id}-${j}`;
+        order.push(cid);
+        const ca = startAngle + (offset + j) * step;
+        nodes.push({
+          id: cid,
+          type: 'course',
+          title: cname,
+          status: cstatus,
+          x: Math.cos(ca) * RING_OUTER,
+          y: Math.sin(ca) * RING_OUTER,
+          parent: g.id,
+          keywords: `${g.name} ${cname}`
+        });
+      });
+      nodes.push({
+        id: g.id,
+        type: 'branch',
+        title: g.name,
+        status: g.status,
+        x: mx,
+        y: my,
+        parent: domain.id,
+        order,
+        groupData: g,
+        keywords: `${g.name} ${g.desc}`
+      });
+      offset += g.courses.length;
+    });
+
+    return nodes;
+  }
+
+  /* =========================================================
+   * Coordinate Transform (World -> Screen)
+   * ========================================================= */
+  function getTransform() {
+    const w = stage.clientWidth;
+    const h = stage.clientHeight;
+    baseScale = Math.max(0.55, Math.min(w / 820, h / 780, 1.06));
+    const scale = baseScale * zoom;
+    const cx = w * 0.52 + pan.x;
+    const cy = h * 0.51 + pan.y;
+    return { cx, cy, scale };
+  }
+
+  function worldToScreen(wx, wy, tf) {
+    return { x: tf.cx + wx * tf.scale, y: tf.cy + wy * tf.scale };
+  }
+
+  function transformPixsoPath(d, tf) {
+    // Convert Pixso absolute SVG path (centered at 1162, 556) into screen coordinates
+    return d.replace(/(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)/g, (_, xStr, yStr) => {
+      const sx = tf.cx + (parseFloat(xStr) - PIXSO_CENTER.x) * tf.scale;
+      const sy = tf.cy + (parseFloat(yStr) - PIXSO_CENTER.y) * tf.scale;
+      return `${sx.toFixed(1)} ${sy.toFixed(1)}`;
+    });
+  }
+
+  /* =========================================================
+   * Render Topbar Tabs & Top-Left Module Shortcuts
+   * ========================================================= */
+  function renderChrome() {
+    const tabs = [{ id: 'all', name: '全部模块' }, ...DOMAINS];
+    $('#modules').innerHTML = tabs.map(t =>
+      `<button type="button" data-tab="${t.id}" aria-pressed="${t.id === activeTab}">${esc(t.name)}</button>`
+    ).join('');
+
+    const shortcuts = DOMAINS.filter(d => d.id !== currentDomain.id);
+    $('#domainShortcuts').innerHTML = shortcuts.map(d =>
+      `<button type="button" class="domain-shortcut" data-switch-domain="${d.id}">
+        <img src="${iconPath('domain', d.status)}" alt="">
+        <span>${esc(d.name)}</span>
+      </button>`
+    ).join('');
+  }
+
+  /* =========================================================
+   * Build DOM Elements for Graph
+   * ========================================================= */
+  function mountGraph() {
+    ringLayer.innerHTML =
+      `<circle class="ring-outer" id="ringOuter" />` +
+      `<circle class="ring-mid" id="ringMid" />`;
+
+    edgeLayer.innerHTML = graphNodes
+      .filter(n => n.parent)
+      .map(n => `<path class="graph-edge" data-edge="${n.id}" />`)
+      .join('');
+
+    seqArrowLayer.innerHTML = '';
+
+    nodeLayer.innerHTML = graphNodes.map(n => {
+      if (n.type === 'root') {
+        return `<button type="button" class="g-node root" data-node="${n.id}" aria-label="${esc(n.title)}">
+          <span class="node-disc-wrap">
+            <span class="node-halo" aria-hidden="true"></span>
+            <span class="node-disc">
+              <img class="node-icon" src="${iconPath('domain', n.status)}" alt="">
+            </span>
+          </span>
+          <span class="node-label">${esc(n.title)}</span>
+        </button>`;
+      }
+      if (n.type === 'branch') {
+        return `<button type="button" class="g-node branch" data-node="${n.id}" aria-label="${esc(n.title)}">
+          <span class="node-disc">
+            <img class="node-icon" src="${iconPath('branch', n.status)}" alt="">
+          </span>
+          <span class="node-label">${esc(n.title)}</span>
+        </button>`;
+      }
+      return `<button type="button" class="g-node course" data-node="${n.id}" aria-label="${esc(n.title.replace(/\n/g, ' '))}">
+        <span class="node-leaf-wrap">
+          <span class="node-leaf-halo" aria-hidden="true"></span>
+          <span class="node-leaf-disc">
+            <img class="node-icon" src="${iconPath('course', n.status)}" alt="">
+          </span>
+        </span>
+        <span class="node-label">${esc(n.title)}</span>
+      </button>`;
+    }).join('');
+
+    // Hover on center node previews 课程知识图谱1 when nothing is clicked
+    const rootEl = nodeLayer.querySelector('.g-node.root');
+    if (rootEl) {
+      rootEl.addEventListener('pointerenter', () => {
+        if (!selectedId) {
+          hoveredRoot = true;
+          updateGraphStates();
+        }
+      });
+      rootEl.addEventListener('pointerleave', () => {
+        if (hoveredRoot) {
+          hoveredRoot = false;
+          updateGraphStates();
+        }
+      });
+    }
+  }
+
+  /* =========================================================
+   * Draw Geometry (Nodes, Rings, Edges, Sequence Arrows)
+   * ========================================================= */
+  function draw() {
+    const tf = getTransform();
+    const posMap = new Map();
+
+    // Rings
+    const ringOuter = $('#ringOuter');
+    const ringMid = $('#ringMid');
+    if (ringOuter) {
+      ringOuter.setAttribute('cx', tf.cx);
+      ringOuter.setAttribute('cy', tf.cy);
+      ringOuter.setAttribute('r', RING_OUTER * tf.scale);
+    }
+    if (ringMid) {
+      ringMid.setAttribute('cx', tf.cx);
+      ringMid.setAttribute('cy', tf.cy);
+      ringMid.setAttribute('r', RING_MID * tf.scale);
+    }
+
+    // Nodes
+    graphNodes.forEach(n => {
+      const p = worldToScreen(n.x, n.y, tf);
+      posMap.set(n.id, p);
+      const el = nodeLayer.querySelector(`[data-node="${n.id}"]`);
+      if (el) {
+        el.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
+      }
+    });
+
+    // Edges
+    const selectedNode = selectedId ? graphNodes.find(n => n.id === selectedId) : null;
+    graphNodes.filter(n => n.parent).forEach(n => {
+      const pathEl = edgeLayer.querySelector(`[data-edge="${n.id}"]`);
+      if (!pathEl) return;
+      if (n.type === 'course' && n.pixsoCurve) {
+        const useFull = selectedNode && selectedNode.id === n.id;
+        pathEl.setAttribute('d', transformPixsoPath(useFull ? n.pixsoFull : n.pixsoCurve, tf));
+      } else {
+        const p = posMap.get(n.parent);
+        const q = posMap.get(n.id);
+        if (n.type === 'branch') {
+          pathEl.setAttribute('d', `M${p.x.toFixed(1)} ${p.y.toFixed(1)} L${q.x.toFixed(1)} ${q.y.toFixed(1)}`);
+        } else {
+          // Smooth outward cubic bezier for non-CANN domains
+          const mx = p.x + (q.x - p.x) * 0.45;
+          const my = p.y + (q.y - p.y) * 0.45;
+          pathEl.setAttribute('d', `M${p.x.toFixed(1)} ${p.y.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${q.x.toFixed(1)} ${q.y.toFixed(1)}`);
+        }
+      }
+    });
+
+    // Sequence arrows between child courses ONLY when a branch node is selected!
+    // NEVER draw arrows between middle-ring branch nodes (strictly per user requirement).
+    drawCourseSequenceArrows(selectedNode, tf, posMap);
+  }
+
+  function drawCourseSequenceArrows(selectedNode, tf, posMap) {
+    if (!selectedNode || selectedNode.type !== 'branch' || !selectedNode.order || selectedNode.order.length < 2) {
+      seqArrowLayer.innerHTML = '';
+      return;
+    }
+
+    const r = RING_OUTER * tf.scale;
+    const orderedNodes = selectedNode.order
+      .map(id => graphNodes.find(n => n.id === id))
+      .filter(Boolean);
+
+    let html = '';
+    for (let i = 0; i < orderedNodes.length - 1; i++) {
+      const aNode = orderedNodes[i];
+      const bNode = orderedNodes[i + 1];
+      const p1 = posMap.get(aNode.id);
+      const p2 = posMap.get(bNode.id);
+      if (!p1 || !p2) continue;
+
+      const ang1 = Math.atan2(p1.y - tf.cy, p1.x - tf.cx);
+      const ang2 = Math.atan2(p2.y - tf.cy, p2.x - tf.cx);
+
+      // Compute shortest signed angular delta
+      let delta = ang2 - ang1;
+      while (delta > Math.PI) delta -= Math.PI * 2;
+      while (delta < -Math.PI) delta += Math.PI * 2;
+
+      const dir = delta >= 0 ? 1 : -1;
+      // Leave clean padding around each 32px leaf icon
+      const padStart = (22 / Math.max(r, 120)) * dir;
+      const padEnd = (24 / Math.max(r, 120)) * dir;
+
+      if (Math.abs(delta) <= Math.abs(padStart) + Math.abs(padEnd)) continue;
+
+      const sAng = ang1 + padStart;
+      const eAng = ang2 - padEnd;
+
+      const sx = tf.cx + Math.cos(sAng) * r;
+      const sy = tf.cy + Math.sin(sAng) * r;
+      const ex = tf.cx + Math.cos(eAng) * r;
+      const ey = tf.cy + Math.sin(eAng) * r;
+
+      const sweep = dir > 0 ? 1 : 0;
+      html += `<path class="seq-arc" d="M${sx.toFixed(1)} ${sy.toFixed(1)} A${r.toFixed(1)} ${r.toFixed(1)} 0 0 ${sweep} ${ex.toFixed(1)} ${ey.toFixed(1)}" />`;
+
+      // Tangent direction at arrow tip
+      const tangent = eAng + (dir > 0 ? Math.PI / 2 : -Math.PI / 2);
+      const sz = 7.5;
+      const tipX = ex + Math.cos(tangent) * 2;
+      const tipY = ey + Math.sin(tangent) * 2;
+      const leftX = tipX - Math.cos(tangent - 0.52) * sz;
+      const leftY = tipY - Math.sin(tangent - 0.52) * sz;
+      const rightX = tipX - Math.cos(tangent + 0.52) * sz;
+      const rightY = tipY - Math.sin(tangent + 0.52) * sz;
+
+      html += `<polygon class="seq-arrow" points="${tipX.toFixed(1)},${tipY.toFixed(1)} ${leftX.toFixed(1)},${leftY.toFixed(1)} ${rightX.toFixed(1)},${rightY.toFixed(1)}" />`;
+    }
+
+    seqArrowLayer.innerHTML = html;
+  }
+
+  /* =========================================================
+   * Update Visual Highlight States (4 Pixso States)
+   * ========================================================= */
+  function updateGraphStates() {
+    const rootNode = graphNodes[0];
+    const selectedNode = selectedId ? graphNodes.find(n => n.id === selectedId) : null;
+    const isRootFocus = (!selectedNode && hoveredRoot) || (selectedNode && selectedNode.type === 'root');
+    const isBranchFocus = selectedNode && selectedNode.type === 'branch';
+    const isCourseFocus = selectedNode && selectedNode.type === 'course';
+    const hasFocus = Boolean(isRootFocus || isBranchFocus || isCourseFocus);
+
+    const ringOuter = $('#ringOuter');
+    const ringMid = $('#ringMid');
+    if (ringOuter) ringOuter.classList.toggle('has-focus', hasFocus);
+    if (ringMid) ringMid.classList.toggle('visible', isRootFocus || isCourseFocus);
+
+    // Determine highlighted nodes & edges
+    const activeNodes = new Set();
+    const activeEdges = new Set();
+
+    if (isRootFocus) {
+      // Frame 4 (课程知识图谱1): root + all direct middle branches (NO arrows between branches!)
+      activeNodes.add(rootNode.id);
+      graphNodes.filter(n => n.type === 'branch').forEach(b => {
+        activeNodes.add(b.id);
+        activeEdges.add(b.id);
+      });
+    } else if (isBranchFocus) {
+      // Frame 2 (704-95590): root + selected branch + its child courses + sequence arrows
+      activeNodes.add(rootNode.id);
+      activeNodes.add(selectedNode.id);
+      activeEdges.add(selectedNode.id);
+      graphNodes.filter(n => n.parent === selectedNode.id).forEach(c => {
+        activeNodes.add(c.id);
+        activeEdges.add(c.id);
+      });
+    } else if (isCourseFocus) {
+      // Frame 1 (704-96725): root + parent branch + selected course
+      activeNodes.add(rootNode.id);
+      activeNodes.add(selectedNode.parent);
+      activeNodes.add(selectedNode.id);
+      activeEdges.add(selectedNode.parent);
+      activeEdges.add(selectedNode.id);
+    }
+
+    graphNodes.forEach(n => {
+      const el = nodeLayer.querySelector(`[data-node="${n.id}"]`);
+      if (!el) return;
+      el.classList.remove('dimmed', 'is-active', 'is-selected', 'is-related', 'is-path');
+
+      if (!hasFocus) return; // Default state (课程知识图谱0)
+
+      if (!activeNodes.has(n.id)) {
+        el.classList.add('dimmed');
+        return;
+      }
+
+      if (n.type === 'root') {
+        if (isRootFocus || isBranchFocus) el.classList.add('is-active');
+        else if (isCourseFocus) el.classList.add('is-path');
+      } else if (n.type === 'branch') {
+        if (isBranchFocus && n.id === selectedNode.id) el.classList.add('is-selected');
+        else if (isCourseFocus) el.classList.add('is-path');
+        else el.classList.add('is-related');
+      } else if (n.type === 'course') {
+        if (isCourseFocus && n.id === selectedNode.id) el.classList.add('is-selected');
+        else el.classList.add('is-related');
+      }
+    });
+
+    graphNodes.filter(n => n.parent).forEach(n => {
+      const edgeEl = edgeLayer.querySelector(`[data-edge="${n.id}"]`);
+      if (!edgeEl) return;
+      edgeEl.classList.remove('active', 'dimmed');
+      if (!hasFocus) return;
+      if (activeEdges.has(n.id)) edgeEl.classList.add('active');
+      else edgeEl.classList.add('dimmed');
+    });
+
+    draw();
+  }
+
+  /* =========================================================
+   * Render Left Sidebar (Overview / Branch / Course Detail)
+   * ========================================================= */
+  function renderTag(key) {
+    const t = source.TAGS[key];
+    if (!t) return '';
+    return `<span class="pill-tag ${esc(t.cls)}">${esc(t.text)}</span>`;
+  }
+
+  function renderGauge(percent, subtitle) {
+    const pct = Math.max(0, Math.min(100, percent));
+    const r = 48;
+    const cx = 60;
+    const cy = 58;
+    const angle = (pct / 100) * Math.PI;
+    const endX = cx - r * Math.cos(angle);
+    const endY = cy - r * Math.sin(angle);
+    const largeArc = 0;
+    const trackD = `M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`;
+    const fillD = pct > 0 ? `M ${cx - r} ${cy} A ${r} ${r} 0 ${largeArc} 1 ${endX.toFixed(1)} ${endY.toFixed(1)}` : '';
+
+    return `<div class="gauge">
+      <svg viewBox="0 0 120 68" fill="none">
+        <path d="${trackD}" stroke="#eef0f4" stroke-width="8" stroke-linecap="round"/>
+        ${fillD ? `<path d="${fillD}" stroke="#0a59f7" stroke-width="8" stroke-linecap="round"/>` : ''}
+      </svg>
+      <div class="gauge-val">${pct}%</div>
+      <div class="gauge-sub">${esc(subtitle)}</div>
+    </div>`;
+  }
+
+  function lessonTypeIcon(type) {
+    if (type === 'video') {
+      return `<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.25">
+        <circle cx="8" cy="8" r="6"/>
+        <path d="M6.8 5.6 10.6 8l-3.8 2.4V5.6Z" fill="currentColor" stroke="none"/>
+      </svg>`;
+    }
+    if (type === 'cert') {
+      return `<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5.5 2.5h5M6.5 2.5v3.8L3.2 12.5a1 1 0 0 0 .9 1.5h7.8a1 1 0 0 0 .9-1.5L9.5 6.3V2.5"/>
+        <path d="M5 10.5h6"/>
+      </svg>`;
+    }
+    return `<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 2h5.5L13 5.5V14H4V2Z"/>
+      <path d="M9.5 2v3.5H13M6 8.5h5M6 11h3.5"/>
+    </svg>`;
+  }
+
+  function lessonStatusRing(state) {
+    if (state === 'done') {
+      return `<svg class="lesson-ring" viewBox="0 0 16 16" fill="none">
+        <circle cx="8" cy="8" r="6" stroke="#09aa71" stroke-width="2"/>
+      </svg>`;
+    }
+    if (state === 'doing') {
+      return `<svg class="lesson-ring" viewBox="0 0 16 16" fill="none">
+        <circle cx="8" cy="8" r="6" stroke="rgba(0,0,0,0.08)" stroke-width="2"/>
+        <path d="M8 2 A6 6 0 1 1 2.8 11" stroke="#0a59f7" stroke-width="2" stroke-linecap="round"/>
+      </svg>`;
+    }
+    return `<svg class="lesson-ring" viewBox="0 0 16 16" fill="none">
+      <circle cx="8" cy="8" r="6" stroke="rgba(0,0,0,0.12)" stroke-width="2"/>
+    </svg>`;
+  }
+
+  function chapterBadgeIcon(isCert) {
+    if (isCert) {
+      return `<span class="chapter-badge-icon blue">
+        <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+          <circle cx="9" cy="9" r="6.5"/>
+          <path d="M9 5.5l1.1 2.2 2.4.35-1.75 1.7.4 2.4L9 11l-2.15 1.15.4-2.4-1.75-1.7 2.4-.35L9 5.5Z"/>
+        </svg>
+      </span>`;
+    }
+    return `<span class="chapter-badge-icon green">
+      <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 4.5C7 3.2 4.2 3.2 2.5 4v9.8c1.7-.8 4.5-.8 6.5.5 2-1.3 4.8-1.3 6.5-.5V4c-1.7-.8-4.5-.8-6.5.5ZM9 4.5v9.8"/>
+      </svg>
+    </span>`;
+  }
+
+  function buildGenericCourse(node) {
+    const title = node.title.replace(/\n/g, ' ');
+    const progress = node.status === 'done' ? 100 : node.status === 'doing' ? 55 : 0;
+    return {
+      title,
+      rating: '4.82',
+      learners: '1,640',
+      minutes: 140,
+      level: '中级',
+      progress,
+      lessons: [Math.round(8 * progress / 100), 8],
+      chapters: [
+        ['章节一：理论篇', `${title} 核心原理`, [
+          ['doc', '材料：概念与体系介绍'],
+          ['video', '核心机制与工作流程'],
+          ['video', '关键参数与设计要点']
+        ]],
+        ['章节二：实践篇', '环境搭建与工程实战', [
+          ['doc', '材料：实验环境说明'],
+          ['video', '基础示例运行与调试'],
+          ['video', '典型场景进阶优化']
+        ]],
+        ['章节三：微认证', '检验所学，完成课程认证', [
+          ['cert', '课程能力微认证']
+        ]]
+      ]
+    };
+  }
+
+  function renderSidebar() {
+    const selectedNode = selectedId ? graphNodes.find(n => n.id === selectedId) : null;
+    const cta = $('#learn');
+    const detailEl = $('#detail');
+
+    // State 4: Course leaf detail (704-96725.png)
+    if (selectedNode && selectedNode.type === 'course') {
+      const course = (currentDomain.usePixsoExact && source.COURSE[selectedNode.id])
+        ? source.COURSE[selectedNode.id]
+        : buildGenericCourse(selectedNode);
+
+      $('#panelTitle').textContent = course.title;
+
+      const totalLessons = course.chapters.reduce((s, c) => s + c[2].length, 0);
+      const doneCount = course.lessons ? course.lessons[0] : Math.round(totalLessons * course.progress / 100);
+      const totalCount = course.lessons ? course.lessons[1] : totalLessons;
+
+      let runningIndex = 0;
+      const chaptersHtml = course.chapters.map(([tagLabel, chTitle, lessons], ci) => {
+        const isCert = ci === course.chapters.length - 1 || tagLabel.includes('微认证');
+        const rowsHtml = lessons.map(([ltype, ltext], li) => {
+          runningIndex++;
+          let ringState = 'todo';
+          if (course.progress === 100) ringState = 'done';
+          else if (runningIndex <= doneCount) ringState = 'done';
+          else if (runningIndex === doneCount + 1 && course.progress > 0) ringState = 'doing';
+          return `<li class="lesson-row">
+            <span class="lesson-left">
+              <span class="lesson-type-icon">${lessonTypeIcon(ltype)}</span>
+              <span class="lesson-text">${li + 1}. ${esc(ltext)}</span>
+            </span>
+            ${lessonStatusRing(ringState)}
+          </li>`;
+        }).join('');
+
+        return `<section class="chapter-card">
+          <div class="chapter-top">
+            ${chapterBadgeIcon(isCert)}
+            <span class="chapter-tag">${esc(tagLabel)}</span>
+          </div>
+          <h4 class="chapter-title">${esc(chTitle)}</h4>
+          <ol class="lesson-list">${rowsHtml}</ol>
+        </section>`;
+      }).join('');
+
+      detailEl.innerHTML = `
+        <div class="course-metrics">
+          <div class="course-metric"><small>课程评分</small><strong>${esc(course.rating)}<span>分</span></strong></div>
+          <div class="course-metric"><small>学习人数</small><strong>${esc(course.learners)}<span>人</span></strong></div>
+          <div class="course-metric"><small>学习时长</small><strong>${esc(course.minutes)}<span>min</span></strong></div>
+          <div class="course-metric"><small>难度等级</small><strong>${esc(course.level)}</strong></div>
+        </div>
+        <div class="course-progress-head">
+          <span>学习进度：${course.progress}%</span>
+          <small>已学 ${doneCount} / ${totalCount} 课时</small>
+        </div>
+        <div class="course-progress-track" role="progressbar" aria-valuenow="${course.progress}" aria-valuemin="0" aria-valuemax="100">
+          <i class="course-progress-fill" style="width:${course.progress}%"></i>
+        </div>
+        <div class="course-cert-row">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="8" cy="8" r="6"/>
+            <path d="M5.5 8l1.7 1.7L10.8 6"/>
+          </svg>
+          <span>课程认证</span>
+        </div>
+        ${chaptersHtml}
+      `;
+
+      cta.textContent = course.progress >= 90 ? '开始认证' : '开始课程学习';
+      cta.href = `../../course-preview.html?course=${currentDomain.route}`;
+      cta.removeAttribute('data-target-node');
+      detailEl.scrollTop = 0;
+      return;
+    }
+
+    // Overview (default / root) OR Middle Branch (e.g. CATLASS)
+    $('#panelTitle').textContent = '课程掌握状态图谱';
+
+    let percent, counts, rec, focus, ctaTarget;
+
+    if (selectedNode && selectedNode.type === 'branch') {
+      const childCourses = graphNodes.filter(n => n.parent === selectedNode.id);
+      counts = [
+        childCourses.filter(c => c.status === 'done').length,
+        childCourses.filter(c => c.status === 'doing').length,
+        childCourses.filter(c => c.status === 'todo').length
+      ];
+      if (currentDomain.usePixsoExact && source.MID_DETAIL[selectedNode.id]) {
+        const md = source.MID_DETAIL[selectedNode.id];
+        percent = md.percent;
+        rec = md.rec;
+        focus = {
+          title: selectedNode.title,
+          tag: md.tag,
+          desc: md.desc,
+          checks: md.checks,
+          related: md.related
+        };
+      } else {
+        const g = selectedNode.groupData;
+        percent = childCourses.length
+          ? Math.round(((counts[0] + counts[1] * 0.5) / childCourses.length) * 100)
+          : 0;
+        const firstNext = childCourses.find(c => c.status !== 'done') || childCourses[0];
+        rec = {
+          tag: percent === 100 ? 'next' : percent === 0 ? 'first' : 'weak',
+          title: `${selectedNode.title} 系列课程`,
+          desc: g.desc,
+          target: firstNext ? firstNext.id : selectedNode.id
+        };
+        focus = {
+          title: selectedNode.title,
+          tag: percent === 100 ? 'good' : percent === 0 ? 'start' : 'urgent',
+          desc: g.desc,
+          checks: g.checks,
+          related: childCourses.slice(0, 2).map(c => ({ name: c.title.replace(/\n/g, ' '), target: c.id }))
+        };
+      }
+      ctaTarget = (childCourses.find(c => c.status !== 'done') || childCourses[0])?.id || rec.target;
+    } else if (currentDomain.usePixsoExact) {
+      percent = source.OVERVIEW.percent;
+      counts = source.OVERVIEW.counts;
+      rec = source.OVERVIEW.rec;
+      focus = source.OVERVIEW.focus;
+      ctaTarget = rec.target;
+    } else {
+      percent = currentDomain.percent;
+      counts = currentDomain.counts;
+      rec = currentDomain.rec;
+      focus = currentDomain.focus;
+      ctaTarget = rec.target;
+    }
+
+    detailEl.innerHTML = `
+      <div class="progress-overview">
+        ${renderGauge(percent, '总体进度')}
+        <div class="counts">
+          <div class="count-item">
+            <span class="count-label"><i class="done"></i>已掌握</span>
+            <div class="count-num">${counts[0]}<span>门</span></div>
+          </div>
+          <div class="count-item">
+            <span class="count-label"><i class="doing"></i>进行中</span>
+            <div class="count-num">${counts[1]}<span>门</span></div>
+          </div>
+          <div class="count-item">
+            <span class="count-label"><i class="todo"></i>未学习</span>
+            <div class="count-num">${counts[2]}<span>门</span></div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="recommend-card" data-target-node="${esc(rec.target)}">
+        <div class="recommend-head">
+          <span class="recommend-title">
+            <img src="assets/pixso/sparkle.svg" alt="">
+            智能推荐学习
+          </span>
+          ${renderTag(rec.tag)}
+        </div>
+        <div class="recommend-inner">
+          <h4>${esc(rec.title)}</h4>
+          <p>${esc(rec.desc)}</p>
+        </div>
+      </button>
+
+      <div class="focus-head">
+        <h3>${esc(focus.title)}</h3>
+        ${renderTag(focus.tag)}
+      </div>
+      <p class="focus-desc">${esc(focus.desc)}</p>
+
+      <span class="section-label">常见考查能力/考核点</span>
+      <ul class="check-list">
+        ${focus.checks.map(c => `<li><svg class="check-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M3.2 8.2 6.4 11.4 12.8 4.8" stroke="#0a59f7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${esc(c)}</span></li>`).join('')}
+      </ul>
+
+      <span class="section-label">推荐关联课程/实战项目</span>
+      <div class="related-list">
+        ${focus.related.map(r => `
+          <button type="button" class="related-item" data-target-node="${esc(r.target)}">
+            <span class="related-item-left">
+              <img src="assets/pixso/course-doc.svg" alt="">
+              <span>${esc(r.name)}</span>
+            </span>
+            <img class="related-arrow" src="assets/pixso/chevron-right.svg" alt="">
+          </button>
+        `).join('')}
+      </div>
+    `;
+
+    cta.textContent = '开始课程学习';
+    cta.href = `#${ctaTarget}`;
+    cta.dataset.targetNode = ctaTarget;
+    detailEl.scrollTop = 0;
+  }
+
+  /* =========================================================
+   * Selection & Domain Switching
+   * ========================================================= */
+  function selectNode(id) {
+    if (!id) {
+      selectedId = null;
+      hoveredRoot = false;
+      updateGraphStates();
+      renderSidebar();
+      $('#announcement').textContent = '已返回课程知识图谱默认视图';
+      return;
+    }
+    const target = graphNodes.find(n => n.id === id);
+    if (!target) return;
+    selectedId = target.id;
+    hoveredRoot = false;
+    updateGraphStates();
+    renderSidebar();
+    $('#announcement').textContent = `已选择 ${target.title.replace(/\n/g, ' ')}`;
+  }
+
+  function switchDomain(domainId, tabId) {
+    currentDomain = DOMAINS.find(d => d.id === domainId) || DOMAINS[0];
+    activeTab = tabId || domainId;
+    selectedId = null;
+    hoveredRoot = false;
+    pan = { x: 0, y: 0 };
+    zoom = 1;
+    graphNodes = buildGraph(currentDomain);
+    renderChrome();
+    mountGraph();
+    updateGraphStates();
+    renderSidebar();
+  }
+
+  function resetView() {
+    pan = { x: 0, y: 0 };
+    zoom = 1;
+    selectNode(null);
+  }
+
+  function zoomBy(factor) {
+    zoom = Math.max(0.6, Math.min(1.75, zoom * factor));
+    draw();
+  }
+
+  /* =========================================================
+   * Event Listeners
+   * ========================================================= */
+  document.addEventListener('click', e => {
+    const nodeBtn = e.target.closest('[data-node]');
+    if (nodeBtn) {
+      const nid = nodeBtn.dataset.node;
+      // Clicking already-selected node toggles back to default view
+      selectNode(selectedId === nid ? null : nid);
+      return;
+    }
+
+    const targetBtn = e.target.closest('[data-target-node]');
+    if (targetBtn) {
+      e.preventDefault();
+      const tid = targetBtn.dataset.targetNode;
+      if (graphNodes.some(n => n.id === tid)) {
+        selectNode(tid);
+      }
+      return;
+    }
+
+    const tabBtn = e.target.closest('[data-tab]');
+    if (tabBtn) {
+      const tid = tabBtn.dataset.tab;
+      switchDomain(tid === 'all' ? 'cann' : tid, tid);
+      $('#search').value = '';
+      $('#results').hidden = true;
+      return;
+    }
+
+    const shortcutBtn = e.target.closest('[data-switch-domain]');
+    if (shortcutBtn) {
+      const did = shortcutBtn.dataset.switchDomain;
+      switchDomain(did, did);
+      return;
+    }
+
+    const actionBtn = e.target.closest('[data-action]');
+    if (actionBtn) {
+      const act = actionBtn.dataset.action;
+      if (act === 'in') zoomBy(1.12);
+      else if (act === 'out') zoomBy(1 / 1.12);
+      else if (act === 'reset') resetView();
+      else if (act === 'collapse') {
+        document.body.classList.toggle('panel-collapsed');
+        $('#expand').hidden = !document.body.classList.contains('panel-collapsed');
+        requestAnimationFrame(draw);
+      }
+    }
+  });
+
+  // Search
+  $('#search').addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    const results = $('#results');
+    results.hidden = !q;
+    if (!q) return;
+    const matches = graphNodes.filter(n =>
+      (n.keywords || n.title).toLowerCase().replace(/\n/g, ' ').includes(q)
+    );
+    results.innerHTML = matches.length
+      ? matches.slice(0, 8).map(n =>
+          `<button type="button" data-target-node="${n.id}">
+            <span>${esc(n.title.replace(/\n/g, ' '))}</span>
+            <small>${n.type === 'course' ? '课程' : n.type === 'branch' ? '分类' : '模块'}</small>
+          </button>`
+        ).join('')
+      : '<p>当前模块未找到匹配节点</p>';
+  });
+
+  $('#results').addEventListener('click', () => {
+    $('#results').hidden = true;
+  });
+
+  $('#search').addEventListener('keydown', e => {
+    if (e.key === 'Escape') $('#results').hidden = true;
+    if (e.key === 'Enter') $('#results button')?.click();
+  });
+
+  document.addEventListener('pointerdown', e => {
+    if (!e.target.closest('.search')) $('#results').hidden = true;
+  });
+
+  // Pan & click-empty-stage-to-reset
+  let drag = null;
+  let dragged = false;
+  stage.addEventListener('pointerdown', e => {
+    if (e.target.closest('button, a')) return;
+    drag = { x: e.clientX, y: e.clientY, px: pan.x, py: pan.y };
+    dragged = false;
+    stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragged = true;
+    pan = { x: drag.px + dx, y: drag.py + dy };
+    draw();
+  });
+  stage.addEventListener('pointerup', e => {
+    if (drag && !dragged && !e.target.closest('button, a')) {
+      if (selectedId) selectNode(null);
+    }
+    drag = null;
+  });
+  stage.addEventListener('pointercancel', () => { drag = null; });
+
+  stage.addEventListener('wheel', e => {
+    e.preventDefault();
+    zoomBy(e.deltaY < 0 ? 1.05 : 1 / 1.05);
+  }, { passive: false });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && selectedId) selectNode(null);
+  });
+
+  new ResizeObserver(draw).observe(stage);
+
+  // Initialize view (default: 课程知识图谱0: 全部模块 + CANN 算子; supports ?domain= & ?select=)
+  const params = new URLSearchParams(location.search);
+  const domainAlias = {
+    cann: 'cann', operator: 'cann',
+    genai: 'genai', inference: 'genai',
+    agent: 'agent',
+    dl: 'dl', training: 'dl'
+  };
+  const requestedDomain = domainAlias[params.get('domain')];
+  if (requestedDomain) {
+    switchDomain(requestedDomain, requestedDomain === 'cann' ? 'all' : requestedDomain);
+  } else {
+    switchDomain('cann', 'all');
+  }
+  const initialSelect = params.get('select');
+  if (initialSelect && graphNodes.some(n => n.id === initialSelect)) {
+    selectNode(initialSelect);
+  }
 })();
