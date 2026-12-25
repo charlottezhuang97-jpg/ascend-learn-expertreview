@@ -22,6 +22,21 @@ jobs:
         uses: actions/checkout@v4
       - name: Build expert review pages
         run: bash scripts/build-pages.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser for course title audit
+        run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Check course and lesson titles
+        run: node .agents/skills/course-title-audit/scripts/check.mjs .pages-dist
+      - name: Save course title audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: course-title-audit
+          path: course-title-audit.json
       - uses: actions/configure-pages@v5
         with:
           enablement: true

@@ -59,7 +59,7 @@ const courses = {
         {number:2,title:'大模型与文本生成原理',description:'理解大模型如何生成文本，认识提示词与推理参数，为 MindIE 文本生成实验做好准备。',lessons:[['课程','大模型如何生成文本：Token 与逐词预测','15 分钟'],['课程','从预训练、微调到推理：理解模型的学习与使用','20 分钟'],['课程','提示词基础：任务、上下文与输出要求','15 分钟'],['课程','文本生成参数：输出长度、温度与采样','15 分钟']]}
       ]},
       {title:'基于MindIE的生成式AI入门',unitRange:'章节 2',reason:'通过文本生成推理快速入门，完成一次 MindIE 实验。',units:[
-        {number:1,title:'文本生成推理快速入门',description:'在实验环境中依次完成准备、推理请求与结果查看。',lessons:[['实践','文本生成实验','90 分钟']]}
+        {number:1,title:'文本生成推理快速入门',description:'在实验环境中依次完成准备、推理请求与结果查看。',lessons:[['实践','MindIE 文本生成实验','90 分钟']]}
       ]}
     ],
     peers:[['NPU_Leo','推理基础',0,'male'],['林深见鹿','文本生成实验',0,'female-left'],['KernelCat','文本生成实验',0,'female-right']],
@@ -140,7 +140,7 @@ nav.innerHTML=course.stages.map((stage,index)=>{
     const displayNumber=courseKey==='inference'?previousUnits+unitIndex+1:unit.number;
     const lessons=unit.lessons.map(([kind,title,duration,description,routeId],lessonIndex)=>{
       resourceItems.push({kind,title,duration,unit:unit.number});
-      return `<li class="stage-unit lesson-row" data-kind="${escapeHtml(kind)}"><a class="lesson-link" href="${lessonUrl(routeId||`${unit.number}-${lessonIndex+1}`,kind)}"><span class="lesson-play" aria-hidden="true">${courseKey==='inference'?learningContentIcon:'⊙'}</span><span class="lesson-number">${courseKey==='inference'?`${displayNumber}.${lessonIndex+1}`:`${lessonIndex+1}.`}</span><span class="unit-title">${escapeHtml(description||title)}</span><span class="unit-duration">${escapeHtml(duration)}</span><span class="lesson-status" aria-hidden="true"></span></a></li>`;
+      return `<li class="stage-unit lesson-row" data-kind="${escapeHtml(kind)}"><a class="lesson-link" href="${lessonUrl(routeId||`${unit.number}-${lessonIndex+1}`,kind)}"><span class="lesson-play" aria-hidden="true">${courseKey==='inference'?learningContentIcon:'⊙'}</span><span class="lesson-number">${courseKey==='inference'?`${displayNumber}.${lessonIndex+1}`:`${lessonIndex+1}.`}</span><span class="unit-title">${escapeHtml(title)}</span><span class="unit-duration">${escapeHtml(duration)}</span><span class="lesson-status" aria-hidden="true"></span></a></li>`;
     }).join('');
     const heading=units.length>1||courseKey==='inference'||document.documentElement.dataset.courseLayout==='reference'?`<div class="unit-card-head"><span class="unit-card-number">${displayNumber}</span><div><h4>${escapeHtml(unit.title)}</h4>${unit.description?`<p>${escapeHtml(unit.description)}</p>`:''}</div></div>`:'';
     return `<li class="unit-card" data-unit-number="${displayNumber}">${heading}<ol class="lesson-list" aria-label="单元 ${unit.number} 的课节">${lessons}</ol></li>`;

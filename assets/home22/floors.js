@@ -19,27 +19,23 @@
   const certImages = {"entry": "assets/home22/bcc76d089179c0.svg", "professional": "assets/home22/009f6a5ff891eb.svg", "expert": "assets/home22/7a9a055a1ad94f.svg", "entry-hover": "assets/home22/a12a337e0169df.svg", "professional-hover": "assets/home22/ff0d0d4b6ac452.svg", "expert-hover": "assets/home22/64a77ba688b17d.svg"};
   const courses = [
     {
-      title: 'Ascend C 算子开发', course: 'operator', meta: '模型训练 / CANN', chapters: '6章节  |  18讲',
+      course: 'operator', meta: '模型训练 / CANN', chapters: '6章节  |  18讲',
       tags: ['编程模型', '编程范式', 'SIMD模型', '矩阵计算'],
-      rows: ['Ascend C 入门简单 Vector 算子开发', 'Ascend C 进阶泛化 Vector 算子开发', 'Ascend C 高级 Cube 算子开发', '学以致用，开启开发实践', 'Ascend C 高级 CV 融合算子'],
       metrics: ['4.84', '2,520', '160'], art: 'CANN 算子体系示意图'
     },
     {
-      title: '昇腾算力与 MindSpore 框架', course: 'training', meta: '训练开发 / MindSpore', chapters: '5章节  |  14讲',
+      course: 'training', meta: '训练开发 / MindSpore', chapters: '5章节  |  14讲',
       tags: ['数据并行', '梯度同步', '混合精度', '性能调优'],
-      rows: ['单卡训练与混合精度入门', '数据并行与梯度同步', '集群训练性能调优', '完成一次可验证的分布式训练'],
       metrics: ['4.70', '1,218', '220'], art: '分布式训练拓扑'
     },
     {
-      title: '大模型推理服务部署', course: 'inference', meta: '推理服务 / MindIE', chapters: '4章节  |  12讲',
+      course: 'inference', meta: '推理服务 / MindIE', chapters: '4章节  |  12讲',
       tags: ['模型转换', '服务部署', '接口调用', '性能调优'],
-      rows: ['模型转换与权重准备', 'MindIE 服务部署', '推理性能与并发调优', '完成一次文本生成请求'],
       metrics: ['4.70', '1,218', '180'], art: '推理服务链路'
     },
     {
-      title: '从 RAG 到智能体应用', course: 'agent', meta: 'AI 应用 / 智能体', chapters: '4章节  |  10讲',
+      course: 'agent', meta: 'AI 应用 / 智能体', chapters: '4章节  |  10讲',
       tags: ['RAG', '工具调用', '应用编排', '服务部署'],
-      rows: ['检索增强生成入门', '工具调用与工作流编排', '智能体应用部署与观测', '交付一个可用的智能体应用'],
       metrics: ['4.80', '986', '150'], art: '智能体应用结构'
     }
   ];
@@ -58,29 +54,31 @@
 
   function courseMarkup(index, position) {
     const course = courses[index];
-    const key=course.course==='inference'?'mindie':course.course;
-    const lessons=window.AscendLearningRoutes[key]?.lessons||[];
-    const lessonUrl=i=>{
-      const practice=i===3;
-      const lesson=lessons.filter(l=>l.kind===(practice?'实践':'课程'))[practice?0:i>3?i-1:i];
-      return lesson?'learn.html?course='+lesson.courseKey+'&unit='+lesson.id+(practice?'&mode=ide':''):'course-preview.html?course='+course.course;
+    const {title,lessons}=window.AscendLearningRoutes[course.course];
+    const lectures=lessons.filter(lesson=>lesson.kind==='课程');
+    const practice=lessons.find(lesson=>lesson.kind==='实践');
+    const rows=[...lectures.slice(0,3),practice,...lectures.slice(3,4)].filter(Boolean);
+    const lessonUrl=lesson=>{
+      const params=new URLSearchParams({course:lesson.courseKey,unit:lesson.id});
+      if(lesson.kind==='实践')params.set('mode','ide');
+      return 'learn.html?'+params;
     };
     const levels = ['初级', '中级', '高级', '实践', '高级'];
     const metrics = ['课程评分', '学习人数', '学习时长'];
     const units = ['分', '人', 'min'];
-    const illustration = `<img src="assets/scene-map/${course.course}.svg" alt="查看${course.title}知识图谱">`;
+    const illustration = `<img src="assets/scene-map/${course.course}.svg" alt="查看${title}知识图谱">`;
     return `<article class="pl3-scene-card${index === activeCourse ? ' is-active' : ''}" data-pl3-course="${index}">
-      <button type="button" class="pl3-scene-toggle" data-pl3-select="${index}" aria-expanded="${index === activeCourse}" aria-controls="pl3Course${index}" aria-label="展开${course.title}"><span>0${position + 1}</span><strong>${course.title}</strong></button>
+      <button type="button" class="pl3-scene-toggle" data-pl3-select="${index}" aria-expanded="${index === activeCourse}" aria-controls="pl3Course${index}" aria-label="展开${title}"><span>0${position + 1}</span><strong>${title}</strong></button>
       <i class="pl3-scene-wire" aria-hidden="true"></i>
       <div class="pl3-scene-detail" id="pl3Course${index}">
         <a href="scene-map.html?course=${course.course}" class="pl3-scene-visual" data-tone="${index}">${illustration}<span class="pl3-scene-index">0${position + 1}</span></a>
         <div class="pl3-scene-body"><div class="pl3-scene-description">
           <div class="pl3-scene-eyebrow"><span class="pl3-scene-badge">微认证</span><span>${course.meta}</span></div>
-          <h3>${course.title}</h3><div class="pl3-scene-meta">▤ &nbsp;${course.chapters}</div>
+          <h3>${title}</h3><div class="pl3-scene-meta">▤ &nbsp;${course.chapters}</div>
           <div class="pl3-scene-tags">${course.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
           <div class="pl3-scene-metrics">${course.metrics.map((value, i) => `<div><small>${metrics[i]}</small><strong>${value}<i> ${units[i]}</i></strong></div>`).join('')}</div>
         </div><a class="pl3-scene-detail-link" href="course-preview.html?course=${course.course}">课程详情</a>
-        <div class="pl3-scene-rows">${course.rows.map((text, i) => `<a class="pl3-scene-row" href="${lessonUrl(i)}"><span class="pl3-level pl3-level--${i}">${levels[i]}</span><span>${text}</span></a>`).join('')}</div></div>
+        <div class="pl3-scene-rows">${rows.map((lesson, i) => `<a class="pl3-scene-row" href="${lessonUrl(lesson)}"><span class="pl3-level pl3-level--${i}">${lesson.kind==='实践'?'实践':levels[i]}</span><span>${lesson.title}</span></a>`).join('')}</div></div>
       </div>
     </article>`;
   }
@@ -167,7 +165,7 @@
 
   const eventTypes = {
     operator: { title: 'Ascend C 算子开发训练营', description: '从基础算子实现到性能分析，动手完成开发实践', type: '训练营', tone: 'purple', course: 'operator' },
-    training: { title: '昇腾算力与 MindSpore 框架', description: '围绕模型训练与性能优化，完成学习与实践', type: '交流', tone: 'green', course: 'training' },
+    training: { title: '大模型分布式训练', description: '围绕模型训练与性能优化，完成学习与实践', type: '交流', tone: 'green', course: 'training' },
     cert: { title: '训练开发认证 ACDA训练营', description: '按照认证大纲完成训练开发能力训练', type: '训练营', tone: 'orange', course: 'training' },
     meeting: { title: 'CANN SIG 会议', description: 'CANN 算子开发与社区议题交流', type: '会议', tone: 'blue', course: 'operator' },
     day: { title: 'CANN Developer Day 2026', description: '开发者技术分享与现场交流', type: '峰会', tone: 'green', course: 'training' },
