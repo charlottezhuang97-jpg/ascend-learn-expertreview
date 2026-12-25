@@ -10,8 +10,8 @@
   const icon=name=>`<span class="iv-source iv-${name}" aria-hidden="true"></span>`;
   const referenceView=()=>['video','board'].includes(document.body.dataset.fixedView);
   const assistantReferenceView=()=>['video','board','ide'].includes(document.body.dataset.fixedView);
-  const tools={course:'课程总结',summary:'智能摘要',transcript:'视频字幕'};
-  const featureTitles={...tools,cards:'知识点'};
+  const tools={notes:'笔记',cards:'知识点',transcript:'视频字幕',chapter:'章节总结',summary:'智能摘要',quiz:'测一测',course:'课程总结'};
+  const featureTitles={...tools};
   const referenceFeatures=new Set(['course','chapter','notes','cards','summary','transcript']);
   const rows=window.ActiveImmersiveLesson?window.ActiveImmersiveLesson.frames.flatMap((frame,i)=>frame.columns.map(([heading,text],j)=>{const start=window.ActiveImmersiveLesson.times[i],end=window.ActiveImmersiveLesson.times[i+1]||window.ActiveImmersiveLesson.duration,seconds=Math.floor(start+(end-start)*j/3);return ['00:'+String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'),'knowledge',heading+'：'+text]})):[
     ['00:00:02','voice','这章节我们主要讲的是样例的一些演示'],
@@ -47,10 +47,10 @@
     <footer class="iv-footer"><nav aria-label="学习视角"><button type="button" class="active" data-iv-mode="video" aria-current="page">视频</button><button type="button" data-iv-mode="board">白板</button><button type="button" data-iv-mode="ide">实验</button></nav></footer>`;
   floor.append(surface);
   const header=panel.querySelector('.uac-header');
-  header.innerHTML=`<button type="button" class="uac-back" data-uac-action="back" aria-label="返回学习助手首页" hidden>${icon('back-small')}</button><div class="iv-assistant-drag" tabindex="0" role="group" aria-label="移动学习助手窗口，方向键移动，Home 恢复位置"><span class="uac-logo">${icon('logo')}</span><div class="uac-heading"><h2 id="uacTitle">学习助手</h2><details class="uac-mode-switch"><summary aria-label="选择助手类型"><img class="uac-chevron-icon" src="${asset('assets/images/assistant-chevron-down.svg')}" alt=""></summary><div><button type="button" data-uac-action="assistant-mode" data-mode="smart"><span class="iv-type-check"></span>智能助手</button><button type="button" data-uac-action="assistant-mode" data-mode="study"><span class="iv-type-check"></span>学习助手</button></div></details></div><strong class="iv-selected-tool" hidden></strong></div><div class="uac-header-actions"><button type="button" data-uac-action="history" aria-label="历史对话" title="历史对话"><img class="uac-time-icon" src="${asset('assets/images/assistant-time.svg')}" alt=""></button><button type="button" data-iv-tool-menu aria-label="更多学习工具" aria-expanded="false">${icon('list')}</button><button type="button" data-uac-action="close" aria-label="关闭学习助手">${icon('close')}</button></div>`;
+  header.innerHTML=`<button type="button" class="uac-back" data-uac-action="back" aria-label="返回学习助手首页" hidden>${icon('back-small')}</button><div class="iv-assistant-drag" tabindex="0" role="group" aria-label="移动学习助手窗口，方向键移动，Home 恢复位置"><span class="uac-logo">${icon('logo')}</span><div class="uac-heading"><details class="uac-mode-switch"><summary aria-label="选择助手类型"><h2 id="uacTitle">学习助手</h2><img class="uac-chevron-icon" src="${asset('assets/images/assistant-chevron-down.svg')}" alt=""></summary><div><button type="button" data-uac-action="assistant-mode" data-mode="smart"><span class="iv-type-check"></span>智能助手</button><button type="button" data-uac-action="assistant-mode" data-mode="study"><span class="iv-type-check"></span>学习助手</button></div></details></div><strong class="iv-selected-tool" hidden></strong></div><div class="uac-header-actions"><button type="button" data-uac-action="history" aria-label="历史对话" title="历史对话"><img class="uac-time-icon" src="${asset('assets/images/assistant-time.svg')}" alt=""></button><button type="button" data-iv-tool-menu aria-label="更多学习工具" aria-expanded="false">${icon('list')}</button><button type="button" data-uac-action="close" aria-label="关闭学习助手">${icon('close')}</button></div>`;
   const menu=document.createElement('div');menu.className='iv-tools-menu';menu.hidden=true;menu.setAttribute('aria-label','更多学习工具');
   menu.innerHTML=Object.entries(tools).map(([key,label])=>`<button type="button" data-iv-tool="${key}">${label}</button>`).join('');panel.append(menu);
-  const search=document.createElement('form');search.className='iv-transcript-search';search.hidden=true;search.setAttribute('role','search');search.innerHTML=`${icon('search')}<input aria-label="搜索视频字幕" placeholder="搜索" autocomplete="off">`;panel.append(search);
+  const search=document.createElement('form');search.className='iv-transcript-search';search.hidden=true;search.setAttribute('role','search');search.innerHTML=`${icon('search')}<input aria-label="搜索视频字幕" placeholder="搜索" autocomplete="off">`;header.after(search);
   const capture=document.createElement('div');capture.className='iv-note-capture';capture.hidden=true;capture.setAttribute('aria-label','添加学习笔记');
   capture.innerHTML=`<button type="button" data-iv-capture="camera" aria-label="添加图片笔记">${icon('note-camera')}</button><button type="button" data-iv-capture="voice" aria-label="语音记录笔记">${icon('note-microphone')}</button><button type="button" data-iv-capture="phone" aria-label="拍摄图片笔记">${icon('note-phone')}</button><input type="file" accept="image/*" hidden>`;panel.append(capture);
   // Existing course-resource entry forwards to this action without exposing another header icon.
@@ -170,7 +170,7 @@
     if(question){const item=conceptQuestions[Number(question.dataset.uacSelectionQuestion)];if(item){assistant.addToolMessage('user',`<p>${esc(item[0])}</p>`);assistant.addToolMessage('assistant',`<p>${esc(item[1])}</p>`);}return;}
     const type=event.target.closest('[data-uac-action="assistant-mode"]');if(type){assistant.showHome();return;}
     const menuButton=event.target.closest('[data-iv-tool-menu]');
-    if(menuButton){menu.hidden=!menu.hidden;menuButton.setAttribute('aria-expanded',String(!menu.hidden));panel.querySelector('.uac-mode-switch').open=false;return;}
+    if(menuButton){event.stopPropagation();menu.hidden=!menu.hidden;menuButton.setAttribute('aria-expanded',String(!menu.hidden));const types=panel.querySelector('.uac-mode-switch');if(types)types.open=false;return;}
     const tool=event.target.closest('[data-iv-tool]');if(tool){menu.hidden=true;header.querySelector('[data-iv-tool-menu]').setAttribute('aria-expanded','false');assistant.launch(tool.dataset.ivTool);return;}
     const row=event.target.closest('[data-iv-transcript-row]');if(row){selectedRow=Number(row.dataset.ivTranscriptRow);panel.querySelectorAll('.iv-transcript-list [aria-current]').forEach((b,i)=>b.setAttribute('aria-current',String(i===selectedRow)));}
     if(event.target.closest('[data-iv-note-video]')){setMode('video');document.dispatchEvent(new CustomEvent('learning:locate-video',{detail:{time:'00:11'}}));}
@@ -216,7 +216,7 @@
   });
   document.addEventListener('click',event=>{
     if(!header.contains(event.target)&&!menu.contains(event.target)){menu.hidden=true;header.querySelector('[data-iv-tool-menu]').setAttribute('aria-expanded','false');}
-    const types=panel.querySelector('.uac-mode-switch');if(!types.contains(event.target))types.open=false;
+    const types=panel.querySelector('.uac-mode-switch');if(types&&!types.contains(event.target))types.open=false;
   });
   window.addEventListener('keydown',event=>{
     if(event.key!=='Escape'||!assistantReferenceView())return;

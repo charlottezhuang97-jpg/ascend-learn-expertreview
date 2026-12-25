@@ -66,7 +66,7 @@
   function noteFilters(list){
     let controls=list.querySelector('.note-filter-bar');
     if(!controls){
-      controls=document.createElement('div');controls.className='note-filter-bar';controls.innerHTML='<input data-note-filter="query" type="search" placeholder="搜索笔记标题" aria-label="搜索笔记标题">';controls.querySelector('input').value=noteFilter.query;list.prepend(controls);
+      controls=document.createElement('div');controls.className='note-filter-bar';controls.innerHTML='<label class="note-search-box"><svg class="note-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input data-note-filter="query" type="search" placeholder="搜索笔记标题" aria-label="搜索笔记标题"></label>';controls.querySelector('input').value=noteFilter.query;list.prepend(controls);
       const selectors=document.createElement('div');selectors.className='note-filter-selects';selectors.innerHTML='<label><span class="note-filter-caption">课程</span><select data-note-filter="course" aria-label="筛选笔记课程"></select></label><label><span class="note-filter-caption">章节</span><select data-note-filter="chapter" aria-label="筛选笔记章节"></select></label>';
       controls.noteSelectors=selectors;
       const heading=document.createElement('div');heading.className='note-heading-row';
