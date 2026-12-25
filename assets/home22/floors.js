@@ -37,6 +37,11 @@
       course: 'agent', meta: 'AI 应用 / 智能体', chapters: '4章节  |  10讲',
       tags: ['RAG', '工具调用', '应用编排', '服务部署'],
       metrics: ['4.80', '986', '150'], art: '智能体应用结构'
+    },
+    {
+      course: 'tuning', title: 'GEMM 类算子调优', meta: '调试与性能调优 / MindStudio', chapters: '3章节  |  6讲',
+      tags: ['GEMM 调优', 'msProf 采集', 'Tiling 策略', '访存优化'],
+      metrics: ['5.00', '489', '72'], art: '算子调试与性能调优体系'
     }
   ];
   const categories = [
@@ -44,7 +49,7 @@
     { label: '训练开发', courses: [1] },
     { label: '推理与部署', courses: [2] },
     { label: '算子开发', courses: [0] },
-    { label: '调试与性能调优', tuning: true, courses: [] },
+    { label: '调试与性能调优', courses: [4] },
     { label: 'AI应用与智能体', courses: [3] }
   ];
   const tabs = document.getElementById('pl3SceneTabs');
@@ -54,7 +59,9 @@
 
   function courseMarkup(index, position) {
     const course = courses[index];
-    const {title,lessons}=window.AscendLearningRoutes[course.course];
+    const routeData = window.AscendLearningRoutes[course.course];
+    const title = course.title || routeData.title;
+    const {lessons} = routeData;
     const lectures=lessons.filter(lesson=>lesson.kind==='课程');
     const practice=lessons.find(lesson=>lesson.kind==='实践');
     const rows=[...lectures.slice(0,3),practice,...lectures.slice(3,4)].filter(Boolean);
@@ -66,12 +73,13 @@
     const levels = ['初级', '中级', '高级', '实践', '高级'];
     const metrics = ['课程评分', '学习人数', '学习时长'];
     const units = ['分', '人', 'min'];
-    const illustration = `<img src="assets/scene-map/${course.course}.svg" alt="查看${title}知识图谱">`;
+    const illustration = `<img src="assets/scene-map/${course.course}.svg?v=seamless1226" alt="查看${title}知识图谱">`;
     const mapHref = {
       operator: 'previews/course-knowledge-orbit/index.html',
-      training: 'previews/course-knowledge-orbit/index.html?domain=dl',
+      training: 'previews/course-knowledge-orbit/index.html?domain=genai',
       inference: 'previews/course-knowledge-orbit/index.html?domain=genai',
-      agent: 'previews/course-knowledge-orbit/index.html?domain=agent'
+      agent: 'previews/course-knowledge-orbit/index.html?domain=agent',
+      tuning: 'previews/course-knowledge-orbit/index.html?select=gemm'
     }[course.course] || 'previews/course-knowledge-orbit/index.html';
     return `<article class="pl3-scene-card${index === activeCourse ? ' is-active' : ''}" data-pl3-course="${index}">
       <button type="button" class="pl3-scene-toggle" data-pl3-select="${index}" aria-expanded="${index === activeCourse}" aria-controls="pl3Course${index}" aria-label="展开${title}"><span>0${position + 1}</span><strong>${title}</strong></button>

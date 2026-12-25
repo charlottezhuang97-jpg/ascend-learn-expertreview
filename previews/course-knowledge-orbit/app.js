@@ -10,9 +10,9 @@
   const seqArrowLayer = $('#seqArrows');
 
   /* =========================================================
-   * Domain definitions (4 modules)
+   * Domain definitions (3 modules)
    * CANN uses exact Pixso 1920x1080 coordinates & curves.
-   * Other 3 domains use the exact same 3-ring geometry.
+   * Other 2 domains use the exact same 3-ring geometry.
    * ========================================================= */
   const DOMAINS = [
     {
@@ -148,69 +148,6 @@
             ['应用部署与接口', 'todo'],
             ['任务集与效果评估', 'todo'],
             ['可观测性与异常处理', 'todo']
-          ]
-        }
-      ]
-    },
-    {
-      id: 'dl',
-      name: '深度学习',
-      status: 'todo',
-      route: 'training',
-      percent: 25,
-      counts: [3, 2, 7],
-      rec: {
-        tag: 'first',
-        title: 'MindSpore 框架核心与自动微分',
-        desc: '建议从张量与自动微分基础出发，掌握 MindSpore 动态图与静态图执行机制。',
-        target: 'dl-1-0'
-      },
-      focus: {
-        title: '深度学习',
-        tag: 'start',
-        desc: '系统构建面向昇腾平台的深度学习理论与 MindSpore 工程实践能力。',
-        checks: ['张量与自动微分', 'MindSpore 网络构建', '分布式训练与调优'],
-        related: [{ name: 'MindSpore 深度学习入门到实战', target: 'dl-1-0' }]
-      },
-      groups: [
-        {
-          id: 'dl-0', name: '基础概念', status: 'done',
-          desc: '夯实张量运算、损失函数与梯度下降优化基础。',
-          checks: ['张量与自动微分', '损失函数设计', '泛化与正则化'],
-          courses: [
-            ['张量与自动微分', 'done'],
-            ['损失函数与梯度下降', 'done'],
-            ['训练、验证与泛化', 'done']
-          ]
-        },
-        {
-          id: 'dl-1', name: 'MindSpore 框架', status: 'doing',
-          desc: '掌握 MindSpore 数据管道、网络定义与动静统一执行机制。',
-          checks: ['Dataset 数据管道', 'Cell 网络与优化器', '动静统一加速'],
-          courses: [
-            ['数据管道与预处理', 'doing'],
-            ['网络构建与优化器', 'doing'],
-            ['动态图与静态图', 'todo']
-          ]
-        },
-        {
-          id: 'dl-2', name: '典型网络', status: 'todo',
-          desc: '通过 CNN、序列模型与 Transformer 掌握核心网络建模。',
-          checks: ['卷积神经网络', '序列建模架构', 'Transformer 基础'],
-          courses: [
-            ['卷积神经网络', 'todo'],
-            ['序列建模', 'todo'],
-            ['Transformer 基础', 'todo']
-          ]
-        },
-        {
-          id: 'dl-3', name: '训练与评估', status: 'todo',
-          desc: '面向多卡分布式训练、精度性能分析与模型部署交付。',
-          checks: ['分布式并行训练', '精度与性能 Profiling', '模型导出与部署'],
-          courses: [
-            ['分布式训练', 'todo'],
-            ['精度与性能分析', 'todo'],
-            ['模型保存与部署', 'todo']
           ]
         }
       ]
@@ -1144,7 +1081,7 @@
     cann: 'cann', operator: 'cann',
     genai: 'genai', inference: 'genai',
     agent: 'agent',
-    dl: 'dl', training: 'dl'
+    training: 'genai'
   };
   const requestedDomain = domainAlias[params.get('domain')];
   if (requestedDomain) {

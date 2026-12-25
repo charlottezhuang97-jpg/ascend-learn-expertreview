@@ -82,15 +82,13 @@ const LEAVES = [
 /* ---------- 左上角模块入口 ---------- */
 const MODULE_ENTRIES = [
   { id: 'genai', name: '生成式 AI与模型', theme: 'blue', x: 436 },
-  { id: 'agent', name: 'AI 应用与智能体', theme: 'gray', x: 555 },
-  { id: 'dl', name: '深度学习', theme: 'gray', x: 674 }
+  { id: 'agent', name: 'AI 应用与智能体', theme: 'gray', x: 555 }
 ];
 const TABS = [
   { id: 'all', name: '全部模块' },
   { id: 'cann', name: 'CANN 算子' },
   { id: 'genai', name: '生成式 AI与模型' },
-  { id: 'agent', name: 'AI 应用与智能体' },
-  { id: 'dl', name: '深度学习' }
+  { id: 'agent', name: 'AI 应用与智能体' }
 ];
 
 /* =========================================================
