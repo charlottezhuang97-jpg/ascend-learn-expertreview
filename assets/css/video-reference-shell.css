@@ -205,7 +205,7 @@ button.iv-note-image{padding:0;cursor:pointer}
 .iv-knowledge-card{position:relative;isolation:isolate;min-height:240px;padding:0 16px 16px;border-radius:16px;background:#f4f8ff;box-shadow:0 4px 9px #00000029;clip-path:polygon(0 0,calc(100% - 32px) 0,100% 32px,100% 100%,0 100%)}
 .iv-knowledge-card:before{content:"";position:absolute;z-index:-1;right:0;top:0;width:32px;height:32px;background:linear-gradient(45deg,#fff,#f8faff);box-shadow:-3px 3px 8px #0000001a}
 .iv-knowledge-card:after{content:"";position:absolute;z-index:-2;inset:0;background-image:linear-gradient(#a6b8d014 1px,transparent 1px),linear-gradient(90deg,#a6b8d014 1px,transparent 1px);background-size:4px 4px;mask-image:linear-gradient(135deg,#000,transparent 50%)}
-.iv-knowledge-card h5{display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 24px);margin:0 0 0 -16px;padding:5px 16px 5px 0;border-radius:4px 4px 12px 4px;background:linear-gradient(90deg,transparent,#dceaf6);color:#191919;font-size:16px;font-weight:500;line-height:22px}
+.iv-knowledge-card h5{display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 24px);margin:0 0 0 -16px;padding:6px 16px 6px 14px;border-radius:4px 4px 12px 4px;background:linear-gradient(90deg,transparent,#dceaf6);color:#191919;font-size:16px;font-weight:500;line-height:22px}
 .iv-knowledge-copy{padding-top:16px;font-size:14px;line-height:22px}
 .iv-knowledge-tag{display:inline-block;padding:2px 8px;border-radius:47px;background:#1c94a426;color:#317b87;font-size:12px;line-height:20px}
 .iv-knowledge-tag.prerequisite{background:#d5d3fd99;color:#281675}
@@ -287,8 +287,10 @@ iv-card-deck .iv-knowledge-heading button:hover{background:#eaf0fa}
 iv-card-deck button:last-child svg{transform:rotate(180deg)}
 iv-card-deck .iv-knowledge-stack{display:grid;touch-action:pan-y pinch-zoom;cursor:pointer}
 iv-card-deck .iv-knowledge-stack:before,iv-card-deck .iv-knowledge-stack:after{content:none}
-iv-card-deck .iv-knowledge-card{grid-area:1/1;min-width:0;z-index:calc(3 - var(--depth));transform-origin:bottom center;transform:translateY(calc(var(--depth)*10px)) scale(calc(1 - var(--depth)*.06))}
+iv-card-deck .iv-knowledge-card{grid-area:1/1;min-width:0;z-index:calc(10 - var(--depth));transform-origin:bottom center;transform:translateY(calc(var(--depth)*10px)) scale(calc(1 - var(--depth)*.06))}
 iv-card-deck .iv-knowledge-card[inert]{background:#f3f5fa;pointer-events:none}
+iv-card-deck .iv-knowledge-card[inert] h5,iv-card-deck .iv-knowledge-card[inert] .iv-knowledge-copy{opacity:0}
+iv-card-deck .iv-knowledge-card[data-depth-hidden]{opacity:0;pointer-events:none}
 
 /* Keep the knowledge hierarchy below the assistant's 16px header. */
 .iv-cards-body .iv-feature-title{font-size:14px;line-height:22px}

@@ -39,16 +39,17 @@
         cards.forEach((card,i)=>{
           const depth=(i-index+cards.length)%cards.length;
           card.inert=depth!==0;
-          card.style.setProperty('--depth',depth);
+          card.style.setProperty('--depth',Math.min(depth,2));
+          card.toggleAttribute('data-depth-hidden',depth>2);
           card.getAnimations().forEach(a=>a.cancel());
         });
         counter.textContent=(index+1)+' / '+cards.length;
         if(!step||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
         const timing={duration:360,easing:'cubic-bezier(.22,.7,.26,1)'};
-        old.animate([{transform:'none',opacity:1,zIndex:4,backgroundColor},
-          {transform:`translateX(${-step*32}%) rotate(${-step*5}deg)`,opacity:0,zIndex:4,offset:.68,backgroundColor},
+        old.animate([{transform:'none',opacity:1,zIndex:12,backgroundColor},
+          {transform:`translateX(${-step*32}%) rotate(${-step*5}deg)`,opacity:0,zIndex:12,offset:.68,backgroundColor},
           {opacity:0,zIndex:0}],timing);
-        cards[index].animate([{transform:`translate(${step*6}%,12px) scale(.94)`,opacity:.6},
+        cards[index].animate([{transform:`translate(${step*6}%,12px) scale(.94)`,opacity:1},
           {transform:'none',opacity:1}],timing);
       }
       show(0);

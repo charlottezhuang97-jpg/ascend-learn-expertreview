@@ -11,7 +11,20 @@
   content.course=()=>`<h3 class="iv-feature-title">${esc(course.title)} · 课程总结</h3><div class="iv-summary-sections">${course.modules.map(m=>`<details class="iv-summary-section" open><summary>${esc(m.title)}</summary><div><p>${esc(m.description)}</p>${m.lessons.map(l=>`<p>${esc(l.title)}：${esc(l.description)}</p>`).join('')}</div></details>`).join('')}</div>`;
   content.chapter=()=>`<h3 class="iv-feature-title">${esc(lesson.title)} · 章节总结</h3><div class="iv-summary-sections">${sections()}</div>`;
   content.summary=()=>`<h3 class="iv-feature-title">${esc(lesson.title)} · 智能摘要</h3><div class="iv-summary-sections">${sections()}</div>`;
-  content.cards=()=>`<h3 class="iv-feature-title">${esc(lesson.title)} · 知识点</h3><div class="iv-knowledge-stack">${lesson.frames.map(f=>`<article class="iv-knowledge-card"><h5>${esc(f.title)}</h5><div class="iv-knowledge-copy">${f.columns.map(([h,t])=>`<span class="iv-knowledge-tag">${esc(h)}</span><p>${esc(t)}</p>`).join('')}</div></article>`).join('')}</div>`;
+  const cardArrow='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg>';
+  const cardDeck=(title,itemsHtml)=>`<iv-card-deck role="group" aria-label="${esc(title)}"><div class="iv-knowledge-heading"><h4>${esc(title)}</h4><button type="button" aria-label="上一张">${cardArrow}</button><span aria-live="polite"></span><button type="button" aria-label="下一张">${cardArrow}</button></div><div class="iv-knowledge-stack">${itemsHtml}</div></iv-card-deck>`;
+  const bookIcon='<span class="iv-source iv-card-book" aria-hidden="true"></span>';
+  content.cards=()=>{
+   const coreCards=lesson.frames.map(f=>`<article class="iv-knowledge-card"><h5>${bookIcon}<span>${esc(f.title)}</span></h5><div class="iv-knowledge-copy">${f.columns.map(([h,t],idx)=>`<span class="iv-knowledge-tag${idx>0?' prerequisite':''}">${esc(h)}</span><p>${esc(t)}</p>`).join('')}</div></article>`).join('');
+   const extCards=lesson.frames.map(f=>{
+    const rows=(f.table||[]).slice(1).filter(r=>Array.isArray(r)&&r.length);
+    const extBody=rows.length?rows.slice(0,2).map(r=>r.filter(Boolean).join('：')).join('；')+'。':(f.caption||f.columns[0]?.[1]||'');
+    const lastRow=rows.at(-1);
+    const extTip=lastRow?lastRow.filter(Boolean).join('：')+'。':(f.columns.at(-1)?.[1]||'');
+    return `<article class="iv-knowledge-card iv-knowledge-extension"><h5>${bookIcon}<span>${esc(f.title)} · ${esc(f.tableTitle||'实践核对')}</span></h5><div class="iv-knowledge-copy"><span class="iv-knowledge-tag extension">拓展理解</span><p>${esc(extBody)}</p><span class="iv-knowledge-tag prerequisite">注意点</span><p>${esc(extTip)}</p></div></article>`;
+   }).join('');
+   return `<h3 class="iv-feature-title">已为你生成【${esc(lesson.title)}】知识点。</h3><p class="iv-feature-intro">${esc(lesson.frames[0]?.description||course.summary||'')}</p>${cardDeck('学习要点',coreCards)}${cardDeck('知识拓展',extCards)}`;
+  };
  }
  window.TrainingThreeBoard={
   hasPage:page=>!!lesson.frames[page],
