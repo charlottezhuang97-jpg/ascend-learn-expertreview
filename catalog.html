@@ -15,13 +15,32 @@
   <link rel="stylesheet" href="assets/css/catalog-banner.css?v=wide-1207">
 <link rel="icon" href="assets/images/ascend-favicon.png?v=ascend1" type="image/png" sizes="256x256">
 <link rel="shortcut icon" href="favicon.ico?v=ascend1">
+  <style>
+    #project-summary[hidden]{display:none}
+    #project-summary .card-cover{background:#0b0d14}
+    #project-summary .card-cover img{width:100%;height:65%;object-fit:contain}
+    @media(max-width:640px){.top .asset-switch a{padding-inline:9px;font-size:13px;white-space:nowrap}}
+  </style>
 </head>
 <body class="catalog-has-hero">
-  <header class="top catalog-topbar"><div class="catalog-header-brand"><strong>Ascend Learn Explore</strong><span>设计资产目录</span></div><nav class="asset-switch" aria-label="设计资产"><a href="catalog.html#designs" data-asset="design" aria-current="page">设计稿</a><a href="research/competitive-analysis.html">竞品</a><a href="#user-interviews" data-asset="research">用户调研</a></nav><a class="asset-home-link" href="index.html">打开当前首页</a></header>
+  <header class="top catalog-topbar"><div class="catalog-header-brand"><strong>Ascend Learn Explore</strong><span>设计资产目录</span></div><nav class="asset-switch" aria-label="设计资产"><a href="catalog.html#designs" data-asset="design" aria-current="page">设计稿</a><a href="research/competitive-analysis.html">竞品</a><a href="#user-interviews" data-asset="research">用户调研</a><a href="#project-summary" data-asset="summary">项目总结</a></nav><a class="asset-home-link" href="index.html">打开当前首页</a></header>
   <main class="shell">
     <section class="hero"><h1>学习体验设计目录</h1><div class="hero-meta"><p>从当前方案进入完整学习体验，也可以按分类查看交互原型、设计探索与历史版本。</p><nav class="summary" id="summary" aria-label="按页面分类筛选"></nav></div></section>
     <div id="catalog" aria-live="polite"></div>
     <section class="group research-group" id="user-interviews" aria-labelledby="user-interviews-title"><div class="group-head"><div><h2 id="user-interviews-title">用户调研</h2><p>用户研究与问卷测评报告</p></div><span>2 份报告</span></div><div class="cards"><a class="card illustrated-card prototype-report-card" href="https://charlottezhuang97-jpg.github.io/ascend-learn-explore/research/prototype-evaluation-report/#cover"><div class="card-cover" aria-hidden="true"><img class="research-cover-art" src="assets/images/catalog/prototype-evaluation-cover.png" alt="" width="1536" height="1024"></div><div class="card-content"><div class="card-head"><span class="card-kicker">原型评估与设计优化</span><code>PROTOTYPE EVALUATION</code></div><h3>原型评估报告</h3><p>结合访谈与问卷，查看用户观点、用户画像、学习旅程、核心发现及八个场景的改进方案。</p></div></a><a class="card illustrated-card" href="research/survey-report/"><div class="card-cover" aria-hidden="true"><img class="research-cover-art" src="assets/images/catalog/user-research-cover.png" alt="" width="1536" height="1024"></div><div class="card-content"><div class="card-head"><span class="card-kicker">倾听与洞察</span><code>SURVEY REPORT</code></div><h3>问卷测评用户研究报告</h3><p>查看单任务评价、学习实践需求与功能优先级判断。</p></div></a></div></section>
+    <section class="group research-group" id="project-summary" aria-labelledby="project-summary-title" hidden>
+      <div class="group-head"><div><h2 id="project-summary-title">项目总结</h2><p>项目汇报与设计成果</p></div><span>1 份汇报</span></div>
+      <div class="cards">
+        <a class="card illustrated-card" href="project-summary/december.html#p1">
+          <div class="card-cover" aria-hidden="true"><img class="research-cover-art" src="project-summary/december-cover.jpg" width="960" height="540" alt=""></div>
+          <div class="card-content">
+            <div class="card-head"><span class="card-kicker">12 月汇报</span><code>24 页</code></div>
+            <h3>昇腾社区学习方案</h3>
+            <p>从开发者学习需求出发，回顾沉浸式学习、实验验证、用户反馈与设计工作流。</p>
+          </div>
+        </a>
+      </div>
+    </section>
     <section class="rules"><h2>维护规则</h2><ol><li>当前方案保留稳定入口，参与首页到学习页的主链路。</li><li>低保真放入 <code>prototypes/lowfi/</code>，高保真与审查产物放入 <code>outputs/</code>。</li><li>历史版本记录已被正式页面替代的旧链路；归档方案记录停止讨论或已合并的独立探索，均保留原公开链接。</li><li>新增页面时先登记到 <code>page-registry.json</code>，再决定是否进入 GitHub Pages 发布白名单。</li></ol></section>
   </main>
   <script src="assets/js/page-registry-data.js"></script>
@@ -70,11 +89,12 @@
   </script>
   <script>
     function syncAssetTab(){
-      const research=location.hash==='#user-interviews';
-      document.querySelectorAll('.shell > .hero,.shell > .filters,#catalog,.shell > .rules').forEach(el=>el.hidden=research);
-      document.querySelector('#user-interviews').hidden=!research;
+      const active=({'#user-interviews':'research','#project-summary':'summary'})[location.hash]||'design';
+      document.querySelectorAll('.shell > .hero,.shell > .filters,#catalog,.shell > .rules').forEach(el=>el.hidden=active!=='design');
+      document.querySelector('#user-interviews').hidden=active!=='research';
+      document.querySelector('#project-summary').hidden=active!=='summary';
       document.querySelectorAll('.asset-switch a[data-asset]').forEach(link=>{
-        if((link.dataset.asset==='research')===research)link.setAttribute('aria-current','page');
+        if(link.dataset.asset===active)link.setAttribute('aria-current','page');
         else link.removeAttribute('aria-current');
       });
     }

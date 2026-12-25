@@ -13,6 +13,7 @@ cp "$repo_root/index.html" "$repo_root/scene-map.html" "$repo_root/course-previe
 cp "$repo_root/certification-path.html" "$repo_root/certification-mountain.html" "$repo_root/custom-path.html" "$repo_root/course-activity.html" "$dist/"
 cp -R "$repo_root/previews" "$repo_root/content" "$dist/"
 cp -R "$repo_root/assets" "$dist/assets"
+cp -R "$repo_root/project-summary" "$dist/project-summary"
 if [[ -f "$repo_root/favicon.ico" ]]; then cp "$repo_root/favicon.ico" "$dist/favicon.ico"; fi
 cp -R "$repo_root/design-system" "$dist/design-system"
 cp -R "$repo_root/docs" "$dist/docs"
