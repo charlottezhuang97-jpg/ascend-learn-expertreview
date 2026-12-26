@@ -75,7 +75,7 @@ try {
       const practice = path.endsWith('/ide');
       const course = await text(practice ? '.ex-course [data-ex-directory]' : '.iv-course-name');
       const lesson = practice
-        ? (await text('.ex-course .immersive-lesson-breadcrumb')).replace(/^\/\s*\d+\s*/, '')
+        ? (await text('.ex-course .immersive-lesson-breadcrumb')).replace(/^\/\s*(?:\d+\s*)?/, '')
         : await text('.iv-part-title span:last-child');
       check(path + ' 课程', detail.title, course);
       check(path + ' 课节', matching.title, lesson);

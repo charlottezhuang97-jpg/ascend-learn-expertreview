@@ -34,4 +34,10 @@
  project?.addEventListener('click',()=>{
    if(!welcome.hidden)project.setAttribute('aria-expanded',surface.classList.toggle('operator-project-expanded'));
  });
+ surface.addEventListener('click',e=>{
+   const btn=e.target.closest('[data-ex-mode="video"],[data-ex-mode="board"]');
+   if(!btn||window.ActiveImmersiveLesson)return;
+   e.preventDefault();e.stopImmediatePropagation();
+   location.href='learn.html?course=mindie&unit=1-1&mode='+btn.dataset.exMode;
+ },true);
 })();

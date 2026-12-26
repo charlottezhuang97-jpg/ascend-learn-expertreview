@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>沉浸式学习 · Ascend Developer</title>
-  <script>if(!new URLSearchParams(location.search).has("course")){const u=new URL(location.href);u.searchParams.set("course","operator");history.replaceState(null,"",u);}</script>
+  <script>{const u=new URL(location.href),c=u.searchParams.get("course");if(!c){u.searchParams.set("course","operator");history.replaceState(null,"",u);}else if(c==="inference"){u.searchParams.set("course","mindie");history.replaceState(null,"",u);}}</script>
   <link rel="stylesheet" href="assets/css/learning-room.css?v=canvas-keypoints-7">
   <link rel="stylesheet" href="assets/css/learning-high-fidelity.css?v=canvas-keypoints-7">
   <link rel="stylesheet" href="assets/css/video-learning.css?v=workspace-dock-2">
@@ -323,15 +323,15 @@
   <script src="assets/js/operator-lab-materials.js?v=1"></script>
   <link rel="stylesheet" href="assets/css/npu-quota.css?v=full1217">
   <script src="assets/js/npu-quota.js?v=full1217"></script>
-  <script src="assets/js/mindie-start.js?v=full1217"></script>
+  <script src="assets/js/mindie-start.js?v=full1226"></script>
   <script src="assets/js/operator-experiment.js?v=doc-code1224"></script>
   <script src="assets/js/operator-board-node2.js?v=3"></script>
   <script src="assets/js/training-intro-content.js?v=1"></script>
   <script src="assets/js/training-intro-board.js?v=cards-unified1226"></script>
   <script src="assets/js/operator-lesson-frames.js?v=unified-slides1209b"></script>
-  <script src="assets/js/operator-immersive.js?v=note-state1214"></script>
+  <script src="assets/js/operator-immersive.js?v=mindie-ide1226"></script>
   <script src="assets/js/explanation-board-notes.js?v=assistant1226"></script>
-  <script src="assets/js/course-practice-session.js?v=no-crumb-num1226"></script>
+  <script src="assets/js/course-practice-session.js?v=full1226"></script>
   <script src="assets/js/learning-welcome.js?v=user1225"></script>
   <script src="assets/js/immersive-consistency.js?v=no-crumb-num1226"></script>
 <script src="assets/js/learning-route-manifest.js"></script>

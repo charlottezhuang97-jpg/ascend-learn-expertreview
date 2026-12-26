@@ -15,11 +15,33 @@
  surface.querySelector('[data-ex-directory]').innerHTML=esc(lesson.courseTitle)+' <span class="ex-icon ex-chevron" aria-hidden="true"></span>';
  surface.querySelector('[data-ex-directory]').setAttribute('aria-label','打开'+lesson.courseTitle+'课程目录');
  const crumb=document.createElement('span');crumb.className='immersive-lesson-breadcrumb';crumb.textContent='/ '+lesson.title;surface.querySelector('.ex-course').append(crumb);
- const welcome=surface.querySelector('.ex-start-page');welcome.querySelector('.ex-lab-intro strong').textContent=lesson.title;welcome.querySelector('.ex-lab-intro strong').title=lesson.title;welcome.querySelector('.ex-lab-intro p').textContent=lab.exerciseTitle;welcome.querySelector('.ex-lab-intro p').title=lab.exerciseTitle;
- const preview=welcome.querySelector('.ex-inference-preview');preview.querySelector('h3').innerHTML='<img src="assets/images/ide-welcome/preview-eye.svg" alt="">实践结果预览';
+ const welcome=surface.querySelector('.ex-start-page');
+ const art=welcome?.querySelector('.ex-lab-motion');
+ const startBtn=welcome?.querySelector('[data-welcome-guide="mindie"]')||welcome?.querySelector('[data-welcome-guide]');
  let expected;try{expected=new Function('input',lab.solution)(lab.input);}catch{expected='完成本节任务并验证结果。';}
  const stringify=x=>{const text=typeof x==='string'?x:JSON.stringify(x);return text.length>120?text.slice(0,117)+'…':text;};
- const entries=preview.querySelectorAll('dd');entries[0].textContent=stringify(lab.input);entries[0].title=JSON.stringify(lab.input);entries[1].textContent=stringify(expected);entries[1].title=typeof expected==='string'?expected:JSON.stringify(expected);
+ if(welcome&&startBtn){
+   welcome.classList.add('operator-lab-welcome','mindie-full-start');
+   welcome.innerHTML=`<div class="operator-welcome-content">
+ <header class="operator-welcome-heading"><h1>开始你的<span>实验</span>吧</h1></header>
+ <div class="operator-welcome-sections">
+ <section class="operator-welcome-section"><h2><span>1</span>实验场景介绍</h2>
+ <div class="operator-welcome-scenario"><strong title="${esc(lesson.title)}">${esc(lesson.title)}</strong></div>
+ <section class="ex-inference-preview"><h3><span class="operator-preview-eye"></span>实践结果预览</h3><pre class="operator-output-preview" aria-live="polite"></pre></section></section>
+ <section class="operator-welcome-section"><h2><span>2</span>实验目的</h2><p title="${esc(lab.exerciseTitle)}">${esc(lab.exerciseTitle)}</p></section>
+ <section class="operator-welcome-section"><h2><span>3</span>实验资源申请</h2><p>学习助手将协助准备实验工作区。</p>
+ <div data-npu-quota></div></section>
+ </div><div class="operator-welcome-actions"></div></div>`;
+   if(typeof mountNpuQuota==='function')mountNpuQuota(welcome.querySelector('[data-npu-quota]'));
+   if(art)welcome.querySelector('.operator-welcome-scenario').prepend(art);
+   welcome.querySelector('.operator-welcome-actions').append(startBtn);
+   const pre=welcome.querySelector('.operator-output-preview');
+   pre.textContent='输入　'+stringify(lab.input)+'\n输出　'+stringify(expected);
+   const project=surface.querySelector('[data-ex-rail="project"]');
+   project?.addEventListener('click',()=>{
+     if(!welcome.hidden)project.setAttribute('aria-expanded',surface.classList.toggle('operator-project-expanded'));
+   });
+ }
  surface.querySelector('[data-ex-mode=board]').textContent='讲解白板';
  let phase=-1,messageId=null,session=null,worker=null,timeout=null,report='',busy=false,ready=false;
  const steps=['准备本地运行环境','载入课程项目','校验实践配置','打开实验工作区'];
