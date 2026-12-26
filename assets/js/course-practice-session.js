@@ -14,7 +14,7 @@
  surface.querySelector('.ex-course>a').href='course-preview.html?course='+(lesson.courseKey==='mindie'?'inference':lesson.courseKey);
  surface.querySelector('[data-ex-directory]').innerHTML=esc(lesson.courseTitle)+' <span class="ex-icon ex-chevron" aria-hidden="true"></span>';
  surface.querySelector('[data-ex-directory]').setAttribute('aria-label','打开'+lesson.courseTitle+'课程目录');
- const crumb=document.createElement('span');crumb.className='immersive-lesson-breadcrumb';crumb.textContent='/ '+lesson.id.split('-')[0]+' '+lesson.title;surface.querySelector('.ex-course').append(crumb);
+ const crumb=document.createElement('span');crumb.className='immersive-lesson-breadcrumb';crumb.textContent='/ '+lesson.title;surface.querySelector('.ex-course').append(crumb);
  const welcome=surface.querySelector('.ex-start-page');welcome.querySelector('.ex-lab-intro strong').textContent=lesson.title;welcome.querySelector('.ex-lab-intro strong').title=lesson.title;welcome.querySelector('.ex-lab-intro p').textContent=lab.exerciseTitle;welcome.querySelector('.ex-lab-intro p').title=lab.exerciseTitle;
  const preview=welcome.querySelector('.ex-inference-preview');preview.querySelector('h3').innerHTML='<img src="assets/images/ide-welcome/preview-eye.svg" alt="">实践结果预览';
  let expected;try{expected=new Function('input',lab.solution)(lab.input);}catch{expected='完成本节任务并验证结果。';}

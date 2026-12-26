@@ -16,7 +16,7 @@
   }
   for (const heading of document.querySelectorAll('#lessonTitle, #videoLessonTitle, .iv-part-title span:last-child, .ex-course .immersive-lesson-breadcrumb')) {
     heading.textContent = heading.classList.contains('immersive-lesson-breadcrumb')
-      ? '/ ' + unit.split('-')[0] + ' ' + lesson.title
+      ? '/ ' + lesson.title
       : lesson.title;
   }
 })();
