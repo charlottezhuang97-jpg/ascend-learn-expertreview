@@ -398,6 +398,46 @@ button:focus-visible {
   transition: transform 180ms ease;
 }
 
+.screenshot-track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  background: #101522;
+}
+
+.screenshot-track a {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+.screenshot-track img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.screenshot-carousel button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  background: #101828d9;
+  color: white;
+  font: 28px/1 sans-serif;
+  cursor: pointer;
+}
+
+.screenshot-carousel button:hover {
+  background: #354462;
+}
+
+.screenshot-carousel .previous { left: 10px; }
+.screenshot-carousel .next { right: 10px; }
+
 .competitor-shot--contain img {
   padding: 28px;
   object-fit: contain;
@@ -443,7 +483,7 @@ button:focus-visible {
   background: #fff;
 }
 
-.competitor-card:hover .competitor-shot img {
+.competitor-card:hover .competitor-shot:not(.screenshot-carousel) img {
   transform: scale(1.015);
 }
 
