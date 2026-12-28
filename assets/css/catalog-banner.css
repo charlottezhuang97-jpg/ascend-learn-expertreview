@@ -48,9 +48,9 @@
 .catalog-has-hero .shell > .hero p { flex: 1; min-width: 0; max-width: none; margin: 0; line-height: 1.8; }
 .catalog-has-hero .shell .hero-meta { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .catalog-has-hero .summary { flex: 0 1 auto; max-width: 52%; justify-content: flex-start; }
-.catalog-has-hero .summary button, .catalog-has-hero .scene-nav a { min-height: 32px; padding: 6px 10px; border: 1px solid transparent; border-radius: 999px; background: rgba(255,255,255,.045); color: #b1bbd1; font: inherit; font-size: 12px; white-space: nowrap; cursor: pointer; }
-.catalog-has-hero .summary button[aria-pressed="true"], .catalog-has-hero .scene-nav a[aria-current="location"] { background: #03050b; border-color: transparent; color: #fff; }
-.catalog-has-hero .summary button:focus-visible, .catalog-has-hero .scene-nav a:focus-visible { outline: 3px solid #b2a4ff; outline-offset: 3px; }
+.catalog-has-hero .summary button { min-height: 32px; padding: 6px 10px; border: 1px solid transparent; border-radius: 999px; background: rgba(255,255,255,.045); color: #b1bbd1; font: inherit; font-size: 12px; white-space: nowrap; cursor: pointer; }
+.catalog-has-hero .summary button[aria-pressed="true"] { background: #03050b; border-color: transparent; color: #fff; }
+.catalog-has-hero .summary button:focus-visible { outline: 3px solid #b2a4ff; outline-offset: 3px; }
 .catalog-has-hero .card { background: var(--surface); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
 .catalog-has-hero .card:hover { background: #1a2232; }
 .catalog-has-hero .card-kicker { color: #a8b8f3; }

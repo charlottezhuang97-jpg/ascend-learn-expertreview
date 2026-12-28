@@ -46,7 +46,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 138px;
+  scroll-padding-top: 86px;
 }
 
 body {
@@ -208,16 +208,28 @@ button:focus-visible {
 
 .scene-nav {
   position: sticky;
-  top: 64px;
+  top: 14px;
   z-index: 30;
   display: flex;
   gap: 8px;
   overflow-x: auto;
-  margin: 36px 0 0;
-  padding: 12px 0;
-  background: transparent;
-  backdrop-filter: none;
+  width: max-content;
+  max-width: 100%;
+  margin: 36px auto 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, .78);
+  border-radius: var(--radius-pill);
+  background: rgba(244, 247, 252, .95);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .2), inset 0 1px 2px rgba(255, 255, 255, .7);
+  scroll-padding-inline: 12px;
   scrollbar-width: none;
+}
+
+@supports (backdrop-filter: blur(20px)) {
+  .scene-nav {
+    background: rgba(244, 247, 252, .84);
+    backdrop-filter: blur(24px) saturate(145%);
+  }
 }
 
 .scene-nav::-webkit-scrollbar {
@@ -230,19 +242,24 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   padding: 0 13px;
-  border: 1px solid var(--border-default);
+  border: 0;
   border-radius: var(--radius-pill);
-  background: var(--surface-card);
-  color: var(--text-secondary);
+  background: transparent;
+  color: #414b60;
+  font-weight: 500;
   font-size: 13px;
   text-decoration: none;
-  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+  transition: color 160ms ease, background 160ms ease;
 }
 
 .scene-nav a:hover {
-  border-color: #aeb8c8;
-  color: var(--text-heading);
-  background: var(--surface-selected);
+  color: #172035;
+  background: rgba(38, 49, 75, .08);
+}
+
+.scene-nav a[aria-current="location"] {
+  color: #fff;
+  background: #252f46;
 }
 
 .overview,
