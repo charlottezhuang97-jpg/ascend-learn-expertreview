@@ -2,13 +2,13 @@
 .cards { gap: 20px; }
 .cards > .card { border: 0; }
 
-#catalog .cards {
+:is(#catalog, #user-interviews) .cards {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 28px 24px;
   padding-block: 6px;
 }
 
-#catalog .card {
+:is(#catalog, #user-interviews) .card {
   --paper: #eef0f3;
   --accent: #525d70;
   position: relative;
@@ -25,56 +25,46 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  #catalog .card:hover,
-  #catalog .card:focus-visible { transform: translateY(-3px); }
+  :is(#catalog, #user-interviews) .card:hover,
+  :is(#catalog, #user-interviews) .card:focus-visible { transform: translateY(-3px); }
 }
 
-#catalog .card-cover {
+:is(#catalog, #user-interviews) .card-cover {
   height: 164px;
   align-items: center;
   background: transparent;
   mask-image: linear-gradient(transparent, black 15%, black 85%, transparent);
 }
 
-#catalog .cover-art {
+:is(#catalog, #user-interviews) .cover-art {
   flex-basis: 164px;
   mask-image: linear-gradient(90deg, transparent, black 14%, black 86%, transparent);
 }
 
-#catalog .research-cover-art {
+:is(#catalog, #user-interviews) .research-cover-art {
   height: 100%;
   min-height: 0;
 }
 
-#catalog .card-content,
-#catalog .card:not(.illustrated-card) > * {
-  background: var(--paper);
-  padding-inline: 15px;
-}
-
-#catalog .card-content {
+:is(#catalog, #user-interviews) .card-content {
   gap: 5px;
   border-radius: 12px;
-  padding-block: 12px;
+  background: var(--paper);
+  padding: 12px 15px;
 }
 
-#catalog .card:not(.illustrated-card) .card-head {
-  border-radius: 12px 12px 0 0;
-  padding-top: 14px;
+:is(#catalog, #user-interviews) .card:not(.illustrated-card) {
+  padding: 22px 24px;
+  gap: 8px;
 }
 
-#catalog .card:not(.illustrated-card) h3 { padding-block: 6px; }
-#catalog .card:not(.illustrated-card) p {
-  flex: 1;
-  border-radius: 0 0 12px 12px;
-  padding-bottom: 14px;
-}
+:is(#catalog, #user-interviews) .badge { flex-shrink: 0; }
 
-#catalog .card h3 { color: inherit; font-size: 17px; font-weight: 600; }
-#catalog .card p { color: #495063; min-height: 0; line-height: 1.55; }
-#catalog .card-kicker,
-#catalog .badge { color: var(--accent); font-weight: 500; background: none; padding: 0; }
-#catalog .card code { color: #62687a; text-align: right; }
+:is(#catalog, #user-interviews) .card h3 { color: inherit; font-size: 17px; font-weight: 600; }
+:is(#catalog, #user-interviews) .card p { color: #495063; min-height: 0; line-height: 1.55; }
+:is(#catalog, #user-interviews) .card-kicker,
+:is(#catalog, #user-interviews) .badge { color: var(--accent); font-weight: 500; background: none; padding: 0; }
+:is(#catalog, #user-interviews) .card code { color: #62687a; text-align: right; }
 
 #catalog .version-card .card-content { position: static; }
 .version-links { display: flex; gap: 6px; }

@@ -1,0 +1,539 @@
+{
+  "version": 1,
+  "updated": "2026-12-18",
+  "execution": "definition-only",
+  "groups": [
+    {
+      "id": "course",
+      "title": "课程生产与更新",
+      "skillIds": [
+        "ascend-course-media"
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": "需求到工程交付",
+      "skillIds": [
+        "phase1-requirement-analysis",
+        "reference-to-demo",
+        "web-clone",
+        "phase2-demo-to-data"
+      ]
+    },
+    {
+      "id": "research",
+      "title": "用户研究到设计汇报",
+      "skillIds": [
+        "user-research-cookiy",
+        "competitive-analysis",
+        "research-insights-to-report",
+        "research-to-design-story",
+        "report-visual-style",
+        "report-ppt-skill"
+      ]
+    },
+    {
+      "id": "iteration",
+      "title": "已有页面持续优化",
+      "skillIds": [
+        "ux-audit",
+        "prototype-review-loop"
+      ]
+    },
+    {
+      "id": "shared",
+      "title": "跨流程共用支撑",
+      "skillIds": [
+        "ascend-learning-visual",
+        "ui-ux-pro-max",
+        "imagegen",
+        "commit-and-publish",
+        "skill-creator",
+        "design-self-review-public"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "course",
+      "title": "课程生产与更新",
+      "description": "从学习目标与官方依据，到同源课件、时间线缩略图和讲解白板。",
+      "support": [
+        "ascend-learning-visual",
+        "imagegen"
+      ],
+      "stages": [
+        {
+          "id": "sources",
+          "title": "定位课程与官方依据",
+          "skills": [],
+          "input": [
+            "learning-goal.json"
+          ],
+          "output": [
+            "source-records.json"
+          ],
+          "gate": "记录具体官方资料页、适用版本、来源与核验结果；已有资料可直接接入。",
+          "dependsOn": [],
+          "mode": "sequence",
+          "automation": "review",
+          "optional": false
+        },
+        {
+          "id": "blueprint",
+          "title": "形成标准课程蓝图",
+          "skills": [],
+          "input": [
+            "source-records.json"
+          ],
+          "output": [
+            "course-blueprint.json"
+          ],
+          "gate": "知识点、正文、图、表和时间点完整，来源支持教学结论。",
+          "dependsOn": [
+            "sources"
+          ],
+          "mode": "sequence",
+          "automation": "review",
+          "optional": false
+        },
+        {
+          "id": "generate",
+          "title": "生成同源课件",
+          "skills": [
+            "ascend-course-media"
+          ],
+          "input": [
+            "course-blueprint.json"
+          ],
+          "output": [
+            "media-assets",
+            "media-manifest.json"
+          ],
+          "gate": "同一知识点生成完整图、前景、图解和白板正文，不为实践或考试生成视频。",
+          "dependsOn": [
+            "blueprint"
+          ],
+          "mode": "sequence",
+          "automation": "script",
+          "optional": false
+        },
+        {
+          "id": "validate",
+          "title": "校验数据与资源",
+          "skills": [
+            "ascend-course-media"
+          ],
+          "input": [
+            "media-assets",
+            "media-manifest.json"
+          ],
+          "output": [
+            "media-check.json"
+          ],
+          "gate": "资源存在，正文/图表一致，时间递增，实践与考试路由正确；校验失败退回生成或蓝图步骤。",
+          "dependsOn": [
+            "generate"
+          ],
+          "mode": "sequence",
+          "automation": "script",
+          "optional": false
+        },
+        {
+          "id": "review",
+          "title": "浏览器与视觉验收",
+          "skills": [
+            "prototype-review-loop"
+          ],
+          "input": [
+            "media-check.json",
+            "media-assets"
+          ],
+          "output": [
+            "acceptance.json",
+            "release-artifact"
+          ],
+          "gate": "实际点击播放、跳转、切换白板，核对同秒内容与视觉截图；独立记录事实核验和视觉抽查范围。",
+          "dependsOn": [
+            "validate"
+          ],
+          "mode": "sequence",
+          "automation": "review",
+          "optional": false
+        },
+        {
+          "id": "publish",
+          "title": "提交与发布",
+          "skills": [
+            "commit-and-publish"
+          ],
+          "input": [
+            "acceptance.json",
+            "release-artifact"
+          ],
+          "output": [
+            "deployment.json"
+          ],
+          "gate": "本次运行已有发布授权、验收通过、目标仓库与版本正确，部署完成后验证具体链接。",
+          "dependsOn": [
+            "review"
+          ],
+          "mode": "sequence",
+          "automation": "authorized-action",
+          "optional": true
+        }
+      ],
+      "externalInputs": [
+        "learning-goal.json"
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": "需求到工程交付",
+      "description": "把需求或参考材料变成可体验 Demo，再形成可接入的工程交付。",
+      "support": [
+        "ascend-learning-visual",
+        "ui-ux-pro-max",
+        "imagegen"
+      ],
+      "stages": [
+        {
+          "id": "requirements",
+          "title": "分析需求",
+          "skills": [
+            "phase1-requirement-analysis"
+          ],
+          "input": [
+            "request.json",
+            "reference-materials"
+          ],
+          "output": [
+            "requirements.json",
+            "demo-prompt.md"
+          ],
+          "gate": "区分已知事实与假设，明确用户任务、范围及验收条件。",
+          "dependsOn": [],
+          "mode": "sequence",
+          "automation": "agent",
+          "optional": false
+        },
+        {
+          "id": "demo",
+          "title": "制作可体验 Demo",
+          "skills": [
+            "reference-to-demo",
+            "web-clone"
+          ],
+          "input": [
+            "requirements.json",
+            "demo-prompt.md"
+          ],
+          "output": [
+            "demo-artifact"
+          ],
+          "gate": "一般参考材料选 reference-to-demo；明确网站复刻选 web-clone，不能默认两个都执行。",
+          "dependsOn": [
+            "requirements"
+          ],
+          "mode": "choose-one",
+          "automation": "agent",
+          "optional": false
+        },
+        {
+          "id": "iterate",
+          "title": "走查与迭代",
+          "skills": [
+            "prototype-review-loop"
+          ],
+          "input": [
+            "demo-artifact",
+            "requirements.json"
+          ],
+          "output": [
+            "review-findings.json",
+            "reviewed-demo"
+          ],
+          "gate": "沿目标任务修复阻断问题并复测，保留未解决假设。",
+          "dependsOn": [
+            "demo"
+          ],
+          "mode": "sequence",
+          "automation": "review",
+          "optional": false
+        },
+        {
+          "id": "engineer",
+          "title": "工程化与接入",
+          "skills": [
+            "phase2-demo-to-data"
+          ],
+          "input": [
+            "reviewed-demo",
+            "requirements.json",
+            "backend-contract"
+          ],
+          "output": [
+            "engineering-artifact",
+            "acceptance.json",
+            "release-artifact"
+          ],
+          "gate": "接口、交互状态、设计规格和适用测试可核对；工程交付不能只交 Demo 截图。",
+          "dependsOn": [
+            "iterate"
+          ],
+          "mode": "sequence",
+          "automation": "agent",
+          "optional": false
+        },
+        {
+          "id": "publish",
+          "title": "提交与发布",
+          "skills": [
+            "commit-and-publish"
+          ],
+          "input": [
+            "acceptance.json",
+            "release-artifact"
+          ],
+          "output": [
+            "deployment.json"
+          ],
+          "gate": "本次运行已有发布授权、验收通过、目标仓库与版本正确，部署完成后验证具体链接。",
+          "dependsOn": [
+            "engineer"
+          ],
+          "mode": "sequence",
+          "automation": "authorized-action",
+          "optional": true
+        }
+      ],
+      "externalInputs": [
+        "backend-contract",
+        "reference-materials",
+        "request.json"
+      ]
+    },
+    {
+      "id": "research",
+      "title": "用户研究到设计汇报",
+      "description": "把用户证据与竞品资料转成设计判断，再选择报告或演示形式。",
+      "support": [
+        "imagegen"
+      ],
+      "stages": [
+        {
+          "id": "evidence",
+          "title": "收集研究与竞品资料",
+          "skills": [
+            "user-research-cookiy",
+            "competitive-analysis"
+          ],
+          "input": [
+            "research-brief.json"
+          ],
+          "output": [
+            "research-evidence.json",
+            "competitive-evidence.json"
+          ],
+          "gate": "两路可并行；已有材料可复用。不需要的分支明确标记未执行，外部采集需要对应连接与授权。",
+          "dependsOn": [],
+          "mode": "parallel",
+          "automation": "external",
+          "optional": false
+        },
+        {
+          "id": "insights",
+          "title": "归纳研究洞察",
+          "skills": [
+            "research-insights-to-report"
+          ],
+          "input": [
+            "research-evidence.json",
+            "competitive-evidence.json"
+          ],
+          "output": [
+            "insights.json",
+            "research-report"
+          ],
+          "gate": "区分原话、观察、推断和建议，每个关键结论可回到证据。",
+          "dependsOn": [
+            "evidence"
+          ],
+          "mode": "sequence",
+          "automation": "review",
+          "optional": false
+        },
+        {
+          "id": "story",
+          "title": "形成设计评审叙事",
+          "skills": [
+            "research-to-design-story"
+          ],
+          "input": [
+            "insights.json",
+            "design-proposal"
+          ],
+          "output": [
+            "review-story.md"
+          ],
+          "gate": "说明为什么做、解决谁的问题、方案机制和验证方式，不重新编造研究结论。",
+          "dependsOn": [
+            "insights"
+          ],
+          "mode": "sequence",
+          "automation": "agent",
+          "optional": false
+        },
+        {
+          "id": "present",
+          "title": "制作报告或演示",
+          "skills": [
+            "report-visual-style",
+            "report-ppt-skill"
+          ],
+          "input": [
+            "review-story.md",
+            "research-report"
+          ],
+          "output": [
+            "acceptance.json",
+            "release-artifact"
+          ],
+          "gate": "交互阅读报告选 report-visual-style；汇报演示选 report-ppt-skill。已有合适版式可跳过重排。",
+          "dependsOn": [
+            "story"
+          ],
+          "mode": "choose-one",
+          "automation": "agent",
+          "optional": false
+        },
+        {
+          "id": "publish",
+          "title": "提交与发布",
+          "skills": [
+            "commit-and-publish"
+          ],
+          "input": [
+            "acceptance.json",
+            "release-artifact"
+          ],
+          "output": [
+            "deployment.json"
+          ],
+          "gate": "本次运行已有发布授权、验收通过、目标仓库与版本正确，部署完成后验证具体链接。",
+          "dependsOn": [
+            "present"
+          ],
+          "mode": "sequence",
+          "automation": "authorized-action",
+          "optional": true
+        }
+      ],
+      "externalInputs": [
+        "design-proposal",
+        "research-brief.json"
+      ]
+    },
+    {
+      "id": "iteration",
+      "title": "已有页面持续优化",
+      "description": "从具体问题出发，形成审核、修复和复验的闭环。",
+      "support": [
+        "ascend-learning-visual",
+        "ui-ux-pro-max",
+        "imagegen"
+      ],
+      "stages": [
+        {
+          "id": "audit",
+          "title": "定位体验问题",
+          "skills": [
+            "ux-audit"
+          ],
+          "input": [
+            "page-artifact",
+            "task-context"
+          ],
+          "output": [
+            "findings.json"
+          ],
+          "gate": "每个问题包含现象、影响、位置、证据与优先级；纯审查请求不自动变成修改。",
+          "dependsOn": [],
+          "mode": "sequence",
+          "automation": "review",
+          "optional": false
+        },
+        {
+          "id": "fix",
+          "title": "修复现有原型",
+          "skills": [
+            "prototype-review-loop"
+          ],
+          "input": [
+            "findings.json",
+            "page-artifact"
+          ],
+          "output": [
+            "fixed-artifact",
+            "change-map.json"
+          ],
+          "gate": "修改对应问题，保留无关内容，记录受影响的任务路径。",
+          "dependsOn": [
+            "audit"
+          ],
+          "mode": "sequence",
+          "automation": "agent",
+          "optional": false
+        },
+        {
+          "id": "verify",
+          "title": "复验交互与视觉",
+          "skills": [
+            "ux-audit"
+          ],
+          "input": [
+            "fixed-artifact",
+            "findings.json",
+            "change-map.json"
+          ],
+          "output": [
+            "acceptance.json",
+            "release-artifact"
+          ],
+          "gate": "重走原失败任务与相关状态，失败退回修复；不以构建成功代替体验验收。",
+          "dependsOn": [
+            "fix"
+          ],
+          "mode": "sequence",
+          "automation": "review",
+          "optional": false
+        },
+        {
+          "id": "publish",
+          "title": "提交与发布",
+          "skills": [
+            "commit-and-publish"
+          ],
+          "input": [
+            "acceptance.json",
+            "release-artifact"
+          ],
+          "output": [
+            "deployment.json"
+          ],
+          "gate": "本次运行已有发布授权、验收通过、目标仓库与版本正确，部署完成后验证具体链接。",
+          "dependsOn": [
+            "verify"
+          ],
+          "mode": "sequence",
+          "automation": "authorized-action",
+          "optional": true
+        }
+      ],
+      "externalInputs": [
+        "page-artifact",
+        "task-context"
+      ]
+    }
+  ]
+}

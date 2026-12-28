@@ -1,0 +1,387 @@
+{
+  "updated": "2026-12-18",
+  "category": "skill",
+  "items": [
+    {
+      "id": "ascend-course-media",
+      "title": "课程媒体生产与一致性验收",
+      "category": "skill",
+      "scope": "项目专用",
+      "tags": [
+        "课程生产",
+        "自动化"
+      ],
+      "purpose": "把同一课程蓝图生成 PPT 图、视频前景、进度缩略图与讲解白板，检查入口和内容同步。",
+      "scenario": "补齐课程、统一 Ascend C 讲义风格、修复视频与白板不一致。",
+      "input": "课程蓝图与官方依据",
+      "output": "课件素材、媒体清单、入口与视觉验收记录",
+      "note": "需要本项目的课程蓝图、生成器与共享播放器；不是独立视频录制工具。",
+      "document": "workflows/skills/ascend-course-media/SKILL.md",
+      "download": "workflows/downloads/ascend-course-media.zip",
+      "bytes": 213487,
+      "sha256": "3bb407150efd91387ab76427a22337910aea4011bc066e45eac5cf25baaa0f01",
+      "primaryWorkflow": "course"
+    },
+    {
+      "id": "ascend-learning-visual",
+      "title": "学习中心视觉落地规范",
+      "category": "skill",
+      "scope": "项目专用",
+      "tags": [
+        "视觉规范",
+        "界面实现"
+      ],
+      "purpose": "复用本项目已确认的视觉基线、组件和状态，保持首页到学习界面一致。",
+      "scenario": "新增或修改首页、课程详情、沉浸学习、学习助手、认证路径。",
+      "input": "当前页面、用户参考图与设计系统",
+      "output": "与现行框架一致的页面和验收结果",
+      "note": "以用户最新确认的参考图为准；需要本项目的设计系统。",
+      "document": "workflows/skills/ascend-learning-visual/SKILL.md",
+      "download": "workflows/downloads/ascend-learning-visual.zip",
+      "bytes": 1969,
+      "sha256": "cc4112f04beea49147c100b800e9ab5a4402b04cc77907df249bb394f99a81e8",
+      "primaryWorkflow": "shared"
+    },
+    {
+      "id": "reference-to-demo",
+      "title": "参考材料转交互 Demo",
+      "category": "skill",
+      "scope": "通用方法",
+      "tags": [
+        "原型设计",
+        "界面实现"
+      ],
+      "purpose": "把截图、草图、网页和口述需求转成可体验页面，并沿用已有项目风格。",
+      "scenario": "按参考图还原界面、调整已有 Demo、制作可操作原型。",
+      "input": "截图、草图或现有页面",
+      "output": "交互 Demo 与实现说明",
+      "note": "",
+      "document": "workflows/skills/reference-to-demo/SKILL.md",
+      "download": "workflows/downloads/reference-to-demo.zip",
+      "bytes": 1187,
+      "sha256": "0940d47b6e6871ffe61d8f9f1578f0282f6b2c4f7ff783b9a5e8dbf468f6b39a",
+      "primaryWorkflow": "delivery"
+    },
+    {
+      "id": "prototype-review-loop",
+      "title": "原型走查与迭代闭环",
+      "category": "skill",
+      "scope": "通用方法",
+      "tags": [
+        "交互审查",
+        "原型迭代"
+      ],
+      "purpose": "从真实任务路径发现问题，明确修改优先级并落实到原型。",
+      "scenario": "走查首页到课程再到学习或实践的完整流程。",
+      "input": "现有 Demo、任务目标与反馈",
+      "output": "问题清单、修改方案与迭代后的原型",
+      "note": "",
+      "document": "workflows/skills/prototype-review-loop/SKILL.md",
+      "download": "workflows/downloads/prototype-review-loop.zip",
+      "bytes": 1099,
+      "sha256": "48af23c946052d5977c55f0bc493fa387ee54302598119fcf3ecc2f7308cbe62",
+      "primaryWorkflow": "iteration"
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "title": "界面设计与实现参考库",
+      "category": "skill",
+      "scope": "通用方法",
+      "tags": [
+        "视觉规范",
+        "界面实现"
+      ],
+      "purpose": "按场景检索布局、排版、色彩、图标和交互规范，辅助界面实现。",
+      "scenario": "检查页面密度、响应式、视觉层级、控件状态和可访问性。",
+      "input": "页面任务、技术栈与设计约束",
+      "output": "设计建议、样式参考与实现指导",
+      "note": "通用资料不能覆盖本项目已确认的视觉基线。",
+      "document": "workflows/skills/ui-ux-pro-max/SKILL.md",
+      "download": "workflows/downloads/ui-ux-pro-max.zip",
+      "bytes": 629280,
+      "sha256": "ea087c341bfb5b23195c7302027268ede86da802554c18a5c4896a6017b439f9",
+      "primaryWorkflow": "shared"
+    },
+    {
+      "id": "ux-audit",
+      "title": "用户体验与交互审核",
+      "category": "skill",
+      "scope": "通用方法",
+      "tags": [
+        "交互审查",
+        "视觉验收"
+      ],
+      "purpose": "按用户任务、信息结构和操作反馈评估页面，形成中文问题与修改建议。",
+      "scenario": "评估截图或可运行界面的可用性、清晰度及完成任务的成本。",
+      "input": "界面截图、页面或场景说明",
+      "output": "结构化 UX 审核与改版建议",
+      "note": "",
+      "document": "workflows/skills/ux-audit/SKILL.md",
+      "download": "workflows/downloads/ux-audit.zip",
+      "bytes": 1191718,
+      "sha256": "dcb343b17987325e958cf5f86f6e94dfee9f192a08e8542af2fe39e8eb23d966",
+      "primaryWorkflow": "iteration"
+    },
+    {
+      "id": "competitive-analysis",
+      "title": "竞品体验分析",
+      "category": "skill",
+      "scope": "通用方法",
+      "tags": [
+        "研究分析",
+        "竞品"
+      ],
+      "purpose": "比较竞品任务流程、信息架构、能力和体验差异，提炼设计启发。",
+      "scenario": "对比课程学习平台、AI 学伴、IDE 与学习路径体验。",
+      "input": "竞品范围、任务与可追溯资料",
+      "output": "体验对照、差异和设计机会",
+      "note": "",
+      "document": "workflows/skills/competitive-analysis/SKILL.md",
+      "download": "workflows/downloads/competitive-analysis.zip",
+      "bytes": 860,
+      "sha256": "b2cfb300554e40a70ffa99087302bda28257c2fb8d384cd7f1a3fbb759d05168",
+      "primaryWorkflow": "research"
+    },
+    {
+      "id": "user-research-cookiy",
+      "title": "用户访谈与问卷研究",
+      "category": "skill",
+      "scope": "通用方法",
+      "tags": [
+        "用户研究",
+        "研究分析"
+      ],
+      "purpose": "规划研究、设计访谈或问卷、执行研究并整理反馈。",
+      "scenario": "了解开发者学习困难、验证原型和收集学习需求。",
+      "input": "研究问题、对象和研究材料",
+      "output": "研究计划、访谈或问卷及分析结果",
+      "note": "执行远程研究需要相应研究平台连接；发起外部研究仍按当前授权操作。",
+      "document": "workflows/skills/user-research-cookiy/SKILL.md",
+      "download": "workflows/downloads/user-research-cookiy.zip",
+      "bytes": 177003,
+      "sha256": "5e6f5ee7a3ad30a35689c5cbdcbde51235d6695470409c8eb0e8a54fd4943401",
+      "primaryWorkflow": "research"
+    },
+    {
+      "id": "research-insights-to-report",
+      "title": "研究洞察转交互报告",
+      "category": "skill",
+      "scope": "通用方法",
+      "tags": [
+        "研究分析",
+        "汇报输出"
+      ],
+      "purpose": "把访谈、原型评估和问卷归纳成可追溯洞察、用户旅程和设计建议。",
+      "scenario": "整理学习平台原型评估、融合定性与定量反馈。",
+      "input": "原始访谈、问卷与评估资料",
+      "output": "证据明确的交互 HTML 研究报告",
+      "note": "",
+      "document": "workflows/skills/research-insights-to-report/SKILL.md",
+      "download": "workflows/downloads/research-insights-to-report.zip",
+      "bytes": 20733,
+      "sha256": "76b5ceebd44074f8c6237a3981bef21f2be3777dec32dd715488e789ca6d350f",
+      "primaryWorkflow": "research"
+    },
+    {
+      "id": "research-to-design-story",
+      "title": "研究材料转设计评审叙事",
+      "category": "skill",
+      "scope": "通用方法",
+      "tags": [
+        "研究分析",
+        "设计评审"
+      ],
+      "purpose": "将研究证据、问题判断和方案价值组织成清晰的评审逻辑。",
+      "scenario": "准备方案评审、解释设计取舍、梳理研究到设计的依据。",
+      "input": "研究、竞品、业务材料与设计方案",
+      "output": "设计判断、价值论证与评审提纲",
+      "note": "",
+      "document": "workflows/skills/research-to-design-story/SKILL.md",
+      "download": "workflows/downloads/research-to-design-story.zip",
+      "bytes": 1143,
+      "sha256": "268c3b5d216ef4f69c8d959ca93adda04bb438c2c40778e024749ca144a2963f",
+      "primaryWorkflow": "research"
+    },
+    {
+      "id": "report-visual-style",
+      "title": "交互报告视觉规范",
+      "category": "skill",
+      "scope": "通用方法",
+      "tags": [
+        "视觉规范",
+        "汇报输出"
+      ],
+      "purpose": "将已有内容整理为冷灰底、半透明白卡和清晰结论层级的交互报告。",
+      "scenario": "统一原型评估、用户研究或设计分析报告的阅读和演示体验。",
+      "input": "已确认的报告内容",
+      "output": "沿用本项目报告风格的交互页面",
+      "note": "负责报告呈现，不代替研究结论和事实判断。",
+      "document": "workflows/skills/report-visual-style/SKILL.md",
+      "download": "workflows/downloads/report-visual-style.zip",
+      "bytes": 12217,
+      "sha256": "1e93505713584e89f88fd21554c9d244740501336c9bcb80ca3013a9cab16b76",
+      "primaryWorkflow": "research"
+    },
+    {
+      "id": "report-ppt-skill",
+      "title": "产品与设计汇报网页 PPT",
+      "category": "skill",
+      "scope": "通用方法",
+      "tags": [
+        "汇报输出",
+        "演示制作"
+      ],
+      "purpose": "生成支持翻页、概览和全屏的网页汇报，组织封面、分析和设计方案。",
+      "scenario": "演示设计概念、研究发现、竞品、路线规划或产品方案。",
+      "input": "汇报内容、受众和视觉素材",
+      "output": "单文件网页演示稿",
+      "note": "适用于汇报；课程讲义图使用项目课程媒体工作流。",
+      "document": "workflows/skills/report-ppt-skill/SKILL.md",
+      "download": "workflows/downloads/report-ppt-skill.zip",
+      "bytes": 1889996,
+      "sha256": "9ce5318feaaafe7c15c1d0f55072876d200eed0ce7dcbbdb94acfbe77fbe0c40",
+      "primaryWorkflow": "research"
+    },
+    {
+      "id": "phase1-requirement-analysis",
+      "title": "需求到分析与 Demo 提示词",
+      "category": "skill",
+      "scope": "通用方法",
+      "tags": [
+        "需求分析",
+        "原型设计"
+      ],
+      "purpose": "将文字、草图或代码转成需求分析、可视化报告与可执行的 Demo 提示词。",
+      "scenario": "从不完整需求开始规划新功能和用户流程。",
+      "input": "需求、草图或代码",
+      "output": "分析报告、Demo 提示词及必要的工程梳理",
+      "note": "",
+      "document": "workflows/skills/phase1-requirement-analysis/SKILL.md",
+      "download": "workflows/downloads/phase1-requirement-analysis.zip",
+      "bytes": 44688,
+      "sha256": "9bc2bb8935d2d2c8205fb15984e3633e4e336ef5dc7b50f565067d0a986dd33b",
+      "primaryWorkflow": "delivery"
+    },
+    {
+      "id": "phase2-demo-to-data",
+      "title": "Demo 到工程接入交付",
+      "category": "skill",
+      "scope": "通用方法",
+      "tags": [
+        "工程交付",
+        "设计评审"
+      ],
+      "purpose": "审查已有 Demo，反推设计规格，生成工程代码与接口接入说明。",
+      "scenario": "原型精调完成后，向开发交付可实现和可验证的规格。",
+      "input": "已有 Demo 与后端约束",
+      "output": "设计规格、审查、工程代码与接入文档",
+      "note": "",
+      "document": "workflows/skills/phase2-demo-to-data/SKILL.md",
+      "download": "workflows/downloads/phase2-demo-to-data.zip",
+      "bytes": 19075,
+      "sha256": "9e9fa25811676e9d60db38bc453987c7530fcbe90c89dbd5fac109c440d2b7f4",
+      "primaryWorkflow": "delivery"
+    },
+    {
+      "id": "imagegen",
+      "title": "图标与插图生成",
+      "category": "skill",
+      "scope": "通用方法",
+      "tags": [
+        "素材生成",
+        "图像编辑"
+      ],
+      "purpose": "用生图工具生成或编辑位图素材，保留透明背景和版本来源。",
+      "scenario": "制作首页插图、紫色光环 icon、课程或报告装饰素材。",
+      "input": "图像描述、参考图及用途",
+      "output": "可用于页面的图像文件",
+      "note": "精准文字、表格、图解与 SVG 图标优先使用可编辑代码素材。",
+      "document": "workflows/skills/imagegen/SKILL.md",
+      "download": "workflows/downloads/imagegen.zip",
+      "bytes": 44214,
+      "sha256": "681ddb4ad6d06a2acc78a3535b583f8d0c1ea800ecda3d56370d3310fd2cd4ba",
+      "primaryWorkflow": "shared"
+    },
+    {
+      "id": "web-clone",
+      "title": "参考网站复刻与还原",
+      "category": "skill",
+      "scope": "通用方法",
+      "tags": [
+        "原型设计",
+        "界面实现"
+      ],
+      "purpose": "先分析真实源码和资源，再按页面或交互类型还原参考效果。",
+      "scenario": "参考已有网站结构、样式或复杂交互进行复刻。",
+      "input": "目标网页与需要还原的范围",
+      "output": "可体验的页面实现与资源组织",
+      "note": "",
+      "document": "workflows/skills/web-clone/SKILL.md",
+      "download": "workflows/downloads/web-clone.zip",
+      "bytes": 89404,
+      "sha256": "6c7ef7c17e3f2e4873ee595dbfbbdef7ec245b1d8d9b5873b1f89404f7c79eb2",
+      "primaryWorkflow": "delivery"
+    },
+    {
+      "id": "commit-and-publish",
+      "title": "提交与发布到线上",
+      "category": "skill",
+      "scope": "通用方法",
+      "tags": [
+        "版本管理",
+        "发布部署"
+      ],
+      "purpose": "沿用仓库现有部署和公开链接，校验提交身份、部署状态及实际页面。",
+      "scenario": "把已确认的课程、设计稿或报告发布到 GitHub Pages。",
+      "input": "已完成改动与明确发布指令",
+      "output": "版本提交、部署结果与可访问链接",
+      "note": "发布前确认目标仓库；本项目提交身份为仓库所有者。",
+      "document": "workflows/skills/commit-and-publish/SKILL.md",
+      "download": "workflows/downloads/commit-and-publish.zip",
+      "bytes": 12097,
+      "sha256": "00a6bb9275d49ebb3462a522145028bae6e416debfabcdffd9962e686b812d30",
+      "primaryWorkflow": "shared"
+    },
+    {
+      "id": "skill-creator",
+      "title": "可复用工作流固化",
+      "category": "skill",
+      "scope": "通用方法",
+      "tags": [
+        "自动化",
+        "流程维护"
+      ],
+      "purpose": "把可重复的制作与验收过程整理成精简 skill，并加入脚本和验证。",
+      "scenario": "固化课程生产、页面验收、报告制作等重复工作。",
+      "input": "真实流程、边界和复用场景",
+      "output": "SKILL.md、必要脚本与校验结果",
+      "note": "目录提供工作流文档与资源；不会在用户浏览时自动执行操作。",
+      "document": "workflows/skills/skill-creator/SKILL.md",
+      "download": "workflows/downloads/skill-creator.zip",
+      "bytes": 21270,
+      "sha256": "6656e54755638e8efcf275a472b9672eaa8a9a1b9e59dc210e275b03b59e1e66",
+      "primaryWorkflow": "shared"
+    },
+    {
+      "id": "design-self-review-public",
+      "title": "设计绩效与劳动态度自评",
+      "category": "skill",
+      "scope": "通用方法",
+      "tags": [
+        "绩效自评",
+        "劳动态度",
+        "字数校验"
+      ],
+      "purpose": "从项目材料中提炼个人贡献，先写结果，再解释设计决策与用户价值。",
+      "scenario": "撰写年度或阶段自评，区分团队结果与个人职责，按提交要求精简。",
+      "input": "本期项目记录、个人职责、可核实的反馈与篇幅限制",
+      "output": "绩效自评、劳动态度自评及本地字符统计",
+      "note": "公开版仅含通用方法、虚构示例及本地计数工具。",
+      "document": "workflows/skills/design-self-review-public/SKILL.md",
+      "download": "workflows/downloads/design-self-review-public.zip",
+      "bytes": 4194,
+      "sha256": "fd9ce285dce79888d8ac4abe2c806dab2612dde7d6be75d0e4d1aa3c486f5517",
+      "primaryWorkflow": "shared"
+    }
+  ]
+}

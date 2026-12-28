@@ -1,0 +1,4 @@
+interface:
+  display_name: "昇腾课程媒体工作流"
+  short_description: "按统一讲义风格同步课程视频、进度缩略图与讲解白板并验收入口"
+  default_prompt: "使用 $ascend-course-media 生成或更新课程课件，并检查首页课程入口与视频白板一致性。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "用户研究洞察到可视化报告"
+  short_description: "融合访谈与问卷，提炼跨用户场景洞察、设计策略和可追溯的交互报告"
+  default_prompt: "使用 $research-insights-to-report 分析这些用户材料，先梳理研究结论与设计建议，再生成可追溯的 HTML 可视化报告。"
