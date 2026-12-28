@@ -1,6 +1,39 @@
 /* Current-scheme covers: seven cells from one consistent illustration atlas. */
 .cards { gap: 20px; }
 .cards > .card { border: 0; }
+
+#catalog .cards {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+#catalog .card {
+  width: min(100%, 360px);
+}
+
+#catalog .illustrated-card {
+  height: 300px;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+#catalog .cover-art {
+  flex-basis: 230px;
+}
+
+#catalog .research-cover-art {
+  height: 210px;
+  min-height: 0;
+}
+
+#catalog .card-content {
+  gap: 4px;
+  padding: 22px 16px 14px;
+}
+
+#catalog .illustrated-card h3 { font-size: 16px; }
+#catalog .illustrated-card p { min-height: 0; line-height: 1.5; }
+
 .group-head { margin-bottom: 18px; }
 .group-head > span { color: var(--secondary); font-size: 12px; white-space: nowrap; }
 .illustrated-card {
