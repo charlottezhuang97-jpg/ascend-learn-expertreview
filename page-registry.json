@@ -24,6 +24,10 @@
       "status": "current",
       "source": "certification-path.html",
       "publicPath": "certification-path.html?track=inference&level=ACDP",
+      "alternateVersion": {
+        "source": "matrix_mountain_roadmap.html",
+        "publicPath": "matrix_mountain_roadmap.html"
+      },
       "description": "首页输入工作级推理认证目标后直接进入的认证路径，按本地 Pixso 设计稿还原理论学习、考试与证书节点。"
     },
     {
