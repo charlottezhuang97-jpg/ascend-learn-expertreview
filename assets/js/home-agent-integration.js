@@ -7,22 +7,35 @@
   const modeSwitch=panel.querySelector('.ha-mode-switch');
   const modeTitle=document.getElementById('homeAssistantTitle');
   const floating=window.AscendFloatingWindow?.mount(panel,panel.querySelector('.ha-drag-handle'));
-  function command(command,index){frame.contentWindow.postMessage({kind:'ascend-agent-command',command,index},location.origin)}
-  function setOpen(open){panel.hidden=!open;trigger?.setAttribute('aria-expanded',String(open));if(open){floating?.clamp();panel.focus({preventScroll:true})}else{if(modeSwitch)modeSwitch.open=false;trigger?.focus({preventScroll:true})}}
-  trigger?.addEventListener('click',()=>setOpen(panel.hidden));
+  function command(command,index){frame.contentWindow.postMessage({kind:'ascend-agent-command',command,index},location.protocol==='file:'?'*':location.origin)}
+  function setOpen(open){
+    panel.hidden=!open;
+    const fab=document.querySelector('.uac-fab');
+    if(fab){
+      fab.hidden=open;
+      fab.setAttribute('aria-expanded',String(open));
+    }
+    trigger?.setAttribute('aria-expanded',String(open));if(open){floating?.clamp();panel.focus({preventScroll:true})}else{if(modeSwitch)modeSwitch.open=false;trigger?.focus({preventScroll:true})}}
+  function showHome(){
+    command('home');
+    setOpen(true);
+  }
+  trigger?.addEventListener('click',()=>panel.hidden?showHome():setOpen(false));
+  panel.addEventListener('assistant:open-home',showHome);
   closeButton?.addEventListener('click',()=>setOpen(false));
   panel.querySelectorAll('[data-ha-mode]').forEach(button=>button.addEventListener('click',()=>{
     const isSmart=button.dataset.haMode==='smart';
     if(modeTitle)modeTitle.textContent=isSmart?'智能助手':'学习助手';
     panel.querySelectorAll('[data-ha-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
     if(modeSwitch)modeSwitch.open=false;
+    command('home');
   }));
   document.addEventListener('click',event=>{if(modeSwitch&&modeSwitch.open&&!modeSwitch.contains(event.target))modeSwitch.open=false;});
   panel.querySelectorAll('[data-ha-section]').forEach(button=>button.addEventListener('click',()=>command(button.dataset.haSection==='homeAssistantPlan'?'plan':'ability')));
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){event.preventDefault();if(modeSwitch&&modeSwitch.open){modeSwitch.open=false;modeSwitch.querySelector('summary')?.focus();return;}setOpen(false)}});
   frame.addEventListener('load',()=>command('sync'));
   addEventListener('message',event=>{
-    if(event.source!==frame.contentWindow||event.origin!==location.origin)return;
+    if(event.source!==frame.contentWindow||event.origin!==(location.protocol==='file:'?'null':location.origin))return;
     if(event.data?.kind==='ascend-agent-close'){panel.querySelector('[data-ha-close]').click();return}
     if(event.data?.kind!=='ascend-agent-state'||!Array.isArray(event.data.agents))return;
     rail.replaceChildren();

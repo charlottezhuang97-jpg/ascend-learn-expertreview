@@ -22,3 +22,23 @@ body:has(#learningQuiz:not([hidden])){overflow:hidden}
 .pl2-hero .quick-menu .quick-menu-mark{flex:none}
 .pl2-hero .dlc-selected-prompt{position:static;width:auto;height:28px;padding:0 8px;background:#edf3ff;border-radius:6px}
 .pl2-hero .dlc-selected-prompt button{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:none;border:none;font-size:18px}
+
+.pl2-hero .search-results-footer {
+  display:flex;
+  justify-content:center;
+  padding-top:16px;
+}
+.pl2-hero .dlc-search-results .search-results-footer .hero-helper {
+  position:static;
+  transform:none;
+  max-width:100%;
+  color:var(--muted);
+  margin:0;
+  font-weight:400;
+  background:#f2f7fd;
+  text-decoration:none;
+}
+.pl2-hero .dlc-search-results .search-results-footer .hero-helper:hover {
+  transform:translateY(-2px);
+  text-decoration:none;
+}

@@ -504,9 +504,9 @@
      column.append(heading);
      g.items.forEach((point,j)=>{
        if(!hasRecord(point))return;
-       const row=document.createElement('button');
-       row.textContent=String(j+1).padStart(2,'0')+' · '+(point.summary||(data[point.id]??point.text));
-       row.onclick=()=>g.jump(j);column.append(row);
+       const row=document.createElement('p');
+       row.textContent=(point.tag?.startsWith('示例')?'课程示例 · ':'')+(data[point.id]??point.text);
+       column.append(row);
      });
      if(column.children.length>1)body.append(column);
    });

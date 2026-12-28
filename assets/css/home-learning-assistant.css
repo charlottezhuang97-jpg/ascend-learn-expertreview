@@ -61,7 +61,7 @@
 .ha-ticks i:nth-child(-n+4){background:#1767ff}
 .ha-change{display:inline-flex;align-items:center;gap:2px;font-size:12px;line-height:20px;color:#27a879}
 .ha-change.down{color:#f5222d}
-.ha-diagnosis{display:flex;align-items:flex-start;gap:8px;min-height:64px;padding:10px 15px 10px 7px;margin:16px 0;border:1px solid #ece7ff;border-radius:12px;background:#f8f6ff}
+.ha-diagnosis{display:flex;align-items:flex-start;gap:8px;min-height:64px;padding:10px 15px 10px 7px;margin:16px 0;border:0;border-radius:12px;background:#f8f6ff}
 .ha-diagnosis .ha-magic-icon{margin-top:2px}
 .ha-diagnosis p{margin:0;color:#666;font-size:14px;line-height:22px}
 .ha-diagnosis b{color:#7860ff;font-weight:600}

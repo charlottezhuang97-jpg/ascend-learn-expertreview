@@ -140,7 +140,15 @@
     const action=b.dataset.uacAction;if(action==='tools-menu'){e.stopPropagation();setToolsOpen(panel.querySelector('#uacToolsMenu').hidden);return;}if(action==='assistant-mode'){assistantMode=b.dataset.mode==='smart'?'smart':'study';const ms=panel.querySelector('.uac-mode-switch');if(ms)ms.open=false;render();return;}if(action==='context'){return;}if(action==='environment'){window.MindIEEnvironmentPreview?.start();return;}if(action==='environment-legacy'){window.MindIEGuidedLearning?.start({isolated:true});return;}if(action==='new'){startNew();return;}if(action==='close')setOpen(false);if(['history','ability','resources','more-features'].includes(action)){view=action;render();}if(action==='back'){if(activeFeature)startNew();else{view='chat';render();}}if(action==='features'){view='chat';activeFeature=null;showCards=!showCards;render();}
   });
   panel.addEventListener('submit',e=>{e.preventDefault();if(e.target.matches('[data-uac-code-note]'))return;if(e.target.matches('[data-uac-note-form]')){const text=e.target.elements.note.value.trim();if(!text)return;notes.push(text);try{localStorage.setItem('ascend-unified-notes',JSON.stringify(notes));}catch{}const message=e.target.closest('.uac-message');const m=messages.find(m=>String(m.id)===message.dataset.uacMessage);m.html=noteContent()+'<p class="uac-save-feedback" role="status">已保存到本机笔记</p>';render();return;}const q=input.value.trim();if(!q)return;input.value='';if(courseKey()==='mindie'&&q==='请按照实验手册逐步引导我完成 MindIE 文本生成实验'){window.MindIEGuidedLearning?.start({isolated:true});return;}showCards=false;view='chat';append('user',`<p>${esc(q)}</p>`);const s=window.MindIECurrentStep;append('assistant',s?`<p>结合当前步骤“${esc(s.title)}”：${esc(s.action)}</p><p>${esc(s.trouble)}</p><small>基于手册的预设引导，非实时模型回答。</small>`:'<p>我可以结合具体课程，帮你整理总结、字幕、知识卡片、思维导图和笔记。先选择下方工具或进入课程。</p>');render();});
-  fab.addEventListener('click',()=>setOpen(true,fab));
+  const homeWindow=document.getElementById('homeAssistantWindow');
+  if(homeWindow&&document.getElementById('homeAgentFrame')){
+    fab.setAttribute('aria-controls',homeWindow.id);
+    fab.setAttribute('aria-label','打开学习助手');
+    fab.hidden=!homeWindow.hidden;
+    fab.addEventListener('click',()=>homeWindow.dispatchEvent(new Event('assistant:open-home')));
+  }else{
+    fab.addEventListener('click',()=>setOpen(true,fab));
+  }
   document.addEventListener('learning:time-update',e=>{const seconds=Number(e.detail?.seconds);for(const b of panel.querySelectorAll('[data-uac-time]')){const [m,s]=b.dataset.uacTime.split(':').map(Number);b.setAttribute('aria-current',m*60+s===seconds?'true':'false');}});
   document.addEventListener('click',e=>{const trigger=e.target.closest('#openIdeAssist,#homeCompanionFab,#openWorkspaceCompanion,[data-uac-entry],.board-tools button[aria-label="AI 学伴"],a[href*="ai-companion.html"]');if(!trigger||panel.contains(trigger))return;e.preventDefault();e.stopImmediatePropagation();setOpen(true,trigger);},true);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open){e.preventDefault();e.stopImmediatePropagation();if(view!=='chat'){view='chat';render();}else setOpen(false);}},true);
