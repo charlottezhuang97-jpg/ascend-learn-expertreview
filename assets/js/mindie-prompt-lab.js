@@ -7,9 +7,10 @@
 
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('../css/mindie-prompt-lab.css?v=pass-clap1229', document.currentScript.src).href;
+  stylesheet.href = new URL('../css/mindie-prompt-lab.css?v=beam-variant1229', document.currentScript.src).href;
   document.head.append(stylesheet);
   const clapHandsSrc = new URL('../images/pass-clap-hands.png?v=pass-clap1229', document.currentScript.src).href;
+  const isBeamVariant = new URLSearchParams(location.search).get('celebrate') === 'beam';
 
   const chevronSvg = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const goalIcon = '<svg class="mindie-detail-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.8" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>';
@@ -111,8 +112,8 @@
   function celebrate(){
     stopCelebration?.();
     const backdrop=document.createElement('div');
-    backdrop.className='mindie-pass-modal-backdrop';
-    backdrop.innerHTML=`<div class="mindie-pass-modal" role="dialog" aria-modal="true" aria-labelledby="mindiePassTitle">
+    backdrop.className='mindie-pass-modal-backdrop'+(isBeamVariant?' is-beam-variant':'');
+    backdrop.innerHTML=`${isBeamVariant?'<div class="mindie-beam-column" aria-hidden="true"></div><div class="mindie-beam-ring" aria-hidden="true"></div>':''}<div class="mindie-pass-modal${isBeamVariant?' is-beam-variant':''}" role="dialog" aria-modal="true" aria-labelledby="mindiePassTitle">
       <img class="mindie-pass-clap" src="${clapHandsSrc}" alt="" aria-hidden="true">
       <div class="mindie-pass-head">
         <h4 id="mindiePassTitle">恭喜通过实验</h4>
@@ -155,6 +156,148 @@
     if(!context){canvas.remove();canvas=null;return;}
     const width=innerWidth,height=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
     canvas.width=width*dpr;canvas.height=height*dpr;context.scale(dpr,dpr);
+    if(isBeamVariant){
+      const streaks=Array.from({length:52},()=>({
+        x:width*0.5+(Math.random()-.5)*width*0.52,
+        y:height+Math.random()*height*0.45,
+        len:45+Math.random()*115,
+        w:1.5+Math.random()*3,
+        vy:-(680+Math.random()*820),
+        color:Math.random()<0.65?'#FFE135':Math.random()<0.8?'#FFFFFF':'#38BDF8',
+        alpha:0.45+Math.random()*0.5
+      }));
+      const embers=Array.from({length:48},()=>({
+        x:width*0.5+(Math.random()-.5)*width*0.72,
+        y:height*0.65+Math.random()*height*0.45,
+        vx:(Math.random()-.5)*110,
+        vy:-(180+Math.random()*340),
+        size:2.5+Math.random()*5,
+        star:Math.random()<0.42,
+        phase:Math.random()*Math.PI*2,
+        color:['#FFE135','#FFAD00','#FFFFFF','#38BDF8','#FDE047'][Math.floor(Math.random()*5)]
+      }));
+      const makeBolt=(sx,sy,ex,ey,segs,jitter,color,w,delay,life)=>{
+        const pts=[{x:sx,y:sy}];
+        for(let i=1;i<segs;i++){
+          const t=i/segs;
+          pts.push({
+            x:sx+(ex-sx)*t+(Math.random()-.5)*jitter,
+            y:sy+(ey-sy)*t+(Math.random()-.5)*jitter*0.4
+          });
+        }
+        pts.push({x:ex,y:ey});
+        return {pts,color,w,delay,life};
+      };
+      const cx=width*0.5,cy=height*0.5;
+      const bolts=[
+        makeBolt(cx-24,height+10,cx-8,cy+60,7,44,'#FFE135',6.5,0.06,0.58),
+        makeBolt(cx+20,height+10,cx+6,cy+40,7,48,'#38BDF8',4.5,0.12,0.52),
+        makeBolt(cx-10,cy-40,cx-22,-10,6,46,'#FFE135',5.5,0.18,0.6),
+        makeBolt(cx+18,cy-30,cx+36,-10,6,50,'#FFAD00',4.5,0.22,0.56),
+        makeBolt(cx-260,cy+90,cx-350,cy-120,6,42,'#FFE135',4.5,0.26,0.65),
+        makeBolt(cx+260,cy+90,cx+350,cy-120,6,42,'#FFE135',4.5,0.30,0.65),
+        makeBolt(cx-180,cy-135,cx-250,cy-250,5,32,'#38BDF8',3.8,0.36,0.58),
+        makeBolt(cx+190,cy-135,cx+260,cy-240,5,32,'#FFE135',3.8,0.40,0.58),
+        makeBolt(cx-14,height+10,cx-28,0,10,58,'#FFE135',5,0.52,0.52),
+        makeBolt(cx+28,height+10,cx+14,0,10,54,'#FFFFFF',3.2,0.58,0.46)
+      ];
+      function drawStar(x,y,r,color,alpha){
+        context.save();
+        context.globalAlpha=alpha;
+        context.fillStyle=color;
+        context.beginPath();
+        for(let i=0;i<8;i++){
+          const ang=i*Math.PI/4;
+          const rad=i%2===0?r:r*0.32;
+          const px=x+Math.cos(ang)*rad,py=y+Math.sin(ang)*rad;
+          if(i===0)context.moveTo(px,py);else context.lineTo(px,py);
+        }
+        context.closePath();
+        context.fill();
+        context.restore();
+      }
+      let last=performance.now();
+      const started=last;
+      function drawBeam(now){
+        const delta=Math.min((now-last)/1000,.05);
+        last=now;
+        const elapsed=(now-started)/1000;
+        context.clearRect(0,0,width,height);
+        const fade=Math.min(1,(4.4-elapsed)/0.95);
+        // Upward speed lines
+        streaks.forEach(s=>{
+          s.y+=s.vy*delta;
+          if(s.y+s.len<-20&&elapsed<1.6){s.y=height+Math.random()*120;s.x=cx+(Math.random()-.5)*width*0.5;}
+          const a=s.alpha*fade*(elapsed<1.4?1:Math.max(0,(2.4-elapsed)));
+          if(a<=0.01)return;
+          const grad=context.createLinearGradient(s.x,s.y,s.x,s.y+s.len);
+          grad.addColorStop(0,'rgba(255,255,255,0)');
+          grad.addColorStop(0.28,s.color);
+          grad.addColorStop(1,'rgba(255,225,53,0)');
+          context.save();
+          context.globalAlpha=a;
+          context.strokeStyle=grad;
+          context.lineWidth=s.w;
+          context.lineCap='round';
+          context.beginPath();
+          context.moveTo(s.x,s.y);
+          context.lineTo(s.x,s.y+s.len);
+          context.stroke();
+          context.restore();
+        });
+        // Stylized lightning bolts
+        bolts.forEach(b=>{
+          const local=elapsed-b.delay;
+          if(local<0||local>b.life)return;
+          const progress=local/b.life;
+          const flicker=progress<0.35?1:(Math.sin(local*55)>0?0.9:0.35);
+          const a=(1-progress)*flicker;
+          const drawCount=Math.max(2,Math.ceil(b.pts.length*Math.min(1,progress/0.22)));
+          context.save();
+          context.globalAlpha=a;
+          context.lineJoin='round';
+          context.lineCap='round';
+          context.shadowColor=b.color;
+          context.shadowBlur=18;
+          context.strokeStyle=b.color;
+          context.lineWidth=b.w;
+          context.beginPath();
+          context.moveTo(b.pts[0].x,b.pts[0].y);
+          for(let i=1;i<drawCount;i++)context.lineTo(b.pts[i].x,b.pts[i].y);
+          context.stroke();
+          context.shadowBlur=0;
+          context.strokeStyle='#FFFFFF';
+          context.lineWidth=Math.max(1.2,b.w*0.36);
+          context.stroke();
+          context.restore();
+        });
+        // Rising embers & twinkling stars
+        embers.forEach(p=>{
+          p.x+=p.vx*delta;
+          p.y+=p.vy*delta;
+          p.vy*=Math.pow(0.985,delta*60);
+          const twinkle=0.55+0.45*Math.sin(elapsed*6+p.phase);
+          const a=Math.max(0,fade*twinkle);
+          if(a<=0.02)return;
+          if(p.star)drawStar(p.x,p.y,p.size*1.4,p.color,a);
+          else{
+            context.save();
+            context.globalAlpha=a;
+            context.fillStyle=p.color;
+            context.shadowColor=p.color;
+            context.shadowBlur=8;
+            context.beginPath();
+            context.arc(p.x,p.y,p.size*0.55,0,Math.PI*2);
+            context.fill();
+            context.restore();
+          }
+        });
+        if(elapsed<4.4)frame=requestAnimationFrame(drawBeam);
+        else{canvas?.remove();canvas=null;}
+      }
+      frame=requestAnimationFrame(drawBeam);
+      return;
+    }
     const colors=['#4F46E5','#7C3AED','#10B981','#06B6D4','#F59E0B','#F43F5E','#EC4899'];
     const origins=[width*0.18,width*0.5,width*0.82];
     const particles=Array.from({length:140},(_,i)=>{

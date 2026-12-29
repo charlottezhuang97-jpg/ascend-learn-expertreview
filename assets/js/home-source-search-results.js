@@ -25,7 +25,17 @@
         panel.append(footer);
       }
     }
-    else {const q=esc(value),isQwen=/Qwen|NPU/i.test(value),isOperator=/算子|Ascend C/i.test(value),isInference=/推理|MindIE/i.test(value),isAgent=/智能体|RAG|Agent/i.test(value),isCertification=value.includes('认证'),course=isOperator?'operator':isQwen||isInference?'inference':isAgent?'agent':'training',title=isCertification?(isOperator?'算子开发者认证学习路径':'推理开发者认证学习路径'):isQwen?'在昇腾 NPU 上运行 Qwen3':isOperator?'Ascend C 算子开发学习路径':isInference?'推理开发学习路径':isAgent?'RAG 智能体应用开发':'昇腾开发学习路径',target=isCertification?`certification-path.html?track=${isOperator?'operator':'inference'}&level=ACDP`:`course-preview.html?course=${course}`;panel.innerHTML=`<section class="search-match-card"><div><h2>${title}</h2><p>从环境准备、基础学习到实践优化，完成一次可运行、可测量的昇腾开发任务。</p><small>4 阶段 / 17 个内容 · 包含在线实验</small></div><div class="search-match-action">${isQwen?'<span>96% 匹配</span>':''}<a href="${target}" data-course-link>${isCertification?'查看认证路径':'开始学习'}</a></div></section><section><h2>搜索建议</h2><div class="search-suggestion-list">${suggestions.map(s=>`<button type="button" data-query="${esc(s)}"><span>${esc(s)}</span><span aria-hidden="true">›</span></button>`).join('')}</div></section>`;}
+    else {
+      const q=esc(value),hasInferenceKeyword=value.includes('推理'),isQwen=/Qwen|NPU/i.test(value),isOperator=/算子|Ascend C/i.test(value),isInference=/推理|MindIE/i.test(value),isAgent=/智能体|RAG|Agent/i.test(value),isCertification=value.includes('认证');
+      const course=hasInferenceKeyword?'inference':isOperator?'operator':isQwen||isInference?'inference':isAgent?'agent':'training';
+      const title=hasInferenceKeyword?'文本生成推理课程':isCertification?(isOperator?'算子开发者认证学习路径':'推理开发者认证学习路径'):isQwen?'在昇腾 NPU 上运行 Qwen3':isOperator?'Ascend C 算子开发学习路径':isInference?'推理开发学习路径':isAgent?'RAG 智能体应用开发':'昇腾开发学习路径';
+      const desc=hasInferenceKeyword?'基于 MindIE 与 Qwen2-7B，从环境准备、基础原理到在线推理实验，完成一次可运行、可核验的文本生成推理任务。':'从环境准备、基础学习到实践优化，完成一次可运行、可测量的昇腾开发任务。';
+      const meta=hasInferenceKeyword?'含 MindIE 在线实验 · 沉浸式学练验':'4 阶段 / 17 个内容 · 包含在线实验';
+      const target=!hasInferenceKeyword&&isCertification?`certification-path.html?track=${isOperator?'operator':'inference'}&level=ACDP`:`course-preview.html?course=${course}`;
+      const badge=hasInferenceKeyword?'<span>精准匹配</span>':isQwen?'<span>96% 匹配</span>':'';
+      const cta=!hasInferenceKeyword&&isCertification?'查看认证路径':'开始学习';
+      panel.innerHTML=`<section class="search-match-card"><div><h2>${title}</h2><p>${desc}</p><small>${meta}</small></div><div class="search-match-action">${badge}<a href="${target}" data-course-link>${cta}</a></div></section><section><h2>搜索建议</h2><div class="search-suggestion-list">${suggestions.map(s=>`<button type="button" data-query="${esc(s)}"><span>${esc(s)}</span><span aria-hidden="true">›</span></button>`).join('')}</div></section>`;
+    }
     panel.hidden=false;
     input.setAttribute('aria-expanded','true');
     panel.style.maxHeight=`${Math.max(260,window.innerHeight-panel.getBoundingClientRect().top-16)}px`;

@@ -236,7 +236,7 @@ Qwen2-7B是一款基于GPT-2模型的大型语言模型，具有以下参数和�
     output.tabIndex=0;
     output.setAttribute('aria-label','实验终端，敲击回车显示结果');
     output.innerHTML=`<div class="expert-terminal-session"><pre class="expert-terminal-command"><span class="expert-terminal-prompt">mindie@lab:~$</span> ${esc(fixture.code)}</pre>${pendingCommand?'<p class="expert-terminal-enter-hint">敲击回车显示结果 <span aria-hidden="true">↵</span></p>':`<pre class="expert-terminal-response"><span class="expert-terminal-output-label">output 结果</span> ${esc(fixture.response)}</pre>`}</div>`;
-    requestAnimationFrame(()=>{output.scrollTop=pendingCommand?0:output.querySelector('.expert-terminal-command')?.offsetHeight||0;if(pendingCommand)output.focus({preventScroll:true});});
+    requestAnimationFrame(()=>{output.scrollTop=pendingCommand?output.scrollHeight:output.querySelector('.expert-terminal-command')?.offsetHeight||0;if(pendingCommand)output.focus({preventScroll:true});});
   }
   document.querySelector('.ex-console-content')?.addEventListener('keydown',event=>{
     if(event.key!=='Enter'||!pendingCommand||event.isComposing)return;

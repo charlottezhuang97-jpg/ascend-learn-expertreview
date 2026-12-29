@@ -27,6 +27,12 @@
    - **箭头对齐**：将实验卡片标题与 4 个步骤行的 Unicode 箭头（`⌃`/`⌄`）统一替换为居中的 16×16 SVG，并固定 `20×20` 右对齐容器绕中心旋转，展开与收起状态 `0px` 水平偏差。
    - **达标结果**：将 `.mindie-prompt-acceptance` 移出灰紫色 `.mindie-prompt-lab-detail` 卡片作为独立同级卡片，前置绿色圆形对勾图标；`一键检测` 改为透明 `icon + 文字` 按钮样式。
    - **通过流程与彩带特效**：移除 `report-preview/report.js` 中 `MutationObserver` 在 `data-result="pass"` 时的立即自动跳转，并暴露 `window.AscendStudyReport.open()`。点击 `一键检测` 通过后留在当前实验页播放全屏彩带/彩纸动画（`z-index: 9999`），同时居中弹出加高确认弹窗（`min-height: 272px`，右上角探出透明底 3D 鼓掌小手 `assets/images/pass-clap-hands.png`，文案 `您已通过文本推理实验，完成了这门课程的学习，是否需要自动将学习经验生成心得？`），右侧配备 `生成学习心得` 主按钮与 loading 倒计时（`15秒后为您自动跳转到生成学习心得界面`），左侧提供 `不用了，谢谢` 纯文字取消按钮。
+   - **另建闪电光束祝贺版（不覆盖默认撒花）**：通过 `?celebrate=beam` 参数启用多邻国风格的从下往上光束柱、扩散能量环、金色/蓝光闪电及上升星光粒子动画，便于并行对比挑选。
+   - **实验终端高度**：调整 `assets/css/mindie-expert-review.css` 中 `.ex-editor` 行高为 `minmax(248px, 38%)`（展开态 `minmax(300px, 52%)`），并优化 `.expert-terminal-enter-hint` 样式与 `scrollTop = output.scrollHeight` 自动滚动（`?v=terminal-tall1229`），确保置入 `curl` 命令后无需手动滚动即可完整看到「敲击回车显示结果 ↵」。
+
+4. **首页搜索「推理」精准匹配**
+   - 涉及文件：`assets/js/home-source-search-results.js`、`index.html`（`?v=inference-match1229`）
+   - 在首页搜索下拉框中将 `value.includes('推理')` 设为最高优先级：输入任意包含「推理」的文本（如「我想学模型推理」「算子推理」），均优先展示 **`文本生成推理课程`**（带 `精准匹配` 标签，跳转 `course-preview.html?course=inference`）。
 
 ### 2. 验证结果
 
