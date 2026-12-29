@@ -1265,8 +1265,10 @@ body.reference-immersive[data-fixed-view] .iv-surface.reading-report{
   cursor:default;
 }
 .writing-board .record-window{
+  position:relative;
   display:grid;
   grid-template-columns:minmax(0,1fr);
+  align-items:start;
   margin:-4px;
   padding:4px;
   overflow:hidden;
@@ -1281,15 +1283,28 @@ body.reference-immersive[data-fixed-view] .iv-surface.reading-report{
   flex-direction:column;
 }
 .writing-board .record-sheet[inert]{
+  position:absolute;
+  top:4px;
+  left:4px;
+  right:4px;
   visibility:hidden;
   pointer-events:none;
 }
 .writing-board .record-sheet.exiting{
+  position:absolute;
+  top:4px;
+  left:4px;
+  right:4px;
   visibility:visible;
+  pointer-events:none;
 }
 .writing-board .record-sheet .pin-digest,
 .writing-board .record-sheet .pin-desc{
   animation:none;
+}
+.writing-board .pin-card .pin-digest{
+  max-height:140px;
+  overflow-y:auto;
 }
 .writing-board .pin-deck.dragging .record-window{
   cursor:grabbing;
@@ -1297,6 +1312,8 @@ body.reference-immersive[data-fixed-view] .iv-surface.reading-report{
 .writing-board .pin-deck .pin-desc{
   flex:0 0 auto;
   min-height:0;
+  max-height:128px;
+  overflow-y:auto;
   line-height:1.55;
   margin-bottom:10px;
 }

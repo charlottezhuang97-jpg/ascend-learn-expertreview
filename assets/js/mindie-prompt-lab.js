@@ -120,8 +120,8 @@
       </div>
       <p class="mindie-pass-copy">您已通过文本推理实验，完成了这门课程的学习，是否需要自动将学习经验生成心得？</p>
       <div class="mindie-pass-actions">
-        <button type="button" class="mindie-pass-dismiss" data-pass-dismiss>不用了，谢谢</button>
         <button type="button" class="mindie-pass-go" data-pass-go>生成学习心得</button>
+        <button type="button" class="mindie-pass-dismiss" data-pass-dismiss>不用了，谢谢</button>
         <span class="mindie-pass-countdown" aria-live="polite"><span class="mindie-pass-spinner" aria-hidden="true"></span><span><em data-pass-seconds>15</em>秒后为您自动跳转到生成学习心得界面</span></span>
       </div>
     </div>`;

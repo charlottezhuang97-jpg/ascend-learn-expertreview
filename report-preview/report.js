@@ -227,9 +227,9 @@
  all.onclick=()=>{const value=!targets.every(t=>t.checked);targets.forEach(t=>t.checked=value);update()};
  targets.forEach(t=>t.onchange=update);
  function fitField(f){
-   if(!f||f.closest('[hidden]'))return;
+   if(!f||f.closest('[hidden]')||f.offsetWidth<40)return;
    if(f.classList.contains('pin-desc')){
-     f.style.height='0px';f.style.height=(f.scrollHeight+1)+'px';return;
+     f.style.height='0px';f.style.height=Math.min(f.scrollHeight+1,128)+'px';return;
    }
    f.style.height='auto';f.style.height=(f.scrollHeight+3)+'px';
  }
@@ -298,6 +298,7 @@
      wrap.classList.toggle('pin-deck--two',points.length===2);
      pager.querySelector('.pin-count').textContent=(current+1)+'/'+points.length;
      cards.forEach((c,j)=>c.toggleAttribute('inert',j!==current));
+     fitField(cards[current]?.querySelector('.pin-desc'));
    }
    function turn(step){
      if(points.length<2)return;
@@ -573,7 +574,7 @@
   texts.push((demo||course==='mindie')?'以前看到模型有回复，我就以为实验成功了。这次才发现，还要对照任务检查回答里有没有漏掉关键信息。下次我会先写好检查清单，再运行实验。':'');
   reflectionField.value=data.draft3??texts[3];
   surface.classList.add('reading-report');board.hidden=false;page.hidden=false;trigger.textContent='返回学习';update();
-  remember();loadPoints(texts);growth.refresh();allTextareas().forEach(fitField);surface.scrollTop=0;page.scrollTop=0;fitReport();
+  remember();loadPoints(texts);growth.refresh();allTextareas().forEach(fitField);requestAnimationFrame(()=>allTextareas().forEach(fitField));surface.scrollTop=0;page.scrollTop=0;fitReport();
  }
  window.AscendStudyReport={open};
  trigger.onclick=()=>page.hidden?open():growth.sharing()?growth.back():close();
