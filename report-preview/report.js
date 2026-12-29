@@ -43,12 +43,9 @@
             <div class="pin-grid">
 
               <div class="pin-deck pin-deck--blue">
-              <article class="pin-card pin-card--blue" data-deck="knowledge">
+              <article class="pin-card pin-card--blue" data-deck="knowledge" tabindex="0">
                 <div class="folder-back" aria-hidden="true"></div>
-                <div class="folder-orbs" aria-hidden="true">
-                  <span class="folder-orb folder-orb--sub"></span>
-                  <span class="folder-orb folder-orb--main"></span>
-                </div>
+                <span class="topic-object" aria-hidden="true"></span>
                 <div class="folder-front">
                   <svg class="folder-tab-cap" viewBox="0 0 320 28" preserveAspectRatio="none" aria-hidden="true">
                     <path class="folder-tab-fill" d="M 0.75,28 L 0.75,18 C 0.75,7.5 8,0.75 18.5,0.75 L 116,0.75 C 134,0.75 142,15 162,15 L 301.5,15 C 312,15 319.25,20.5 319.25,28 Z"/>
@@ -59,8 +56,10 @@
                       <span class="folder-index" data-role="pixel-num">01</span>
                       <h3 class="pin-title">我想记住的知识点</h3>
                     </div>
+                    <div class="record-window"><div class="record-sheet">
                     <div class="pin-digest pin-digest--blue" data-role="stage"></div>
                     <textarea rows="3" class="pin-desc" placeholder="写下你的收获"></textarea>
+                    </div></div>
                     <div class="pin-footer">
                       <span class="pin-tag" data-role="tag">概念摘录</span>
                       <div class="pin-pager">
@@ -83,12 +82,9 @@
               </div>
 
               <div class="pin-deck pin-deck--purple">
-              <article class="pin-card pin-card--purple" data-deck="quiz">
+              <article class="pin-card pin-card--purple" data-deck="quiz" tabindex="0">
                 <div class="folder-back" aria-hidden="true"></div>
-                <div class="folder-orbs" aria-hidden="true">
-                  <span class="folder-orb folder-orb--sub"></span>
-                  <span class="folder-orb folder-orb--main"></span>
-                </div>
+                <span class="topic-object" aria-hidden="true"></span>
                 <div class="folder-front">
                   <svg class="folder-tab-cap" viewBox="0 0 320 28" preserveAspectRatio="none" aria-hidden="true">
                     <path class="folder-tab-fill" d="M 0.75,28 L 0.75,18 C 0.75,7.5 8,0.75 18.5,0.75 L 116,0.75 C 134,0.75 142,15 162,15 L 301.5,15 C 312,15 319.25,20.5 319.25,28 Z"/>
@@ -99,8 +95,10 @@
                       <span class="folder-index" data-role="pixel-num">01</span>
                       <h3 class="pin-title">测一测</h3>
                     </div>
+                    <div class="record-window"><div class="record-sheet">
                     <div class="pin-digest pin-digest--purple" data-role="stage"></div>
                     <textarea rows="3" class="pin-desc" placeholder="写下你的收获"></textarea>
+                    </div></div>
                     <div class="pin-footer">
                       <span class="pin-tag" data-role="tag">错题订正</span>
                       <div class="pin-pager">
@@ -123,12 +121,9 @@
               </div>
 
               <div class="pin-deck pin-deck--green">
-              <article class="pin-card pin-card--green" data-deck="experiment">
+              <article class="pin-card pin-card--green" data-deck="experiment" tabindex="0">
                 <div class="folder-back" aria-hidden="true"></div>
-                <div class="folder-orbs" aria-hidden="true">
-                  <span class="folder-orb folder-orb--sub"></span>
-                  <span class="folder-orb folder-orb--main"></span>
-                </div>
+                <span class="topic-object" aria-hidden="true"></span>
                 <div class="folder-front">
                   <svg class="folder-tab-cap" viewBox="0 0 320 28" preserveAspectRatio="none" aria-hidden="true">
                     <path class="folder-tab-fill" d="M 0.75,28 L 0.75,18 C 0.75,7.5 8,0.75 18.5,0.75 L 116,0.75 C 134,0.75 142,15 162,15 L 301.5,15 C 312,15 319.25,20.5 319.25,28 Z"/>
@@ -139,8 +134,10 @@
                       <span class="folder-index" data-role="pixel-num">01</span>
                       <h3 class="pin-title">实验纠错</h3>
                     </div>
+                    <div class="record-window"><div class="record-sheet">
                     <div class="pin-digest pin-digest--green" data-role="stage"></div>
                     <textarea rows="3" class="pin-desc" placeholder="写下你的收获"></textarea>
+                    </div></div>
                     <div class="pin-footer">
                       <span class="pin-tag" data-role="tag">复测通过</span>
                       <div class="pin-pager">
@@ -164,9 +161,20 @@
             </div>
           </div>
 
-           <div class="reflection"><div><label for="reflectionText">我的心得</label><button class="attach" type="button">＋ 添加图片</button><input hidden type="file" accept="image/jpeg,image/png,image/webp" multiple></div>
- <textarea id="reflectionText" rows="2" placeholder="写下自己的理解、解决问题的过程，或下次想尝试的做法…"></textarea>
- <div class="gallery"></div></div>
+           <div class="reflection">
+             <label for="reflectionText">我的心得</label>
+             <div class="note-input">
+               <textarea id="reflectionText" rows="2" placeholder="写下自己的理解、解决问题的过程，或下次想尝试的做法…"></textarea>
+               <div class="gallery"></div>
+               <div class="note-tools">
+                 <button class="attach" type="button">
+                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.7"/><path d="m4 18 5-5 3 3 4-5 5 6"/></svg>
+                   添加图片
+                 </button>
+                 <input hidden type="file" accept="image/jpeg,image/png,image/webp" multiple>
+               </div>
+             </div>
+           </div>
  <div class="share-title">分享到</div>
  <div class="report-share">${['昇腾开发者社区博客','GitCode 社区','小红书'].map((n,i)=>`<label><input type="checkbox" ${i?'':'checked'}><img width="22" height="22" alt="" src="${['assets/images/ascend-favicon.png',marks+'gitcode.ico',marks+'www.xiaohongshu.ico'][i]}">${n}</label>`).join('')}<button class="select-all">全选</button></div>
  <div role="status"></div></div>`;
@@ -176,20 +184,56 @@
    a.setAttribute('aria-label',labels[i]);
    a.placeholder=['写下本节的关键概念','记录易错点和正确思路','补充现象、原因和验证结果'][i];
  });
- surface.insertBefore(page,footer);
- const fields=[...page.querySelectorAll('textarea')],status=page.querySelector('[role=status]');
+ const board=document.createElement('div');
+ board.className='writing-board';board.hidden=true;
+ board.innerHTML=`<svg class="board-clamp" aria-hidden="true" viewBox="0 0 320 80" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hingeSteel" x2="0" y2="1">
+          <stop stop-color="#706d6a"/><stop offset=".09" stop-color="#b0afac"/>
+          <stop offset=".24" stop-color="#e0e1e0"/><stop offset=".28" stop-color="#fff"/>
+          <stop offset=".43" stop-color="#fff"/><stop offset=".53" stop-color="#b8bbbc"/>
+          <stop offset=".59" stop-color="#5c6065"/><stop offset=".73" stop-color="#414447"/>
+          <stop offset=".8" stop-color="#8b8e90"/><stop offset="1" stop-color="#68696b"/>
+        </linearGradient>
+        <linearGradient id="hingeEnds">
+          <stop stop-color="#272525" stop-opacity=".33"/><stop offset=".04" stop-color="#fff" stop-opacity=".14"/>
+          <stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".91" stop-color="#fff" stop-opacity=".18"/>
+          <stop offset="1" stop-color="#252629" stop-opacity=".4"/>
+        </linearGradient>
+        <path id="wireLoop" d="M60 17H26Q12 17 12 31V53Q12 65 25 65H76C85 65 85 70 97 70H223C235 70 235 65 244 65H295Q308 65 308 53V31Q308 17 294 17H260"/>
+      </defs>
+      <g fill="none" stroke-linecap="round">
+        <use href="#wireLoop" stroke="#555455" stroke-width="8.4"/>
+        <use href="#wireLoop" stroke="#a2a4a6" stroke-width="6.4" y="-.4"/>
+        <use href="#wireLoop" stroke="#f3f5f7" stroke-width="4.7" y="-.7"/>
+        <use href="#wireLoop" stroke="#fff" stroke-width="1.7" y="-1.7"/>
+      </g>
+      <rect x="46" y="7" width="228" height="26" rx="6" fill="#3c3026" opacity=".18"/>
+      <rect x="45" y="4" width="230" height="26" rx="6" fill="url(#hingeSteel)" stroke="#666769" stroke-width=".55"/>
+      <rect x="45" y="4" width="230" height="26" rx="6" fill="url(#hingeEnds)"/>
+    </svg>`;
+ board.append(page);
+ surface.insertBefore(board,footer);
+ const reflectionField=page.querySelector('#reflectionText');
+ const fields=[null,null,null,reflectionField];
+ const allTextareas=()=>[...page.querySelectorAll('.pin-desc, #reflectionText')];
+ const status=page.querySelector('[role=status]');
  const targets=[...page.querySelectorAll('.report-share input')],send=page.querySelector('.send-report'),all=page.querySelector('.select-all');
  function update(){
-   send.disabled=!targets.some(t=>t.checked)||!fields.some(f=>f.value.trim());
+   send.disabled=!targets.some(t=>t.checked)||!allTextareas().some(f=>f.value.trim());
    all.textContent=targets.every(t=>t.checked)?'清空':'全选';
    status.textContent='';
  }
  all.onclick=()=>{const value=!targets.every(t=>t.checked);targets.forEach(t=>t.checked=value);update()};
  targets.forEach(t=>t.onchange=update);
  function fitField(f){
+   if(!f||f.closest('[hidden]'))return;
+   if(f.classList.contains('pin-desc')){
+     f.style.height='0px';f.style.height=(f.scrollHeight+1)+'px';return;
+   }
    f.style.height='auto';f.style.height=(f.scrollHeight+3)+'px';
  }
- const observer=new ResizeObserver(()=>{if(!page.hidden)fields.forEach(fitField)});
+ const observer=new ResizeObserver(()=>{if(!page.hidden)allTextareas().forEach(fitField)});
  observer.observe(page);
  const upload=page.querySelector('[type=file]'),gallery=page.querySelector('.gallery');
  const pictures=(data.images??=[]);
@@ -218,98 +262,156 @@
    }
    upload.value='';
  };
- fields.forEach((f,i)=>f.oninput=()=>{fitField(f);data[f.dataset.draft||'draft3']=f.value;update();renderIndex();const saved=save();
+ reflectionField.oninput=()=>{fitField(reflectionField);data.draft3=reflectionField.value;update();renderIndex();const saved=save();
    if(saved&&!demo){try{localStorage.setItem(course+'-recap-last-unit',unit)}catch{}}
-   status.textContent=saved?'修改已保存在本机':'本机存储不可用，修改仅本次有效'});
+   status.textContent=saved?'修改已保存在本机':'本机存储不可用，修改仅本次有效'};
  const highlights=data.highlights??=(data.highlight?[data.highlight]:[]);
  const timeline=data.attempts??=[[],[]];
  const overview=document.createElement('details');
  overview.className='report-index';
  overview.innerHTML='<summary></summary><div></div>';
  page.querySelector('.pinboard-stage').before(overview);
- const groups=[...page.querySelectorAll('.pin-card')].map((stack,i)=>{
-   const wrap=stack.parentElement,art=stack.querySelector('.pin-digest');
-   const pager=stack.querySelector('.pin-pager');
+ const cardPlaceholders=['写下本节的关键概念','记录易错点和正确思路','补充现象、原因和验证结果'];
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const groups=[...page.querySelectorAll('.pin-deck')].map((wrap,i)=>{
+   const shell=wrap.querySelector('.pin-card'),pocket=shell.querySelector('.folder-back');
+   const viewport=shell.querySelector('.record-window'),pager=shell.querySelector('.pin-pager');
+   const tone=['blue','purple','green'][i];
    pager.querySelector('.pin-count').setAttribute('aria-live','polite');
    pager.firstElementChild.setAttribute('aria-label','上一条'+labels[i]);
    pager.lastElementChild.setAttribute('aria-label','下一条'+labels[i]);
-   let points=[],current=0;
-   function showPoint(index){
-     current=(index+points.length)%points.length;
+   let points=[],cards=[],backs=[],current=0,active=[],drag=null,quiet=0,swiped=false;
+   const mod=n=>(n+points.length)%points.length;
+   function stop(){
+     active.forEach(a=>a.cancel());active=[];
+     cards.forEach(c=>c.classList.remove('exiting'));
+     backs.forEach((b,j)=>{b.hidden=j!==current;b.classList.remove('pulled')});
+   }
+   function place(n){
+     if(!points.length)return;
+     current=mod(n);
      const point=points[current];
-     stack.querySelector('[data-role="pixel-num"]').textContent=String(current+1).padStart(2,'0');
-     stack.querySelector('.pin-tag').textContent=point.tag||['概念摘录','测一测','实验记录'][i];
-     if(point.html&&!point.quote)art.innerHTML=point.html;
-     else art.textContent=point.quote||hints[i];
-     fields[i].dataset.draft=point.id;
-     fields[i].value=data[point.id]??point.text;
-     pager.hidden=points.length===1;
+     backs.forEach((paper,j)=>paper.hidden=j!==current);
+     shell.querySelector('[data-role="pixel-num"]').textContent=String(current+1).padStart(2,'0');
+     shell.querySelector('.pin-tag').textContent=point.tag||['概念摘录','测一测','实验记录'][i];
+     pager.hidden=points.length<=1;
      wrap.classList.toggle('pin-deck--two',points.length===2);
      pager.querySelector('.pin-count').textContent=(current+1)+'/'+points.length;
-     fitField(fields[i]);update();
-   }
-   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-   let start,dx=0,swiped=false,quietUntil=0;
-   function resetDrag(){
-     start=null;dx=0;
-     stack.style.transform='';
-     wrap.classList.remove('dragging');
+     cards.forEach((c,j)=>c.toggleAttribute('inert',j!==current));
    }
    function turn(step){
      if(points.length<2)return;
-     resetDrag();
-     showPoint(current+step);
-     stack.classList.remove('is-flipping-next','is-flipping-prev');
-     if(reduced.matches)return;
-     void stack.offsetWidth;
-     stack.classList.add(step<0?'is-flipping-prev':'is-flipping-next');
+     const old=cards[current],next=cards[mod(current+step)],outgoing=backs[current];
+     const from=old.style.transform||'translateX(0)';
+     const shift=drag?.shift||0;
+     stop();old.style.transform='';drag=null;wrap.classList.remove('dragging');
+     place(current+step);
+     if(reduced.matches||!old.animate)return;
+     old.classList.add('exiting');
+     const incoming=backs[current],dir=Math.sign(step);
+     outgoing.hidden=false;outgoing.classList.add('pulled');
+     const duration=460;
+     const pull=(x,y,angle,scale)=>'translate3d('+(-dir*x)+'px,'+y+'px,0) rotate('+(-dir*angle)+'deg) scale('+scale+')';
+     const timing={duration,fill:'both'};
+     const slide={duration:340,easing:'cubic-bezier(.22,.68,.24,1)',fill:'both'};
+     active=[
+       outgoing.animate([
+         {transform:pull(0,0,0,1),opacity:1,easing:'cubic-bezier(.33,0,.28,1)'},
+         {offset:.40,transform:pull(6,-21,1.7,.992),opacity:1,easing:'cubic-bezier(.33,.05,.65,1)'},
+         {offset:.70,transform:pull(14,-34,2.6,.97),opacity:0},
+         {transform:pull(14,-34,2.6,.97),opacity:0}
+       ],timing),
+       old.animate([{transform:from,opacity:1},{transform:'translateX('+(-dir*105)+'%)',opacity:.35}],slide),
+       next.animate([{transform:'translateX('+(dir*105+shift)+'%)',opacity:.55},{transform:'translateX(0)',opacity:1}],slide),
+       incoming.animate([
+         {transform:pull(-2,22,-.5,.97)},
+         {offset:.18,transform:pull(-2,22,-.5,.97),easing:'cubic-bezier(.23,.68,.29,1)'},
+         {offset:.80,transform:pull(0,-1.5,0,1),easing:'ease-in-out'},
+         {transform:pull(0,0,0,1)}
+       ],timing)
+     ];
+     const batch=active;
+     batch[3].onfinish=()=>{if(batch===active)stop()};
    }
-   pager.firstElementChild.onclick=()=>turn(-1);
-   pager.lastElementChild.onclick=()=>turn(1);
-   stack.onkeydown=e=>{
-     if(e.target===fields[i]||!['ArrowLeft','ArrowRight'].includes(e.key))return;
-     e.stopPropagation();e.preventDefault();turn(e.key==='ArrowLeft'?-1:1);
+   wrap.onclick=e=>{
+     const b=e.target.closest('[data-action]');
+     if(b){turn(b.dataset.action==='next'?1:-1);return}
+     if(!swiped&&viewport.contains(e.target)&&!e.target.closest('button,textarea'))turn(1);
    };
-   stack.onpointerdown=e=>{
+   wrap.onkeydown=e=>{
+     if(e.target.closest('textarea')||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+     e.preventDefault();turn(e.key==='ArrowLeft'?-1:1);
+   };
+   wrap.onpointerdown=e=>{
      swiped=false;
-     if(points.length<2||!e.isPrimary||e.button||e.target.closest('button')||
-        (e.target===fields[i]&&(e.pointerType==='mouse'||document.activeElement===fields[i])))return;
-     start=e;dx=0;
+     if(points.length<2||!e.isPrimary||e.button||!viewport.contains(e.target)||e.target.closest('button,textarea'))return;
+     drag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0};
    };
-   stack.onpointermove=e=>{
-     if(!start||start.pointerId!==e.pointerId)return;
-     const x=e.clientX-start.clientX,y=e.clientY-start.clientY;
+   wrap.onpointermove=e=>{
+     if(!drag||drag.id!==e.pointerId)return;
+     const x=e.clientX-drag.x,y=e.clientY-drag.y;
      if(!swiped){
        if(Math.hypot(x,y)<7)return;
-       if(Math.abs(x)<Math.abs(y)*1.3){start=null;return}
-       swiped=true;stack.setPointerCapture(e.pointerId);wrap.classList.add('dragging');
+       if(Math.abs(x)<Math.abs(y)*1.3){drag=null;return}
+       stop();swiped=true;wrap.setPointerCapture(e.pointerId);wrap.classList.add('dragging');
      }
-     dx=x;
-     if(!reduced.matches){
-       const offset=Math.max(-.32,Math.min(.32,dx/stack.offsetWidth));
-       stack.style.transform='translateX('+offset*100+'%) rotate('+offset*11+'deg)';
-     }
+     drag.dx=x;
+     const off=Math.max(-.28,Math.min(.28,x/viewport.offsetWidth));
+     drag.shift=off*100;
+     if(!reduced.matches)cards[current].style.transform='translateX('+off*100+'%)';
    };
-   stack.onpointercancel=resetDrag;
-   stack.onpointerup=e=>{
-     if(!start||start.pointerId!==e.pointerId)return;
-     const from=stack.style.transform;
-     if(Math.abs(dx)>32)turn(dx<0?1:-1);
-     else{
-       resetDrag();
-       if(from)stack.animate([{transform:from},{transform:'none'}],{duration:180});
-     }
+   wrap.onpointerup=wrap.onpointercancel=e=>{
+     if(!drag||drag.id!==e.pointerId)return;
+     if(e.type==='pointerup'&&Math.abs(drag.dx)>32){turn(drag.dx<0?1:-1);return}
+     const c=cards[current],from=c.style.transform;
+     drag=null;c.style.transform='';wrap.classList.remove('dragging');
+     if(from&&c.animate&&!reduced.matches)active.push(c.animate([{transform:from},{transform:'translateX(0)'}],{duration:200,easing:'ease-out'}));
    };
-   stack.onclick=e=>{
-     if(!swiped&&!e.target.closest('button,textarea,.pin-pager'))turn(1);
-   };
-   stack.addEventListener('wheel',e=>{
+   viewport.addEventListener('wheel',e=>{
      if(points.length<2||e.ctrlKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
-     e.preventDefault();
-     if(e.timeStamp>quietUntil&&Math.abs(e.deltaX)>3)turn(Math.sign(e.deltaX));
-     quietUntil=e.timeStamp+180;
+     e.preventDefault();if(e.timeStamp>quiet&&Math.abs(e.deltaX)>3)turn(Math.sign(e.deltaX));
+     quiet=e.timeStamp+180;
    },{passive:false});
-   return {set(items){points=items;showPoint(Math.min(current,items.length-1))},get items(){return points},jump(j){showPoint(j);overview.open=false;page.querySelector('.pinboard-stage').hidden=false;fields[i].focus({preventScroll:true});stack.scrollIntoView({block:'center'})}};
+   return {
+     set(items){
+       stop();points=items;
+       pocket.replaceChildren();viewport.replaceChildren();
+       backs=points.map(pt=>{
+         const paper=document.createElement('div');
+         paper.className='back-sheet';paper.dataset.record=pt.id;
+         pocket.append(paper);return paper;
+       });
+       cards=points.map((pt,j)=>{
+         const card=document.createElement('div');card.className='record-sheet';
+         const digest=document.createElement('div');digest.className='pin-digest pin-digest--'+tone;digest.dataset.role='stage';
+         if(pt.html&&!pt.quote)digest.innerHTML=pt.html;
+         else digest.textContent=pt.quote||hints[i];
+         const field=document.createElement('textarea');
+         field.rows=3;field.className='pin-desc';
+         field.setAttribute('aria-label',labels[i]);
+         field.placeholder=cardPlaceholders[i];
+         field.dataset.draft=pt.id;
+         field.value=data[pt.id]??pt.text;
+         field.oninput=()=>{
+           fitField(field);data[pt.id]=field.value;update();renderIndex();const saved=save();
+           if(saved&&!demo){try{localStorage.setItem(course+'-recap-last-unit',unit)}catch{}}
+           status.textContent=saved?'修改已保存在本机':'本机存储不可用，修改仅本次有效';
+         };
+         card.setAttribute('aria-label',labels[i]+'，第 '+(j+1)+' 条，共 '+points.length+' 条');
+         card.append(digest,field);viewport.append(card);return card;
+       });
+       place(Math.min(current,Math.max(0,points.length-1)));
+       cards.forEach(c=>fitField(c.querySelector('.pin-desc')));
+       update();
+     },
+     get items(){return points},
+     jump(j){
+       stop();place(j);overview.open=false;page.querySelector('.pinboard-stage').hidden=false;
+       cards.forEach(c=>fitField(c.querySelector('.pin-desc')));
+       cards[j]?.querySelector('.pin-desc')?.focus({preventScroll:true});
+       shell.scrollIntoView({block:'center'});
+     }
+   };
  });
  // Illustrative records for the introductory Ascend C lesson.
  function operatorExamples(){
@@ -416,9 +518,9 @@
      column.append(heading);
      g.items.forEach((point,j)=>{
        if(!hasRecord(point))return;
-       const row=document.createElement('p');
-       row.textContent=(point.tag?.startsWith('示例')?'课程示例 · ':'')+(data[point.id]??point.text);
-       column.append(row);
+       const row=document.createElement('button');
+       row.textContent=String(j+1).padStart(2,'0')+' · '+(point.summary||(data[point.id]??point.text));
+       row.onclick=()=>g.jump(j);column.append(row);
      });
      if(column.children.length>1)body.append(column);
    });
@@ -427,6 +529,7 @@
  overview.ontoggle=()=>{
    page.querySelector('.pinboard-stage').hidden=overview.open;
    renderIndex();
+   if(!overview.open)allTextareas().forEach(fitField);
  };
  let pending='';
  function capture(){
@@ -451,7 +554,7 @@
   if(e.target.closest('[data-iv-mode], [data-fixed-view]:is(button)'))close();
  },true);
  function close(){
-   if(growth.sharing())growth.back();page.hidden=true;surface.classList.remove('reading-report');trigger.textContent='生成学习心得';
+   if(growth.sharing())growth.back();board.hidden=true;page.hidden=true;surface.classList.remove('reading-report');trigger.textContent='生成学习心得';
 
  }
  document.querySelector('#unifiedCompanion')?.addEventListener('click',e=>{
@@ -468,9 +571,9 @@
    data.failed?'实验未通过检测。检查返回结果是否完整包含模型的参数与功能特点。':'第一次检测时，返回内容缺少模型的功能特点。修改 prompt 明确要求输出参数和功能特点后，复测返回完整通过。'
   ];
   texts.push((demo||course==='mindie')?'以前看到模型有回复，我就以为实验成功了。这次才发现，还要对照任务检查回答里有没有漏掉关键信息。下次我会先写好检查清单，再运行实验。':'');
-  fields.forEach((f,i)=>f.value=data['draft'+i]??texts[i]);
-  surface.classList.add('reading-report');page.hidden=false;trigger.textContent='返回学习';update();
-  remember();loadPoints(texts);growth.refresh();fields.forEach(fitField);page.scrollTop=0;fitReport();
+  reflectionField.value=data.draft3??texts[3];
+  surface.classList.add('reading-report');board.hidden=false;page.hidden=false;trigger.textContent='返回学习';update();
+  remember();loadPoints(texts);growth.refresh();allTextareas().forEach(fitField);surface.scrollTop=0;page.scrollTop=0;fitReport();
  }
  window.AscendStudyReport={open};
  trigger.onclick=()=>page.hidden?open():growth.sharing()?growth.back():close();

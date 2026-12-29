@@ -1,5 +1,5 @@
 function setupGrowth({topic,courseLabel,page,groups,fields,data,save,demo,targets,send,pictures,trigger,close,renderDocCodeBlock}){
- const one=s=>page.querySelector(s),paper=one('.report-paper'),bar=one('.report-bar');
+ const one=s=>page.querySelector(s),paper=one('.report-paper'),bar=one('.report-bar'),scroller=page.closest('.iv-surface')||page;
  const make=(tag,cl,html)=>{const n=document.createElement(tag);n.className=cl;n.innerHTML=html;return n};
  const selected=()=>targets.flatMap((t,i)=>t.checked?[i]:[]);
  const names=targets.map(t=>t.parentElement.textContent.trim());
@@ -159,18 +159,18 @@ function setupGrowth({topic,courseLabel,page,groups,fields,data,save,demo,target
      box.onchange=()=>{drafts[i].edited=true;drafts[i].images=box.checked?[...drafts[i].images,src]:drafts[i].images.filter(x=>x!==src);paint()};
      gallery.append(label)
    });
-   mode(false);page.scrollTop=0;
+   mode(false);scroller.scrollTop=0;page.scrollTop=0;
  }
  editor.oninput=()=>{Object.assign(drafts[current],{edited:true,heading:title.value,copy:body.value});status.textContent='已保留本次编辑，切换平台后仍可继续修改。'};
  edit.onclick=()=>mode(!editing);
  function back(){
-  share.hidden=true;paper.hidden=false;page.scrollTop=offset;trigger.textContent='返回学习';
+  share.hidden=true;paper.hidden=false;scroller.scrollTop=offset;page.scrollTop=0;trigger.textContent='返回学习';
  }
  one('.back-report').onclick=back;
  let signature='';
  page.append(confirm);
  function prepare(){
-   offset=page.scrollTop;
+   offset=scroller.scrollTop;
    const sig=JSON.stringify([selected(),groups.map((g,i)=>g.items.map((_,j)=>text(i,j))),fields[3].value,pictures]);
    if(signature!==sig){generate();signature=sig}
  }

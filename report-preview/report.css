@@ -933,3 +933,497 @@ body.reference-immersive[data-fixed-view] .iv-surface.reading-report{
 
 .study-report .report-index>div{background:transparent;max-height:none;overflow:visible;border-block:1px solid #e1e6f0}
 .study-report .report-index section p{margin:8px 0;padding-bottom:8px;border-bottom:1px solid #e8edf5;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:13px}
+
+/* =====================================================================
+   3D 图标实物夹板版学习报告视觉样式（迁移自 学习报告页-3D图标版.html）
+   ===================================================================== */
+
+/* 点阵画布与整板滚动容器（仅在阅读报告态生效） */
+.iv-surface.reading-report,
+body.reference-immersive[data-fixed-view] .iv-surface.reading-report{
+  --board-top:67px;
+  --report-max-width:1090px;
+  background-color:#fafafa;
+  background-image:radial-gradient(#d0d0d0 1px,transparent 1px);
+  background-size:26px 26px;
+  background-position:-10px -8px;
+  background-attachment:local;
+  overflow-y:auto;
+  overflow-x:clip;
+  padding:var(--board-top) 10px 82px;
+  box-sizing:border-box;
+}
+.iv-surface.reading-report .iv-footer{
+  position:fixed;
+  left:auto;
+  right:24px;
+  bottom:24px;
+  z-index:200;
+  pointer-events:none;
+}
+.iv-surface.reading-report .iv-footer button{
+  pointer-events:auto;
+}
+
+/* 实物木质夹板外框 + 金属夹具 */
+.iv-surface.reading-report .writing-board{
+  --rim:clamp(10px,1.55vw,20px);
+  --clamp-width:clamp(190px,26vw,310px);
+  --headroom:calc(var(--clamp-width) * .144 + 7px);
+  position:relative;
+  inset:auto;
+  margin:0 auto;
+  padding:var(--headroom) var(--rim) calc(var(--rim) + 5px);
+  max-width:calc(var(--report-max-width,1090px) + 2 * var(--rim));
+  border-radius:23px;
+  isolation:isolate;
+  box-sizing:border-box;
+  background:linear-gradient(118deg,#ebdcc8,#deccb5 55%,#e8d6bc);
+  box-shadow:inset 0 1px 1px #fff9ed,inset 0 0 0 1px #98785742,
+             0 2px 0 #c5ae92,0 4px 0 #bba589,0 7px 10px #4d35221c,0 18px 45px -15px #48372238;
+}
+.iv-surface.reading-report .writing-board::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='175' height='175'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.32'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+.iv-surface.reading-report .writing-board .board-clamp{
+  position:absolute;
+  width:var(--clamp-width);
+  height:auto;
+  left:50%;
+  top:15px;
+  transform:translateX(-50%);
+  z-index:12;
+  pointer-events:none;
+  filter:drop-shadow(0 1.5px 1px #2e231e4d) drop-shadow(0 4px 3px #35231224);
+}
+.iv-surface.reading-report .writing-board:has(.draft-studio:not([hidden])) .board-clamp{
+  display:none;
+}
+.iv-surface.reading-report .writing-board .study-report,
+.iv-surface.reading-report:not(.show-report-helper) .writing-board .study-report{
+  position:relative;
+  inset:auto;
+  left:auto;
+  right:auto;
+  max-width:1090px;
+  margin:0 auto;
+  overflow:clip;
+  overscroll-behavior:auto;
+  border-radius:8px;
+  background:#fff;
+  scrollbar-width:thin;
+  scrollbar-color:#c7c7cd transparent;
+  min-height:calc(100vh - var(--board-top) - var(--headroom) - var(--rim) - 5px);
+  box-shadow:0 0 0 1px #70503124,0 2px 0 #f8f5ef,0 3px 0 #bcb3a6,
+             0 5px 0 #fffdf8,0 6px 0 #c9bcac,0 8px 11px #61422245,0 2px 5px #59412629;
+}
+
+/* 报告外围视觉 polish */
+.writing-board .report-paper{
+  background:#fff;
+  min-height:100%;
+}
+.writing-board .report-bar{
+  position:relative;
+  top:auto;
+  background:rgba(255,255,255,.97);
+  padding-top:calc(var(--clamp-width) * .09 + 17px);
+  padding-bottom:20px;
+  gap:10px;
+}
+.writing-board .report-title{
+  font-size:23px;
+  font-weight:700;
+  letter-spacing:.01em;
+  color:#242538;
+}
+.writing-board .report-bar button{
+  border-radius:10px;
+  font-size:13px;
+  line-height:22px;
+}
+.writing-board .report-bar .channels,
+.writing-board .report-bar .view-posts{
+  border-color:#e2e3ec;
+  color:#4b4c61;
+}
+.writing-board .report-bar .channels{
+  margin-left:auto;
+}
+.writing-board .report-bar .send-report{
+  background:#302f45;
+  color:#fff;
+  box-shadow:0 3px 8px #2b24421a;
+  padding:6px 18px;
+}
+.writing-board .report-bar .send-report:hover{
+  background:#474361;
+}
+.writing-board .recap-outcome{
+  padding:19px 22px;
+  gap:16px;
+  margin-bottom:11px;
+  border:1px solid #ebeaf7;
+  border-radius:16px;
+  background:radial-gradient(ellipse 32% 140% at 98% 110%,#ffefe5c9,transparent),
+             linear-gradient(108deg,#f3effd,#eef5ff 64%,#f8f6fc);
+}
+.writing-board .medal-badge,
+.writing-board .growth-icon{
+  background:#ffffffd9;
+  border:1px solid #fff;
+  color:#6755ab;
+  box-shadow:0 3px 9px #56448c10;
+}
+.writing-board .medal-badge{
+  width:48px;
+  height:48px;
+  border-radius:15px;
+}
+.writing-board .medal-badge svg{
+  width:27px;
+  height:27px;
+}
+.writing-board .recap-outcome strong{
+  color:#29283e;
+  font-size:19px;
+  font-weight:650;
+}
+.writing-board .recap-outcome p,
+.writing-board .next-review p{
+  color:#60647a;
+  font-size:13px;
+  line-height:1.7;
+}
+.writing-board .process-heading{
+  margin:16px 0 2px;
+}
+.writing-board .process-heading>b,
+.writing-board .reflection label,
+.writing-board .next-line b{
+  font-size:18px;
+  line-height:26px;
+  font-weight:650;
+  color:#27273a;
+}
+.writing-board .report-index summary,
+.writing-board .reflection .attach{
+  font-size:13px;
+  font-weight:500;
+  color:#615694;
+}
+.writing-board .report-index summary:hover,
+.writing-board .reflection .attach:hover{
+  color:#443283;
+}
+.writing-board .reflection .attach:hover{
+  background:#f5f2fe;
+}
+.writing-board .report-index>div{
+  background:#f6f6fb;
+  max-height:none;
+  overflow:visible;
+}
+.writing-board .next-review{
+  border:1px solid #e9eaf5;
+  border-radius:16px;
+  background:linear-gradient(115deg,#f6f4fc,#f0f6fe);
+  padding:18px 20px;
+}
+.writing-board .next-line button{
+  border-color:#dedced;
+  border-radius:10px;
+  color:#5e509c;
+  font-size:13px;
+}
+.writing-board .next-line button.is-added{
+  background:#ECFDF3;
+  border-color:#A6F4C5;
+  color:#067647;
+}
+
+/* 3D 透明教学图标 + 分层后卡 + 固定外框滑动记录窗 */
+.writing-board .pinboard-stage{
+  padding-top:18px;
+}
+.writing-board .pin-card{
+  isolation:isolate;
+  min-width:0;
+  touch-action:auto;
+}
+.writing-board .pin-deck:hover .pin-card{
+  transform:none;
+}
+.writing-board .pin-card .folder-back{
+  position:absolute;
+  top:0;
+  right:0;
+  bottom:15px;
+  left:0;
+  height:auto;
+  border:0;
+  border-radius:0;
+  background:none;
+  box-shadow:none;
+  z-index:1;
+  pointer-events:none;
+  isolation:isolate;
+  clip-path:inset(-48px 0 0);
+}
+.writing-board .folder-back .back-sheet{
+  position:absolute;
+  inset:4px 13px 0;
+  border-radius:18px;
+  background:linear-gradient(180deg,#ebedf3,#e6eaf1 58px);
+  box-shadow:0 0 0 1px #e4e8f1;
+  transform-origin:50% 30px;
+}
+.writing-board .folder-back .back-sheet::before{
+  content:"";
+  position:absolute;
+  inset:6px;
+  border-radius:13px;
+  background:linear-gradient(180deg,#fcfdff 0,#f3f5f9 14px,#eef1f7 44px);
+  box-shadow:inset 0 1px 2px #fff;
+}
+.writing-board .folder-back .back-sheet.pulled{
+  z-index:2;
+  bottom:auto;
+  height:88px;
+}
+.writing-board .pin-card .folder-front{
+  position:relative;
+  z-index:3;
+  isolation:isolate;
+}
+.writing-board .pin-deck:hover .folder-front{
+  filter:drop-shadow(0 12px 24px rgba(15,23,42,.065)) drop-shadow(0 2px 6px rgba(15,23,42,.035));
+}
+.writing-board .pin-card .folder-tab-cap{
+  position:relative;
+  z-index:1;
+}
+.writing-board .pin-card .pin-inner{
+  background:linear-gradient(#fff,#fcfdfe 68%,#f5f7fb);
+  padding-bottom:12px;
+}
+.writing-board .pin-card .topic-object{
+  pointer-events:none;
+  position:absolute;
+  z-index:2;
+  right:calc(60px - var(--icon-width) / 2);
+  top:var(--icon-top);
+  width:var(--icon-width);
+  height:var(--icon-height);
+  transform:scale(.9);
+  transform-origin:50% 0;
+  background-image:url('marks/topic-objects-3d.png');
+  background-repeat:no-repeat;
+  background-size:var(--strip-width) auto;
+  background-position:var(--offset) 0;
+  filter:drop-shadow(0 3px 3px var(--icon-shadow));
+}
+.writing-board .pin-card--blue .topic-object{
+  --icon-width:66px;
+  --icon-height:61px;
+  --icon-top:1px;
+  --strip-width:180px;
+  --offset:0px;
+  --icon-shadow:#325bbf30;
+}
+.writing-board .pin-card--purple .topic-object{
+  --icon-width:42px;
+  --icon-height:49px;
+  --icon-top:-6px;
+  --strip-width:144px;
+  --offset:-53px;
+  --icon-shadow:#6c40bf36;
+}
+.writing-board .pin-card--green .topic-object{
+  --icon-width:54px;
+  --icon-height:58px;
+  --icon-top:3px;
+  --strip-width:174px;
+  --offset:-116px;
+  --icon-shadow:#0796672b;
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .writing-board .topic-object{
+    transition:transform 300ms cubic-bezier(.22,.72,.28,1);
+  }
+  .writing-board .pin-card:hover .topic-object{
+    transform:translateY(-6px) scale(.9);
+  }
+}
+.writing-board .pin-card:has(.pin-pager:not([hidden])){
+  cursor:default;
+}
+.writing-board .record-window{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  margin:-4px;
+  padding:4px;
+  overflow:hidden;
+  isolation:isolate;
+  touch-action:pan-y pinch-zoom;
+  cursor:grab;
+}
+.writing-board .record-sheet{
+  grid-area:1/1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+}
+.writing-board .record-sheet[inert]{
+  visibility:hidden;
+  pointer-events:none;
+}
+.writing-board .record-sheet.exiting{
+  visibility:visible;
+}
+.writing-board .record-sheet .pin-digest,
+.writing-board .record-sheet .pin-desc{
+  animation:none;
+}
+.writing-board .pin-deck.dragging .record-window{
+  cursor:grabbing;
+}
+.writing-board .pin-deck .pin-desc{
+  flex:0 0 auto;
+  min-height:0;
+  line-height:1.55;
+  margin-bottom:10px;
+}
+.writing-board .pin-deck .folder-head{
+  margin-bottom:10px;
+}
+.writing-board .pin-deck .pin-digest{
+  margin-bottom:9px;
+}
+.writing-board .pin-deck .pin-footer{
+  padding-top:10px;
+}
+.writing-board .pin-card .mini-quiz-q{
+  white-space:normal;
+}
+.writing-board .pin-card .doc-code-row{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.writing-board .pin-card .doc-code-text{
+  min-width:0;
+}
+.writing-board .pin-card .mini-flow{
+  flex-wrap:wrap;
+}
+.writing-board .pin-card .pager-btn{
+  touch-action:manipulation;
+}
+.writing-board .pin-card:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+
+/* 一体化「我的心得」输入卡 */
+.study-report .reflection>label{
+  display:block;
+  margin-bottom:12px;
+}
+.study-report .reflection .note-input{
+  border:1px solid #cfd2df;
+  border-radius:14px;
+  background:#fff;
+  box-shadow:inset 0 1px 3px #29245107,0 1px 2px #29245106;
+  transition:border-color .16s,box-shadow .16s;
+}
+.study-report .reflection .note-input:hover{
+  border-color:#aaaec3;
+}
+.study-report .reflection .note-input:focus-within{
+  border-color:#8273c7;
+  box-shadow:0 0 0 3px #7965cc1c;
+}
+.study-report .reflection .note-input #reflectionText{
+  border:0;
+  margin:0;
+  outline:none;
+  border-radius:14px 14px 0 0;
+  background:transparent;
+  min-height:0;
+  line-height:1.55;
+  padding:10px 14px 3px;
+  caret-color:#6755ab;
+}
+.study-report .reflection .note-input .gallery:not(:empty){
+  padding:4px 16px 12px;
+  gap:10px;
+}
+.study-report .reflection .note-input .gallery>div{
+  margin:0;
+}
+.study-report .reflection .note-input .gallery img{
+  display:block;
+  width:96px;
+  height:72px;
+  border:1px solid #e6e7ee;
+}
+.study-report .reflection .note-input .note-tools{
+  display:flex;
+  align-items:center;
+  margin:0 13px;
+  border-top:1px solid #edeef4;
+  padding:5px 0 6px;
+}
+.study-report .reflection .note-tools .attach{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  border-radius:8px;
+  background:#f5f4fc;
+  border:1px solid #e7e4f5;
+  padding:2px 9px;
+  color:#5d5095;
+  font-size:13px;
+}
+.study-report .reflection .note-tools .attach:hover{
+  background:#ede9fc;
+  border-color:#d8cff7;
+}
+
+/* 响应式适配 */
+@container (max-width:930px){
+  .writing-board .pin-deck .pin-card{padding-top:24px}
+  .writing-board .folder-back .back-sheet{inset-inline:11px}
+  .writing-board .pin-card .topic-object{right:calc(48px - var(--icon-width) / 2)}
+}
+@container (max-width:735px){
+  .writing-board .pinboard-stage .pin-grid{row-gap:36px}
+}
+@container (max-width:620px){
+  .writing-board .report-bar{padding-block:14px;gap:7px}
+  .writing-board .report-title{font-size:20px;width:100%}
+  .writing-board .report-bar button{font-size:12px;padding:5px 9px}
+  .writing-board .report-bar .channels{margin-left:0}
+  .writing-board .recap-outcome,
+  .writing-board .next-review{padding:14px;gap:11px}
+  .writing-board .recap-outcome strong,
+  .writing-board .process-heading>b,
+  .writing-board .reflection label,
+  .writing-board .next-line b{font-size:16px}
+  .writing-board .medal-badge{width:36px;height:36px}
+}
+@media (max-width:680px){
+  .iv-surface.reading-report{--board-top:63px;padding-inline:5px;padding-bottom:70px}
+  .iv-surface.reading-report .writing-board{--rim:8px;border-radius:14px}
+  .iv-surface.reading-report .writing-board .board-clamp{top:12px}
+}
+@media (max-height:600px){
+  .iv-surface.reading-report{--board-top:59px}
+  .iv-surface.reading-report .writing-board{--clamp-width:165px}
+}
