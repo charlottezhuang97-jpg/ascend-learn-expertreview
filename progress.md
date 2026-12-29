@@ -33,6 +33,7 @@
    - **进度条文案统一**：将沉浸式学习进度条/时间轴上所有展示的「实践」字样统一改为「实验」（涵盖 `video-reference-shell.js`、`mindie-expert-review.js`、`operator-immersive.js`、`mindie-learning-integration.js`、`mindie-learning-integration-stepwise.js`、`immersive-learning-v2.css`、`learn.html`，`?v=timeline-exp1229`），不影响内部课程 `kind === '实践'` 路由字段。
    - **测一测结果页课程封面更新**：将首页「测一测」推荐结果的三张卡片封面替换为玻璃质感新插图（`crystal-course.png`、`crystal-path.png`、`crystal-cert.png`，`home-source-search-quiz.js?v=crystal1229`）。
    - **移除「学习方案探索」搜索界面并接入现网兜底**：移除首页 `#courseFlow` 弹窗及 `course-outline`/`course-compose`/`course-flow` 引用（`navigation.js` 同步加 `.filter(Boolean)` 防空，`?v=live-fallback1229`）；统一 `window.matchAscendHomeCourse()` 仅匹配内置课程，未命中时不再跳转内置搜索页，改为展示并跳转至现网 `https://www.hiascend.com/developer/edu/find-resource?keyword=...`。
+   - **首页方向标签常显、认证直达与下拉预置卡保留**：移除 `assets/home22/layout-7.css` 在窄屏隐藏第 2、3 个标签的规则（改为横向可滑，确保 `CANN`、`生成式AI与模型`、`AI应用与智能体` 全宽常显，`?v=topics-all1229`）；将认证匹配提升为最高优先级（覆盖 `认证`/`微认证`/`ACDA`/`ACDP`/`ACDE`/`证书`/`考证`），匹配最相近认证名称并统一跳转至 `certification-path.html?track=inference&level=ACDP`；搜索下拉框保留原有预置课程卡（`昇腾开发学习路径`）与「搜索建议」，不再替换成「前往昇腾官网搜索」卡片；仅在用户点击发送/回车提交且未命中预置关键词/课程时，携带关键词直达现网 `https://www.hiascend.com/developer/edu/find-resource?keyword=...`（`?v=cert-match1229b`）。
 
 4. **首页搜索「推理」精准匹配**
    - 涉及文件：`assets/js/home-source-search-results.js`、`index.html`（`?v=inference-match1229`）

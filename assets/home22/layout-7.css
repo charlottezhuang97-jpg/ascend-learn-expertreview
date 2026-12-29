@@ -142,8 +142,9 @@
 .pl2-hero .hero-search .slash {grid-column:2;grid-row:2;align-self:center;display:grid}
 .pl2-hero .hero-search .send {grid-column:3;grid-row:2;align-self:center}
 .pl2-hero .hero-search:focus-within {outline:2px solid #a5c3f0;outline-offset:3px}
-.hero-composer-topics {grid-column:1;grid-row:2;display:flex;align-items:center;gap:8px;min-width:0}
-.hero-composer-topics button {padding:3px 10px;border:1px solid #d4deee;border-radius:7px;background:#ffffffb8;color:#536987;font:inherit;font-size:13px;line-height:22px;white-space:nowrap;transition:background .2s,border-color .2s}
+.hero-composer-topics {grid-column:1;grid-row:2;display:flex;align-items:center;gap:8px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.hero-composer-topics::-webkit-scrollbar {display:none}
+.hero-composer-topics button {flex:none;padding:3px 10px;border:1px solid #d4deee;border-radius:7px;background:#ffffffb8;color:#536987;font:inherit;font-size:13px;line-height:22px;white-space:nowrap;transition:background .2s,border-color .2s}
 .hero-composer-topics button:hover,.hero-composer-topics button:focus-visible {background:#eaf2ff;border-color:#a6c4ed;color:#315f9e}
 .pl2-hero .hero-helper {top:calc(var(--input-top) + var(--composer-height) + 24px)}
 .pl2-hero .quick-menu,.pl2-hero .search-result {top:calc(100% + 10px)}
@@ -159,10 +160,6 @@
 .pl2-hero .hero-search textarea {font-size:14px;line-height:23px;letter-spacing:0}
 .hero-composer-topics {gap:6px}
 .hero-composer-topics button {font-size:12px;padding:3px 7px}
-.hero-composer-topics button:nth-child(3) {display:none}
-}
-@media(max-width:420px) {
-.hero-composer-topics button:nth-child(2) {display:none}
 }
 @media(min-width:761px) and (max-width:1099px) {
 .pl2-hero {height:920px}
