@@ -132,7 +132,7 @@
   },true);
   input.addEventListener('input',()=>document.getElementById('searchFeedback').textContent='');
   const header=document.querySelector('.site-header');
-  const dialogs=[document.getElementById('learningQuiz'),document.getElementById('courseFlow')];
+  const dialogs=[document.getElementById('learningQuiz'),document.getElementById('courseFlow')].filter(Boolean);
   const update=()=>{
     header.inert=dialogs.some(d=>!d.hidden);
     if(!header.inert && document.activeElement===input) input.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape"}));

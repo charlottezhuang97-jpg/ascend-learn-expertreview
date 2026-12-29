@@ -9,6 +9,37 @@
   const initialRecent=['Ascend C','推理开发','算子调试'];
   const recommended=[['第一次接触昇腾，该从哪里开始？','我刚接触昇腾，希望从基础开始学习'],['如何用 Ascend C 开发一个简单 Vector 算子？','我想学习 Ascend C 算子开发'],['怎样完成一次分布式模型训练？','我想学习模型训练并完成一次分布式训练'],['模型如何部署到昇腾并验证推理性能？','我想把模型部署到昇腾并完成推理服务验证'],['如何在昇腾上开发并部署一个 RAG 智能体？','我想开发一个 RAG 智能体应用，并部署到昇腾环境']];
   const suggestions=['昇腾 深度学习组件 MindCluster','昇腾 产品形态说明 - 产品与技术常见问题','昇腾 虚拟化实例（AVI）用户指南','昇腾 技术认证与申请方案发布 - 认证要求','在非昇腾设备上安装 CANN'];
+  const liveSearchUrl=q=>'https://www.hiascend.com/developer/edu/find-resource?keyword='+encodeURIComponent(q);
+  function matchCourse(raw){
+    const value=String(raw||'').trim();
+    if(!value)return null;
+    if(value.includes('推理')||/MindIE|文本生成|Qwen|生成式/i.test(value)){
+      return {course:'inference',title:'文本生成推理课程',desc:'基于 MindIE 与 Qwen2-7B，从环境准备、基础原理到在线推理实验，完成一次可运行、可核验的文本生成推理任务。',meta:'含 MindIE 在线实验 · 沉浸式学练验',target:'course-preview.html?course=inference',badge:'精准匹配',cta:'开始学习'};
+    }
+    if(value.includes('认证')){
+      const isOp=/算子|Ascend\s*C/i.test(value);
+      return {course:isOp?'operator':'inference',title:isOp?'算子开发者认证学习路径':'推理开发者认证学习路径',desc:'围绕昇腾官方认证能力模型，完成体系化学习与考核准备。',meta:'官方认证路径 · 含模拟测验与实验',target:'certification-path.html?track='+(isOp?'operator':'inference')+'&level=ACDP',badge:'认证路径',cta:'查看认证路径'};
+    }
+    if(/算子|Ascend\s*C/i.test(value)){
+      return {course:'operator',title:'Ascend C 算子开发',desc:'从算子规格分析、核函数实现到 Tiling 与性能验收，完整掌握 Ascend C 算子开发。',meta:'9 节核心课 · 含在线算子实验',target:'course-preview.html?course=operator',badge:'内置课程',cta:'开始学习'};
+    }
+    if(/智能体|RAG|Agent/i.test(value)){
+      return {course:'agent',title:'从RAG到智能体应用',desc:'从知识库构建到工具调用与效果评估，完成可落地的智能体应用开发。',meta:'6 节核心课 · 含实战案例',target:'course-preview.html?course=agent',badge:'内置课程',cta:'开始学习'};
+    }
+    if(/训练|MindSpore/i.test(value)){
+      return {course:'training',title:'大模型分布式训练',desc:'从昇腾计算栈出发，系统掌握模型训练、分布式并行与训练稳定性优化。',meta:'40 节体系课 · 含在线实践',target:'course-preview.html?course=training',badge:'内置课程',cta:'开始学习'};
+    }
+    if(/部署/i.test(value)){
+      return {course:'deployment',title:'大模型推理服务部署',desc:'学习模型转换、推理服务部署与线上性能验证全流程。',meta:'6 节核心课 · 含部署实战',target:'course-preview.html?course=deployment',badge:'内置课程',cta:'开始学习'};
+    }
+    if(/调优|性能优化|Profiling/i.test(value)){
+      return {course:'tuning',title:'昇腾性能调优实战',desc:'定位算子、通信与端到端性能瓶颈，掌握 Profiling 与系统调优方法。',meta:'6 节核心课 · 含调优实战',target:'course-preview.html?course=tuning',badge:'内置课程',cta:'开始学习'};
+    }
+    return null;
+  }
+  window.ascendLiveSearchUrl=liveSearchUrl;
+  window.matchAscendHomeCourse=matchCourse;
+  function saveRecent(value){if(value)localStorage.setItem('ascend-recent-searches',JSON.stringify([value,...recent().filter(x=>x!==value)].slice(0,4)));}
   function choose(value,submit=false){input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();if(submit)form.requestSubmit();}
   function render(){
     const value=input.value.trim();if(value==='/'||value==='／'){close();return;}
@@ -26,15 +57,11 @@
       }
     }
     else {
-      const q=esc(value),hasInferenceKeyword=value.includes('推理'),isQwen=/Qwen|NPU/i.test(value),isOperator=/算子|Ascend C/i.test(value),isInference=/推理|MindIE/i.test(value),isAgent=/智能体|RAG|Agent/i.test(value),isCertification=value.includes('认证');
-      const course=hasInferenceKeyword?'inference':isOperator?'operator':isQwen||isInference?'inference':isAgent?'agent':'training';
-      const title=hasInferenceKeyword?'文本生成推理课程':isCertification?(isOperator?'算子开发者认证学习路径':'推理开发者认证学习路径'):isQwen?'在昇腾 NPU 上运行 Qwen3':isOperator?'Ascend C 算子开发学习路径':isInference?'推理开发学习路径':isAgent?'RAG 智能体应用开发':'昇腾开发学习路径';
-      const desc=hasInferenceKeyword?'基于 MindIE 与 Qwen2-7B，从环境准备、基础原理到在线推理实验，完成一次可运行、可核验的文本生成推理任务。':'从环境准备、基础学习到实践优化，完成一次可运行、可测量的昇腾开发任务。';
-      const meta=hasInferenceKeyword?'含 MindIE 在线实验 · 沉浸式学练验':'4 阶段 / 17 个内容 · 包含在线实验';
-      const target=!hasInferenceKeyword&&isCertification?`certification-path.html?track=${isOperator?'operator':'inference'}&level=ACDP`:`course-preview.html?course=${course}`;
-      const badge=hasInferenceKeyword?'<span>精准匹配</span>':isQwen?'<span>96% 匹配</span>':'';
-      const cta=!hasInferenceKeyword&&isCertification?'查看认证路径':'开始学习';
-      panel.innerHTML=`<section class="search-match-card"><div><h2>${title}</h2><p>${desc}</p><small>${meta}</small></div><div class="search-match-action">${badge}<a href="${target}" data-course-link>${cta}</a></div></section><section><h2>搜索建议</h2><div class="search-suggestion-list">${suggestions.map(s=>`<button type="button" data-query="${esc(s)}"><span>${esc(s)}</span><span aria-hidden="true">›</span></button>`).join('')}</div></section>`;
+      const q=esc(value),match=matchCourse(value);
+      const cardHtml=match
+        ? `<section class="search-match-card"><div><h2>${match.title}</h2><p>${match.desc}</p><small>${match.meta}</small></div><div class="search-match-action"><span>${match.badge}</span><a href="${match.target}" data-course-link>${match.cta}</a></div></section>`
+        : `<section class="search-match-card"><div><h2>前往昇腾官网搜索「${q}」</h2><p>当前未匹配到内置课程，将前往昇腾开发者学习中心查找相关学习资源。</p><small>hiascend.com/developer/edu/find-resource</small></div><div class="search-match-action"><a href="${liveSearchUrl(value)}" data-live-search-link>前往现网查找</a></div></section>`;
+      panel.innerHTML=`${cardHtml}<section><h2>更多现网资源</h2><div class="search-suggestion-list">${suggestions.map(s=>`<button type="button" data-live-query="${esc(s)}"><span>${esc(s)}</span><span aria-hidden="true">›</span></button>`).join('')}</div></section>`;
     }
     panel.hidden=false;
     input.setAttribute('aria-expanded','true');
@@ -43,8 +70,8 @@
   input.addEventListener('focus',render);input.addEventListener('input',()=>{historyView=false;render()});
   input.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
   panel.addEventListener('mousedown',e=>e.preventDefault());
-  panel.addEventListener('click',e=>{if(e.target.closest('[data-course-link]')){const value=input.value.trim();if(value)localStorage.setItem('ascend-recent-searches',JSON.stringify([value,...recent().filter(x=>x!==value)].slice(0,4)));}});
-  panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-open-history')){historyView=true;render()}else if(b.hasAttribute('data-close-history')){historyView=false;render()}else if(b.hasAttribute('data-search-quiz')){close();document.getElementById('openQuiz')?.click()}else if(b.dataset.submitQuery)choose(b.dataset.submitQuery,true);else if(b.dataset.query)choose(b.dataset.query)});
+  panel.addEventListener('click',e=>{if(e.target.closest('[data-course-link],[data-live-search-link]')){saveRecent(input.value.trim());}});
+  panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-open-history')){historyView=true;render()}else if(b.hasAttribute('data-close-history')){historyView=false;render()}else if(b.hasAttribute('data-search-quiz')){close();document.getElementById('openQuiz')?.click()}else if(b.dataset.liveQuery){saveRecent(b.dataset.liveQuery);window.location.href=liveSearchUrl(b.dataset.liveQuery)}else if(b.dataset.submitQuery)choose(b.dataset.submitQuery,true);else if(b.dataset.query)choose(b.dataset.query)});
   document.addEventListener('pointerdown',e=>{if(!shell.contains(e.target))close()});
   window.addEventListener('resize',()=>{if(!panel.hidden)panel.style.maxHeight=`${Math.max(260,window.innerHeight-panel.getBoundingClientRect().top-16)}px`});
   form.addEventListener('submit',()=>{const value=input.value.trim();if(!value||value==='/')return;localStorage.setItem('ascend-recent-searches',JSON.stringify([value,...recent().filter(x=>x!==value)].slice(0,4)));close()});

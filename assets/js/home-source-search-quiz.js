@@ -278,11 +278,14 @@
       input.focus();
       return;
     }
-    if (window.openCourseFlow) {
-      window.openCourseFlow(value);
+    const match = window.matchAscendHomeCourse?.(value);
+    if (match?.target) {
+      window.location.href = match.target;
       return;
     }
-    hint.textContent = `已记录问题「${value}」。快速问答将在后续版本接入。`;
+    window.location.href = window.ascendLiveSearchUrl
+      ? window.ascendLiveSearchUrl(value)
+      : 'https://www.hiascend.com/developer/edu/find-resource?keyword=' + encodeURIComponent(value);
   });
 
   const quizRecommendations = {
