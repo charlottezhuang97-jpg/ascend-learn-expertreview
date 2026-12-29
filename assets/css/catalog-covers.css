@@ -1,165 +1,303 @@
-/* Current-scheme covers: seven cells from one consistent illustration atlas. */
+/* Frosted violet-indigo folder cards across catalog, user research, and project summary. */
 .cards { gap: 20px; }
 .cards > .card { border: 0; }
 
-:is(#catalog, #user-interviews) .cards {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+:is(#catalog, #user-interviews, #project-summary) .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 28px 24px;
-  padding-block: 6px;
+  padding-block: 8px;
 }
 
-:is(#catalog, #user-interviews) .card {
-  --paper: #eef0f3;
-  --accent: #525d70;
+.group-head { margin-bottom: 18px; }
+.group-head > span { color: var(--secondary); font-size: 12px; white-space: nowrap; }
+
+/* Base card reset inside the three dark catalog views */
+body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card {
   position: relative;
   display: flex;
   flex-direction: column;
   min-height: 0;
-  padding: 12px;
   gap: 0;
-  border-radius: 18px;
-  background: linear-gradient(145deg, #fff, #f5f5f7);
-  color: #191c26;
-  box-shadow: 0 12px 22px #0003, inset 0 0 0 1px #fff;
   overflow-wrap: anywhere;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 220ms ease;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  :is(#catalog, #user-interviews) .card:hover,
-  :is(#catalog, #user-interviews) .card:focus-visible { transform: translateY(-3px); }
-}
-
-:is(#catalog, #user-interviews) .card-cover {
-  height: 164px;
-  align-items: center;
+/* Illustrated cards: frosted purple-indigo folder with S-curve top-left tab */
+body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card.illustrated-card,
+body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card.illustrated-card:hover,
+body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card.illustrated-card:focus-visible {
+  isolation: isolate;
+  min-height: 296px;
+  padding: 36px 0 0;
+  border-radius: 0 22px 22px 22px;
   background: transparent;
-  mask-image: linear-gradient(transparent, black 15%, black 85%, transparent);
+  box-shadow: none;
+  overflow: visible;
+  color: #ffffff;
 }
 
-:is(#catalog, #user-interviews) .cover-art {
-  flex-basis: 164px;
-  mask-image: linear-gradient(90deg, transparent, black 14%, black 86%, transparent);
-}
-
-:is(#catalog, #user-interviews) .research-cover-art {
-  height: 100%;
-  min-height: 0;
-}
-
-:is(#catalog, #user-interviews) .card-content {
-  gap: 5px;
-  border-radius: 12px;
-  background: var(--paper);
-  padding: 12px 15px;
-}
-
-:is(#catalog, #user-interviews) .card:not(.illustrated-card) {
-  padding: 22px 24px;
-  gap: 8px;
-}
-
-:is(#catalog, #user-interviews) .badge { flex-shrink: 0; }
-
-:is(#catalog, #user-interviews) .card h3 { color: inherit; font-size: 17px; font-weight: 600; }
-:is(#catalog, #user-interviews) .card p { color: #495063; min-height: 0; line-height: 1.55; }
-:is(#catalog, #user-interviews) .card-kicker,
-:is(#catalog, #user-interviews) .badge { color: var(--accent); font-weight: 500; background: none; padding: 0; }
-:is(#catalog, #user-interviews) .card code { color: #62687a; text-align: right; }
-
-#catalog .version-card .card-content { position: static; }
-.version-links { display: flex; gap: 6px; }
-.version-links a {
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: #fff;
-  color: #35435a;
-  font-size: 12px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-.version-links a:hover,
-.version-links a:focus-visible { background: #35435a; color: #fff; }
-.version-links a:first-child::after {
+body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card.illustrated-card::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 25px 0 0 0;
+  z-index: 0;
+  border-radius: 0 22px 22px 22px;
+  background: linear-gradient(180deg, #6758df 0%, #4c3fa9 55%, #2f2572 100%);
+  box-shadow: inset 0 1px 0 rgba(226, 220, 255, 0.28), 0 18px 34px rgba(3, 5, 14, 0.52);
+  pointer-events: none;
+  transition: box-shadow 220ms ease;
 }
-.version-links a:last-child { position: relative; }
 
-.group-head { margin-bottom: 18px; }
-.group-head > span { color: var(--secondary); font-size: 12px; white-space: nowrap; }
-.illustrated-card {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(230px, 1fr) auto;
-  min-height: 410px;
-  gap: 0;
-  padding: 0;
-  overflow: hidden;
-  border-radius: 18px;
-  box-shadow: 0 6px 24px rgba(35, 65, 105, .035);
+body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card.illustrated-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 156px;
+  height: 26px;
+  background: no-repeat left top / 156px 26px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 156 26' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='t' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%237c6ef2'/%3E%3Cstop offset='1' stop-color='%236758df'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 26V14A14 14 0 0 1 14 0H96C114 0 120 26 142 26H0Z' fill='url(%23t)'/%3E%3Cpath d='M0.5 26V14A13.5 13.5 0 0 1 14 0.5H96C113.5 0.5 119.5 25.5 142 25.5' stroke='%23e8e2ff' stroke-opacity='.38'/%3E%3C/svg%3E");
+  pointer-events: none;
 }
-.card-cover {
+
+/* Tucked cover sheet peeking out from behind the frosted front pocket */
+body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card.illustrated-card .card-cover {
+  position: relative;
+  z-index: 1;
   display: flex;
-  grid-area: 1 / 1 / -1 / -1;
-  height: 100%;
   align-items: flex-start;
   justify-content: center;
+  height: 156px;
+  margin: 0 14px;
+  padding: 6px 14px 0;
+  border-radius: 14px 14px 10px 10px;
   overflow: hidden;
-  background: #f4f8ff;
+  background: linear-gradient(180deg, #fafbfe 0%, #f1f4fc 100%);
+  box-shadow: 0 8px 20px rgba(17, 12, 52, 0.28), inset 0 1px 0 #ffffff;
+  mask-image: none;
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+
 .cover-art {
   display: block;
-  flex: 0 0 100%;
-  height: auto;
+  flex: 0 0 142px;
+  width: 142px;
+  height: 142px;
   aspect-ratio: 1;
   background-image: url('../images/catalog/current-covers.png');
   background-size: 400% 200%;
   background-position: var(--cover-x) var(--cover-y);
+  margin-top: -8px;
+  filter: brightness(1.04) contrast(1.04);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mix-blend-mode: multiply;
 }
-.card-content {
-  grid-area: 2 / 1;
+
+body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .research-cover-art {
+  display: block;
+  width: 100%;
+  height: 140px;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center top;
+  filter: brightness(1.04) contrast(1.04);
+  mask-image: linear-gradient(90deg, transparent 6%, #000 22%, #000 78%, transparent 94%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 6%, #000 22%, #000 78%, transparent 94%);
+  mix-blend-mode: multiply;
+}
+
+/* Project summary slides use dark cover frames instead of white sheets */
+body.catalog-has-hero #project-summary .card.illustrated-card .card-cover {
+  padding: 0;
+  background: #0b0d14;
+}
+
+body.catalog-has-hero #project-summary .card.illustrated-card .research-cover-art {
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: none;
+  mask-image: none;
+  -webkit-mask-image: none;
+  mix-blend-mode: normal;
+}
+
+/* Frosted purple-indigo glass front pocket overlapping the bottom of the cover */
+body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card.illustrated-card .card-content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 8px;
-  padding: 34px 24px 24px;
-  background: linear-gradient(180deg, rgba(232,240,255,.08) 0%, rgba(64,76,101,.82) 22%, #1a2435 55%, #111824 100%);
+  gap: 6px;
+  margin-top: -48px;
+  padding: 18px 20px 20px;
+  border-radius: 18px 18px 22px 22px;
+  background: linear-gradient(168deg, rgba(108, 92, 232, 0.78) 0%, rgba(82, 67, 198, 0.86) 46%, rgba(54, 42, 146, 0.94) 100%);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(242, 238, 255, 0.44), inset 0 0 0 1px rgba(214, 206, 255, 0.16), 0 -6px 20px rgba(22, 16, 66, 0.22);
 }
-.card-kicker { color: #5874a8; font-size: 11px; }
-.illustrated-card code { font-size: 10px; }
-.illustrated-card h3 { font-size: 18px; line-height: 1.5; }
-.illustrated-card p { min-height: 42px; font-size: 13px; line-height: 1.7; }
-.illustrated-card .open { margin-top: auto; padding-top: 14px; }
-.card:focus-visible { outline: 3px solid #658cfa; outline-offset: 4px; }
-@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+
+body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card.illustrated-card .card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card.illustrated-card .card-kicker {
+  color: rgba(244, 242, 255, 0.94);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background: none;
+  padding: 0;
+}
+
+body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card.illustrated-card code {
+  color: rgba(232, 227, 255, 0.82);
+  font-size: 10px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card.illustrated-card h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card.illustrated-card p {
+  margin: 0;
+  min-height: 0;
+  color: rgba(238, 235, 255, 0.86);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.illustrated-card .open { margin-top: auto; padding-top: 10px; }
+
+/* Version selector pills inside certification-path folder card */
+.version-links {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.version-links a {
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.version-links a:hover,
+.version-links a:focus-visible {
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #36288f;
+}
+
+/* Hover micro-interaction: folder lifts slightly and inner cover sheet pulls up */
+@media (prefers-reduced-motion: no-preference) {
+  body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card.illustrated-card:hover,
+  body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card.illustrated-card:focus-visible {
+    transform: translateY(-4px);
+  }
+
+  body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card.illustrated-card:hover::before,
+  body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card.illustrated-card:focus-visible::before {
+    box-shadow: inset 0 1px 0 rgba(238, 232, 255, 0.36), 0 24px 44px rgba(18, 10, 56, 0.62);
+  }
+
+  body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card.illustrated-card:hover .card-cover,
+  body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card.illustrated-card:focus-visible .card-cover {
+    transform: translateY(-10px) scale(1.015);
+  }
+}
+
+/* Non-illustrated cards: cohesive dark frosted-slate glass */
+body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card:not(.illustrated-card) {
+  padding: 20px 22px;
+  gap: 8px;
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(28, 35, 56, 0.82), rgba(18, 23, 38, 0.92));
+  box-shadow: inset 0 1px 0 rgba(210, 218, 255, 0.12), inset 0 0 0 1px rgba(160, 174, 214, 0.14), 0 10px 24px rgba(3, 5, 14, 0.32);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #eff2fa;
+}
+
+body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card:not(.illustrated-card):hover,
+body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card:not(.illustrated-card):focus-visible {
+  background: linear-gradient(155deg, rgba(36, 44, 70, 0.88), rgba(22, 28, 46, 0.95));
+  box-shadow: inset 0 1px 0 rgba(220, 214, 255, 0.2), inset 0 0 0 1px rgba(176, 167, 244, 0.36), 0 16px 32px rgba(3, 5, 14, 0.44);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card:not(.illustrated-card):hover,
+  body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card:not(.illustrated-card):focus-visible {
+    transform: translateY(-3px);
+  }
+}
+
+body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card:not(.illustrated-card) h3 {
+  color: #f3f5fc;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card:not(.illustrated-card) p {
+  color: #a6b1c8;
+  min-height: 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card:not(.illustrated-card) code {
+  color: #7f8ca8;
+  text-align: right;
+}
+
+body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .badge {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.card:focus-visible { outline: 3px solid #b2a4ff; outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card,
+  body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card.illustrated-card .card-cover,
+  body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card.illustrated-card::before {
+    transition: none;
+  }
+}
+
 @media (max-width: 600px) {
-  .illustrated-card { min-height: 400px; }
-  .card-content { padding: 34px 20px 22px; }
+  body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card.illustrated-card {
+    min-height: 280px;
+  }
+  body.catalog-has-hero :is(#catalog, #user-interviews, #project-summary) .card.illustrated-card .card-content {
+    padding: 16px 18px 18px;
+  }
   .group-head { align-items: start; gap: 12px; }
 }
 
 [hidden] { display: none !important; }
-@media (max-width: 900px) {
-  .top { flex-wrap: wrap; height: auto; min-height: 64px; padding-top: 12px; padding-bottom: 12px; }
-  .top .catalog-header-brand span { display: none; }
-  .top .asset-switch { position: static; margin-left: auto; transform: none; }
-  .top .asset-home-link { display: none; }
-}
-@media (max-width: 480px) {
-  .top .asset-switch { width: 100%; margin-left: 0; }
-  .top .asset-switch a { flex: 1; }
-}
-
-.research-cover-art { display: block; width: 100%; height: 100%; object-fit: contain; }
-
-/* Text sits on the illustration, above the fading lower-third surface. */
-.illustrated-card h3 { color: #f5f7fd; }
-.illustrated-card p { color: #bac5da; }
-.illustrated-card .card-kicker { color: #c5d2ff; }
-.illustrated-card code { color: #b4bfd3; }
-.illustrated-card .research-cover-art { height: auto; min-height: 230px; object-fit: contain; }
