@@ -19,10 +19,36 @@
  .mindie-full-start .operator-welcome-section h2{margin-bottom:4px;font-size:14px}
  .mindie-full-start .operator-welcome-scenario{margin-bottom:3px}
  .mindie-full-start .operator-welcome-scenario :is(.ex-lab-motion,img.ex-lab-3d-icon){width:30px;height:31px}
- .mindie-full-start .ex-inference-preview{padding:6px 10px}
+ .mindie-full-start .ex-inference-preview{padding:0}
 }
 .mindie-full-start .operator-welcome-heading{align-items:center}
 .mindie-full-start .operator-welcome-heading h1{font-size:23px;line-height:32px;font-weight:600}
+
+/* Light .doc-code-style card for inference result preview */
+.mindie-full-start .operator-welcome-scenario{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.mindie-preview-inline-title{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:#667085;white-space:nowrap}
+.mindie-preview-inline-title .operator-preview-eye{flex:none}
+.mindie-full-start .ex-inference-preview{padding:0;overflow:visible}
+.mindie-preview-code{width:100%;background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.03);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-align:left}
+.mindie-preview-code-head{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#fafafb;border-bottom:1px solid #eceef2}
+.mindie-preview-code.is-collapsed .mindie-preview-code-head{border-bottom-color:transparent}
+.ex-start-page .mindie-preview-code-toggle{display:inline-flex;align-items:center;gap:6px;padding:0;margin:0;border:0;background:transparent;cursor:pointer;color:#4b5563;font:inherit;font-size:11px;line-height:1.4;box-shadow:none}
+.mindie-preview-code-caret{display:inline-block;font-size:10px;color:#4b5563;transition:transform .16s ease}
+.mindie-preview-code.is-collapsed .mindie-preview-code-caret{transform:rotate(-90deg)}
+.mindie-preview-code-lang{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:5px;background:#efeff2;color:#525866;font-size:11px;line-height:1.4;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.mindie-preview-code-lang-v{opacity:.65}
+.ex-start-page .mindie-preview-code-btn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;margin:0;border:0;border-radius:5px;background:transparent;color:#4b5563;cursor:pointer;box-shadow:none;transition:background .15s ease,color .15s ease}
+.ex-start-page .mindie-preview-code-btn:hover{background:#eceef2;color:#111827}
+.ex-start-page .mindie-preview-code-btn.is-copied{background:#ecfdf5;color:#067647}
+.mindie-preview-code-body{padding:8px 0;background:#fff;overflow-x:auto}
+.mindie-preview-code-body[hidden]{display:none}
+.mindie-preview-code-row{display:flex;align-items:baseline;font-size:12px;line-height:1.72}
+.mindie-preview-code-row:hover{background:#f8faff}
+.mindie-preview-ln{width:28px;padding-right:8px;text-align:right;color:#5678c6;border-right:1px solid #eaecef;user-select:none;flex-shrink:0;font-size:10.5px;font-variant-numeric:tabular-nums}
+.mindie-preview-code-text{padding:0 12px;color:#1f2937;white-space:pre-wrap;overflow-wrap:anywhere}
+.mindie-preview-code .tok-in{color:#2248b5;font-weight:600}
+.mindie-preview-code .tok-out{color:#067647;font-weight:600}
+.mindie-preview-code .tok-num{color:#2563eb;font-weight:500}
 
 /* Give the welcome screen the workspace until the first file opens. */
 body.reference-immersive[data-fixed-view=ide]:has(.ex-start-empty .mindie-full-start:not([hidden])):not(.b-expanded){

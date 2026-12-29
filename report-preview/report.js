@@ -20,39 +20,6 @@
  const page=document.createElement('section');
  page.className='study-report';page.hidden=true;
  const marks = new URL('marks/',document.currentScript.src).href;
-    const PIXEL_DIGITS = {
-      '0': ['01110', '10001', '10001', '10001', '01110'],
-      '1': ['00100', '01100', '00100', '00100', '01110'],
-      '2': ['11110', '00001', '01110', '10000', '11111'],
-      '4': ['10010','10010','11111','00010','00010'],
-      '5': ['11111','10000','11110','00001','11110'],
-      '6': ['01111','10000','11110','10001','01110'],
-      '7': ['11111','00001','00010','00100','00100'],
-      '8': ['01110','10001','01110','10001','01110'],
-      '9': ['01110','10001','01111','00001','11110'],
-      '3': ['11110', '00001', '01110', '00001', '11110']
-    };
-
-    function renderPixelNumber(str, color) {
-      const px = 4.6;
-      const gap = 4.6;
-      let rects = '';
-      let offsetX = 0;
-      for (const ch of str) {
-        const grid = PIXEL_DIGITS[ch] || PIXEL_DIGITS['0'];
-        grid.forEach((row, r) => {
-          [...row].forEach((cell, c) => {
-            if (cell === '1') {
-              rects += `<rect x="${offsetX + c * px}" y="${r * px}" width="${px}" height="${px}" fill="${color}"/>`;
-            }
-          });
-        });
-        offsetX += 5 * px + gap;
-      }
-      const totalW = offsetX - gap;
-      const totalH = 5 * px;
-      return `<svg width="${totalW}" height="${totalH}" viewBox="0 0 ${totalW} ${totalH}" fill="none" aria-label="${str}">${rects}</svg>`;
-    }
 
  const labels=['我想记住的知识点','测一测','实验纠错'];
  const copyCodeIcon='<svg width="13" height="13" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M3 10.5V3.8C3 3.36 3.36 3 3.8 3H10.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
@@ -77,169 +44,118 @@
 
               <div class="pin-deck pin-deck--blue">
               <article class="pin-card pin-card--blue" data-deck="knowledge">
-
-                <svg class="pushpin-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <defs>
-                    <radialGradient id="pinCapBlue" cx="35%" cy="30%" r="70%">
-                      <stop offset="0%" stop-color="#80A5FF"/>
-                      <stop offset="48%" stop-color="#3563F6"/>
-                      <stop offset="100%" stop-color="#1D3EC4"/>
-                    </radialGradient>
-                    <linearGradient id="pinBodyBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#6088FF"/>
-                      <stop offset="100%" stop-color="#2144C8"/>
-                    </linearGradient>
-                  </defs>
-
-                  <path d="M22.5 31L19.5 39" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
-
-                  <ellipse cx="23.5" cy="29.5" rx="8.5" ry="5" transform="rotate(14 23.5 29.5)" fill="url(#pinBodyBlue)"/>
-
-                  <path d="M23 19L21 28L26.5 29.2L28.5 20.5Z" fill="url(#pinBodyBlue)"/>
-
-                  <ellipse cx="27.5" cy="14.5" rx="10.5" ry="7.2" transform="rotate(16 27.5 14.5)" fill="url(#pinCapBlue)"/>
-
-                  <ellipse cx="25.5" cy="12" rx="4.2" ry="2.1" transform="rotate(14 25.5 12)" fill="rgba(255,255,255,0.45)"/>
-                </svg>
-
-                <div class="pin-inner">
-                  <div class="corner-sticker corner-sticker--blue" aria-hidden="true">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                      <path d="M6 4.5C6 3.67 6.67 3 7.5 3H16.5C17.33 3 18 3.67 18 4.5V20.2C18 20.66 17.48 20.93 17.1 20.66L12 17L6.9 20.66C6.52 20.93 6 20.66 6 20.2V4.5Z" fill="#2D5BFF"/>
-                      <path d="M9.5 8.5H14.5M9.5 11.8H13" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
-                    </svg>
-                  </div>
-
-                  <div class="pixel-num-wrap" data-role="pixel-num"></div>
-                  <h3 class="pin-title">我想记住的知识点</h3>
-                  <div class="pin-digest pin-digest--blue" data-role="stage"></div>
-                  <textarea rows="3" class="pin-desc" placeholder="写下你的收获"></textarea>
-
-                  <div class="pin-footer">
-                    <span class="pin-tag" data-role="tag">概念摘录</span>
-                    <div class="pin-pager">
-                      <button class="pager-btn" type="button" data-action="prev" aria-label="上一条">
-                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-                          <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                      </button>
-                      <span class="pin-count" data-role="count">1/3</span>
-                      <button class="pager-btn" type="button" data-action="next" aria-label="下一条">
-                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-                          <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                      </button>
+                <div class="folder-back" aria-hidden="true"></div>
+                <div class="folder-orbs" aria-hidden="true">
+                  <span class="folder-orb folder-orb--sub"></span>
+                  <span class="folder-orb folder-orb--main"></span>
+                </div>
+                <div class="folder-front">
+                  <svg class="folder-tab-cap" viewBox="0 0 320 28" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="folder-tab-fill" d="M 0.75,28 L 0.75,18 C 0.75,7.5 8,0.75 18.5,0.75 L 116,0.75 C 134,0.75 142,15 162,15 L 301.5,15 C 312,15 319.25,20.5 319.25,28 Z"/>
+                    <path class="folder-tab-stroke" d="M 0.75,28 L 0.75,18 C 0.75,7.5 8,0.75 18.5,0.75 L 116,0.75 C 134,0.75 142,15 162,15 L 301.5,15 C 312,15 319.25,20.5 319.25,28" fill="none" vector-effect="non-scaling-stroke"/>
+                  </svg>
+                  <div class="pin-inner">
+                    <div class="folder-head">
+                      <span class="folder-index" data-role="pixel-num">01</span>
+                      <h3 class="pin-title">我想记住的知识点</h3>
+                    </div>
+                    <div class="pin-digest pin-digest--blue" data-role="stage"></div>
+                    <textarea rows="3" class="pin-desc" placeholder="写下你的收获"></textarea>
+                    <div class="pin-footer">
+                      <span class="pin-tag" data-role="tag">概念摘录</span>
+                      <div class="pin-pager">
+                        <button class="pager-btn" type="button" data-action="prev" aria-label="上一条">
+                          <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                            <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                        <span class="pin-count" data-role="count">1/3</span>
+                        <button class="pager-btn" type="button" data-action="next" aria-label="下一条">
+                          <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                            <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
               </article>
               </div>
-
 
               <div class="pin-deck pin-deck--purple">
               <article class="pin-card pin-card--purple" data-deck="quiz">
-                <svg class="pushpin-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <defs>
-                    <radialGradient id="pinCapPurple" cx="35%" cy="30%" r="70%">
-                      <stop offset="0%" stop-color="#B49EFF"/>
-                      <stop offset="48%" stop-color="#7552FF"/>
-                      <stop offset="100%" stop-color="#4A28C7"/>
-                    </radialGradient>
-                    <linearGradient id="pinBodyPurple" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#9B7EFF"/>
-                      <stop offset="100%" stop-color="#4E2CCC"/>
-                    </linearGradient>
-                  </defs>
-                  <path d="M22.5 31L19.5 39" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
-                  <ellipse cx="23.5" cy="29.5" rx="8.5" ry="5" transform="rotate(14 23.5 29.5)" fill="url(#pinBodyPurple)"/>
-                  <path d="M23 19L21 28L26.5 29.2L28.5 20.5Z" fill="url(#pinBodyPurple)"/>
-                  <ellipse cx="27.5" cy="14.5" rx="10.5" ry="7.2" transform="rotate(16 27.5 14.5)" fill="url(#pinCapPurple)"/>
-                  <ellipse cx="25.5" cy="12" rx="4.2" ry="2.1" transform="rotate(14 25.5 12)" fill="rgba(255,255,255,0.45)"/>
-                </svg>
-
-                <div class="pin-inner">
-                  <div class="corner-sticker corner-sticker--purple" aria-hidden="true">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                      <rect x="4.5" y="4" width="15" height="16.5" rx="3" stroke="#FFFFFF" stroke-width="2"/>
-                      <path d="M8.5 12.2L11 14.7L15.8 9.8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </div>
-
-                  <div class="pixel-num-wrap" data-role="pixel-num"></div>
-                  <h3 class="pin-title">测一测</h3>
-                  <div class="pin-digest pin-digest--purple" data-role="stage"></div>
-                  <textarea rows="3" class="pin-desc" placeholder="写下你的收获"></textarea>
-
-                  <div class="pin-footer">
-                    <span class="pin-tag" data-role="tag">错题订正</span>
-                    <div class="pin-pager">
-                      <button class="pager-btn" type="button" data-action="prev" aria-label="上一条">
-                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-                          <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                      </button>
-                      <span class="pin-count" data-role="count">1/3</span>
-                      <button class="pager-btn" type="button" data-action="next" aria-label="下一条">
-                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-                          <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                      </button>
+                <div class="folder-back" aria-hidden="true"></div>
+                <div class="folder-orbs" aria-hidden="true">
+                  <span class="folder-orb folder-orb--sub"></span>
+                  <span class="folder-orb folder-orb--main"></span>
+                </div>
+                <div class="folder-front">
+                  <svg class="folder-tab-cap" viewBox="0 0 320 28" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="folder-tab-fill" d="M 0.75,28 L 0.75,18 C 0.75,7.5 8,0.75 18.5,0.75 L 116,0.75 C 134,0.75 142,15 162,15 L 301.5,15 C 312,15 319.25,20.5 319.25,28 Z"/>
+                    <path class="folder-tab-stroke" d="M 0.75,28 L 0.75,18 C 0.75,7.5 8,0.75 18.5,0.75 L 116,0.75 C 134,0.75 142,15 162,15 L 301.5,15 C 312,15 319.25,20.5 319.25,28" fill="none" vector-effect="non-scaling-stroke"/>
+                  </svg>
+                  <div class="pin-inner">
+                    <div class="folder-head">
+                      <span class="folder-index" data-role="pixel-num">01</span>
+                      <h3 class="pin-title">测一测</h3>
+                    </div>
+                    <div class="pin-digest pin-digest--purple" data-role="stage"></div>
+                    <textarea rows="3" class="pin-desc" placeholder="写下你的收获"></textarea>
+                    <div class="pin-footer">
+                      <span class="pin-tag" data-role="tag">错题订正</span>
+                      <div class="pin-pager">
+                        <button class="pager-btn" type="button" data-action="prev" aria-label="上一条">
+                          <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                            <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                        <span class="pin-count" data-role="count">1/3</span>
+                        <button class="pager-btn" type="button" data-action="next" aria-label="下一条">
+                          <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                            <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
               </article>
               </div>
 
-
-              <div class="pin-deck pin-deck--green pin-deck--two">
+              <div class="pin-deck pin-deck--green">
               <article class="pin-card pin-card--green" data-deck="experiment">
-                <svg class="pushpin-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <defs>
-                    <radialGradient id="pinCapGreen" cx="35%" cy="30%" r="70%">
-                      <stop offset="0%" stop-color="#86E394"/>
-                      <stop offset="48%" stop-color="#30AA4D"/>
-                      <stop offset="100%" stop-color="#197331"/>
-                    </radialGradient>
-                    <linearGradient id="pinBodyGreen" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#5FD074"/>
-                      <stop offset="100%" stop-color="#1E7D37"/>
-                    </linearGradient>
-                  </defs>
-                  <path d="M22.5 31L19.5 39" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
-                  <ellipse cx="23.5" cy="29.5" rx="8.5" ry="5" transform="rotate(14 23.5 29.5)" fill="url(#pinBodyGreen)"/>
-                  <path d="M23 19L21 28L26.5 29.2L28.5 20.5Z" fill="url(#pinBodyGreen)"/>
-                  <ellipse cx="27.5" cy="14.5" rx="10.5" ry="7.2" transform="rotate(16 27.5 14.5)" fill="url(#pinCapGreen)"/>
-                  <ellipse cx="25.5" cy="12" rx="4.2" ry="2.1" transform="rotate(14 25.5 12)" fill="rgba(255,255,255,0.45)"/>
-                </svg>
-
-                <div class="pin-inner">
-                  <div class="corner-sticker corner-sticker--green" aria-hidden="true">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                      <path d="M8.5 7.5L4 12L8.5 16.5" stroke="#112A18" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                      <path d="M15.5 7.5L20 12L15.5 16.5" stroke="#112A18" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                      <path d="M13.2 5.5L10.8 18.5" stroke="#112A18" stroke-width="2.1" stroke-linecap="round"/>
-                    </svg>
-                  </div>
-
-                  <div class="pixel-num-wrap" data-role="pixel-num"></div>
-                  <h3 class="pin-title">实验纠错</h3>
-                  <div class="pin-digest pin-digest--green" data-role="stage"></div>
-                  <textarea rows="3" class="pin-desc" placeholder="写下你的收获"></textarea>
-
-                  <div class="pin-footer">
-                    <span class="pin-tag" data-role="tag">复测通过</span>
-                    <div class="pin-pager">
-                      <button class="pager-btn" type="button" data-action="prev" aria-label="上一条">
-                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-                          <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                      </button>
-                      <span class="pin-count" data-role="count">1/2</span>
-                      <button class="pager-btn" type="button" data-action="next" aria-label="下一条">
-                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-                          <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                      </button>
+                <div class="folder-back" aria-hidden="true"></div>
+                <div class="folder-orbs" aria-hidden="true">
+                  <span class="folder-orb folder-orb--sub"></span>
+                  <span class="folder-orb folder-orb--main"></span>
+                </div>
+                <div class="folder-front">
+                  <svg class="folder-tab-cap" viewBox="0 0 320 28" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="folder-tab-fill" d="M 0.75,28 L 0.75,18 C 0.75,7.5 8,0.75 18.5,0.75 L 116,0.75 C 134,0.75 142,15 162,15 L 301.5,15 C 312,15 319.25,20.5 319.25,28 Z"/>
+                    <path class="folder-tab-stroke" d="M 0.75,28 L 0.75,18 C 0.75,7.5 8,0.75 18.5,0.75 L 116,0.75 C 134,0.75 142,15 162,15 L 301.5,15 C 312,15 319.25,20.5 319.25,28" fill="none" vector-effect="non-scaling-stroke"/>
+                  </svg>
+                  <div class="pin-inner">
+                    <div class="folder-head">
+                      <span class="folder-index" data-role="pixel-num">01</span>
+                      <h3 class="pin-title">实验纠错</h3>
+                    </div>
+                    <div class="pin-digest pin-digest--green" data-role="stage"></div>
+                    <textarea rows="3" class="pin-desc" placeholder="写下你的收获"></textarea>
+                    <div class="pin-footer">
+                      <span class="pin-tag" data-role="tag">复测通过</span>
+                      <div class="pin-pager">
+                        <button class="pager-btn" type="button" data-action="prev" aria-label="上一条">
+                          <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                            <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                        <span class="pin-count" data-role="count">1/2</span>
+                        <button class="pager-btn" type="button" data-action="next" aria-label="下一条">
+                          <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                            <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -254,11 +170,8 @@
  <div class="share-title">分享到</div>
  <div class="report-share">${['昇腾开发者社区博客','GitCode 社区','小红书'].map((n,i)=>`<label><input type="checkbox" ${i?'':'checked'}><img width="22" height="22" alt="" src="${['assets/images/ascend-favicon.png',marks+'gitcode.ico',marks+'www.xiaohongshu.ico'][i]}">${n}</label>`).join('')}<button class="select-all">全选</button></div>
  <div role="status"></div></div>`;
- const chip=document.createElement('span');
- chip.className='report-course-chip';
- chip.textContent=route?.lessons.find(item=>item.id===unit)?.title||topic||courseLabel;
- page.querySelector('.report-title').after(chip);
- const hints=[topic||chip.textContent,'回顾本节测验','记录实验中的问题与解决方法'];
+ const courseTitle=route?.lessons.find(item=>item.id===unit)?.title||topic||courseLabel;
+ const hints=[topic||courseTitle,'回顾本节测验','记录实验中的问题与解决方法'];
  page.querySelectorAll('.pin-desc').forEach((a,i)=>{
    a.setAttribute('aria-label',labels[i]);
    a.placeholder=['写下本节的关键概念','记录易错点和正确思路','补充现象、原因和验证结果'][i];
@@ -324,7 +237,7 @@
    function showPoint(index){
      current=(index+points.length)%points.length;
      const point=points[current];
-     stack.querySelector('.pixel-num-wrap').innerHTML=renderPixelNumber(String(current+1).padStart(2,'0'),'var(--accent)');
+     stack.querySelector('[data-role="pixel-num"]').textContent=String(current+1).padStart(2,'0');
      stack.querySelector('.pin-tag').textContent=point.tag||['概念摘录','测一测','实验记录'][i];
      if(point.html&&!point.quote)art.innerHTML=point.html;
      else art.textContent=point.quote||hints[i];
@@ -494,7 +407,6 @@
  function hasRecord(point){return !topic || (data[point.id]??point.text).trim().length>0}
  function renderIndex(){
    overview.querySelector('summary').textContent=overview.open?'返回卡片视图':'查看全部记录';
-   page.querySelector('.pin-meta').textContent=groups.map((g,i)=>['知识点','测一测','实验纠错'][i]+' '+g.items.filter(hasRecord).length+' 条').join('　·　')+(course==='operator'&&unit==='1-1'?'　·　含课程示例':'');
 
    const body=overview.querySelector('div');body.replaceChildren();
    groups.forEach((g,i)=>{
@@ -542,12 +454,6 @@
    if(growth.sharing())growth.back();page.hidden=true;surface.classList.remove('reading-report');trigger.textContent='生成学习心得';
 
  }
- const helper=document.createElement('button');
- helper.className='report-assist-toggle';helper.textContent='学习助手';
- page.querySelector('.report-bar').insertBefore(helper,send);
- helper.onclick=()=>{
-   if(surface.classList.toggle('show-report-helper'))window.AscendCompanion?.open();
- };
  document.querySelector('#unifiedCompanion')?.addEventListener('click',e=>{
    if(e.target.closest('button[aria-label*="关闭"],button[class*="close"],[data-uac-close]'))surface.classList.remove('show-report-helper')
  },true);
@@ -566,13 +472,14 @@
   surface.classList.add('reading-report');page.hidden=false;trigger.textContent='返回学习';update();
   remember();loadPoints(texts);growth.refresh();fields.forEach(fitField);page.scrollTop=0;fitReport();
  }
+ window.AscendStudyReport={open};
  trigger.onclick=()=>page.hidden?open():growth.sharing()?growth.back():close();
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!page.hidden&&!growth.picking())growth.sharing()?growth.back():close()});
  new MutationObserver(changes=>{
   for(const {target} of changes){
    if(!target.matches('.mindie-prompt-acceptance'))continue;
    if(target.dataset.result==='fail'){data.failed=true;timeline[1].push({quote:'文本生成实验 · 检测未通过',text:target.querySelector('.mindie-result-feedback')?.textContent||'请检查模型返回的内容。'});save()}
-   if(target.dataset.result==='pass'&&!data.passed){data.passed=true;save();open()}
+   if(target.dataset.result==='pass'&&!data.passed){data.passed=true;save()}
   }
  }).observe(document.body,{subtree:true,attributes:true,attributeFilter:['data-result']});
  const growth=setupGrowth({topic,courseLabel,page,groups,fields,data,save,demo,targets,send,pictures,trigger,close,renderDocCodeBlock});

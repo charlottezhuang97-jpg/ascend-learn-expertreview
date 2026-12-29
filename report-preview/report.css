@@ -287,103 +287,40 @@
 .red-scroll{font-weight:400}
 
     .study-report .pinboard-stage {
-      padding: 20px 10px 26px;
-      border-radius: 18px;
-      background:
-        radial-gradient(circle at 12% 18%, rgba(182, 206, 255, 0.24), transparent 44%),
-        radial-gradient(circle at 52% 85%, rgba(206, 192, 255, 0.20), transparent 44%),
-        radial-gradient(circle at 88% 22%, rgba(168, 232, 194, 0.24), transparent 44%),
-        #FAFBFF;
+      padding: 6px 0 4px;
+      border-radius: 0;
+      background: transparent;
     }
 
     .study-report .pin-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
+      gap: 20px;
       align-items: stretch;
     }
 
-    /* Stacked Deck Container per Category */
+    /* Frosted Claymorphic Folder Card per Category */
     .study-report .pin-deck {
       position: relative;
       display: flex;
       flex-direction: column;
-      padding-bottom: 14px;
-    }
-
-    /* Stacked Pastel Back-Cards Peeking Underneath */
-    .study-report .pin-deck::before,
-    .study-report .pin-deck::after {
-      content: "";
-      position: absolute;
-      inset: 6px 4px 8px 4px;
-      border-radius: 22px;
-      pointer-events: none;
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
-    }
-
-    /* 2nd card in stack */
-    .study-report .pin-deck::before {
-      background: var(--stack-1);
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      box-shadow: 0 8px 18px var(--card-shadow);
-      transform: translateY(8px) rotate(var(--stack-rot-1));
-      z-index: 1;
-    }
-
-    /* 3rd card in stack (hidden for 2-card decks) */
-    .study-report .pin-deck::after {
-      background: var(--stack-2);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      box-shadow: 0 10px 20px rgba(16, 24, 40, 0.05);
-      transform: translateY(15px) rotate(var(--stack-rot-2));
-      z-index: 0;
-    }
-
-    .study-report .pin-deck--two::after {
-      display: none;
+      padding-bottom: 0;
+      min-width: 0;
     }
 
     .study-report .pin-deck--blue {
       --accent: #2D5BFF;
       --accent-soft: #EEF2FF;
-      --card-shadow: rgba(124, 158, 245, 0.26);
-      --stack-1: #CFE0FF;
-      --stack-2: #E1ECFF;
-      --base-rot: -1deg;
-      --stack-rot-1: 1.6deg;
-      --stack-rot-2: -2.4deg;
     }
 
     .study-report .pin-deck--purple {
       --accent: #6D4AFF;
       --accent-soft: #F3EEFF;
-      --card-shadow: rgba(160, 138, 242, 0.25);
-      --stack-1: #E3DAFF;
-      --stack-2: #EFEAFF;
-      --base-rot: 0.9deg;
-      --stack-rot-1: -1.7deg;
-      --stack-rot-2: 2.3deg;
     }
 
     .study-report .pin-deck--green {
-      --accent: #239B4D;
+      --accent: #209653;
       --accent-soft: #EBFBF0;
-      --card-shadow: rgba(114, 206, 146, 0.26);
-      --stack-1: #C8F0D2;
-      --stack-2: #DFF8E5;
-      --base-rot: -0.8deg;
-      --stack-rot-1: 1.8deg;
-      --stack-rot-2: -2.2deg;
-    }
-
-    /* Hover fans the stack slightly */
-    .study-report .pin-deck:hover::before {
-      transform: translateY(11px) rotate(calc(var(--stack-rot-1) * 1.25));
-    }
-
-    .study-report .pin-deck:hover::after {
-      transform: translateY(19px) rotate(calc(var(--stack-rot-2) * 1.25));
     }
 
     .study-report .pin-card {
@@ -392,34 +329,132 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      padding: 40px 13px 13px;
-      border-radius: 22px;
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
-        0 12px 24px var(--card-shadow),
-        0 3px 8px rgba(16, 24, 40, 0.05);
-      transform: rotate(var(--base-rot));
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
-    }
-
-    .study-report .pin-card--blue {
-      background: linear-gradient(155deg, #BED4FF 0%, #A9C5FF 100%);
-    }
-
-    .study-report .pin-card--purple {
-      background: linear-gradient(155deg, #D8CBFF 0%, #C4B2FF 100%);
-    }
-
-    .study-report .pin-card--green {
-      background: linear-gradient(155deg, #B3EAC0 0%, #99DDA9 100%);
+      padding: 24px 0 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      transform: none;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .study-report .pin-deck:hover .pin-card {
-      transform: rotate(0deg) translateY(-3px);
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
-        0 18px 34px var(--card-shadow),
-        0 4px 10px rgba(16, 24, 40, 0.06);
+      transform: translateY(-3px);
+    }
+
+    /* Translucent pale-grey folder back arch peeking out top */
+    .study-report .folder-back {
+      position: absolute;
+      top: 4px;
+      left: 14px;
+      right: 14px;
+      height: 42px;
+      z-index: 1;
+      pointer-events: none;
+      border-radius: 18px 18px 0 0;
+      background: linear-gradient(180deg, rgba(242, 244, 248, 0.72) 0%, rgba(248, 249, 252, 0.45) 100%);
+      border: 6px solid rgba(235, 238, 244, 0.92);
+      border-bottom: none;
+      box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.92), 0 0 0 1px rgba(214, 220, 232, 0.55);
+    }
+
+    /* Soft luminous pastel orbs peeking out behind right lip */
+    .study-report .folder-orbs {
+      position: absolute;
+      top: 0;
+      right: 18px;
+      width: 120px;
+      height: 48px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .study-report .folder-orb {
+      position: absolute;
+      border-radius: 50%;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .study-report .folder-orb--main {
+      width: 34px;
+      height: 34px;
+      right: 18px;
+      top: 10px;
+    }
+
+    .study-report .folder-orb--sub {
+      width: 24px;
+      height: 24px;
+      right: 56px;
+      top: 1px;
+    }
+
+    .study-report .pin-deck--blue .folder-orb--main {
+      background: radial-gradient(circle at 32% 30%, #DCEBFF 0%, #8AB5FF 52%, #5584FF 100%);
+      box-shadow: 0 4px 12px rgba(85, 132, 255, 0.32), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+    }
+
+    .study-report .pin-deck--blue .folder-orb--sub {
+      background: radial-gradient(circle at 32% 30%, #FFE8B0 0%, #FFB169 55%, #FF824A 100%);
+      box-shadow: 0 4px 12px rgba(255, 130, 74, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.65);
+    }
+
+    .study-report .pin-deck--purple .folder-orb--main {
+      background: radial-gradient(circle at 32% 30%, #EEE4FF 0%, #B596FF 52%, #7E5BFF 100%);
+      box-shadow: 0 4px 12px rgba(126, 91, 255, 0.32), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+    }
+
+    .study-report .pin-deck--purple .folder-orb--sub {
+      background: radial-gradient(circle at 32% 30%, #FFE1F0 0%, #FF9AC8 55%, #FF65A8 100%);
+      box-shadow: 0 4px 12px rgba(255, 101, 168, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.65);
+    }
+
+    .study-report .pin-deck--green .folder-orb--main {
+      background: radial-gradient(circle at 32% 30%, #DAFBE7 0%, #7DE1A8 52%, #34BE72 100%);
+      box-shadow: 0 4px 12px rgba(52, 190, 114, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.62);
+    }
+
+    .study-report .pin-deck--green .folder-orb--sub {
+      background: radial-gradient(circle at 32% 30%, #DCF2FF 0%, #8CC8FF 55%, #529BFF 100%);
+      box-shadow: 0 4px 12px rgba(82, 155, 255, 0.26), inset 0 1px 2px rgba(255, 255, 255, 0.65);
+    }
+
+    .study-report .pin-deck:hover .folder-orb--main {
+      transform: translateY(-4px) scale(1.04);
+    }
+
+    .study-report .pin-deck:hover .folder-orb--sub {
+      transform: translateY(-6px) scale(1.06);
+    }
+
+    /* Unified soft clay shadow across tab + body */
+    .study-report .folder-front {
+      position: relative;
+      z-index: 3;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.065)) drop-shadow(0 2px 6px rgba(15, 23, 42, 0.035));
+      transition: filter 0.24s ease;
+    }
+
+    .study-report .pin-deck:hover .folder-front {
+      filter: drop-shadow(0 18px 32px rgba(15, 23, 42, 0.09)) drop-shadow(0 4px 10px rgba(15, 23, 42, 0.045));
+    }
+
+    .study-report .folder-tab-cap {
+      display: block;
+      width: 100%;
+      height: 26px;
+      flex: none;
+    }
+
+    .study-report .folder-tab-fill {
+      fill: #FFFFFF;
+    }
+
+    .study-report .folder-tab-stroke {
+      stroke: #E5E9F2;
+      stroke-width: 1.25;
     }
 
     /* Deck Flip Micro-Animation on Page Turn */
@@ -433,97 +468,67 @@
 
     @keyframes deckFlipNext {
       0% { transform: translateX(0) rotate(0deg) scale(1); opacity: 1; }
-      35% { transform: translateX(-14px) rotate(-2.2deg) scale(0.985); opacity: 0.72; }
+      35% { transform: translateX(-14px) rotate(-1.5deg) scale(0.985); opacity: 0.72; }
       100% { transform: translateX(0) rotate(0deg) scale(1); opacity: 1; }
     }
 
     @keyframes deckFlipPrev {
       0% { transform: translateX(0) rotate(0deg) scale(1); opacity: 1; }
-      35% { transform: translateX(14px) rotate(2.2deg) scale(0.985); opacity: 0.72; }
+      35% { transform: translateX(14px) rotate(1.5deg) scale(0.985); opacity: 0.72; }
       100% { transform: translateX(0) rotate(0deg) scale(1); opacity: 1; }
     }
 
-    /* Glossy 3D Pushpin at Top Center */
-    .study-report .pushpin-svg {
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 44px;
-      height: 44px;
-      pointer-events: none;
-      z-index: 6;
-      filter: drop-shadow(-3px 6px 5px rgba(24, 38, 74, 0.22));
-    }
-
-    /* Crisp White Inner Card */
+    /* Frosted White Inner Folder Body */
     .study-report .pin-inner {
       position: relative;
       flex: 1;
       display: flex;
       flex-direction: column;
-      background: #FFFFFF;
-      border-radius: 15px;
-      padding: 16px 16px 13px;
-      box-shadow: 0 4px 14px rgba(16, 24, 40, 0.045);
+      margin-top: -1px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCFDFE 68%, #F5F7FB 100%);
+      border: 1.25px solid #E5E9F2;
+      border-top: none;
+      border-radius: 0 0 24px 24px;
+      padding: 2px 18px 16px;
+      box-shadow: inset 0 -6px 14px rgba(148, 163, 184, 0.08), inset 1.5px 0 0 rgba(255, 255, 255, 0.92), inset -1.5px 0 0 rgba(255, 255, 255, 0.92);
     }
 
-    /* Overlapping Top-Right Floating Sticker Icon (Signature Reference Detail!) */
-    .study-report .corner-sticker {
-      position: absolute;
-      top: -16px;
-      right: 12px;
-      width: 48px;
-      height: 48px;
-      border-radius: 13px;
+    /* Recessed Circular Index Badge + Title Row */
+    .study-report .folder-head {
       display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .study-report .folder-index {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      flex: none;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 14px rgba(16, 24, 40, 0.10);
-      z-index: 5;
-      transition: transform 0.2s ease;
-    }
-
-    .study-report .pin-card:hover .corner-sticker {
-      transform: scale(1.06) rotate(3deg);
-    }
-
-    .study-report .corner-sticker--blue {
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
       background: #FFFFFF;
-      border: 2px solid #D7E4FF;
-      color: #2D5BFF;
-    }
-
-    .study-report .corner-sticker--purple {
-      background: #6D4AFF;
-      color: #FFFFFF;
-    }
-
-    .study-report .corner-sticker--green {
-      background: #A4E86C;
-      color: #122618;
-    }
-
-    /* Pixel Number Row */
-    .study-report .pixel-num-wrap {
-      height: 28px;
-      display: flex;
-      align-items: center;
-      margin-bottom: 8px;
-      padding-right: 54px; /* clear of top-right corner sticker */
+      border: 1px solid #EAEFF7;
+      box-shadow: inset 0 1.5px 3px rgba(148, 163, 184, 0.15), 0 1px 2px rgba(255, 255, 255, 0.95);
     }
 
     .study-report .pin-title {
       font-size: 16px;
       font-weight: 700;
-      color: #111827;
+      color: #161C2C;
       letter-spacing: -0.015em;
-      margin-bottom: 11px;
+      margin: 0;
     }
 
     /* Compact Visual Digest inside White Card */
     .study-report .pin-digest {
-      border-radius: 11px;
+      border-radius: 13px;
       padding: 10px 11px;
       margin-bottom: 11px;
       min-height: 82px;
@@ -534,19 +539,24 @@
     }
 
     .study-report .pin-digest--blue {
-      background: #F4F7FF;
-      border: 1px solid #E3EBFF;
+      background: #F5F8FF;
+      border: 1px solid #E6EEFF;
     }
 
     .study-report .pin-digest--purple {
-      background: #F7F4FF;
-      border: 1px solid #E9E2FF;
+      background: #F8F6FF;
+      border: 1px solid #ECE6FF;
     }
 
     .study-report .pin-digest--green {
       background: transparent;
       border: none;
       padding: 0;
+    }
+
+    .study-report .pin-digest--green .doc-code {
+      border-radius: 11px;
+      border-color: #E7ECF3;
     }
 
     /* Light-theme doc code block (shared across cards & blog previews) */
@@ -769,29 +779,53 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 9px;
-      border-top: 1px solid #F1F4F9;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      margin-top: auto;
+      border-top: 1px solid #EEF1F7;
     }
 
     .study-report .pin-tag {
       font-size: 11.5px;
       font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
+      color: #525E75;
+      background: #F3F5F9;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 1.5px 3px rgba(148, 163, 184, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .study-report .pin-tag::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.85;
+      flex: none;
     }
 
     .study-report .pin-pager {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 3px;
+      padding: 3px 4px;
+      border-radius: 999px;
+      background: #F1F4F9;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: inset 0 1.5px 4px rgba(148, 163, 184, 0.18), 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
     .study-report .pin-count {
-      font-size: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
-      color: #6B7280;
+      color: #64748B;
       min-width: 28px;
       text-align: center;
     }
@@ -801,22 +835,24 @@
       height: 24px;
       border-radius: 50%;
       border: none;
-      background: transparent;
-      color: #4B5563;
+      background: #FFFFFF;
+      color: #525E75;
+      box-shadow: 0 1.5px 4px rgba(15, 23, 42, 0.08);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .study-report .pager-btn:hover {
-      background: var(--accent-soft);
+      background: #FFFFFF;
       color: var(--accent);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
     }
 
 @keyframes pinPopIn{from{opacity:.45;transform:translateY(3px)}}
-.study-report .pinboard-stage{--radius-pill:999px;--font-mono:monospace;margin:10px 0 22px}
+.study-report .pinboard-stage{--radius-pill:999px;--font-mono:monospace;margin:6px 0 22px}
 .study-report .pin-deck,.study-report .pin-inner{min-width:0}
 .study-report .pin-card{touch-action:pan-y pinch-zoom;user-select:none}
 .study-report .pin-card:has(.pin-pager:not([hidden])){cursor:grab}
@@ -826,13 +862,12 @@
 .study-report .pin-digest{font-size:13px;color:#354362;overflow-wrap:anywhere}
 .study-report .pin-desc{font-family:inherit;padding:0;resize:none;background:transparent;border:0;width:100%;user-select:text;cursor:text}
 .study-report .pin-desc:focus{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-.study-report .pin-footer{gap:4px;flex-wrap:wrap}
+.study-report .pin-footer{gap:6px;flex-wrap:wrap}
 .study-report .report-paper{max-width:1090px;margin:auto;background:linear-gradient(#f1f4ff,white 210px)}
 .study-report .report-bar{padding-block:18px;background:linear-gradient(100deg,#f3f6ff,#eef2ff);z-index:10}
 .study-report .report-title{white-space:nowrap}
-.study-report .report-course-chip{background:white;border:1px solid #e4e8f3;border-radius:20px;padding:3px 9px;font-size:12px;color:#606d81;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .study-report .recap-outcome{background:#ffffffe8;border:1px solid #dfe7ff;border-radius:14px;padding:14px 18px;gap:13px;margin-bottom:12px}
-.study-report .recap-outcome strong{font-size:15px}
+.study-report .recap-outcome strong{display:block;font-size:15px;color:#111827}
 .study-report .recap-outcome b{font-size:12px;background:#ebf0ff;padding:2px 7px;border-radius:5px}
 .study-report .medal-badge,.study-report .growth-icon{display:grid;place-items:center;background:linear-gradient(135deg,#EEF2FF 0%,#E0E7FF 100%);border:1px solid #D1DCFF;color:#2D5BFF;flex:none;width:42px;height:42px;border-radius:12px}
 .study-report .process-heading{flex-wrap:wrap}
@@ -871,8 +906,8 @@
 .red-poster .red-stamp{position:static;transform:rotate(-4deg);font-size:11px;padding:2px 8px;border-width:1.5px;border-radius:6px;background:rgba(255,255,255,.78)}
 .red-swipe-hint{font-size:11px;font-weight:600;color:#525b76;background:rgba(255,255,255,.76);padding:3px 9px;border-radius:999px}
 .red-poster .doc-code{margin-top:4px}
-@container(max-width:930px){.study-report .pin-grid{gap:14px}.study-report .pin-card{padding:34px 9px 10px}.study-report .pin-inner{padding:14px 11px 10px}.study-report .pin-title{font-size:15px}.study-report .pin-digest{padding:8px}.study-report .mini-flow{flex-wrap:wrap}}
-@container(max-width:735px){.study-report .pin-grid{grid-template-columns:1fr;gap:26px}.study-report .pin-card{transform:none}.study-report .report-course-chip{display:none}.study-report .report-bar{flex-wrap:wrap;gap:8px}.study-report .pin-meta{order:3;width:100%}}
+@container(max-width:930px){.study-report .pin-grid{gap:14px}.study-report .pin-card{padding:20px 0 0}.study-report .pin-inner{padding:2px 13px 13px}.study-report .pin-title{font-size:15px}.study-report .pin-digest{padding:8px}.study-report .pin-digest--green{padding:0}.study-report .mini-flow{flex-wrap:wrap}}
+@container(max-width:735px){.study-report .pin-grid{grid-template-columns:1fr;gap:22px}.study-report .pin-card{transform:none}.study-report .report-bar{flex-wrap:wrap;gap:8px}}
 @media(prefers-reduced-motion:reduce){.study-report .pinboard-stage *{animation:none!important;transition:none!important}}
 body:has(.reading-report:not(.show-report-helper)) #unifiedCompanion{display:none!important}
 .iv-surface.reading-report:not(.show-report-helper){right:0!important}
@@ -883,7 +918,6 @@ body:has(.reading-report:not(.show-report-helper)) #unifiedCompanion{display:non
 .study-report .report-index button{background:white;font-size:12px}
 .study-report .report-index button:hover{background:#e7eeff}
 .study-report .report-index section strong{font-size:13px}
-.study-report .pin-deck:has(.pin-pager[hidden])::after{display:none}
 @container(max-width:735px){.study-report .report-index>div{grid-template-columns:1fr}.study-report .report-bar .report-assist-toggle{font-size:12px;padding:5px 9px}}
 
 /* Apply paper texture to the canvas behind the report. */

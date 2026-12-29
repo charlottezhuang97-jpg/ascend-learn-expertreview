@@ -3,6 +3,38 @@
 > **多 Agent 协作进度唯一入口（Antigravity / Codex 共用）**
 > 后续所有 Agent 接手任务前先读本文件顶部最新条目与 `AGENTS.md`；提交 Author / Committer 必须统一使用 `charlottezhuang97-jpg <288195996+charlottezhuang97-jpg@users.noreply.github.com>`。
 
+## 2026-12-29 · 学习报告磨砂文件夹改版与 MindIE 实验交互细节优化（已推送 `origin/main`）
+
+### 1. 本次改动清单
+
+1. **学习报告页视觉改版（磨砂白文件夹风格）**
+   - 涉及文件：`report-preview/report.js`、`report-preview/growth.js`、`report-preview/report.css`、`learn.html`（`?v=folder1228` / `report.js?v=pass-modal1229`）
+   - 移除外层渐变底板（`.pinboard-stage` 透明）与底部叠卡伪元素（`.pin-deck::before` / `::after` / `.pin-deck--two`）。
+   - 三张报告卡片（`我想记住的知识点`、`测一测`、`实验纠错`）改为参考图的磨砂白文件夹结构：浅灰半透明后背拱框、右上角探出的柔光彩色小球（蓝/橙、紫/粉、绿/蓝）、与主体无缝衔接的弧形文件夹标签页、左上角内凹圆形序号徽章 `01`、底部内凹标签胶囊与 `< 1/3 >` 分页胶囊。
+   - 精简页面顶部与标题区：去掉顶部栏 `.report-course-chip`（课节名胶囊）与 `学习助手` 按钮；去掉 `.recap-outcome` 中的 `学习成果` 标签；去掉 `学习过程` 旁的 `.pin-meta` 统计文字示意，保留右侧 `查看全部记录 ›`。
+   - 另在工作区根目录导出独立离线单文件版 `学习报告页-视觉调整单文件版.html`（约 140 KB，无外部依赖，便于视觉同事直接打开微调）。
+
+2. **MindIE 实验欢迎页（`开始你的实验吧`）**
+   - 涉及文件：`assets/js/mindie-start.js`、`assets/css/npu-quota.css`、`learn.html`（`?v=preview-code1229b`）
+   - `推理结果预览`（`.mindie-preview-inline-title`）移至 `MindIE 文本生成实验` 同一水平行右侧对齐。
+   - 将原 `<pre>` 预览文本升级为与 `.doc-code` 一致的浅色代码块卡片（`.mindie-preview-code`），带 `▾ text ∨` 可折叠顶栏、复制按钮、蓝灰色行号栏（`1`–`2`）与 `输入`/`输出` 语义高亮；同时覆盖 `.ex-start-page button` 继承边距，确保顶栏保持紧凑高度。
+
+3. **MindIE 实验助手卡片与通过弹窗流程**
+   - 涉及文件：`assets/js/mindie-prompt-lab.js`、`assets/css/mindie-prompt-lab.css`、`report-preview/report.js`、`learn.html`（`?v=pass-modal1229`）
+   - **命令示例**：升级为浅色 `.mindie-doc-code` 代码块卡片（`▾ bash ∨` 折叠/展开、一键复制对勾反馈、行号 `1`–`7` 与单遍安全分词高亮）。
+   - **标题与图标**：`实验目标` 与 `执行要点` 前置 16×16 线性图标（靶心 / 清单）、去掉冒号，字号与字重统一为与 `命令示例` 一致的 `13px / 600`。
+   - **箭头对齐**：将实验卡片标题与 4 个步骤行的 Unicode 箭头（`⌃`/`⌄`）统一替换为居中的 16×16 SVG，并固定 `20×20` 右对齐容器绕中心旋转，展开与收起状态 `0px` 水平偏差。
+   - **达标结果**：将 `.mindie-prompt-acceptance` 移出灰紫色 `.mindie-prompt-lab-detail` 卡片作为独立同级卡片，前置绿色圆形对勾图标；`一键检测` 改为透明 `icon + 文字` 按钮样式。
+   - **通过流程与彩带特效**：移除 `report-preview/report.js` 中 `MutationObserver` 在 `data-result="pass"` 时的立即自动跳转，并暴露 `window.AscendStudyReport.open()`。点击 `一键检测` 通过后留在当前实验页播放全屏彩带/彩纸动画（`z-index: 9999`），同时居中弹出确认弹窗（`您已通过文本推理实验，完成了这门课程的学习，是否需要自动将学习经验生成心得？`），右侧配备 `生成学习心得` 主按钮与 loading 倒计时（`15秒后为您自动跳转到生成学习心得界面`），左侧提供 `不用了，谢谢` 纯文字取消按钮。
+
+### 2. 验证结果
+
+- 本地执行 `bash scripts/build-pages.sh` 通过，并输出 `算子实验发布文件与已验收版本一致`（未改动任何验收锁定文件）。
+- 浏览器（`127.0.0.1:4185`）验证：
+  - 学习报告页：三张磨砂文件夹卡片、精简顶栏/标题、翻页、草稿预览及离线单文件版均正常，0 JS 报错。
+  - MindIE 欢迎页：`MindIE 文本生成实验` 与 `推理结果预览` 同行 `0px` 垂直中心偏差，预览代码顶栏 `37px`，示例切换/折叠/复制均正常。
+  - MindIE 实验卡与通过弹窗：全部 5 个箭头 `x=640 / right=660` 精确对齐；`一键检测` 通过后留在实验页飘彩带并弹出 15 秒倒计时弹窗，`不用了，谢谢` 可关闭并取消倒计时，`生成学习心得` 可正常进入学习报告。
+
 ## 学习助手、沉浸式学习与学习报告
 
 - 首页两个助手入口共用学习面板。分身选卡改为水平双列，保留四个预设分身。更新社区徽章、AI 诊断和推荐按钮悬浮样式。

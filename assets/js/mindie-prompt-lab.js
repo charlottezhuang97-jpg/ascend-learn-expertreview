@@ -7,15 +7,47 @@
 
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('../css/mindie-prompt-lab.css?v=check-icon1211', document.currentScript.src).href;
+  stylesheet.href = new URL('../css/mindie-prompt-lab.css?v=pass-modal1229', document.currentScript.src).href;
   document.head.append(stylesheet);
 
+  const chevronSvg = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const goalIcon = '<svg class="mindie-detail-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.8" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>';
+  const pointsIcon = '<svg class="mindie-detail-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 6.5h10M9.5 12h10M9.5 17.5h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m4 6.5 1.2 1.2 2.2-2.2M4 12l1.2 1.2 2.2-2.2M4 17.5l1.2 1.2 2.2-2.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
   const check = '<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m6 16 7 7L27 8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const acceptanceIcon = '<svg class="mindie-acceptance-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="currentColor" opacity=".14"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8.2 12.2 2.6 2.6 5-5.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const congratsIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 14.3 7.8l5.7.5-4.3 3.7 1.3 5.5L12 14.6l-5 2.9 1.3-5.5-4.3-3.7 5.7-.5L12 2.5Z" fill="#10B981"/><path d="m9.5 11.8 1.8 1.8 3.6-3.7" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const loading = '<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M26 12a11 11 0 0 0-18-5M6 12a11 11 0 0 0 18 13M26 20a11 11 0 0 0 1-8M6 20a11 11 0 0 0 0-8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>';
   const waiting = '<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="10" y="10" width="12" height="12" rx="3" stroke="currentColor" stroke-width="2.5"/></svg>';
+  const copyIcon = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M3 10.5V3.8C3 3.36 3.36 3 3.8 3H10.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
+  const copiedIcon = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4 6.5 11.7 12.8 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const steps = ['环境准备', '模型权重与镜像一键获取', '模型推理配置', '实验执行'];
   let activeRun = 0;
   const esc=value=>String(value??'').replace(/[&<>\"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[char]));
+  const bashTokenRe=/("(?:\\.|[^"\\])*"(?=\s*:))|("(?:\\.|[^"\\])*")|(https?:\/\/[^\s'"]+)|(#.*$)|\b(curl|POST|GET|PUT|DELETE|PATCH)\b|(^|\s)(-[A-Za-z]+)(?=\s|$)|\b(\d+)\b|(\\$)/g;
+  function highlightBashLine(line){
+    let out='',last=0;
+    bashTokenRe.lastIndex=0;
+    let m;
+    while((m=bashTokenRe.exec(line))!==null){
+      if(m.index>last)out+=esc(line.slice(last,m.index));
+      if(m[1])out+=`<span class="tok-key">${esc(m[1])}</span>`;
+      else if(m[2])out+=`<span class="tok-str">${esc(m[2])}</span>`;
+      else if(m[3])out+=`<span class="tok-url">${esc(m[3])}</span>`;
+      else if(m[4])out+=`<span class="tok-cm">${esc(m[4])}</span>`;
+      else if(m[5])out+=`<span class="tok-kw">${esc(m[5])}</span>`;
+      else if(m[7])out+=`${esc(m[6])}<span class="tok-flag">${esc(m[7])}</span>`;
+      else if(m[8])out+=`<span class="tok-num">${esc(m[8])}</span>`;
+      else if(m[9])out+=`<span class="tok-punct">${esc(m[9])}</span>`;
+      last=m.index+m[0].length;
+    }
+    if(last<line.length)out+=esc(line.slice(last));
+    return out||' ';
+  }
+  function renderCommandCodeBlock(code,lang='bash'){
+    const rows=String(code||'').split('\n').map((line,idx)=>`<div class="mindie-doc-code-row"><span class="mindie-doc-ln">${idx+1}</span><span class="mindie-doc-code-text">${highlightBashLine(line)}</span></div>`).join('');
+    return `<div class="mindie-doc-code"><div class="mindie-doc-code-head"><button type="button" class="mindie-doc-code-toggle" data-mindie-toggle-code aria-expanded="true" aria-label="折叠或展开代码"><span class="mindie-doc-code-caret" aria-hidden="true">▾</span><span class="mindie-doc-code-lang">${esc(lang)} <span class="mindie-doc-code-lang-v">∨</span></span></button><span class="mindie-doc-code-right"><button type="button" class="mindie-doc-code-btn" data-mindie-copy-command aria-label="复制命令" title="复制命令">${copyIcon}</button></span></div><div class="mindie-doc-code-body">${rows}</div></div>`;
+  }
 
   function matchesPrompt(value) {
     const prompt = value.replace(/[\s，。、“”‘’!！?？]/g, '').toLowerCase();
@@ -30,13 +62,13 @@
   function card(id, phase) {
     return `<section class="mindie-prompt-lab" data-mindie-prompt-lab="${id}" aria-label="MindIE 文本生成实验进度">
       <h3>MindIE 文本生成实验</h3>
-      <div class="mindie-prompt-lab-card"><div class="mindie-prompt-lab-heading"><span aria-hidden="true">⌘</span><b>实验 1 - 基于 MindIE 文本生成实验</b><span aria-hidden="true">⌃</span></div>
+      <div class="mindie-prompt-lab-card"><div class="mindie-prompt-lab-heading"><span aria-hidden="true">⌘</span><b>实验 1 - 基于 MindIE 文本生成实验</b><span class="mindie-prompt-lab-chevron mindie-prompt-lab-chevron--up" aria-hidden="true">${chevronSvg}</span></div>
       <ol>${steps.map((label, index) => {
         const state = index < phase ? 'done' : index === phase && phase < 3 ? 'loading' : 'waiting';
         const icon = state === 'done' ? check : state === 'loading' ? loading : waiting;
-        return `<li class="${state} lab-step-with-details"><details ${index===phase?'open':''}><summary aria-label="${label}：${state==='done'?'已完成':state==='loading'?'正在准备':'待开始'}"><span class="mindie-prompt-lab-status">${icon}</span><span class="mindie-prompt-lab-label">${label}</span><span class="mindie-prompt-lab-chevron" aria-hidden="true">⌄</span></summary>${index<3?`<div class="lab-step-body">${stepBodies[index]}</div>`:'<p class="lab-step-body">按下方命令示例发送文本生成请求，并核验返回结果。</p>'}</details></li>`;
+        return `<li class="${state} lab-step-with-details"><details ${index===phase?'open':''}><summary aria-label="${label}：${state==='done'?'已完成':state==='loading'?'正在准备':'待开始'}"><span class="mindie-prompt-lab-status">${icon}</span><span class="mindie-prompt-lab-label">${label}</span><span class="mindie-prompt-lab-chevron" aria-hidden="true">${chevronSvg}</span></summary>${index<3?`<div class="lab-step-body">${stepBodies[index]}</div>`:'<p class="lab-step-body">按下方命令示例发送文本生成请求，并核验返回结果。</p>'}</details></li>`;
       }).join('')}</ol>
-      ${phase >= 2 ? `<div class="mindie-prompt-lab-detail"><p><b>实验目标：</b><br>向执行请求所在实验环境的 127.0.0.1:1025/generate 发一次请求。</p><p><b>执行要点：</b><br>1、确认提示词与生成参数<br>2、发送一次请求<br>3、展示文本与检查响应</p><div class="mindie-prompt-command-head"><b>命令示例：</b><button type="button" data-mindie-insert-command>一键置入</button></div><pre>${esc(window.MindIELab?.steps?.[7]?.code||'')}</pre><div class="mindie-prompt-acceptance"><div class="mindie-prompt-check-head"><b>达标结果</b><button type="button" data-mindie-check-result><svg class="mindie-check-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M7.5 12l3 3 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>一键检测</span></button></div><p>您能看到一段介绍Qwen2-7B功能的文字，它常以“介绍下Qwen2-7B 的参数和功能特点。Qwen2-7B是一款基于GPT-2模型的大型语言模型，具有以下参数和功能特点”开头。即为实验<strong class="mindie-success-word">成功</strong>。</p><p class="mindie-result-feedback" role="status" aria-live="polite" hidden></p></div></div>` : ''}
+      ${phase >= 2 ? `<div class="mindie-prompt-lab-detail"><div class="mindie-detail-heading">${goalIcon}<b>实验目标</b></div><p>向执行请求所在实验环境的 127.0.0.1:1025/generate 发一次请求。</p><div class="mindie-detail-heading">${pointsIcon}<b>执行要点</b></div><p>1、确认提示词与生成参数<br>2、发送一次请求<br>3、展示文本与检查响应</p><div class="mindie-prompt-command-head"><b>命令示例：</b><button type="button" data-mindie-insert-command>一键置入</button></div>${renderCommandCodeBlock(window.MindIELab?.steps?.[7]?.code||'','bash')}</div><div class="mindie-prompt-acceptance"><div class="mindie-prompt-check-head"><span class="mindie-acceptance-title">${acceptanceIcon}<b>达标结果</b></span><button type="button" data-mindie-check-result><svg class="mindie-check-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M7.5 12l3 3 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>一键检测</span></button></div><p>您能看到一段介绍Qwen2-7B功能的文字，它常以“介绍下Qwen2-7B 的参数和功能特点。Qwen2-7B是一款基于GPT-2模型的大型语言模型，具有以下参数和功能特点”开头。即为实验<strong class="mindie-success-word">成功</strong>。</p><p class="mindie-result-feedback" role="status" aria-live="polite" hidden></p></div>` : ''}
       </div>
     </section>`;
   }
@@ -71,22 +103,118 @@
   window.MindIEPromptLab={start,preview:()=>{activeRun++;assistant.showHome();window.MindIEExperimentWorkspace?.progress(-1);}};
 
   let stopCelebration=null;
+  function openStudyReport(){
+    if(window.AscendStudyReport?.open){window.AscendStudyReport.open();return;}
+    document.querySelector('.report-entry')?.click();
+  }
   function celebrate(){
     stopCelebration?.();
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    const canvas=document.createElement('canvas');canvas.className='mindie-celebration';canvas.setAttribute('aria-hidden','true');document.body.append(canvas);
-    const context=canvas.getContext('2d');if(!context){canvas.remove();return;}
+    const backdrop=document.createElement('div');
+    backdrop.className='mindie-pass-modal-backdrop';
+    backdrop.innerHTML=`<div class="mindie-pass-modal" role="dialog" aria-modal="true" aria-labelledby="mindiePassTitle">
+      <div class="mindie-pass-head">
+        <span class="mindie-pass-badge" aria-hidden="true">${congratsIcon}</span>
+        <h4 id="mindiePassTitle">恭喜通过实验</h4>
+      </div>
+      <p class="mindie-pass-copy">您已通过文本推理实验，完成了这门课程的学习，是否需要自动将学习经验生成心得？</p>
+      <div class="mindie-pass-actions">
+        <button type="button" class="mindie-pass-dismiss" data-pass-dismiss>不用了，谢谢</button>
+        <button type="button" class="mindie-pass-go" data-pass-go>生成学习心得</button>
+        <span class="mindie-pass-countdown" aria-live="polite"><span class="mindie-pass-spinner" aria-hidden="true"></span><span><em data-pass-seconds>15</em>秒后为您自动跳转到生成学习心得界面</span></span>
+      </div>
+    </div>`;
+    document.body.append(backdrop);
+    const secEl=backdrop.querySelector('[data-pass-seconds]');
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let remaining=15,frame=0,countdownTimer=0,canvas=null;
+    const onKey=e=>{if(e.key==='Escape')cleanup();};
+    const cleanup=()=>{
+      cancelAnimationFrame(frame);
+      clearInterval(countdownTimer);
+      document.removeEventListener('keydown',onKey);
+      canvas?.remove();
+      backdrop.remove();
+      stopCelebration=null;
+    };
+    stopCelebration=cleanup;
+    document.addEventListener('keydown',onKey);
+    backdrop.querySelector('[data-pass-dismiss]').onclick=cleanup;
+    backdrop.querySelector('[data-pass-go]').onclick=()=>{cleanup();openStudyReport();};
+    countdownTimer=setInterval(()=>{
+      remaining-=1;
+      if(remaining<=0){cleanup();openStudyReport();return;}
+      if(secEl)secEl.textContent=String(remaining);
+    },1000);
+    if(reduced)return;
+    canvas=document.createElement('canvas');
+    canvas.className='mindie-celebration';
+    canvas.setAttribute('aria-hidden','true');
+    document.body.append(canvas);
+    const context=canvas.getContext('2d');
+    if(!context){canvas.remove();canvas=null;return;}
     const width=innerWidth,height=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
     canvas.width=width*dpr;canvas.height=height*dpr;context.scale(dpr,dpr);
-    const colors=['#6d7cff','#aa7df5','#53c8bf','#ffd166','#fa8caa'];
-    const particles=Array.from({length:100},()=>({x:Math.random()*width,y:-40-Math.random()*height*.6,vx:(Math.random()-.5)*65,vy:85+Math.random()*100,size:5+Math.random()*5,angle:Math.random()*Math.PI,spin:(Math.random()-.5)*5,color:colors[Math.floor(Math.random()*colors.length)]}));
-    let frame,last=performance.now(),started=last;
-    const cleanup=()=>{cancelAnimationFrame(frame);canvas.remove();stopCelebration=null;};stopCelebration=cleanup;
+    const colors=['#4F46E5','#7C3AED','#10B981','#06B6D4','#F59E0B','#F43F5E','#EC4899'];
+    const origins=[width*0.18,width*0.5,width*0.82];
+    const particles=Array.from({length:140},(_,i)=>{
+      const isRibbon=i%3===0;
+      const originX=origins[i%origins.length]+(Math.random()-.5)*width*0.16;
+      const spread=(Math.random()-.5)*(i%origins.length===0?420:i%origins.length===2?420:520);
+      return {
+        isRibbon,
+        x:originX,
+        y:-20-Math.random()*height*0.12,
+        vx:spread,
+        vy:120+Math.random()*260,
+        gravity:isRibbon?160+Math.random()*90:240+Math.random()*110,
+        drag:isRibbon?0.985:0.99,
+        w:isRibbon?6+Math.random()*3.5:7+Math.random()*5,
+        h:isRibbon?20+Math.random()*14:5+Math.random()*5,
+        angle:Math.random()*Math.PI*2,
+        spin:(Math.random()-.5)*(isRibbon?6:9),
+        tilt:Math.random()*Math.PI*2,
+        tiltSpeed:3+Math.random()*4,
+        swayAmp:isRibbon?45+Math.random()*35:18+Math.random()*18,
+        swayPhase:Math.random()*Math.PI*2,
+        color:colors[Math.floor(Math.random()*colors.length)]
+      };
+    });
+    let last=performance.now();
+    const started=last;
     function draw(now){
-      const delta=Math.min((now-last)/1000,.05);last=now;context.clearRect(0,0,width,height);
-      const opacity=Math.min(1,(4200-(now-started))/800);
-      particles.forEach(p=>{p.x+=p.vx*delta;p.y+=p.vy*delta;p.angle+=p.spin*delta;context.save();context.globalAlpha=Math.max(0,opacity);context.translate(p.x,p.y);context.rotate(p.angle);context.fillStyle=p.color;context.fillRect(-p.size/2,-p.size/4,p.size,p.size/2);context.restore();});
-      if(now-started<4200)frame=requestAnimationFrame(draw);else cleanup();
+      const delta=Math.min((now-last)/1000,.05);
+      last=now;
+      const elapsed=(now-started)/1000;
+      context.clearRect(0,0,width,height);
+      const opacity=Math.min(1,(4.5-elapsed)/0.95);
+      particles.forEach(p=>{
+        p.vy+=p.gravity*delta;
+        p.vx*=Math.pow(p.drag,delta*60);
+        p.x+=(p.vx+Math.sin(elapsed*3.2+p.swayPhase)*p.swayAmp)*delta;
+        p.y+=p.vy*delta;
+        p.angle+=p.spin*delta;
+        p.tilt+=p.tiltSpeed*delta;
+        context.save();
+        context.globalAlpha=Math.max(0,opacity);
+        context.translate(p.x,p.y);
+        context.rotate(p.angle);
+        context.scale(1,Math.max(0.25,Math.abs(Math.cos(p.tilt))));
+        context.fillStyle=p.color;
+        if(p.isRibbon){
+          context.beginPath();
+          context.moveTo(-p.w/2,-p.h/2);
+          context.quadraticCurveTo(p.w*0.45,0,-p.w/2,p.h/2);
+          context.lineTo(p.w/2,p.h/2);
+          context.quadraticCurveTo(p.w*1.1,0,p.w/2,-p.h/2);
+          context.closePath();
+          context.fill();
+        }else{
+          context.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+        }
+        context.restore();
+      });
+      if(elapsed<4.5)frame=requestAnimationFrame(draw);
+      else{canvas?.remove();canvas=null;}
     }
     frame=requestAnimationFrame(draw);
   }
@@ -110,10 +238,33 @@
   }
 
   panel.addEventListener('click',event=>{
+    const toggleBtn=event.target.closest('[data-mindie-toggle-code]');
+    if(toggleBtn){
+      const box=toggleBtn.closest('.mindie-doc-code');
+      const body=box?.querySelector('.mindie-doc-code-body');
+      const collapsed=box?.classList.toggle('is-collapsed');
+      toggleBtn.setAttribute('aria-expanded',String(!collapsed));
+      if(body)body.hidden=Boolean(collapsed);
+      return;
+    }
+    const copyBtn=event.target.closest('[data-mindie-copy-command]');
+    if(copyBtn){
+      const raw=window.MindIELab?.steps?.[7]?.code||'';
+      navigator.clipboard?.writeText(raw).catch(()=>{});
+      copyBtn.classList.add('is-copied');
+      copyBtn.innerHTML=copiedIcon;
+      clearTimeout(copyBtn._copyTimer);
+      copyBtn._copyTimer=setTimeout(()=>{
+        copyBtn.classList.remove('is-copied');
+        copyBtn.innerHTML=copyIcon;
+      },1500);
+      window.AscendLearning?.showToast?.('命令已复制');
+      return;
+    }
     const checkButton=event.target.closest('[data-mindie-check-result]');if(checkButton){checkResult(checkButton);return;}
     const button=event.target.closest('[data-mindie-insert-command]');if(!button)return;
     resetExecution(button);
-    const acceptance=button.closest('.mindie-prompt-lab-detail').querySelector('.mindie-prompt-acceptance');acceptance.removeAttribute('data-result');acceptance.querySelector('.mindie-result-feedback').hidden=true;
+    const acceptance=button.closest('.mindie-prompt-lab-card')?.querySelector('.mindie-prompt-acceptance');if(acceptance){acceptance.removeAttribute('data-result');const fb=acceptance.querySelector('.mindie-result-feedback');if(fb)fb.hidden=true;}
     const fixture=window.MindIEExpertSample;
     if(!fixture)return;
     document.querySelector('.ide-tabs [data-mindie-step="7"]')?.click();
