@@ -18,6 +18,7 @@
    - 涉及文件：`assets/js/mindie-start.js`、`assets/css/npu-quota.css`、`learn.html`（`?v=preview-code1229b`）
    - `推理结果预览`（`.mindie-preview-inline-title`）移至 `MindIE 文本生成实验` 同一水平行右侧对齐。
    - 将原 `<pre>` 预览文本升级为与 `.doc-code` 一致的浅色代码块卡片（`.mindie-preview-code`），带 `▾ text ∨` 可折叠顶栏、复制按钮、蓝灰色行号栏（`1`–`2`）与 `输入`/`输出` 语义高亮；同时覆盖 `.ex-start-page button` 继承边距，确保顶栏保持紧凑高度。
+   - 移除 `assets/css/npu-quota.css` 中隐藏右侧 `#unifiedCompanion` 并拉满全宽的规则（`?v=with-assistant1229`），让 MindIE 实验欢迎页保持与右侧「学习助手」面板并列展示。
 
 3. **MindIE 实验助手卡片与通过弹窗流程**
    - 涉及文件：`assets/js/mindie-prompt-lab.js`、`assets/css/mindie-prompt-lab.css`、`report-preview/report.js`、`learn.html`（`?v=pass-modal1229`）
