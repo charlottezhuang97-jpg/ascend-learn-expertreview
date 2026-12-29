@@ -7,10 +7,10 @@
 
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('../css/mindie-prompt-lab.css?v=beam-variant1229', document.currentScript.src).href;
+  stylesheet.href = new URL('../css/mindie-prompt-lab.css?v=beam-default1229', document.currentScript.src).href;
   document.head.append(stylesheet);
   const clapHandsSrc = new URL('../images/pass-clap-hands.png?v=pass-clap1229', document.currentScript.src).href;
-  const isBeamVariant = new URLSearchParams(location.search).get('celebrate') === 'beam';
+  const isBeamVariant = new URLSearchParams(location.search).get('celebrate') !== 'confetti';
 
   const chevronSvg = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M4.2 6.2 8 10l3.8-3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const goalIcon = '<svg class="mindie-detail-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.8" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>';

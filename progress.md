@@ -26,9 +26,9 @@
    - **标题与图标**：`实验目标` 与 `执行要点` 前置 16×16 线性图标（靶心 / 清单）、去掉冒号，字号与字重统一为与 `命令示例` 一致的 `13px / 600`。
    - **箭头对齐**：将实验卡片标题与 4 个步骤行的 Unicode 箭头（`⌃`/`⌄`）统一替换为居中的 16×16 SVG，并固定 `20×20` 右对齐容器绕中心旋转，展开与收起状态 `0px` 水平偏差。
    - **达标结果**：将 `.mindie-prompt-acceptance` 移出灰紫色 `.mindie-prompt-lab-detail` 卡片作为独立同级卡片，前置绿色圆形对勾图标；`一键检测` 改为透明 `icon + 文字` 按钮样式。
-   - **通过流程与彩带特效**：移除 `report-preview/report.js` 中 `MutationObserver` 在 `data-result="pass"` 时的立即自动跳转，并暴露 `window.AscendStudyReport.open()`。点击 `一键检测` 通过后留在当前实验页播放全屏彩带/彩纸动画（`z-index: 9999`），同时居中弹出加高确认弹窗（`min-height: 272px`，右上角探出透明底 3D 鼓掌小手 `assets/images/pass-clap-hands.png`，文案 `您已通过文本推理实验，完成了这门课程的学习，是否需要自动将学习经验生成心得？`），右侧配备 `生成学习心得` 主按钮与 loading 倒计时（`15秒后为您自动跳转到生成学习心得界面`），左侧提供 `不用了，谢谢` 纯文字取消按钮。
-   - **另建闪电光束祝贺版（不覆盖默认撒花）**：通过 `?celebrate=beam` 参数启用多邻国风格的从下往上光束柱、扩散能量环、金色/蓝光闪电及上升星光粒子动画，便于并行对比挑选。
-   - **实验终端高度**：调整 `assets/css/mindie-expert-review.css` 中 `.ex-editor` 行高为 `minmax(248px, 38%)`（展开态 `minmax(300px, 52%)`），并优化 `.expert-terminal-enter-hint` 样式与 `scrollTop = output.scrollHeight` 自动滚动（`?v=terminal-tall1229`），确保置入 `curl` 命令后无需手动滚动即可完整看到「敲击回车显示结果 ↵」。
+   - **通过流程与闪电光束祝贺特效**：移除 `report-preview/report.js` 中 `MutationObserver` 在 `data-result="pass"` 时的立即自动跳转，并暴露 `window.AscendStudyReport.open()`。点击 `一键检测` 通过后留在当前实验页，**默认播放多邻国风格的从下往上光束柱、扩散能量环、金色/蓝光闪电及上升星光粒子动画**（`?celebrate=confetti` 可切回彩带撒花版），同时居中弹出加高确认弹窗（`min(584px, 92vw)`、`min-height: 280px`，标题 `22px`、正文 `16.5px`，右上角探出透明底 3D 鼓掌小手 `assets/images/pass-clap-hands.png`，文案 `您已通过文本推理实验，完成了这门课程的学习，是否需要自动将学习经验生成心得？`），右侧配备 `生成学习心得` 主按钮与 loading 倒计时（`15秒后为您自动跳转到生成学习心得界面`），左侧提供 `不用了，谢谢` 纯文字取消按钮。
+   - **实验终端高度**：调整 `assets/css/mindie-expert-review.css` 中 `.ex-editor` 默认终端高度为 `224px`（展开态 `minmax(300px, 52%)`），并优化 `.expert-terminal-enter-hint` 样式与 `scrollTop = output.scrollHeight` 自动滚动（`?v=terminal-fit1229`），刚好紧凑完整显示 7 行 `curl` 命令与「敲击回车显示结果 ↵」。
+   - **发布确认弹窗与成功提示**：调整 `report-preview/growth.js`、`report-preview/report.css`（`?v=confirm-left1229`），将 `.review-confirm` 弹窗中的 `确认发布` 主按钮移至左侧、`取消` 移至右侧；点击 `确认发布` 后在页面顶部居中弹出简洁的绿色 `发布成功` 提示条（带对勾图标）。
 
 4. **首页搜索「推理」精准匹配**
    - 涉及文件：`assets/js/home-source-search-results.js`、`index.html`（`?v=inference-match1229`）

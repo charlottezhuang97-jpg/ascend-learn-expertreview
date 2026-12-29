@@ -69,7 +69,7 @@ function setupGrowth({topic,courseLabel,page,groups,fields,data,save,demo,target
  <article class="post-preview"></article>
  <div class="post-editor" hidden><label>标题<input maxlength="120"></label><label>正文<textarea rows="11"></textarea></label></div>
  <div class="image-options"></div><p class="draft-status" aria-live="polite"></p>
- <dialog class="review-confirm"><strong></strong><p>只演示发布结果，不会连接真实账号。</p><button>取消</button><button>确认发布</button></dialog></div>`);
+ <dialog class="review-confirm"><strong></strong><p>只演示发布结果，不会连接真实账号。</p><button type="button" class="confirm-primary">确认发布</button><button type="button" class="confirm-cancel">取消</button></dialog></div>`);
  page.append(share);share.hidden=true;
  const editor=one('.post-editor'),preview=one('.post-preview'),title=editor.querySelector('input'),body=editor.querySelector('textarea'),edit=one('.edit-draft'),status=one('.draft-status'),confirm=one('.review-confirm'),submit=one('.confirm-share');
  let drafts={},current=0,offset=0,editing=false;
@@ -185,15 +185,15 @@ function setupGrowth({topic,courseLabel,page,groups,fields,data,save,demo,target
    const empty=selected().find(i=>!drafts[i].heading.trim()||!drafts[i].copy.trim());
    if(empty!==undefined){if(share.hidden)view.click();select(empty);mode(true);status.textContent='请补充标题和正文。';return}
    confirm.showModal();confirm.querySelector('strong').textContent='发布到 '+selected().map(i=>names[i]).join('、')+'？';
-   confirm.scrollIntoView({block:'nearest'});confirm.querySelector('button').focus();
+   confirm.scrollIntoView({block:'nearest'});confirm.querySelector('.confirm-primary').focus();
  };
- confirm.querySelector('button').onclick=()=>confirm.close();
+ confirm.querySelector('.confirm-cancel').onclick=()=>confirm.close();
  const toast=make('div','post-toast','');toast.hidden=true;toast.setAttribute('role','status');page.append(toast);
  let timeout;
- confirm.lastElementChild.onclick=()=>{
+ confirm.querySelector('.confirm-primary').onclick=()=>{
    confirm.close();
-   toast.textContent='已模拟发布到 '+selected().length+' 个平台，未发送到真实账号。';
-   toast.hidden=false;clearTimeout(timeout);timeout=setTimeout(()=>toast.hidden=true,3500);
+   toast.innerHTML='<span class="post-toast-icon" aria-hidden="true">✓</span><span>发布成功</span>';
+   toast.hidden=false;clearTimeout(timeout);timeout=setTimeout(()=>toast.hidden=true,3200);
  };
  sync();
  return {refresh,back,sharing:()=>!share.hidden,picking:()=>modal.open||confirm.open};

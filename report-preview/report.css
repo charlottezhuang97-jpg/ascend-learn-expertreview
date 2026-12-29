@@ -123,7 +123,7 @@
 .channel-picker .report-share label{background:#f5f7fb;padding:12px;border-radius:10px;gap:12px}
 .channel-picker .select-all{justify-self:start}
 .channel-picker footer{text-align:right}
-.study-report .select-done,.study-report .confirm-share,.review-confirm button:last-child{border-radius:24px;padding:7px 18px;background:#17191d;color:white;font-size:14px}
+.study-report .select-done,.study-report .confirm-share,.review-confirm button.confirm-primary{border-radius:24px;padding:7px 18px;background:#17191d;color:white;font-size:14px}
 .study-report button:disabled{opacity:.42;cursor:default}
 .recap-outcome{display:flex;gap:16px;align-items:center;padding:18px 0;background:linear-gradient(95deg,#edf6ff00,#ecefff77);border-bottom:1px solid #e1e6f1}
 .outcome-mark{width:44px;height:44px;flex:none}
@@ -175,7 +175,8 @@
 .study-report .review-confirm{width:min(390px,80vw);border:0;color:#191919;line-height:1.65;box-shadow:0 12px 48px #23315d22}
 .study-report .review-confirm::backdrop{background:#15203540}
 .review-confirm button{margin-right:8px}
-.study-report .post-toast{position:sticky;bottom:20px;margin:0 auto;width:fit-content;color:white;background:#191919ee;border-radius:22px;padding:9px 16px;z-index:6}
+.study-report .post-toast{position:fixed;top:28px;left:50%;transform:translateX(-50%);z-index:10020;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:#14532d;color:#fff;font-size:14px;font-weight:600;box-shadow:0 12px 30px rgba(20,83,45,.24);white-space:nowrap}
+.study-report .post-toast-icon{width:18px;height:18px;border-radius:50%;background:#22c55e;color:#fff;display:inline-grid;place-items:center;font-size:11px;flex:none}
 @container(max-width:600px){.report-bar .channels{margin-left:0}.report-bar .report-title{flex-basis:55%}.report-bar .view-posts{margin-left:auto}}
 
 /* Report decks */

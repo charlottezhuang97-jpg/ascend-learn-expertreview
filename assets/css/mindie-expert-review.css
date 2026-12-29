@@ -77,7 +77,7 @@
 
 :is(.mindie-course,.operator-course) .expert-timeline-actions button>img{display:block;width:20px;height:20px;filter:none}
 
-.ex-surface:not(.ex-terminal-collapsed):not(.ex-terminal-expanded) .ex-editor{grid-template-rows:40px 26px minmax(160px,1fr) minmax(248px,38%)}
+.ex-surface:not(.ex-terminal-collapsed):not(.ex-terminal-expanded) .ex-editor{grid-template-rows:40px 26px minmax(180px,1fr) 224px}
 .ex-surface.ex-terminal-expanded .ex-editor{grid-template-rows:40px 26px minmax(120px,1fr) minmax(300px,52%)}
 :is(.mindie-course,.operator-course) .expert-terminal-enter-hint{margin:10px 0 0;color:#475569;font:500 12px/1.6 inherit}:is(.mindie-course,.operator-course) .ex-console-content:focus{outline:none}
 
