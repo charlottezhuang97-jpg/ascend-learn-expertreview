@@ -30,6 +30,7 @@
    - **实验终端高度**：调整 `assets/css/mindie-expert-review.css` 中 `.ex-editor` 默认终端高度为 `224px`（展开态 `minmax(300px, 52%)`），并优化 `.expert-terminal-enter-hint` 样式与 `scrollTop = output.scrollHeight` 自动滚动（`?v=terminal-fit1229`），刚好紧凑完整显示 7 行 `curl` 命令与「敲击回车显示结果 ↵」。
    - **发布确认弹窗与成功提示**：调整 `report-preview/growth.js`、`report-preview/report.css`（`?v=confirm-left1229`），将 `.review-confirm` 弹窗中的 `确认发布` 主按钮移至左侧、`取消` 移至右侧；点击 `确认发布` 后在页面顶部居中弹出简洁的绿色 `发布成功` 提示条（带对勾图标）。
    - **学习报告页 3D 图标实物夹板视觉升级**：按 `学习报告页-3D图标版.html` 迁移木质实物夹板外框（`.writing-board`）、金属夹具（`.board-clamp`）、点阵画布、淡紫桃粉渐变摘要横幅、透明底 3D 教学图标雪碧图（`report-preview/marks/topic-objects-3d.png`，`720×240` RGBA / 140 KB，蓝色书本/紫色问号/绿色烧瓶，悬浮上浮微动）、文件夹后卡抽拉翻页动效（WAAPI）、一体化 `我的心得` 输入卡与 `后续成长` 卡（`?v=3d-board1229b`）；将非当前态 `.record-sheet[inert]` / `.exiting` 移出文档流并增加高度上限（`.pin-digest` `140px` / `.pin-desc` `128px`）与 `fitField` 宽度守卫及首帧重算，避免长摘录或未布局完成时撑高三张卡片产生底部空白；完整保留动态 MindIE / Ascend C 课程内容、`[已选 N 个平台] [预览] [确认发布]` 标题行按钮组、三平台预览样式（昇腾博客 / GitCode / 小红书）以及左置确认发布弹窗与绿色 `发布成功` 提示。
+   - **进度条文案统一**：将沉浸式学习进度条/时间轴上所有展示的「实践」字样统一改为「实验」（涵盖 `video-reference-shell.js`、`mindie-expert-review.js`、`operator-immersive.js`、`mindie-learning-integration.js`、`mindie-learning-integration-stepwise.js`、`immersive-learning-v2.css`、`learn.html`，`?v=timeline-exp1229`），不影响内部课程 `kind === '实践'` 路由字段。
 
 4. **首页搜索「推理」精准匹配**
    - 涉及文件：`assets/js/home-source-search-results.js`、`index.html`（`?v=inference-match1229`）

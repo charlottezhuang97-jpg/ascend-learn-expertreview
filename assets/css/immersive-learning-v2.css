@@ -247,7 +247,7 @@ body[data-immersive-course="operator"] .operator-board-v2{display:grid;grid-temp
 .video-workspace.teacher-mode .timeline-marker.practice svg,.video-workspace.teacher-mode .timeline-marker.code svg{background:#f7eaff;color:#a04de4}
 .video-workspace.teacher-mode .timeline-marker.note svg{background:#eaf1ff;color:#3979e5}
 .video-workspace.teacher-mode .timeline-marker:where([data-label])::before{position:absolute;bottom:27px;left:50%;padding:2px 9px;border-radius:11px;background:#d8f4e9;color:#269879;content:attr(data-label);font-size:10px;font-weight:600;line-height:17px;white-space:nowrap;transform:translateX(-50%)}
-.video-workspace.teacher-mode .timeline-marker[data-label="实践"]::before{background:#f2ddff;color:#9c43d8}
+.video-workspace.teacher-mode .timeline-marker:is([data-label="实验"],[data-label="实践"])::before{background:#f2ddff;color:#9c43d8}
 .video-workspace.teacher-mode .timeline-marker[data-label="笔记"]::before{background:#dce9ff;color:#3679e8}
 .video-workspace.teacher-mode .timeline-marker.is-current:after{position:absolute;top:-12px;left:50%;width:2px;height:36px;background:#20242b;content:"";transform:translateX(-50%)}
 .video-workspace.teacher-mode .timeline-marker.is-current svg{z-index:1;box-shadow:0 0 0 2px #fff}
