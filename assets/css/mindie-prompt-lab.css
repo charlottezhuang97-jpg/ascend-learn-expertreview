@@ -47,13 +47,12 @@
 .mindie-prompt-acceptance[data-result=fail] .mindie-result-feedback{color:#a14d28}
 .mindie-celebration{position:fixed;inset:0;z-index:9999;width:100vw;height:100vh;pointer-events:none}
 .mindie-pass-modal-backdrop{position:fixed;inset:0;z-index:9990;display:grid;place-items:center;padding:20px;background:rgba(15,23,42,.36);backdrop-filter:blur(4px);animation:mindie-fade-in .22s ease}
-.mindie-pass-modal{width:min(560px,92vw);padding:26px 28px 22px;border-radius:20px;background:#fff;border:1px solid #e5e9f2;box-shadow:0 24px 60px rgba(15,23,42,.18),0 4px 14px rgba(15,23,42,.06);text-align:left;color:#111827;animation:mindie-modal-pop .28s cubic-bezier(.22,1,.36,1)}
-.mindie-pass-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.mindie-pass-badge{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:#ecfdf5;border:1px solid #bbf7d0}
-.mindie-pass-badge svg{width:24px;height:24px;display:block}
-.mindie-pass-head h4{margin:0;font-size:17px;font-weight:700;color:#111827;line-height:1.4}
-.mindie-pass-copy{margin:0 0 22px;font-size:14px;line-height:1.7;color:#475467}
-.mindie-pass-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.mindie-pass-modal{position:relative;overflow:visible;width:min(568px,92vw);min-height:272px;padding:36px 34px 30px;display:flex;flex-direction:column;border-radius:22px;background:radial-gradient(circle at 90% 14%,rgba(255,224,150,.22),transparent 46%),radial-gradient(circle at 12% 0%,rgba(235,242,255,.45),transparent 52%),#fff;border:1px solid #e5e9f2;box-shadow:0 24px 60px rgba(15,23,42,.18),0 4px 14px rgba(15,23,42,.06);text-align:left;color:#111827;animation:mindie-modal-pop .28s cubic-bezier(.22,1,.36,1)}
+.mindie-pass-clap{position:absolute;top:-26px;right:20px;width:112px;height:112px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 12px 20px rgba(180,120,30,.18));animation:mindie-clap-pop .52s cubic-bezier(.22,1,.36,1)}
+.mindie-pass-head{margin-bottom:14px;padding-right:124px}
+.mindie-pass-head h4{margin:0;font-size:20px;font-weight:700;color:#111827;line-height:1.35}
+.mindie-pass-copy{margin:0 0 28px;padding-right:124px;font-size:14.5px;line-height:1.75;color:#475467}
+.mindie-pass-actions{margin-top:auto;display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding-top:6px}
 .mindie-pass-dismiss{padding:7px 6px;border:0;background:transparent;color:#64748b;font-size:13.5px;font-weight:500;cursor:pointer;white-space:nowrap;transition:color .15s ease}
 .mindie-pass-dismiss:hover{color:#1f2937}
 .mindie-pass-go{padding:8px 18px;border:0;border-radius:999px;background:#18191c;color:#fff;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s ease}
@@ -63,7 +62,9 @@
 .mindie-pass-spinner{width:13px;height:13px;flex:none;border-radius:50%;border:2px solid #dbe4f3;border-top-color:#2d5bff;animation:mindie-prompt-spin .85s linear infinite}
 @keyframes mindie-fade-in{from{opacity:0}to{opacity:1}}
 @keyframes mindie-modal-pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.mindie-pass-modal-backdrop,.mindie-pass-modal,.mindie-pass-spinner{animation:none}}
+@keyframes mindie-clap-pop{0%{opacity:0;transform:scale(.76) rotate(-10deg) translateY(10px)}65%{opacity:1;transform:scale(1.06) rotate(4deg) translateY(-2px)}100%{opacity:1;transform:scale(1) rotate(0) translateY(0)}}
+@media(max-width:520px){.mindie-pass-clap{width:84px;height:84px;top:-20px;right:14px}.mindie-pass-head,.mindie-pass-copy{padding-right:90px}}
+@media(prefers-reduced-motion:reduce){.mindie-pass-modal-backdrop,.mindie-pass-modal,.mindie-pass-clap,.mindie-pass-spinner{animation:none}}
 
 .mindie-prompt-check-head .mindie-check-icon{display:block;flex:none;width:16px;height:16px}
 
