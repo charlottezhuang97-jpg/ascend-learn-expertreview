@@ -26,9 +26,15 @@
 .pick-project{grid-column:2;grid-row:2;--tint:#ffcf7a72;--label:#885c1e}
 .agent-pick:hover,.agent-pick:focus-visible{transform:translateY(-3px);box-shadow:0 9px 18px #3d567b1a}
 .agent-pick:focus-visible{outline:2px solid #386aff;outline-offset:3px}
+.agent-pick.is-selected{transform:translateY(-2px);border-color:#9bb6ff;box-shadow:0 9px 18px #3d567b1f,inset 0 1px 0 #ffffffcc}
 #personaDescription{margin-bottom:auto;font-size:13px;line-height:1.7;color:#606e82;text-align:center;min-height:3.4em;margin:8px 0 auto}
 @container(max-width:330px){.agent-pick{padding-left:6%}.agent-pick img{bottom:43%;width:44%}.picker-grid{row-gap:28px}}
 @media(prefers-reduced-motion:reduce){.agent-pick{transition:none}}
+.embedded #screen>h2,.embedded .panel h2{font-size:16px;line-height:1.45;letter-spacing:-.2px;margin-bottom:8px}
+.embedded .panel h3{font-size:14px;margin-bottom:6px}
+.embedded .bubble{font-size:13px;line-height:1.65;padding:12px 14px;border-radius:14px;margin:8px 0 14px}
+.embedded .agent-head b{font-size:15px}
+.embedded .agent-head img{width:36px;height:36px}
 </style><link rel="stylesheet" href="../../assets/css/assistant-home-polish.css?v=1">
 <header><div><h1>开发者学习中心 · 学习分身</h1><small>让每个学习目标，都有专属伙伴陪你完成</small></div><button onclick="reset()">重新体验</button></header><div class="layout"><nav id="nav"></nav><main><div class="flow" id="flow"></div><div id="screen"></div></main><aside><h3>本轮对话与选择</h3><div id="context" class="panel"></div><h3>对话记录</h3><div id="history" class="history" aria-live="polite"></div><p class="note">本原型用规则模拟意图推荐，任务完成由用户手动确认。提醒仅保存在当前演示中，不实际发送通知；刷新后本轮状态重置。</p></aside></div><footer>流程：用户提问 → 推荐／创建 → 逐步确认 → 预览任务 → 时间安排 → 任务工作台</footer>
 <dialog id="reminder" aria-labelledby="planTitle"><h2 id="planTitle">安排你的学习节奏</h2><p class="muted">我会根据你可投入的时间拆解计划，陪你一步步完成。</p><label class="field">你计划什么时候学会／完成？<input id="targetDate" type="date"></label><label class="field">每周可以投入多长时间？<select id="weeklyHours"><option value="2">每周 2 小时</option><option value="5" selected>每周 5 小时</option><option value="10">每周 10 小时</option><option value="custom">自定义时长</option></select></label><label class="field" id="customHoursField" hidden>每周小时数<input id="customHours" type="number" min="0.5" max="168" step="0.5" placeholder="例如 3.5"></label><label class="reminder-toggle"><input id="enableReminder" type="checkbox" onchange="document.getElementById('reminderFields').hidden=!this.checked">开始学习前提醒我 <small>可选</small></label><div id="reminderFields" hidden><label class="field">首次提醒时间<input id="when" type="datetime-local"></label><label class="field">重复方式<select id="repeat"><option>仅一次</option><option>每天</option><option>每周同一天</option></select></label></div><p id="reminderError" role="alert"></p><div class="actions"><button class="primary" onclick="savePlan()">按这个节奏制定计划</button><button onclick="document.getElementById('reminder').close()">返回调整</button></div></dialog>
@@ -41,8 +47,8 @@ lab:{name:'实验教练 Agent',role:'实验教练',example:'请按照实验手�
 project:{name:'项目实践 Agent',role:'项目伙伴',example:'我想在昇腾上做一个可演示的 RAG 知识问答项目，帮我拆成开发任务。',intro:'我可以把项目目标拆成开发、验证与复盘任务。先了解你的进展和协作方式。',questions:[['你想完成什么项目？',['RAG 知识问答','模型推理服务部署']],['这个项目现在进行到哪一步了？',['刚开始，还没有环境和代码','已准备环境，准备开始开发','已有部分代码，想继续完善']],['希望我怎样陪你完成这个项目？',['拆成小任务，每一步与你确认','先给开发计划，我按进度推进','先查看现有项目，补齐缺失环节']]],tasks:['确定项目范围与验收标准','准备环境和模型服务','实现核心流程','验证效果并整理演示与复盘']},
 };
 let s;function reset(){s={type:'path',stage:'home',goal:'',task:'',answers:[],index:0,log:[],tasks:[],checks:[],quiz:[],reminder:''};render()}function oldSwitchType(t){s={...s,type:t,stage:'entry',goal:'',task:'',answers:[],index:0,log:[],tasks:[],checks:[],quiz:[]};render()}function say(who,text){s.log.push([who,text])}function action(text,fn,primary=false){return `<button type="button" class="${primary?'primary':''}" onclick="${fn}">${text}</button>`}
-function render(){if(s.identityConfirmed&&['question','quiz','review','work','planning','presetTask'].includes(s.stage))persistAgent();const c=configs[s.type];$('nav').innerHTML=Object.entries(configs).map(([k,v])=>`<button class="${s.type===k?'active':''}" onclick="switchType('${k}')">${v.name}</button>`).join('');$('flow').textContent=`${s.stage==='home'?'学习助手':c.name}　/　${({home:'01 学习助手',choose:'02 分配任务',presetTask:'03 描述学习任务',planning:'05 安排学习节奏',entry:'01 用户提问',match:'02 推荐已有 Agent',question:'03 逐步确认',quiz:'03 基础摸底',review:'04 预览任务',work:'06 开始使用'})[s.stage]}`;$('context').innerHTML=`<b>${c.role}</b><p>${esc(s.goal||'等待提问')}</p>${s.answers.map(x=>`<p class="status">${esc(x)}</p>`).join('')}${s.reminder?`<p>提醒：${esc(s.reminder)}</p>`:''}`;$('history').innerHTML=s.log.map(([who,text])=>`<p><b>${who}</b>：${esc(text)}</p>`).join('');let h='';
-if(s.stage==='planning')h=agentHeader(s.avatar||personas[s.type],s.name||c.role)+`<div class="bubble">接下来安排你的学习节奏。我会根据完成日期和每周时间，为你拆解阶段任务。</div><div class="actions">${action('安排学习时间','openPlanning()',true)}${action('返回分身列表',"s.stage='choose';render()")}</div>`;if(s.stage==='presetTask')h=agentHeader(s.avatar,s.name)+`<div class="bubble">${esc(featureDescriptions[s.type])}</div><h2>这次想让我帮你做什么？</h2><p class="muted">描述你正在做的事，我会与你一起拆解计划。</p><p id="presetError" role="alert"></p>${composer('例如：'+c.example,'submitPresetGoal()')}`;if(s.stage==='home')h=homeMarkup();
+function render(){if(s.identityConfirmed&&['question','quiz','review','work','planning'].includes(s.stage))persistAgent();const c=configs[s.type];$('nav').innerHTML=Object.entries(configs).map(([k,v])=>`<button class="${s.type===k?'active':''}" onclick="switchType('${k}')">${v.name}</button>`).join('');$('flow').textContent=`${s.stage==='home'?'学习助手':c.name}　/　${({home:'01 学习助手',choose:'02 分配任务',planning:'05 安排学习节奏',entry:'01 用户提问',match:'02 推荐已有 Agent',question:'03 逐步确认',quiz:'03 基础摸底',review:'04 预览任务',work:'06 开始使用'})[s.stage]}`;$('context').innerHTML=`<b>${c.role}</b><p>${esc(s.goal||'等待提问')}</p>${s.answers.map(x=>`<p class="status">${esc(x)}</p>`).join('')}${s.reminder?`<p>提醒：${esc(s.reminder)}</p>`:''}`;$('history').innerHTML=s.log.map(([who,text])=>`<p><b>${who}</b>：${esc(text)}</p>`).join('');let h='';
+if(s.stage==='planning')h=agentHeader(s.avatar||personas[s.type],s.name||c.role)+`<div class="bubble">接下来安排你的学习节奏。我会根据完成日期和每周时间，为你拆解阶段任务。</div><div class="actions">${action('安排学习时间','openPlanning()',true)}${action('返回分身列表',"s.stage='choose';render()")}</div>`;if(s.stage==='home')h=homeMarkup();
 if(s.stage==='choose')h=agentPicker();
 
 if(s.stage==='entry')h=`<div class="panel"><h2>嗨，有什么可以帮你？</h2><p>${s.type==='custom'?'告诉我你想做的事，我会先看看已有 Agent 是否能帮到你。':'直接告诉我你正在做什么，或需要什么帮助。'}</p><button class="example" onclick="fillExample()">${c.example}</button><div class="field"><textarea id="goal" aria-label="向学习助手提问" placeholder="有问题，随时问学习助手。"></textarea></div><p id="error" role="alert"></p>${action('发送','submitGoal()',true)}</div>`;
@@ -69,23 +75,38 @@ function asset(f){return '../../assets/images/agent-personas/'+f+(f==='01-路径
 function agentPicker(){
   const choices=['path','cert','lab','project'];
   const cards=choices.map(type=>`
-    <button type="button" class="agent-pick pick-${type}" data-persona="${type}"
+    <button type="button" class="agent-pick pick-${type}${s.selectedPersona===type?' is-selected':''}" data-persona="${type}"
+      aria-pressed="${s.selectedPersona===type?'true':'false'}"
       aria-description="${esc(featureDescriptions[type])}"
       onpointerenter="describePersona(this)" onfocus="describePersona(this)"
-      onclick="switchType('${type}')">
+      onclick="selectPersona('${type}',this)">
       <img src="${asset(personas[type])}" alt="">
       <b>${configs[type].name.replace(' Agent','')}</b>
     </button>`).join('');
   return `<div class="persona-picker">
     <div class="picker-heading"><button type="button" onclick="s.stage='home';render()">返回</button></div>
-    <div class="picker-grid">
+    <div class="picker-grid" onpointerleave="restorePersonaDescription()">
       ${cards}
     </div>
-    <p id="personaDescription" aria-live="polite">也可以直接告诉我你的学习任务。</p>
+    <p id="personaDescription" aria-live="polite">${esc(s.selectedPersona&&featureDescriptions[s.selectedPersona]?featureDescriptions[s.selectedPersona]:'也可以直接告诉我你的学习任务。')}</p>
   </div>${composer('例如：我会一点 C++，想规划一条算子学习路径。','routeInput()')}`;
 }
 function describePersona(button){
   $('personaDescription').textContent=featureDescriptions[button.dataset.persona];
+}
+function restorePersonaDescription(){
+  $('personaDescription').textContent=(s.selectedPersona&&featureDescriptions[s.selectedPersona])||'也可以直接告诉我你的学习任务。';
+}
+function selectPersona(type,button){
+  if(!featureDescriptions[type])return;
+  s.type=type;
+  s.selectedPersona=type;
+  document.querySelectorAll('.agent-pick').forEach(btn=>{
+    const active=btn.dataset.persona===type;
+    btn.classList.toggle('is-selected',active);
+    btn.setAttribute('aria-pressed',active?'true':'false');
+  });
+  $('personaDescription').textContent=featureDescriptions[type];
 }
 function agentHeader(f,name){return `<div class="agent-head"><img src="${name==='学习助手'?'../../assets/images/assistant-orb-1217.svg':asset(f)}" alt="${esc(name)}"><b>${esc(name)}</b>${topAgentRail()}<button style="margin-left:auto" onclick="s.stage='choose';render()">切换分身</button></div>`}
 function composer(placeholder,fn){return `<form class="composer" onkeydown="if(event.key==='Enter'&amp;&amp;event.isComposing)event.preventDefault()" onsubmit="event.preventDefault();${fn}"><div class="composer-field"><input id="chatInput" oninput="this.form.querySelector('button[type=submit]').disabled=!this.value.trim()" aria-label="向学习助手提问" placeholder="${esc(placeholder)}" title="${esc(placeholder)}" autocomplete="off" enterkeyhint="send"><button class="primary composer-send" type="submit" aria-label="发送问题" disabled><img src="../../assets/images/assistant-send-up.svg" alt=""></button></div></form>`}
@@ -102,7 +123,13 @@ function homeMarkup(){return `<div class="agent-head home-agent-heading"><span c
         </div>
         <div class="ha-recommendation"><div class="ha-recommendation-main"><div class="ha-recommendation-head"><strong>下一步：补齐概念与接口调用</strong></div><p>复习 Host / Device 分工，修正核函数调用参数并重新运行验证。</p></div><a class="ha-rec-hover-cta" href="../../course-preview.html?course=operator" target="_top">立即学习</a></div>
       </section>${composer('例如：我会一点 C++，想学习 Ascend C 算子开发。','routeInput()')}`}
-function switchType(t){s={type:t,stage:'presetTask',goal:'',name:configs[t].role,avatar:personas[t],identityConfirmed:true,answers:[],index:0,log:[],tasks:[],checks:[],quiz:[],reminder:''};render()}
+function switchType(t){
+  if(!configs[t])return;
+  s.type=t;
+  s.stage='choose';
+  s.selectedPersona=t;
+  render();
+}
 function begin(t){
   if(!configs[t])return;
   s.type=t;
@@ -110,9 +137,8 @@ function begin(t){
   s.avatar=personas[t];
   s.identityConfirmed=true;
   if(s.goal)beginQuestions(t);
-  else{s.stage='presetTask';render()}
+  else{s.stage='choose';s.selectedPersona=t;render()}
 }
-function submitPresetGoal(){const value=$('chatInput').value.trim();if(!value){$('presetError').textContent='先告诉我你想做什么。';$('chatInput').focus();return}s.goal=value;say('你',value);beginQuestions(s.type)}
 function routeInput(){
   const value=$('chatInput').value.trim();
   if(!value)return;
@@ -141,10 +167,10 @@ function milestone(i,n){const start=new Date(today()+'T00:00:00'),end=new Date((
 function savePlan(){const deadline=$('targetDate').value,hours=Number($('weeklyHours').value==='custom'?$('customHours').value:$('weeklyHours').value);if(!deadline||deadline<today()||!hours||hours<.5||hours>168){$('reminderError').textContent='请选择有效的完成日期，以及每周 0.5～168 小时的投入。';return}let reminder='';if($('enableReminder').checked){const when=$('when').value;if(!when||new Date(when)<=new Date()||when.slice(0,10)>deadline){$('reminderError').textContent='提醒时间应晚于现在，并且不晚于计划完成日期。';return}reminder=when.replace('T',' ')+' · '+$('repeat').value}s.plan={deadline,hours,reminder};say('你',`计划在 ${deadline} 完成，每周投入 ${hours} 小时。`);$('reminder').close();if(s.stage==='work'){makeSchedule();render()}else review()}
 function planSummary(){if(s.type==='cert')return '';if(!s.plan)return '';const days=Math.max(1,Math.round((new Date(s.plan.deadline+'T00:00:00')-new Date(today()+'T00:00:00'))/86400000)),weeks=Math.round(days/7*10)/10;return `<div class="plan-summary"><b>你的学习节奏</b><p>计划完成 ${esc(s.plan.deadline)} · 每周 ${s.plan.hours} 小时</p><small>约 ${weeks} 周，计划投入约 ${Math.round(days/7*s.plan.hours*10)/10} 小时。${s.plan.reminder?'提醒：'+esc(s.plan.reminder):'未设置提醒'}</small><p class="checkbox-note">阶段日期为计划安排，可按实际进度调整。</p></div>`}
 
-const savedKey='ascend-agent-studio-saved-v1';let savedAgents=[];try{savedAgents=JSON.parse(localStorage.getItem(savedKey)||'[]');if(!Array.isArray(savedAgents))savedAgents=[];savedAgents=savedAgents.filter(agent=>agent.type!=='custom')}catch{savedAgents=[]}
+const savedKey='ascend-agent-studio-saved-v1';let savedAgents=[];try{savedAgents=JSON.parse(localStorage.getItem(savedKey)||'[]');if(!Array.isArray(savedAgents))savedAgents=[];savedAgents=savedAgents.filter(agent=>agent.type!=='custom'&&agent.stage!=='presetTask')}catch{savedAgents=[]}
 function persistAgent(){s.id=s.id||crypto.randomUUID();const copy=JSON.parse(JSON.stringify(s)),i=savedAgents.findIndex(a=>a.id===s.id);if(i<0)savedAgents.unshift(copy);else savedAgents[i]=copy;try{localStorage.setItem(savedKey,JSON.stringify(savedAgents.slice(0,12)))}catch{}}
 function topAgentRail(){if(!savedAgents.length)return '';return `<div class="agent-rail" aria-label="已选学习分身">${savedAgents.map((a,i)=>{const done=a.tasks?.length&&a.checks?.length===a.tasks.length&&a.checks.every(Boolean);return `<button class="agent-chip ${s.id===a.id?'selected':''}" onclick="resumeAgent(${i})" aria-label="${esc(a.name)}，${done?'任务已完成':'正在工作'}" title="${esc(a.name)} · ${done?'任务已完成':'正在工作（演示）'}"><img src="${asset(a.avatar)}" alt="${esc(a.name)}"><span class="agent-status ${done?'done':''}" aria-hidden="true"></span></button>`}).join('')}</div>`}
-function resumeAgent(i){s=JSON.parse(JSON.stringify(savedAgents[i]));if(!['question','quiz','review','work','planning','presetTask'].includes(s.stage))s.stage='work';render()}
+function resumeAgent(i){s=JSON.parse(JSON.stringify(savedAgents[i]));if(!['question','quiz','review','work','planning'].includes(s.stage))s.stage='work';render()}
 function makeSchedule(){if(!s.plan){s.taskSchedule=[];return}const days=Math.max(1,Math.round((new Date(s.plan.deadline+'T00:00:00')-new Date(today()+'T00:00:00'))/86400000));const total=days/7*s.plan.hours;s.taskSchedule=s.tasks.map((_,i)=>({date:milestone(i,s.tasks.length),hours:Math.round(total/s.tasks.length*10)/10}))}
 function scheduleLabel(i){const item=s.taskSchedule?.[i];return item?`计划 ${item.date} 前 · 分配约 ${item.hours} 小时`:s.type==='cert'?'按备考时间安排推进':''}
 

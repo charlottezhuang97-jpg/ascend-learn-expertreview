@@ -3,6 +3,13 @@
 > **多 Agent 协作进度唯一入口（Antigravity / Codex 共用）**
 > 后续所有 Agent 接手任务前先读本文件顶部最新条目与 `AGENTS.md`；提交 Author / Committer 必须统一使用 `charlottezhuang97-jpg <288195996+charlottezhuang97-jpg@users.noreply.github.com>`。
 
+## 2026-12-30 · 学习助手分身选卡停留在当前页
+
+- 移除 `prototypes/highfi/learning-agent-studio.html` 中 4 个分身卡（`路径规划`、`认证冲刺`、`实验教练`、`项目实践`）点击后进入的 `presetTask`（「这次想让我帮你做什么？」）下一级页面及 `submitPresetGoal()`，并在 `savedAgents` 读取与 `resumeAgent()` 中剔除历史 `presetTask` 记录。
+- 点击任意分身卡后停留在 2×2 `.persona-picker` 选卡页，仅高亮当前卡片（`.is-selected`、`aria-pressed="true"`）并更新下方 `#personaDescription` 介绍文案；移开指针时保留当前已选卡片描述。
+- 收紧 `.embedded` 面板内 `h2`、`h3`、`.bubble` 和 `.agent-head` 字号与内边距，避免嵌入态标题/气泡字体过大。
+- 更新 `index.html` 中 `#homeAgentFrame` 缓存参数为 `?embedded=1&v=picker-stay1230`。
+
 ## 2026-12-29 · 学习报告磨砂文件夹改版与 MindIE 实验交互细节优化（已推送 `origin/main`）
 
 ### 1. 本次改动清单
