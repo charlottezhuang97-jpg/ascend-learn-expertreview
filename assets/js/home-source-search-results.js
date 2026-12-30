@@ -34,19 +34,19 @@
       return {course:'inference',title:'文本生成推理课程',desc:'基于 MindIE 与 Qwen2-7B，从环境准备、基础原理到在线推理实验，完成一次可运行、可核验的文本生成推理任务。',meta:'含 MindIE 在线实验 · 沉浸式学练验',target:'course-preview.html?course=inference',badge:'精准匹配',cta:'开始学习'};
     }
     if(/算子|Ascend\s*C/i.test(value)){
-      return {course:'operator',title:'Ascend C 算子开发',desc:'从算子规格分析、核函数实现到 Tiling 与性能验收，完整掌握 Ascend C 算子开发。',meta:'9 节核心课 · 含在线算子实验',target:'course-preview.html?course=operator',badge:'内置课程',cta:'开始学习'};
+      return {course:'operator',title:'Ascend C 算子开发',desc:'从算子规格分析、核函数实现到 Tiling 与性能验收，完整掌握 Ascend C 算子开发。',meta:'9 节核心课 · 含在线算子实验',target:'course-preview.html?course=operator',badge:'',cta:'开始学习'};
     }
     if(/智能体|RAG|Agent/i.test(value)){
-      return {course:'agent',title:'从RAG到智能体应用',desc:'从知识库构建到工具调用与效果评估，完成可落地的智能体应用开发。',meta:'6 节核心课 · 含实战案例',target:'course-preview.html?course=agent',badge:'内置课程',cta:'开始学习'};
+      return {course:'agent',title:'从RAG到智能体应用',desc:'从知识库构建到工具调用与效果评估，完成可落地的智能体应用开发。',meta:'6 节核心课 · 含实战案例',target:'course-preview.html?course=agent',badge:'',cta:'开始学习'};
     }
     if(/训练|MindSpore/i.test(value)){
-      return {course:'training',title:'大模型分布式训练',desc:'从昇腾计算栈出发，系统掌握模型训练、分布式并行与训练稳定性优化。',meta:'40 节体系课 · 含在线实践',target:'course-preview.html?course=training',badge:'内置课程',cta:'开始学习'};
+      return {course:'training',title:'大模型分布式训练',desc:'从昇腾计算栈出发，系统掌握模型训练、分布式并行与训练稳定性优化。',meta:'40 节体系课 · 含在线实践',target:'course-preview.html?course=training',badge:'',cta:'开始学习'};
     }
     if(/部署/i.test(value)){
-      return {course:'deployment',title:'大模型推理服务部署',desc:'学习模型转换、推理服务部署与线上性能验证全流程。',meta:'6 节核心课 · 含部署实战',target:'course-preview.html?course=deployment',badge:'内置课程',cta:'开始学习'};
+      return {course:'deployment',title:'大模型推理服务部署',desc:'学习模型转换、推理服务部署与线上性能验证全流程。',meta:'6 节核心课 · 含部署实战',target:'course-preview.html?course=deployment',badge:'',cta:'开始学习'};
     }
     if(/调优|性能优化|Profiling/i.test(value)){
-      return {course:'tuning',title:'昇腾性能调优实战',desc:'定位算子、通信与端到端性能瓶颈，掌握 Profiling 与系统调优方法。',meta:'6 节核心课 · 含调优实战',target:'course-preview.html?course=tuning',badge:'内置课程',cta:'开始学习'};
+      return {course:'tuning',title:'昇腾性能调优实战',desc:'定位算子、通信与端到端性能瓶颈，掌握 Profiling 与系统调优方法。',meta:'6 节核心课 · 含调优实战',target:'course-preview.html?course=tuning',badge:'',cta:'开始学习'};
     }
     if(/刚接触昇腾|基础开始|新手入门|从哪里开始/i.test(value)){
       return defaultPresetCard;
